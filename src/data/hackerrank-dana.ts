@@ -1,5 +1,5 @@
 import type { Block, Track } from '../types';
-import { callout, code, heading, paragraph, references, table } from './lesson-kit';
+import { callout, code, heading, paragraph, table } from './lesson-kit';
 import { caraLatihan, hrDanaSource, KUNCI, type ModulHR, ol, pendalaman, pg, terverifikasi, TRACK_HR, ul } from './hackerrank-dana-kit';
 import { hrApiModule, hrCsModule } from './hackerrank-dana-section12';
 import { hrDataModule, hrProgrammingModule } from './hackerrank-dana-section34';
@@ -42,8 +42,6 @@ const petaTes: ModulHR = {
   duration: '30 menit',
   level: 'Easy',
   blocks: [
-    callout('info', 'Materi tidak resmi', 'Disusun dari dokumen persiapan pribadi (PDF, 26 November 2026) lalu diperluas dan diverifikasi. Ini bukan materi dari DANA maupun HackerRank, dan formatnya bisa berbeda di tes kamu: selalu ikuti halaman instruksi tes. Semua data contoh fiktif.'),
-    callout('tip', 'Posisi: SDE Lead (Backend)', 'PDF ditulis untuk "Backend Engineer", sedangkan posisi yang dilamar adalah **Software Development Engineer Lead (Backend)**. Semua modul di bawah tetap berlaku. Untuk level Lead, baca juga [ekspektasi Lead & tipe soal tambahan](#interview.hr-dana-lead): code review, project Spring Boot, dan desain tertulis.'),
     paragraph('Tes ini berisi **22 soal dalam 120 menit**: 20 pilihan ganda (4 section × 5 soal) dan 2 soal coding. Kuncinya: selesaikan pilihan ganda dalam **±30 menit** supaya **±80 menit** tersisa untuk coding, karena dua soal coding memakan porsi waktu dan skor terbesar.'),
     table(['No', 'Section', 'Jumlah', 'Target waktu', 'Fokus yang diuji', 'Modul di track ini'], [
       ['1', 'Computer Science Knowledge', '5 pilihan ganda', '7 menit', 'Struktur data, Big-O, OS, concurrency, distributed systems', '[Section 1](#interview.hr-dana-cs)'],
@@ -60,11 +58,11 @@ const petaTes: ModulHR = {
       '**Navigasi section:** di sebagian tes HackerRank, section yang sudah di-submit tidak bisa dibuka lagi. Baca halaman instruksi sebelum mulai supaya tahu aturannya.',
       '**Skor coding dihitung per test case.** Kirim solusi yang benar dulu walau belum optimal (brute force), baru dioptimasi. Solusi bagus yang tidak sempat selesai bernilai nol.',
       '**Phase 1 → Phase 2:** formatnya bisa dua soal terpisah, atau Phase 2 melanjutkan kode Phase 1 dengan aturan baru. Tulis Phase 1 rapi dan modular supaya mudah diperluas (contoh lengkap di [Wallet Phase 1 → 2](#interview.hr-dana-wallet)).',
-      '**Bahasa:** pakai bahasa terkuatmu. PDF menyebut Java, Golang, Node.js, dan Python; lowongan Lead dan Senior backend DANA menekankan Java, Spring, dan Spring Boot.',
+      '**Bahasa:** pakai bahasa terkuatmu. Stack utama backend DANA adalah Java, Spring, dan Spring Boot; Go, Node.js, dan Python juga tersedia di HackerRank.',
       '**Coba Sample Test dulu** (tombol di halaman awal tes) untuk mengecek editor, cara membaca input/output, dan bahasa yang dipilih.',
     ),
     heading('Lingkungan eksekusi HackerRank'),
-    paragraph('Dari artikel resmi *Execution Environment* HackerRank (dibaca 27 November 2026). Waktu CPU dihitung dari semua thread, dan ukuran kode maksimal 50 KB.'),
+    paragraph('Waktu CPU dihitung dari semua thread, dan ukuran kode maksimal 50 KB.'),
     table(['Bahasa', 'Versi', 'Batas waktu', 'Memori', 'Library penting untuk soal REST'], [
       ['Java 8 / 15', 'OpenJDK 8u472 / 15.0.2', '4 detik', '512 MB', 'Gson, JSON Simple, Apache HttpClient'],
       ['Java 17 / 21', 'OpenJDK 17.0.10 / 21.0.4', '4 detik', '2048 MB', 'Gson 2.13.1, JSON Simple, HttpClient, Guava'],
@@ -81,14 +79,14 @@ const petaTes: ModulHR = {
       ['User interview', 'Live coding + system design bersama engineer; untuk Lead juga kepemimpinan teknis', 'Cara berpikir, komunikasi, desain sistem, cara me-review dan memutuskan trade-off', '[Live coding: pola & template](#interview.hr-dana-coding-strategi), [System Design Interview](#interview.sd-kerangka-estimasi), [Design Sistem Pembayaran](#interview.sd-sistem-pembayaran), [Soal situasional Lead](#interview.hr-dana-desain-tertulis)'],
       ['Interview HR', 'Percakapan', 'Motivasi, pengalaman, kecocokan', '[Strategi & Behavioral](#interview.iv-strategi-behavioral)'],
     ]),
-    paragraph('Alur rekrutmen menurut ulasan kandidat Software Development Engineer DANA tahun 2022 di Glassdoor (urutannya bisa sudah berubah): (1) tes coding HackerRank, (2) user interview berisi live coding dan system design, dengan satu kandidat mendapat soal tanda kurung mirip Valid Parentheses, (3) interview HR, (4) offering. Topik yang disebut kandidat lain: struktur data, algoritma, OOP, design pattern, arsitektur sistem, SQL, dan message queue.'),
+    paragraph('Alur rekrutmen yang biasa dilaporkan kandidat: (1) tes coding HackerRank, (2) user interview berisi live coding dan system design, dengan satu kandidat mendapat soal tanda kurung mirip Valid Parentheses, (3) interview HR, (4) offering. Topik yang disebut kandidat lain: struktur data, algoritma, OOP, design pattern, arsitektur sistem, SQL, dan message queue.'),
     heading('Peta belajar track ini'),
     {
       type: 'steps',
       items: [
         { title: 'Section 1–4: cheat sheet + 113 soal pilihan ganda', text: '[CS](#interview.hr-dana-cs) · [API & Network](#interview.hr-dana-api) · [Data](#interview.hr-dana-data) · [Programming](#interview.hr-dana-programming). Jawab dulu, baru buka pembahasan; tandai *Ulangi* untuk yang salah.' },
         { title: 'Coding: strategi dan template pola', text: '[Strategi & 16 template](#interview.hr-dana-coding-strategi): batas n, I/O cepat, pola yang paling sering keluar.' },
-        { title: 'Coding bertahap: Wallet Phase 1 → 2', text: '[Solusi PDF yang diuji ulang](#interview.hr-dana-wallet), plus versi cepat untuk Phase 2 yang menuntut performa.' },
+        { title: 'Coding bertahap: Wallet Phase 1 → 2', text: '[Solusi dasar yang diuji ulang](#interview.hr-dana-wallet), plus versi cepat untuk Phase 2 yang menuntut performa.' },
         { title: 'Coding REST API', text: '[Paginasi gaya jsonmock](#interview.hr-dana-rest-api) dengan template Java dan Python.' },
         { title: 'Konteks domain pembayaran', text: '[Idempotency, ledger, konsistensi saldo, signature SNAP](#interview.hr-dana-domain) — terverifikasi dari SDK resmi DANA.' },
         { title: 'Level Lead: tipe soal senior', text: '[Ekspektasi & pembagian waktu](#interview.hr-dana-lead) · [Code review PR transfer](#interview.hr-dana-code-review) · [Spring & project Wallet API](#interview.hr-dana-spring) · [Desain tertulis & situasional](#interview.hr-dana-desain-tertulis).' },
@@ -664,7 +662,7 @@ public final class TokenBucket {
 const wallet: ModulHR = {
   id: 'hr-dana-wallet',
   title: 'Coding Bertahap: Layanan Wallet Phase 1 → Phase 2 (+ Versi Cepat)',
-  summary: 'Soal wallet dari dokumen persiapan, solusi Java-nya diuji ulang dengan 4 kasus golden, keputusan desain idempotency, temuan performa (TOP yang mengurutkan ulang 18–26× lebih lambat), versi cepat dengan TreeSet, dan versi Python dengan kasus uji yang sama.',
+  summary: 'Soal wallet bertahap, solusi Java dasarnya diuji ulang dengan 4 kasus golden, keputusan desain idempotency, temuan performa (TOP yang mengurutkan ulang 18–26× lebih lambat), versi cepat dengan TreeSet, dan versi Python dengan kasus uji yang sama.',
   track: TRACK_HR,
   source: hrDanaSource,
   duration: '120 menit',
@@ -689,7 +687,7 @@ const wallet: ModulHR = {
       '**Uang memakai `long`**, bukan `double`. Pengurutan memakai `Long.compare`, bukan `==` (ingat jebakan cache `Integer`).',
       'Output dikumpulkan di `StringBuilder` lalu dicetak sekali, cepat untuk input besar.',
     ),
-    heading('Solusi (dari dokumen persiapan, diuji ulang)'),
+    heading('Solusi dasar (diuji ulang)'),
     java('labs/hackerrank-dana/java/src/main/java/id/playbook/hackerrank/wallet/Solution.java', `package id.playbook.hackerrank.wallet; // hapus baris ini saat menempel ke editor HackerRank
 
 import java.io.*;
@@ -811,7 +809,7 @@ public class Solution {
 }`),
     callout('tip', 'Saat menempel ke HackerRank', 'Hapus baris `package`. Jika HackerRank memberi stub fungsi (mis. `processCommands(List<String> commands)`), isi fungsinya saja dan jangan ubah kode pembaca input.'),
     heading('Kasus uji'),
-    terverifikasi('`WalletTest` menjalankan `main` dengan stdin/stdout untuk 4 kasus golden di `labs/hackerrank-dana/kasus/wallet`, untuk versi PDF dan versi cepat. `test_golden.py` menjalankan kasus yang sama untuk versi Python. Semua lulus.'),
+    terverifikasi('`WalletTest` menjalankan `main` dengan stdin/stdout untuk 4 kasus golden di `labs/hackerrank-dana/kasus/wallet`, untuk versi dasar dan versi cepat. `test_golden.py` menjalankan kasus yang sama untuk versi Python. Semua lulus.'),
     table(['Kasus', 'Yang diuji'], [
       ['`01-contoh-pdf`', 'Contoh dari soal: retry dengan detail sama, detail berbeda, saldo kurang, TOP'],
       ['`02-validasi`', 'User ganda, user tidak ada, nominal 0 dan negatif, input bukan angka, argumen kurang, akun sama, perintah tak dikenal, baris kosong dan berisi spasi'],
@@ -861,12 +859,12 @@ ERROR inconsistent request`),
     callout('warn', 'Kalau soal Phase 2 berkata lain', 'Sebagian sistem hanya menyimpan hasil **sukses**, sehingga ID yang gagal boleh dicoba lagi. Kalau itu yang diminta, ubah satu baris: simpan `txRequest`/`txResult` hanya bila `result.equals("OK")`. Bacalah contoh input/output Phase 2 dengan teliti untuk menentukan perilaku mana yang diharapkan.'),
     heading('Phase 2 dan performa: temuan saat menguji'),
     paragraph('Solusi di atas benar untuk semua kasus fungsional, tetapi `top()` mengurutkan ulang semua user di **setiap** panggilan: O(k log k) per `TOP`. Pada uji performa lab:'),
-    table(['Input (dijalankan di proses yang sama)', 'Versi PDF', 'Versi cepat'], [
+    table(['Input (dijalankan di proses yang sama)', 'Versi dasar', 'Versi cepat'], [
       ['1.000 user, 16.000 baris, separuhnya `TOP`', '14,5 detik (run kedua: 27,0)', '0,8 detik (run kedua: 1,0) — 18–26× lebih cepat'],
       ['200 ribu perintah campuran (`TOP` tiap 50 baris)', '4,8 detik (run kedua: 10,0)', '2,4 detik (run kedua: 3,8)'],
     ]),
     paragraph('Run kedua berjalan bersamaan dengan uji lain di mesin yang sama, sehingga semua angkanya lebih besar. Yang konsisten adalah rasionya.'),
-    paragraph('Profil Java Flight Recorder versi PDF pada input 200 ribu perintah campuran: dari 1.041 sampel di thread solusi, **53%** berada di dalam `top()` (pengurutan ulang dengan `TimSort`) dan **21%** di `String.split("\\\\s+")`, yang meng-compile regex di setiap baris. Angka absolut berasal dari laptop uji yang lambat (i7-1255U, mode Balanced) dan akan lebih kecil di server HackerRank, tetapi rasionya tetap: bila jumlah `TOP` dan user membesar, versi sort-ulang yang pertama kali melewati batas waktu.'),
+    paragraph('Profil Java Flight Recorder versi dasar pada input 200 ribu perintah campuran: dari 1.041 sampel di thread solusi, **53%** berada di dalam `top()` (pengurutan ulang dengan `TimSort`) dan **21%** di `String.split("\\\\s+")`, yang meng-compile regex di setiap baris. Angka absolut berasal dari laptop uji yang lambat (i7-1255U, mode Balanced) dan akan lebih kecil di server HackerRank, tetapi rasionya tetap: bila jumlah `TOP` dan user membesar, versi sort-ulang yang pertama kali melewati batas waktu.'),
     paragraph('Versi cepat mengganti `Map totalOut` + sort dengan peringkat yang **selalu terurut** (`TreeSet` dengan comparator nilai-lalu-nama): tambah O(log k), `TOP n` O(n). Parsing memakai `StringTokenizer`. Aturan dan output identik, dibuktikan oleh kasus golden yang sama dan perbandingan pada 20.000 perintah acak dengan banyak nilai seri.'),
     java('labs/hackerrank-dana/java/src/main/java/id/playbook/hackerrank/wallet/cepat/Solution.java', `package id.playbook.hackerrank.wallet.cepat; // hapus baris ini saat menempel ke editor HackerRank
 
@@ -1169,7 +1167,7 @@ const restApi: ModulHR = {
       'Kembalikan dalam tipe dan format yang diminta stub (mis. `List<String>`, `int`).',
     ),
     heading('Template Java'),
-    paragraph('Template dari dokumen persiapan, ditambah dua perbaikan: status HTTP diperiksa sebelum body dibaca (respons error tidak diam-diam dibaca sebagai JSON), dan koneksi ditutup. `getAsLong()` Gson tetap bisa membaca angka berbentuk string seperti `"12"`.'),
+    paragraph('Template ini memuat dua perbaikan penting: status HTTP diperiksa sebelum body dibaca (respons error tidak diam-diam dibaca sebagai JSON), dan koneksi ditutup. `getAsLong()` Gson tetap bisa membaca angka berbentuk string seperti `"12"`.'),
     java('labs/hackerrank-dana/java/src/main/java/id/playbook/hackerrank/rest/Result.java', `package id.playbook.hackerrank.rest; // hapus baris ini saat menempel ke editor HackerRank
 
 import com.google.gson.*;
@@ -1562,7 +1560,7 @@ const domain: ModulHR = {
       'Kode respons SNAP = status HTTP (3 digit) + kode layanan (2 digit) + kode kasus (2 digit): `404` + `54` + `18`. Contoh lain dari dokumentasi SDK: `4295400` Too Many Requests dan `5005401` Internal Server Error, keduanya dengan saran "retry … by sending same request payload".',
     ),
     heading('Alur retry pembayaran'),
-    paragraph('Diagram di dokumen persiapan (4 langkah, 2 keputusan), dalam bentuk langkah:'),
+    paragraph('Alurnya (4 langkah, 2 keputusan):'),
     {
       type: 'steps',
       items: [
@@ -1857,7 +1855,7 @@ const simulasi: ModulHR = {
   duration: '120 menit + review',
   level: 'Hard',
   blocks: [
-    callout('warn', 'Kerjakan dengan timer sebelum membuka jawaban', 'Pasang timer 120 menit. Pilihan ganda ±30 menit (target ±7–8 menit per section), Phase 1 coding 35 menit, Phase 2 coding 45 menit, cadangan 10 menit. Kerjakan coding di IDE atau editor online tanpa melihat solusi; baru setelah waktu habis, buka jawaban dan kunci.'),
+    callout('warn', 'Kerjakan dengan timer sebelum membuka jawaban', 'Pasang timer 120 menit. Pilihan ganda ±30 menit (target ±7–8 menit per section), Phase 1 coding 35 menit, Phase 2 coding 45 menit, cadangan 10 menit. Kerjakan 20 pilihan ganda lewat **Kuis** modul ini (urutan sesuai modul) supaya skor dan waktunya tercatat. Kerjakan coding di IDE atau editor online tanpa melihat solusi; baru setelah waktu habis, buka solusi dan kunci.'),
     heading('Section 1 · Computer Science Knowledge'),
     {
       type: 'qa',
@@ -2454,7 +2452,7 @@ ERROR invalid input
       ],
     },
     ul(
-      'Pilihan ganda: target ≥ 16 dari 20. Setiap soal yang salah: tandai *Ulangi*, baca pembahasannya, lalu ulangi baris terkait di cheat sheet section-nya.',
+      'Pilihan ganda: target ≥ 16 dari 20. Soal yang salah otomatis bertanda *Ulangi*; baca pembahasannya, lalu ulangi baris terkait di cheat sheet section-nya.',
       'Coding: Phase 1 lulus kedua contoh dan kasus 03; Phase 2 lulus contoh Phase 2 dan kasus 04. Catat berapa menit tersisa di setiap phase.',
       'Review 15 menit: tulis tiga hal yang membuang waktu paling banyak, dan satu kebiasaan yang akan diubah di tes sungguhan.',
     ),
@@ -2526,27 +2524,9 @@ const rencana: ModulHR = {
     ] },
     heading('Setelah tes'),
     ul(
-      'Tahap berikutnya (menurut ulasan kandidat): user interview berisi live coding dan system design. Latih menjelaskan solusi sambil menulis: [Strategi Interview](#interview.iv-strategi-behavioral), [System Design: Kerangka 45 Menit](#interview.sd-kerangka-estimasi), [Design Sistem Pembayaran](#interview.sd-sistem-pembayaran).',
+      'Tahap berikutnya: user interview berisi live coding dan system design. Latih menjelaskan solusi sambil menulis: [Strategi Interview](#interview.iv-strategi-behavioral), [System Design: Kerangka 45 Menit](#interview.sd-kerangka-estimasi), [Design Sistem Pembayaran](#interview.sd-sistem-pembayaran).',
       'Untuk posisi Lead, siapkan juga pembahasan kepemimpinan teknis: cara kamu me-review kode dan membimbing engineer ([Code Review](#interview.hr-dana-code-review)), menangani insiden, dan memutuskan trade-off desain ([soal situasional](#interview.hr-dana-desain-tertulis)).',
       'Catat topik soal yang muncul (tanpa menyalin soalnya) untuk bahan review interview berikutnya.',
-    ),
-    heading('Sumber'),
-    references(
-      ['HackerRank — Execution Environment', 'https://hackerrank-knowledge-base.help.usepylon.com/articles/6693750503'],
-      ['DANA API Docs — Create Order (header & idempotency)', 'https://dashboard.dana.id/api-docs-v2/api/payment-gateway/create-order'],
-      ['DANA API Docs — Authentication Asymmetric SNAP', 'https://dashboard.dana.id/api-docs-v2/guide/authentication/authentication-asymmetric'],
-      ['SDK resmi dana-id/dana-java (DanaSignatureUtil, DanaHeaderUtil)', 'https://github.com/dana-id/dana-java'],
-      ['UAT script resmi dana-id/uat-script (skenario Inconsistent Request & idempotency)', 'https://github.com/dana-id/uat-script'],
-      ['Built In — lowongan Software Backend Engineer Lead DANA (sudah ditutup per 10 Februari 2026)', 'https://builtin.com/job/li-software-backend-engineer-lead/8011093'],
-      ['HackerRank — Code Review Questions (cocok untuk kandidat senior)', 'https://hackerrank-knowledge-base.help.usepylon.com/articles/4262355406-code-review-questions'],
-      ['HackerRank — soal project Front-end/Back-end/Full-stack (skor unit test)', 'https://hackerrank-knowledge-base.help.usepylon.com/articles/1570281449'],
-      ['jsonmock HackerRank (contoh endpoint)', 'https://jsonmock.hackerrank.com/api/transactions?page=1'],
-      ['Apache Kafka 4.2.0 — share groups production-ready', 'https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/'],
-      ['PostgreSQL 18 — skip scan', 'https://www.postgresql.org/docs/release/18/'],
-      ['MySQL 8.0 — Skip Scan Range Access Method', 'https://dev.mysql.com/doc/refman/8.0/en/range-optimization.html'],
-      ['PEP 779 — free-threaded Python didukung resmi di 3.14', 'https://peps.python.org/pep-0779/'],
-      ['RFC 9110 — HTTP Semantics', 'https://www.rfc-editor.org/rfc/rfc9110'],
-      ['RFC 9700 — OAuth 2.0 Security Best Current Practice', 'https://www.rfc-editor.org/rfc/rfc9700'],
     ),
   ],
 };

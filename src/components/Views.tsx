@@ -4,7 +4,9 @@ import { focusContent, href } from '../lib/router';
 import { setReadingSize, toggleDone, toggleFocusMode, usePlaybook, visit, type ReadingSize } from '../lib/store';
 import { countCode, countQuestions, countVocab, curriculumDone, moduleMeta } from '../lib/stats';
 import type { Curriculum } from '../types';
-import { Badge, Blocks, CurriculumCtx } from './Blocks';
+import { Badge, Blocks } from './Blocks';
+import { CurriculumCtx, ModuleCtx } from './context';
+import { collectQA, trackScope } from '../lib/practice';
 import { plain } from '../lib/inline';
 
 const ALL_MODULES = curricula.flatMap((c) => learning(c));
@@ -185,6 +187,9 @@ export function CurriculumView({ cid }: { cid: string }) {
   const d = curriculumDone(c, done);
   const total = learning(c).length;
   const nTracks = tracksOf(c).length;
+  const allQ = learning(c).flatMap((m) => collectQA(m.blocks));
+  const qTotal = allQ.length;
+  const mcqTotal = allQ.filter((q) => q.mcq).length;
 
   return (
     <CurriculumCtx.Provider value={c.id}>
@@ -197,6 +202,13 @@ export function CurriculumView({ cid }: { cid: string }) {
           <h1>{c.title}</h1>
           <p className="lede">{c.description}</p>
           <Progress value={d} total={total} label="Progres kurikulum" />
+          {qTotal > 0 && (
+            <a className="practice-link" href={href.practice(c.id)}>
+              Latihan soal <span className="tnum">{qTotal}</span>
+              {mcqTotal > 0 && <span className="practice-link-sub">· {mcqTotal} pilihan ganda berskor</span>}
+              <span aria-hidden="true"> →</span>
+            </a>
+          )}
         </header>
 
         {c.intro && <Blocks blocks={c.intro} />}
@@ -218,6 +230,9 @@ export function CurriculumView({ cid }: { cid: string }) {
                 <span className="track-n tnum">
                   {isArch ? `${g.modules.length} dokumen` : `${gd}/${g.modules.length} selesai`}
                 </span>
+                {!isArch && g.title && nTracks > 1 && trackQ(g.modules) > 0 && (
+                  <a className="track-practice" href={href.practice(c.id, trackScope(g.title))}>Latihan track ({trackQ(g.modules)} soal) →</a>
+                )}
               </header>
               <ol className="m-list">
                 {g.modules.map(({ module: m }) => {
@@ -252,6 +267,8 @@ export function CurriculumView({ cid }: { cid: string }) {
     </CurriculumCtx.Provider>
   );
 }
+
+const trackQ = (mods: { module: import('../types').Module }[]) => mods.reduce((n, { module: m }) => n + collectQA(m.blocks).length, 0);
 
 /** Track belajar (tanpa track arsip). */
 function tracksOf(c: Curriculum) {
@@ -301,6 +318,7 @@ export function ModuleView({ cid, mid, focusId }: { cid: string; mid: string; fo
 
   return (
     <CurriculumCtx.Provider value={c.id}>
+      <ModuleCtx.Provider value={m.id}>
       <article className={`page reader-page reading-${readingSize} hue-${c.hue}`}>
         <div className="reader-toolbar">
           <a className="reader-back" href={href.curriculum(c.id)}><span aria-hidden="true">←</span> {c.short}</a>
@@ -335,12 +353,6 @@ export function ModuleView({ cid, mid, focusId }: { cid: string; mid: string; fo
         </header>
 
         <div className="reading-content"><Blocks blocks={m.blocks} anchorPrefix="section" /></div>
-
-        {m.source && (
-          <p className="sources">
-            <span className="eyebrow">Sumber</span> {m.source}
-          </p>
-        )}
 
         <footer className="m-foot">
           {!m.archive && (
@@ -379,6 +391,7 @@ export function ModuleView({ cid, mid, focusId }: { cid: string; mid: string; fo
         <TableOfContents cid={c.id} mid={m.id} blocks={m.blocks} />
         </div>
       </article>
+      </ModuleCtx.Provider>
     </CurriculumCtx.Provider>
   );
 }

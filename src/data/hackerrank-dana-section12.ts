@@ -12,7 +12,7 @@ export const hrCsModule: ModulHR = {
   duration: '90 menit',
   level: 'Med',
   blocks: [
-    paragraph('Section ini menguji teori yang bisa dijawab cepat kalau sudah hafal: kompleksitas struktur data, OS dan concurrency, serta distributed systems. Target di tes: **5 soal dalam ±7 menit**. Untuk posisi senior (7+ tahun), siapkan juga microservices dan transaksi lintas service. Tabel di bawah adalah versi diperluas dari cheat sheet di PDF; setiap baris yang punya jebakan diberi catatan.'),
+    paragraph('Section ini menguji teori yang bisa dijawab cepat kalau sudah hafal: kompleksitas struktur data, OS dan concurrency, serta distributed systems. Target di tes: **5 soal dalam ±7 menit**. Untuk posisi senior (7+ tahun), siapkan juga microservices dan transaksi lintas service. Setiap baris tabel yang punya jebakan diberi catatan.'),
     heading('Kompleksitas struktur data (Java)'),
     table(['Struktur', 'Akses / cari', 'Sisip / hapus', 'Catatan yang sering ditanyakan'], [
       ['`ArrayList` / array', '`get(i)` O(1), `contains` O(n)', 'di akhir O(1) amortized, di tengah O(n)', 'Kapasitas tumbuh ±1,5× saat penuh; sesekali menyalin seluruh array'],

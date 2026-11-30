@@ -13,7 +13,7 @@ export const interview: Curriculum = {
       type: 'callout',
       tone: 'tip',
       title: 'Cara latihan',
-      text: 'Coba jawab tiap pertanyaan sebelum membuka jawabannya. Setelah membaca, tandai **Paham** atau **Ulangi**. Pakai filter *Ulangi* untuk sesi review berikutnya.',
+      text: 'Soal dikerjakan di halaman latihan: jawab dulu di kepala, balik kartu, lalu tandai **Paham** atau **Ulangi**. Pakai filter *Ulangi* untuk sesi review berikutnya.',
     },
   ],
   modules: [

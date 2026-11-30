@@ -6,11 +6,19 @@ import { useSyncExternalStore } from 'react';
  *   ""               → beranda
  *   "#aws"           → ringkasan kurikulum
  *   "#aws.fondasi"   → modul
+ *   "#latihan.java"                    → latihan semua soal kurikulum
+ *   "#latihan.java.<modul>|track-<slug>" → latihan satu modul / satu track
+ *   ".../kuis", ".../kartu", ".../q-<id>" → mode kuis, mode flashcard, atau flashcard di soal tertentu
  */
+export type PracticeMode = 'kuis' | 'kartu';
+
 export type Route =
   | { name: 'home' }
   | { name: 'curriculum'; cid: string }
-  | { name: 'module'; cid: string; mid: string; focusId?: string };
+  | { name: 'module'; cid: string; mid: string; focusId?: string }
+  | { name: 'practice'; cid: string; scope: string; mode?: PracticeMode; focusId?: string };
+
+const PRACTICE = 'latihan';
 
 export function parseRoute(hash: string): Route {
   let h: string;
@@ -18,6 +26,13 @@ export function parseRoute(hash: string): Route {
   catch { h = hash.replace(/^#/, ''); }
   if (!h) return { name: 'home' };
   const [target, focusId] = h.split('/');
+  if (target.startsWith(`${PRACTICE}.`)) {
+    const [, cid = '', ...rest] = target.split('.');
+    const scope = rest.join('.');
+    const mode = focusId === 'kuis' || focusId === 'kartu' ? focusId : undefined;
+    const q = focusId?.startsWith('q-') ? focusId.slice(2) : undefined;
+    return { name: 'practice', cid, scope, ...(mode ? { mode } : {}), ...(q ? { focusId: q, mode: 'kartu' as const } : {}) };
+  }
   const dot = target.indexOf('.');
   const cid = dot < 0 ? target : target.slice(0, dot);
   const mid = dot < 0 ? '' : target.slice(dot + 1);
@@ -46,6 +61,12 @@ export function navigate(target: string, focusId?: string) {
   window.location.hash = next;
 }
 
+/** Pindah ke hash lengkap (mis. hasil `href.practice`). */
+export function goTo(target: string) {
+  if (window.location.hash === target) return;
+  window.location.hash = target;
+}
+
 export function focusContent(id: string) {
   if (id.startsWith('q-')) {
     window.dispatchEvent(new CustomEvent('playbook:focus', { detail: id.slice(2) }));
@@ -61,4 +82,6 @@ export const href = {
   curriculum: (cid: string) => `#${cid}`,
   module: (cid: string, mid: string) => `#${cid}.${mid}`,
   section: (cid: string, mid: string, id: string) => `#${cid}.${mid}/${id}`,
+  practice: (cid: string, scope = '', extra?: PracticeMode | `q-${string}`) =>
+    `#${PRACTICE}.${cid}${scope ? `.${scope}` : ''}${extra ? `/${extra}` : ''}`,
 };

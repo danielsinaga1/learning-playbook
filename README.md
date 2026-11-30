@@ -320,17 +320,34 @@ Semua gambar ada di `public/media/` dan dimuat saat dibuka.
 
 ## Fitur
 
-Navigasi per kurikulum → track → modul, tandai modul selesai, progres per kurikulum/track, mode latihan soal
-(Paham / Ulangi + filter, soal coding dengan tombol "Lihat jawaban"), checklist yang bisa dicentang, mode hafalan
+Navigasi per kurikulum → track → modul, tandai modul selesai, progres per kurikulum/track, halaman latihan soal,
+checklist yang bisa dicentang, mode hafalan
 kosakata, pencarian global (`Ctrl+K` / `/`, termasuk isi arsip), salin kode, highlight sintaks (Java, Go, TS/JS, Python,
 Dart, Rust, SQL, YAML, Docker, Terraform, GraphQL, dll.), tema terang/gelap, tampilan mobile. Progres disimpan di
 `localStorage` browser; tombol **Ekspor** / **Impor** di sidebar mengunduh dan memulihkan cadangan progres (modul selesai,
-status latihan, checklist) sebagai file JSON. Impor menggabungkan cadangan dengan progres yang ada, tanpa menghapus apa pun.
+status latihan, skor kuis, checklist) sebagai file JSON. Impor menggabungkan cadangan dengan progres yang ada, tanpa menghapus apa pun.
 
 Tampilan ruang belajar menggunakan warna hijau tenang, kartu kurikulum, filter status belajar, dan pencarian kurikulum.
 Halaman materi memiliki daftar isi, penanda posisi membaca, ukuran teks Ringkas/Nyaman/Besar, mode fokus, serta pembesaran
 gambar. Ukuran teks dan mode fokus ikut disimpan di browser. Tautan daftar isi dan hasil pencarian soal menyimpan bagian
 tujuannya dalam URL, sehingga tetap bekerja saat dimuat ulang dan menggunakan tombol kembali/maju browser.
+
+### Halaman latihan: flashcard & kuis berskor (30 November 2026)
+
+Soal tidak lagi ditampilkan di halaman materi. Setiap blok soal di modul diganti kartu ringkas (jumlah soal, status
+Paham/Ulangi, hasil kuis) yang membuka halaman latihan `#latihan.<kurikulum>[.<modul>|.track-<slug>]`:
+
+- **Flashcard** untuk semua 1.538 soal: balik kartu (`Spasi`), pindah (`←`/`→`), nilai **Ulangi** (`1`) atau **Paham** (`2`),
+  filter Semua/Belum dinilai/Ulangi/Paham, dan urutan acak.
+- **Kuis pilihan ganda berskor** untuk 182 soal Tes HackerRank DANA: pilih sumber soal (semua, belum dijawab, salah terakhir),
+  jumlah (10/20/semua), dan urutan. Jawaban langsung dinilai dengan pembahasan, ada timer, dan hasil akhir menampilkan skor,
+  persentase, waktu rata-rata per soal, serta daftar soal yang salah. Jawaban benar otomatis ditandai Paham, salah ditandai
+  Ulangi. Skor terakhir dan terbaik per cakupan tersimpan.
+- Cakupan bisa satu modul, satu track, atau seluruh kurikulum; halaman kurikulum punya tautan latihan per kurikulum dan per track.
+- Hasil pencarian soal dan tautan lama `#kurikulum.modul/q-ID` diarahkan ke kartu soal di halaman latihan.
+
+Catatan sumber per modul tidak lagi ditampilkan di bawah materi (sumber kurikulum tetap ada di halaman kurikulum). Di track
+Tes HackerRank DANA, catatan meta (asal PDF, status lowongan, tanggal baca) dan daftar sumber di akhir modul dihapus.
 
 URL biasa dalam materi sekarang bisa diklik, termasuk URL di dalam teks tebal/miring. URL dokumentasi yang berpindah
 diarahkan ke alamat aktif melalui `src/lib/links.ts` dan `src/data/link-redirects.json`. Beberapa dokumen referensi lama
@@ -395,8 +412,8 @@ src/
   assets/                 Dua slide asli Belajar_Hacktiv8 (WebP)
 public/media/             Gambar halaman & ilustrasi (greedy/, rag/, stanford/, coding-interview/, reactjs/, sql-notes/,
                           api-testing-ci/, api-testing-bdd/, microservices-patterns/), dirujuk sebagai media/...
-  components/             Blocks (renderer), Views, Rail (sidebar), SearchDialog
-  lib/                    Router hash, store progres, highlighter, indeks pencarian
+  components/             Blocks (renderer), Views, Practice (flashcard & kuis), Rail (sidebar), SearchDialog
+  lib/                    Router hash, store progres & skor kuis, kumpulan soal latihan, highlighter, indeks pencarian
 tools/docx-import/
   docx2blocks.py          .docx → bab & blok (heading, paragraf, list, tabel, kode, callout)
   pdf2blocks.py           .pdf → bab & blok (pdfplumber; tabel tanpa garis dibangun ulang dari posisi kata)

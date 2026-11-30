@@ -34,7 +34,7 @@ const qa = (id: string, q: string, a: Block[], prompt?: Block[]): QAItem => (pro
 const howTo: Block = callout(
   'tip',
   'Cara latihan',
-  'Jawab dulu di kepala (atau ucapkan keras-keras seperti sedang interview), baru buka jawabannya. Setelah membaca, tandai **Paham** atau **Ulangi**, lalu pakai filter *Ulangi* untuk sesi review berikutnya. Jawaban di sini sengaja padat: kembangkan dengan pengalamanmu sendiri.',
+  'Buka flashcard di halaman latihan, jawab dulu di kepala (atau ucapkan keras-keras seperti sedang interview), baru balik kartunya. Setelah membaca, tandai **Paham** atau **Ulangi**, lalu pakai filter *Ulangi* untuk sesi review berikutnya. Jawaban di sini sengaja padat: kembangkan dengan pengalamanmu sendiri.',
 );
 
 /* ───────────────────────────── Go ───────────────────────────── */

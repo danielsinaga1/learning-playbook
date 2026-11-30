@@ -77,10 +77,13 @@ test('track System Design dalam 12 Baris tampil tanpa error', async ({ page }) =
   }
   await page.goto('/#distributed.sdp-latihan-insiden');
   await expect(page.locator('.reader-sheet h1')).toHaveText('Latihan Diagnosis: 15 Insiden dari Gejala ke Baris yang Tepat');
-  await page.locator('.qa-q').first().click();
-  await expect(page.locator('.qa-prompt pre').first()).toBeVisible();
-  await page.getByRole('button', { name: 'Lihat jawaban' }).first().click();
-  await expect(page.locator('.qa-a').first()).toContainText('Baris 6');
+  // Soal tidak tampil di halaman materi; kartu latihan membuka flashcard.
+  await expect(page.locator('.reading-content .qa-item')).toHaveCount(0);
+  await page.locator('.practice-card').first().getByRole('link', { name: 'Buka flashcard' }).click();
+  await expect(page).toHaveURL(/#latihan\.distributed\.sdp-latihan-insiden\/q-/);
+  await expect(page.locator('.fc-card .qa-prompt pre').first()).toBeVisible();
+  await page.getByRole('button', { name: /Balik kartu/ }).click();
+  await expect(page.locator('.fc-back')).toContainText('Baris 6');
   await page.goto('/#distributed');
   await expect(page.getByText('System Design dalam 12 Baris', { exact: true }).first()).toBeVisible();
   expect(errors).toEqual([]);
@@ -144,15 +147,38 @@ test('track Tes HackerRank DANA tampil tanpa error dan soal pilihan ganda bisa d
     if (adaKode) await expect(page.locator('.reading-content pre').first()).toBeVisible();
   }
 
-  // Soal tebak output: kode + opsi tampil dulu, jawaban baru muncul setelah "Lihat jawaban".
-  await page.goto('/#interview.hr-dana-programming');
+  // Flashcard: kode + opsi tampil dulu, jawaban baru muncul setelah kartu dibalik.
+  // Tautan lama ke soal di modul diarahkan ke halaman latihan.
+  await page.goto('/#interview.hr-dana-programming/q-HRD-PRG-10');
+  await expect(page).toHaveURL(/#latihan\.interview\.hr-dana-programming\/q-HRD-PRG-10$/);
   const soal = page.locator('#q-HRD-PRG-10');
-  await soal.locator('button.qa-q').click();
   await expect(soal.locator('.qa-prompt pre')).toContainText('Integer c = 128, d = 128;');
-  await expect(soal.locator('.qa-prompt')).toContainText('true false');
-  await expect(soal.locator('.qa-a')).not.toContainText('Jawaban B');
-  await soal.getByRole('button', { name: 'Lihat jawaban' }).click();
-  await expect(soal.locator('.qa-a')).toContainText('Jawaban B');
+  await expect(soal.locator('.fc-options')).toContainText('true false');
+  await expect(soal).not.toContainText('Jawaban B');
+  await soal.getByRole('button', { name: /Balik kartu/ }).click();
+  await expect(soal.locator('.fc-back')).toContainText('Jawaban B');
+  await soal.getByRole('button', { name: /Paham/ }).click();
+  await expect(page.locator('.fc-pos')).toContainText('Kartu');
+
+  // Kuis berskor: jawab semua soal modul HR2, skor tersimpan dan tampil lagi setelah reload.
+  await page.goto('/#interview.hr-dana-lead');
+  await expect(page.locator('.reading-content .practice-card')).toContainText('4 soal latihan · 4 pilihan ganda');
+  await page.locator('.practice-card').getByRole('link', { name: 'Kerjakan kuis' }).click();
+  await expect(page).toHaveURL(/#latihan\.interview\.hr-dana-lead\/kuis$/);
+  await page.getByRole('button', { name: 'Mulai kuis (4 soal)' }).click();
+  let benar = 0;
+  for (let i = 0; i < 4; i++) {
+    await expect(page.locator('.quiz-bar')).toContainText(`Soal ${i + 1} dari 4`);
+    await page.locator('.quiz-opt').first().click();
+    await expect(page.locator('.quiz-feedback')).toBeVisible();
+    if (await page.locator('.quiz-feedback.is-good').count()) benar++;
+    await page.getByRole('button', { name: i < 3 ? 'Soal berikutnya →' : 'Lihat hasil' }).click();
+  }
+  await expect(page.locator('.quiz-score strong')).toHaveText(`${benar}/4`);
+  await page.reload();
+  await expect(page.locator('.quiz-stats')).toContainText(`${benar}/4`);
+  await page.goto('/#interview.hr-dana-lead');
+  await expect(page.locator('.practice-card')).toContainText(`kuis: ${benar}/4 benar`);
 
   // Kunci simulasi dihitung dari opsi yang sudah diacak: setiap sel berisi A–D.
   await page.goto('/#interview.hr-dana-simulasi');
@@ -242,7 +268,7 @@ test('jalur AI Engineer dan pelajaran tambahan per bahasa tampil tanpa error', a
   await expect(page.getByText('Python Dasar', { exact: true }).first()).toBeVisible();
   await page.goto('/#interview.iv-go');
   await expect(page.locator('.reader-sheet h1')).toHaveText('Interview Go');
-  await expect(page.locator('section.qa').first()).toBeVisible();
+  await expect(page.locator('.practice-card').first()).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -341,10 +367,10 @@ test('pencarian menuju pertanyaan, dapat dimuat ulang, dan ditutup dengan keyboa
   const result = page.getByRole('option').filter({ has: page.locator('.sr-kind', { hasText: 'Pertanyaan' }) }).first();
   await expect(result).toBeVisible();
   await result.getByRole('button').click();
-  await expect(page).toHaveURL(/\/q-J-01$/);
-  await expect(page.locator('#q-J-01')).toHaveClass(/is-open/);
+  await expect(page).toHaveURL(/#latihan\.[a-z]+\.[a-z0-9-]+\/q-J-01$/);
+  await expect(page.locator('#q-J-01.fc-card')).toBeVisible();
   await page.reload();
-  await expect(page.locator('#q-J-01')).toHaveClass(/is-open/);
+  await expect(page.locator('#q-J-01.fc-card')).toBeVisible();
   await page.keyboard.press('Control+k');
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');

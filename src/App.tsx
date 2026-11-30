@@ -5,6 +5,8 @@ import { setTheme, usePlaybook, type ThemePref } from './lib/store';
 import { Rail } from './components/Rail';
 import { SearchDialog } from './components/SearchDialog';
 import { CurriculumView, Home, ModuleView } from './components/Views';
+import { PracticeView } from './components/Practice';
+import { practiceScope } from './lib/practice';
 
 const THEME_NEXT: Record<ThemePref, ThemePref> = { system: 'light', light: 'dark', dark: 'system' };
 const THEME_LABEL: Record<ThemePref, string> = { system: 'Tema: sistem', light: 'Tema: terang', dark: 'Tema: gelap' };
@@ -52,6 +54,23 @@ export default function App() {
   // Link lama (#algo…, #aws…) diarahkan ke kurikulum gabungan yang baru.
   useEffect(() => {
     if (route.name === 'home') return;
+    // Soal sudah pindah ke halaman latihan: #kurikulum.modul/q-ID → #latihan.kurikulum.modul/q-ID.
+    if (route.name === 'module' && route.focusId?.startsWith('q-')) {
+      const hit = findModule(route.cid, route.mid);
+      if (hit) {
+        history.replaceState(null, '', href.practice(hit.curriculum.id, hit.module.id, route.focusId as `q-${string}`));
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+        return;
+      }
+    }
+    if (route.name === 'practice') {
+      const c = findCurriculum(route.cid);
+      if (c && c.id !== route.cid) {
+        history.replaceState(null, '', href.practice(c.id, route.scope, route.focusId ? `q-${route.focusId}` : route.mode));
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      }
+      return;
+    }
     const c = findCurriculum(route.cid);
     const hit = route.name === 'module' ? findModule(route.cid, route.mid) : undefined;
     if (c && (c.id !== route.cid || (route.name === 'module' && hit && hit.module.id !== route.mid))) {
@@ -99,6 +118,10 @@ export default function App() {
     let t = 'Backend Playbook';
     if (route.name === 'curriculum') t = `${findCurriculum(route.cid)?.short ?? 'Kurikulum'} · Backend Playbook`;
     if (route.name === 'module') t = `${findModule(route.cid, route.mid)?.module.title ?? 'Modul'} · Backend Playbook`;
+    if (route.name === 'practice') {
+      const c = findCurriculum(route.cid);
+      t = `Latihan · ${(c && practiceScope(c, route.scope)?.label) ?? 'Soal'} · Backend Playbook`;
+    }
     document.title = t;
   }, [route]);
 
@@ -148,6 +171,7 @@ export default function App() {
           {route.name === 'home' && <Home />}
           {route.name === 'curriculum' && <CurriculumView cid={route.cid} />}
           {route.name === 'module' && <ModuleView key={`${route.cid}.${route.mid}`} cid={route.cid} mid={route.mid} focusId={route.focusId} />}
+          {route.name === 'practice' && <PracticeView key={`${route.cid}:${route.scope}:${route.mode ?? ''}`} cid={route.cid} scope={route.scope} mode={route.mode} focusId={route.focusId} />}
         </main>
       </div>
 
@@ -164,6 +188,11 @@ function breadcrumbs(route: ReturnType<typeof useRoute>) {
   if (route.name === 'module') {
     const m = findModule(route.cid, route.mid);
     if (m) out.push({ label: `${m.module.code} · ${m.module.title}` });
+  }
+  if (route.name === 'practice' && c) {
+    const scope = practiceScope(c, route.scope);
+    out.push({ label: 'Latihan', href: href.practice(c.id) });
+    if (scope && scope.kind !== 'all') out.push({ label: scope.label });
   }
   return out;
 }

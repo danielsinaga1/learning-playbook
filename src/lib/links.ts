@@ -25,6 +25,11 @@ export function normalizeLink(input: string): string | undefined {
       const c = findCurriculum(route.cid);
       return c ? href.curriculum(c.id) : undefined;
     }
+    if (route.name === 'practice') {
+      const c = findCurriculum(route.cid);
+      if (!c || (route.scope && !route.scope.startsWith('track-') && !c.modules.some((m) => m.id === route.scope))) return undefined;
+      return href.practice(c.id, route.scope, route.focusId ? `q-${route.focusId}` : route.mode);
+    }
     const hit = findModule(route.cid, route.mid);
     if (!hit) return undefined;
     return route.focusId ? href.section(hit.curriculum.id, hit.module.id, route.focusId) : href.module(hit.curriculum.id, hit.module.id);

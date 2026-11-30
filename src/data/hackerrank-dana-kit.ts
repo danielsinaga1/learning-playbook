@@ -47,8 +47,8 @@ function urutanAcak(id: string, n: number): number[] {
 export const KUNCI = new Map<string, string>();
 
 /**
- * Soal pilihan ganda: kode (bila ada) dan opsi tampil saat soal dibuka, jawaban baru tampil setelah
- * tombol "Lihat jawaban" ditekan. `kunci` merujuk urutan opsi seperti ditulis; opsi lalu diacak
+ * Soal pilihan ganda: kode (bila ada) tampil bersama soal, opsi disimpan di `mcq` untuk mode kuis (berskor)
+ * dan flashcard di halaman latihan. `kunci` merujuk urutan opsi seperti ditulis; opsi lalu diacak
  * (kecuali soal asli PDF) dan huruf kuncinya disesuaikan. Pembahasan jangan menyebut huruf opsi.
  */
 export function pg(id: string, soal: string, opsi: string[], kunci: string, alasan: string, tambahan: Block[] = [], kode?: Block): QAItem {
@@ -60,7 +60,8 @@ export function pg(id: string, soal: string, opsi: string[], kunci: string, alas
   return {
     id,
     q: soal,
-    prompt: [...(kode ? [kode] : []), ul(...urutan.map((asal, i) => `**${'ABCD'[i]}.** ${opsi[asal]}`))],
+    ...(kode ? { prompt: [kode] } : {}),
+    mcq: { options: urutan.map((asal) => opsi[asal]), answer: urutan.indexOf(benar) },
     a: [paragraph(`**Jawaban ${huruf}.** ${alasan}`), ...tambahan],
   };
 }
@@ -68,7 +69,7 @@ export function pg(id: string, soal: string, opsi: string[], kunci: string, alas
 export const caraLatihan: Block = callout(
   'tip',
   'Cara memakai bank soal',
-  'Buka soal, baca opsinya, dan tentukan jawaban dalam ±2 menit (ritme tes sungguhan) sebelum menekan **Lihat jawaban**. Tandai **Paham** atau **Ulangi**; menjelang tes, pakai filter *Ulangi* supaya hanya soal yang masih salah yang diulang.',
+  'Soal di modul ini dikerjakan di halaman latihan. **Kuis** memberi skor: pilih jawaban dalam ±2 menit per soal (ritme tes sungguhan), lalu baca pembahasannya. Jawaban salah otomatis ditandai *Ulangi*, jadi menjelang tes cukup ulang soal bertanda itu lewat **Flashcard** atau kuis "salah terakhir".',
 );
 
 export const terverifikasi = (apa: string): Block => ({ type: 'callout', tone: 'success', title: 'Terverifikasi', text: apa });

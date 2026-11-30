@@ -1,11 +1,11 @@
-import { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
+import { useContext, useEffect, useId, useRef, useState } from 'react';
 import type { Block, BadgeTone, Cell, CodeLang, QAItem, Tone, VocabItem } from '../types';
 import { Inline } from '../lib/inline';
 import { highlight } from '../lib/highlight';
-import { setQA, toggleCheck, usePlaybook, type QAStatus } from '../lib/store';
+import { toggleCheck, usePlaybook } from '../lib/store';
+import { href } from '../lib/router';
+import { CurriculumCtx, ModuleCtx } from './context';
 
-/** Curriculum aktif, dipakai komponen Q&A untuk menyimpan status. */
-export const CurriculumCtx = createContext<string>('');
 
 export function Blocks({ blocks, anchorPrefix }: { blocks: Block[]; anchorPrefix?: string }) {
   return (
@@ -133,7 +133,7 @@ function BlockView({ block: b, anchorId }: { block: Block; anchorId?: string }) 
     case 'tabs':
       return <Tabs tabs={b.tabs} />;
     case 'qa':
-      return <QAList items={b.items} />;
+      return <PracticeCard items={b.items} />;
     case 'vocab':
       return <Vocab items={b.items} />;
     case 'checklist':
@@ -359,163 +359,45 @@ function Tabs({ tabs }: { tabs: { label: string; blocks: Block[] }[] }) {
   );
 }
 
-/* ───────────── Q&A / mode latihan ───────────── */
+/* ───────────── Soal → halaman latihan ───────────── */
 
-type Filter = 'all' | 'unrated' | 'review' | 'known';
-
-const FILTERS: { id: Filter; label: string }[] = [
-  { id: 'all', label: 'Semua' },
-  { id: 'unrated', label: 'Belum dinilai' },
-  { id: 'review', label: 'Ulangi' },
-  { id: 'known', label: 'Paham' },
-];
-
-function QAList({ items }: { items: QAItem[] }) {
+/**
+ * Soal tidak lagi ditampilkan di halaman materi. Setiap blok Q&A diganti kartu ringkas
+ * yang membuka halaman latihan (flashcard, dan kuis berskor bila soalnya pilihan ganda).
+ */
+function PracticeCard({ items }: { items: QAItem[] }) {
   const cid = useContext(CurriculumCtx);
+  const mid = useContext(ModuleCtx);
   const qa = usePlaybook((s) => s.qa);
-  const [filter, setFilter] = useState<Filter>('all');
-  const [open, setOpen] = useState<Record<string, boolean>>({});
-
-  const statusOf = (id: string): QAStatus | undefined => qa[`${cid}.${id}`];
-  const counts = {
-    all: items.length,
-    known: items.filter((q) => statusOf(q.id) === 'known').length,
-    review: items.filter((q) => statusOf(q.id) === 'review').length,
-    unrated: items.filter((q) => !statusOf(q.id)).length,
-  };
-
-  const visible = items.filter((q) => {
-    const s = statusOf(q.id);
-    if (filter === 'all') return true;
-    if (filter === 'unrated') return !s;
-    return s === filter;
-  });
-
-  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
-  const allOpen = visible.length > 0 && visible.every((q) => open[q.id]);
-  const setAll = (v: boolean) => {
-    setOpen((o) => ({ ...o, ...Object.fromEntries(visible.map((q) => [q.id, v])) }));
-    if (v) setRevealed((r) => ({ ...r, ...Object.fromEntries(visible.map((q) => [q.id, true])) }));
-  };
-
-  // Buka & scroll ke pertanyaan jika dituju dari pencarian.
-  useEffect(() => {
-    const onFocus = (e: Event) => {
-      const id = (e as CustomEvent<string>).detail;
-      if (!items.some((q) => q.id === id)) return;
-      setFilter('all');
-      setOpen((o) => ({ ...o, [id]: true }));
-      requestAnimationFrame(() => {
-        const el = document.getElementById(`q-${id}`);
-        el?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-        el?.querySelector<HTMLButtonElement>('button.qa-q')?.focus({ preventScroll: true });
-      });
-    };
-    window.addEventListener('playbook:focus', onFocus);
-    return () => window.removeEventListener('playbook:focus', onFocus);
-  }, [items]);
-
+  const quiz = usePlaybook((s) => s.quiz);
+  if (!items.length) return null;
+  const key = (id: string) => `${cid}.${id}`;
+  const known = items.filter((q) => qa[key(q.id)] === 'known').length;
+  const review = items.filter((q) => qa[key(q.id)] === 'review').length;
+  const mcq = items.filter((q) => q.mcq);
+  const answered = mcq.filter((q) => quiz[key(q.id)]);
+  const right = answered.filter((q) => quiz[key(q.id)]!.ok).length;
   const pct = (n: number) => `${(n / items.length) * 100}%`;
-
   return (
-    <section className="qa">
-      <div className="qa-summary">
-        <div className="qa-meter" aria-hidden="true">
-          <span className="seg seg-known" style={{ width: pct(counts.known) }} />
-          <span className="seg seg-review" style={{ width: pct(counts.review) }} />
+    <section className="practice-card" aria-label={`Latihan ${items.length} soal`}>
+      <div className="pc-top">
+        <span className="pc-icon" aria-hidden="true">?</span>
+        <div className="pc-text">
+          <strong>{items.length} soal latihan{mcq.length ? ` · ${mcq.length} pilihan ganda` : ''}</strong>
+          <span>
+            {known} paham · {review} ulangi · {items.length - known - review} belum dinilai
+            {mcq.length ? ` · kuis: ${answered.length ? `${right}/${answered.length} benar` : 'belum dikerjakan'}` : ''}
+          </span>
         </div>
-        <p className="qa-counts">
-          <span className="dot dot-known" /> {counts.known} paham
-          <span className="dot dot-review" /> {counts.review} ulangi
-          <span className="dot dot-none" /> {counts.unrated} belum dinilai
-        </p>
       </div>
-
-      <div className="qa-toolbar">
-        <div className="seg-control" role="group" aria-label="Filter pertanyaan">
-          {FILTERS.map((f) => (
-            <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
-              {f.label}
-              <span className="num">{counts[f.id]}</span>
-            </button>
-          ))}
-        </div>
-        <button type="button" className="btn-ghost" onClick={() => setAll(!allOpen)} disabled={!visible.length}>
-          {allOpen ? 'Tutup semua' : 'Buka semua'}
-        </button>
+      <div className="qa-meter" aria-hidden="true">
+        <span className="seg seg-known" style={{ width: pct(known) }} />
+        <span className="seg seg-review" style={{ width: pct(review) }} />
       </div>
-
-      {visible.length === 0 ? (
-        <p className="qa-empty">
-          {filter === 'review'
-            ? 'Belum ada pertanyaan yang ditandai Ulangi.'
-            : filter === 'known'
-              ? 'Belum ada pertanyaan yang ditandai Paham.'
-              : 'Semua pertanyaan sudah dinilai.'}
-        </p>
-      ) : (
-        <ol className="qa-list">
-          {visible.map((q) => {
-            const s = statusOf(q.id);
-            const isOpen = !!open[q.id];
-            return (
-              <li key={q.id} id={`q-${q.id}`} className={`qa-item ${isOpen ? 'is-open' : ''} ${s ? `is-${s}` : ''}`}>
-                <button
-                  type="button"
-                  className="qa-q"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpen((o) => ({ ...o, [q.id]: !isOpen }))}
-                >
-                  <span className="qa-id">{q.id}</span>
-                  <span className="qa-text">
-                    <Inline text={q.q} />
-                  </span>
-                  {s && <span className={`qa-state st-${s}`}>{s === 'known' ? 'Paham' : 'Ulangi'}</span>}
-                  <span className="chev" aria-hidden="true" />
-                </button>
-                {isOpen && (
-                  <div className="qa-a">
-                    {q.prompt && q.prompt.length > 0 && (
-                      <div className="qa-prompt">
-                        <Blocks blocks={q.prompt} />
-                      </div>
-                    )}
-                    {q.prompt && q.prompt.length > 0 && !revealed[q.id] ? (
-                      <button type="button" className="reveal-btn" onClick={() => setRevealed((r) => ({ ...r, [q.id]: true }))}>
-                        Lihat jawaban
-                      </button>
-                    ) : (
-                      <>
-                        {q.prompt && q.prompt.length > 0 && <span className="qa-label">Jawaban</span>}
-                        <Blocks blocks={q.a} />
-                      </>
-                    )}
-                    <div className="assess" role="group" aria-label="Nilai pemahamanmu">
-                      <span className="assess-k">Seberapa paham?</span>
-                      <button
-                        type="button"
-                        className="assess-btn known"
-                        aria-pressed={s === 'known'}
-                        onClick={() => setQA(cid, q.id, 'known')}
-                      >
-                        Paham
-                      </button>
-                      <button
-                        type="button"
-                        className="assess-btn review"
-                        aria-pressed={s === 'review'}
-                        onClick={() => setQA(cid, q.id, 'review')}
-                      >
-                        Ulangi
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ol>
-      )}
+      <div className="pc-actions">
+        {mcq.length > 0 && <a className="btn-primary" href={href.practice(cid, mid, 'kuis')}>Kerjakan kuis</a>}
+        <a className={mcq.length ? 'btn-ghost' : 'btn-primary'} href={href.practice(cid, mid, `q-${items[0].id}`)}>Buka flashcard</a>
+      </div>
     </section>
   );
 }

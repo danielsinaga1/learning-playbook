@@ -1,5 +1,6 @@
 import type { Block, Curriculum } from '../types';
 import { plain } from './inline';
+import { collectQA } from './practice';
 
 export interface SearchEntry {
   cid: string;
@@ -66,23 +67,20 @@ export function buildIndex(curricula: Curriculum[]): SearchEntry[] {
         lc: text.toLowerCase(),
         lcTitle: m.title.toLowerCase(),
       });
-      for (const b of m.blocks) {
-        if (b.type !== 'qa') continue;
-        for (const q of b.items) {
-          const title = `${q.id} · ${plain(q.q)}`;
-          const text = [...(q.prompt ?? []), ...q.a].map(blockText).join(' ');
-          out.push({
-            cid: c.id,
-            mid: m.id,
-            focusId: q.id,
-            kind: 'question',
-            title,
-            context: `${c.short} › ${m.title}`,
-            text,
-            lc: text.toLowerCase(),
-            lcTitle: title.toLowerCase(),
-          });
-        }
+      for (const q of collectQA(m.blocks)) {
+        const title = `${q.id} · ${plain(q.q)}`;
+        const text = [...(q.prompt ?? []), ...q.a].map(blockText).join(' ') + ' ' + (q.mcq?.options.map(plain).join(' ') ?? '');
+        out.push({
+          cid: c.id,
+          mid: m.id,
+          focusId: q.id,
+          kind: 'question',
+          title,
+          context: `${c.short} › ${m.title}`,
+          text,
+          lc: text.toLowerCase(),
+          lcTitle: title.toLowerCase(),
+        });
       }
     }
   }

@@ -20,6 +20,9 @@ try {
     const route = parseRoute(target);
     if (route.name === 'home') return;
     const hit = route.name === 'module' ? findModule(route.cid, route.mid) : findCurriculum(route.cid);
+    if (route.name === 'practice' && hit && route.scope && !route.scope.startsWith('track-') && !hit.modules.some((m) => m.id === route.scope)) {
+      errors.push(`${context}: ${target}`);
+    }
     if (!hit) errors.push(`${context}: ${target}`);
     internal.add(target);
   }

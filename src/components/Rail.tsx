@@ -19,7 +19,9 @@ export function Rail({ route, onNavigate, inactive }: { route: Route; onNavigate
   const doneTotal = curricula.reduce((n, c) => n + curriculumDone(c, done), 0);
 
   const activeC = route.name === 'home' ? '' : (resolveCid(route.cid) ?? '');
-  const activeM = route.name === 'module' ? (findModule(route.cid, route.mid)?.module.id ?? route.mid) : '';
+  const activeM = route.name === 'module'
+    ? (findModule(route.cid, route.mid)?.module.id ?? route.mid)
+    : route.name === 'practice' && route.scope ? (findModule(route.cid, route.scope)?.module.id ?? '') : '';
   const activeTrack =
     activeM && curricula.find((c) => c.id === activeC)?.modules.find((m) => m.id === activeM)?.track;
 

@@ -1,5 +1,5 @@
 import type { Block } from '../types';
-import { callout, code, heading, paragraph, references, table } from './lesson-kit';
+import { callout, code, heading, paragraph, table } from './lesson-kit';
 import { hrDanaSource, type ModulHR, ol, pendalaman, pg, terverifikasi, TRACK_HR, ul } from './hackerrank-dana-kit';
 
 /*
@@ -16,14 +16,13 @@ const teks = (judul: string, isi: string): Block => code(judul, isi, 'text');
 export const hrLeadModule: ModulHR = {
   id: 'hr-dana-lead',
   title: 'Posisi SDE Lead (Backend): Ekspektasi, Tipe Soal Tambahan & Pembagian Waktu',
-  summary: 'Apa yang dicari DANA dari seorang Lead backend, tipe soal HackerRank yang ditujukan untuk kandidat senior (code review, project back-end, subjektif), cara skornya dihitung, dan pembagian waktu bila format tes berbeda dari PDF.',
+  summary: 'Apa yang dicari DANA dari seorang Lead backend, tipe soal HackerRank yang ditujukan untuk kandidat senior (code review, project back-end, subjektif), cara skornya dihitung, dan pembagian waktu bila format tes berbeda dari perkiraan.',
   track: TRACK_HR,
   source: hrDanaSource,
   duration: '25 menit',
   level: 'Med',
   blocks: [
-    paragraph('Posisi yang kamu lamar adalah **Software Development Engineer Lead (Backend)**, dan tahap sekarang adalah tes HackerRank. PDF persiapan ditulis untuk "Backend Engineer". Materi Section 1–4 dan coding tetap berlaku, ditambah empat modul level Lead: modul ini, [Code Review](#interview.hr-dana-code-review), [Spring & Project API](#interview.hr-dana-spring), dan [Desain Tertulis & Situasional](#interview.hr-dana-desain-tertulis).'),
-    callout('info', 'Pasti vs perkiraan', 'Format 20 pilihan ganda + 2 coding berasal dari PDF. Tipe soal yang benar-benar muncul ditentukan DANA saat menyusun tes. Tipe tambahan di modul ini adalah tipe yang memang disediakan HackerRank untuk kandidat senior, jadi perlakukan sebagai kemungkinan. Halaman awal tes menampilkan daftar soal dan durasinya: pakai itu untuk menyesuaikan rencana waktu.'),
+    paragraph('Posisi yang kamu lamar adalah **Software Development Engineer Lead (Backend)**, dan tahap sekarang adalah tes HackerRank. Materi Section 1–4 dan coding tetap berlaku, ditambah empat modul level Lead: modul ini, [Code Review](#interview.hr-dana-code-review), [Spring & Project API](#interview.hr-dana-spring), dan [Desain Tertulis & Situasional](#interview.hr-dana-desain-tertulis).'),
     heading('Apa yang dicari dari seorang Lead backend di DANA'),
     table(['Tuntutan di lowongan', 'Bentuk ujinya di tes online', 'Modul'], [
       ['Memimpin tim membangun backend dengan Java, Spring, dan Spring Boot', 'Perilaku Spring yang sering jadi bug (`@Transactional`, validasi, error handling), project Spring Boot', '[Spring & Project API](#interview.hr-dana-spring)'],
@@ -33,21 +32,20 @@ export const hrLeadModule: ModulHR = {
       ['Microservices, RESTful API, cloud-native', 'Section API & Network, distributed systems', '[Section 2](#interview.hr-dana-api)'],
       ['Ledger, rekonsiliasi, jurnal (nilai tambah)', 'Soal domain pembayaran dan settlement', '[Domain](#interview.hr-dana-domain) · [Simulasi](#interview.hr-dana-simulasi)'],
     ]),
-    paragraph('Acuan: lowongan *[LI] Software Backend Engineer Lead* DANA di Built In (minimal 5 tahun, fokus Java, Spring, Spring Boot; dihapus 10 Februari 2026) dan *[DID] Senior Software Development Engineer (Backend)* (MySQL, Kafka/RabbitMQ, DDD, TDD; dihapus 20 April 2026). Halaman karier DANA juga mencantumkan judul *Software Development Engineer Lead (Backend)*, tetapi deskripsi lengkapnya tidak bisa dibaca, jadi dua lowongan di atas dipakai sebagai acuan terdekat.'),
     heading('Tipe soal HackerRank untuk kandidat senior'),
     table(['Tipe', 'Bentuk', 'Cara dinilai', 'Persiapan'], [
-      ['Pilihan ganda', '4 section × 5 soal (format PDF)', 'Otomatis', '[Section 1–4](#interview.hr-dana-cs)'],
+      ['Pilihan ganda', '4 section × 5 soal', 'Otomatis', '[Section 1–4](#interview.hr-dana-cs)'],
       ['Coding', 'Fungsi atau stdin/stdout; bisa bertahap Phase 1 → 2', 'Otomatis per test case', '[Strategi coding](#interview.hr-dana-coding-strategi)'],
       ['Database (SQL)', 'Menulis query yang dijalankan pada data uji', 'Otomatis per test case', '[Section 3](#interview.hr-dana-data)'],
       ['Code Review', 'Kode (ZIP) dibuka di editor; kandidat menulis **komentar inline** di baris kode', 'Manual oleh recruiter, atau otomatis lewat AI Add-on: tiap komentar dibandingkan dengan rubrik pembuat soal dari sisi konteks (bagian kode yang tepat) dan kemiripan makna', '[Code Review](#interview.hr-dana-code-review)'],
       ['Project back-end', 'IDE lengkap di browser: file, terminal, tombol Run; stack mis. Java Spring Boot', 'Unit test: skor proporsional (5 test bernilai 50 poin, 3 lulus = 30 poin)', '[Spring & Project API](#interview.hr-dana-spring)'],
       ['Subjektif / Diagram', 'Jawaban teks bebas; diagram draw.io', 'Dibaca manusia', '[Desain Tertulis](#interview.hr-dana-desain-tertulis)'],
     ]),
-    paragraph('Dari HackerRank Knowledge Base (dibaca 30 November 2026): soal Code Review disebut *suitable for senior-level candidates* yang berpengalaman di industri, membimbing orang lain, atau rutin melakukan code review. Waktu yang direkomendasikan untuk soal project: Easy 15 menit, Medium 30 menit, Hard 45–60 menit. Tipe Diagram tercatat di daftar tipe soal untuk *Interviews*; tidak ada tipe khusus bernama "system design".'),
+    paragraph('Menurut HackerRank, soal Code Review cocok untuk kandidat senior yang berpengalaman di industri, membimbing orang lain, atau rutin melakukan code review. Waktu yang direkomendasikan untuk soal project: Easy 15 menit, Medium 30 menit, Hard 45–60 menit. Tidak ada tipe khusus bernama "system design"; soal desain muncul sebagai soal subjektif atau diagram. Tidak semua tipe ini pasti muncul di tesmu.'),
     heading('Menyesuaikan pembagian waktu'),
     paragraph('Baca halaman ringkasan tes sebelum mulai: jumlah soal per tipe, durasi, dan apakah section terkunci setelah di-submit. Bagi waktu kira-kira sebanding dengan bobot soal, lalu sisakan cadangan. Tabel ini adalah usulan, bukan aturan HackerRank.'),
     table(['Skenario (120 menit)', 'Pembagian usulan'], [
-      ['Sesuai PDF: 20 pilihan ganda + 2 coding', '30 pilihan ganda · 35 Phase 1 · 45 Phase 2 · 10 cadangan'],
+      ['Format dasar: 20 pilihan ganda + 2 coding', '30 pilihan ganda · 35 Phase 1 · 45 Phase 2 · 10 cadangan'],
       ['20 pilihan ganda + 1 coding + 1 code review', '30 pilihan ganda · 45 coding · 30 code review · 15 cadangan'],
       ['20 pilihan ganda + 1 coding + 1 project Spring Boot', '25 pilihan ganda · 35 coding · 50 project · 10 cadangan'],
       ['Ada soal desain subjektif', 'Batasi 20–25 menit dengan kerangka 8 bagian; jangan mengorbankan soal yang dinilai otomatis'],
@@ -1644,12 +1642,5 @@ export const hrDesainModule: ModulHR = {
           'Double-entry berarti setiap debit punya pasangan kredit. Kedua invarian ini yang dicek job rekonsiliasi.'),
       ],
     },
-    heading('Sumber'),
-    references(
-      ['HackerRank — Code Review Questions', 'https://hackerrank-knowledge-base.help.usepylon.com/articles/4262355406-code-review-questions'],
-      ['HackerRank — Front-end, Back-end, Full-stack, Mobile, and QA Engineer Questions', 'https://hackerrank-knowledge-base.help.usepylon.com/articles/1570281449'],
-      ['HackerRank — Question Types in HackerRank Interviews', 'https://hackerrank-knowledge-base.help.usepylon.com/articles/9999244916-question-types-in-hackerrank-interviews'],
-      ['Built In — [DID] Senior Software Development Engineer (Backend), DANA (dihapus 20 April 2026)', 'https://builtin.com/job/did-senior-software-development-engineer-backend/8621026'],
-    ),
   ],
 };

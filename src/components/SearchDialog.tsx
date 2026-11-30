@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { curricula } from '../data';
 import { buildIndex, search, snippet, type SearchEntry } from '../lib/search';
-import { navigate } from '../lib/router';
+import { goTo, href, navigate } from '../lib/router';
 
 const INDEX = buildIndex(curricula);
 const HUE = Object.fromEntries(curricula.map((c) => [c.id, c.hue]));
@@ -22,7 +22,11 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
 
   const go = (e: SearchEntry) => {
     onClose();
-    navigate(`${e.cid}.${e.mid}`, e.focusId);
+    if (e.kind === 'question' && e.focusId) {
+      const target = href.practice(e.cid, e.mid, `q-${e.focusId}`);
+      if (window.location.hash === target) window.dispatchEvent(new CustomEvent('playbook:focus', { detail: e.focusId }));
+      else goTo(target);
+    } else navigate(`${e.cid}.${e.mid}`, e.focusId);
   };
 
   const onKey = (ev: React.KeyboardEvent) => {

@@ -3,6 +3,10 @@ import { useSyncExternalStore } from 'react';
 export type QAStatus = 'known' | 'review';
 export type ThemePref = 'system' | 'light' | 'dark';
 export type ReadingSize = 'compact' | 'comfortable' | 'large';
+/** Jawaban terakhir untuk satu soal pilihan ganda. */
+export interface QuizAnswer { ok: boolean; at: number }
+/** Ringkasan sesi kuis terakhir dan skor terbaik per cakupan latihan. */
+export interface QuizRun { score: number; total: number; at: number; bestPct: number }
 
 export interface PlaybookState {
   /** Kunci "curriculumId.moduleId" untuk modul yang ditandai selesai. */
@@ -12,13 +16,38 @@ export interface PlaybookState {
   last?: { cid: string; mid: string };
   /** Butir checklist yang dicentang, kunci "curriculumId.checklistId.index". */
   checks: Record<string, true>;
+  /** Jawaban kuis terakhir per soal, kunci "curriculumId.qaId". */
+  quiz: Record<string, QuizAnswer>;
+  /** Sesi kuis per cakupan, kunci "curriculumId:cakupan". */
+  quizRuns: Record<string, QuizRun>;
   theme: ThemePref;
   readingSize: ReadingSize;
   focusMode: boolean;
 }
 
 const KEY = 'playbook:v1';
-const initial: PlaybookState = { done: {}, qa: {}, checks: {}, theme: 'system', readingSize: 'comfortable', focusMode: false };
+const initial: PlaybookState = { done: {}, qa: {}, checks: {}, quiz: {}, quizRuns: {}, theme: 'system', readingSize: 'comfortable', focusMode: false };
+
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+
+function cleanQuiz(v: unknown): Record<string, QuizAnswer> {
+  return Object.fromEntries(
+    Object.entries(isRecord(v) ? v : {}).flatMap(([k, x]) =>
+      isRecord(x) && typeof x.ok === 'boolean' && isNum(x.at) ? [[k, { ok: x.ok, at: x.at }]] : []),
+  );
+}
+
+function cleanRuns(v: unknown): Record<string, QuizRun> {
+  return Object.fromEntries(
+    Object.entries(isRecord(v) ? v : {}).flatMap(([k, x]) =>
+      isRecord(x) && isNum(x.score) && isNum(x.total) && isNum(x.at) && isNum(x.bestPct)
+        ? [[k, { score: x.score, total: x.total, at: x.at, bestPct: x.bestPct }]]
+        : []),
+  );
+}
+
+const onlyTrue = (v: unknown) => Object.fromEntries(Object.entries(isRecord(v) ? v : {}).filter(([, x]) => x === true)) as Record<string, true>;
 
 function load(): PlaybookState {
   try {
@@ -26,6 +55,7 @@ function load(): PlaybookState {
     if (!raw) return initial;
     const parsed = JSON.parse(raw) as Partial<PlaybookState>;
     return migrate({ ...initial, ...parsed, done: parsed.done ?? {}, qa: parsed.qa ?? {}, checks: parsed.checks ?? {},
+      quiz: cleanQuiz(parsed.quiz), quizRuns: cleanRuns(parsed.quizRuns),
       readingSize: ['compact', 'comfortable', 'large'].includes(parsed.readingSize ?? '') ? parsed.readingSize! : initial.readingSize,
       focusMode: parsed.focusMode === true,
     });
@@ -48,7 +78,7 @@ function migrate(s: PlaybookState): PlaybookState {
       }),
     ) as Record<string, T>;
   const last = s.last ? { cid: RENAMED[s.last.cid] ?? s.last.cid, mid: aiMid(s.last.cid, s.last.mid) } : undefined;
-  return { ...s, done: fix(s.done, true), qa: fix(s.qa), checks: fix(s.checks), last };
+  return { ...s, done: fix(s.done, true), qa: fix(s.qa), checks: fix(s.checks), quiz: fix(s.quiz), last };
 }
 
 let state: PlaybookState = load();
@@ -100,6 +130,30 @@ export function setQA(cid: string, qid: string, status: QAStatus | null) {
   });
 }
 
+/** Set status latihan tanpa toggle (dipakai flashcard: menilai ulang kartu yang sama tidak menghapus status). */
+export function markQA(cid: string, qid: string, status: QAStatus) {
+  const k = `${cid}.${qid}`;
+  setState((s) => (s.qa[k] === status ? s : { ...s, qa: { ...s.qa, [k]: status } }));
+}
+
+/** Catat jawaban kuis; benar → Paham, salah → Ulangi (supaya flashcard "Ulangi" berisi soal yang salah). */
+export function answerQuiz(cid: string, qid: string, ok: boolean) {
+  const k = `${cid}.${qid}`;
+  setState((s) => ({
+    ...s,
+    quiz: { ...s.quiz, [k]: { ok, at: Date.now() } },
+    qa: { ...s.qa, [k]: ok ? 'known' : 'review' },
+  }));
+}
+
+export function saveQuizRun(key: string, score: number, total: number) {
+  setState((s) => {
+    const pct = total ? Math.round((score / total) * 100) : 0;
+    const prev = s.quizRuns[key];
+    return { ...s, quizRuns: { ...s.quizRuns, [key]: { score, total, at: Date.now(), bestPct: Math.max(pct, prev?.bestPct ?? 0) } } };
+  });
+}
+
 export function toggleCheck(key: string) {
   setState((s) => {
     const checks = { ...s.checks };
@@ -132,14 +186,12 @@ export function resetProgress() {
 
 const EXPORT_FORMAT = 'backend-playbook-progress';
 
-/** Cadangan progres (modul selesai, status latihan, checklist) sebagai JSON; preferensi tampilan tidak ikut. */
+/** Cadangan progres (modul selesai, status latihan, skor kuis, checklist) sebagai JSON; preferensi tampilan tidak ikut. */
 export function exportProgress(): string {
-  const { done, qa, checks, last } = state;
-  return JSON.stringify({ format: EXPORT_FORMAT, version: 1, exportedAt: new Date().toISOString(), done, qa, checks, last }, null, 2);
+  const { done, qa, checks, quiz, quizRuns, last } = state;
+  return JSON.stringify({ format: EXPORT_FORMAT, version: 1, exportedAt: new Date().toISOString(), done, qa, checks, quiz, quizRuns, last }, null, 2);
 }
 
-const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
-const onlyTrue = (v: unknown) => Object.fromEntries(Object.entries(isRecord(v) ? v : {}).filter(([, x]) => x === true)) as Record<string, true>;
 
 /**
  * Gabungkan cadangan ke progres saat ini: yang sudah ada tidak dihapus, status latihan dari cadangan menang.
@@ -161,12 +213,14 @@ export function importProgress(text: string): { done: number; qa: number; checks
   const last = isRecord(data.last) && typeof data.last.cid === 'string' && typeof data.last.mid === 'string'
     ? { cid: data.last.cid, mid: data.last.mid }
     : undefined;
-  const incoming = migrate({ ...initial, done, qa, checks, last });
+  const incoming = migrate({ ...initial, done, qa, checks, quiz: cleanQuiz(data.quiz), quizRuns: cleanRuns(data.quizRuns), last });
   setState((s) => ({
     ...s,
     done: { ...s.done, ...incoming.done },
     qa: { ...s.qa, ...incoming.qa },
     checks: { ...s.checks, ...incoming.checks },
+    quiz: { ...s.quiz, ...incoming.quiz },
+    quizRuns: { ...s.quizRuns, ...incoming.quizRuns },
     last: s.last ?? incoming.last,
   }));
   return { done: Object.keys(done).length, qa: Object.keys(qa).length, checks: Object.keys(checks).length };

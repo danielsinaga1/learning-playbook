@@ -64,6 +64,8 @@ export interface QAItem {
   q: string;
   /** Konteks soal (deskripsi, potongan kode) yang tampil sebelum jawaban. */
   prompt?: Block[];
+  /** Soal pilihan ganda: opsi sesuai urutan tampil (A, B, …) dan indeks opsi yang benar. */
+  mcq?: { options: string[]; answer: number };
   a: Block[];
 }
 
