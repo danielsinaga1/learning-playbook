@@ -38,6 +38,7 @@ import { csFoundationModules, csFoundationSource, csFoundationTracks } from './c
 import { htmlCssModules, htmlCssSource, htmlCssTracks } from './html-css';
 import { webSecurityCurriculum } from './web-security';
 import { interviewLanguageModules, interviewLanguageSource, interviewLanguageTracks } from './interview-languages';
+import { HR_DANA_CODE, hackerrankDanaModules, hackerrankDanaSource, hackerrankDanaTracks } from './hackerrank-dana';
 import { systemDesignModules, systemDesignSource, systemDesignTracks } from './system-design-interview';
 import { englishFoundationArchives, englishFoundationModules, englishFoundationSources, englishFoundationTracks } from './english-foundations';
 import { englishRoadmapModules, englishRoadmapSource, englishRoadmapTracks } from './english-roadmap';
@@ -302,14 +303,19 @@ function mergeInterview(): Curriculum {
   const strategy = languages.filter((m) => m.id === 'iv-strategi-behavioral');
   const perLanguage = languages.filter((m) => m.id !== 'iv-strategi-behavioral');
   const systemDesign = systemDesignModules.map((m, i) => ({ ...m, code: `SD${i + 1}` }));
+  /** Tes online HackerRank DANA: track terpisah dari interview live (kode HR1 … HR11). */
+  const hrDana = hackerrankDanaModules.map((m) => ({ ...m, code: HR_DANA_CODE[m.id] }));
   const track = (title: string) => interviewLanguageTracks.find((t) => t.title === title)!;
-  const qaIn = (mods: Omit<Module, 'code'>[]) => mods.reduce((n, m) => n + m.blocks.reduce((k, b) => k + (b.type === 'qa' ? b.items.length : 0), 0), 0);
+  /** Hitung soal di blok qa, termasuk yang ada di dalam details/tabs. */
+  const qaInBlocks = (blocks: Block[]): number => blocks.reduce((k, b) => k + (b.type === 'qa' ? b.items.length : b.type === 'details' ? qaInBlocks(b.blocks) : b.type === 'tabs' ? b.tabs.reduce((t, tab) => t + qaInBlocks(tab.blocks), 0) : 0), 0);
+  const qaIn = (mods: Omit<Module, 'code'>[]) => mods.reduce((n, m) => n + qaInBlocks(m.blocks), 0);
   return {
     ...interview,
     title: 'Interview Prep: Bahasa, System Design & Kafka',
-    description: `Pertanyaan interview: strategi & behavioral, 30 konsep Java, Spring Boot & AWS untuk Senior Java Backend, ${qaIn(perLanguage)} soal Go, Python & AI Engineer, TypeScript & Node.js, Kotlin & C#/.NET, ${qaCount('React & Spring Boot Advanced')} soal advanced React & Spring Boot, ${qaCount('Apache Kafka (Java)')} soal Apache Kafka plus cheat sheet, dan ${systemDesign.length} modul system design interview. Jawab dulu di kepala, lalu nilai dirimu.`,
+    description: `Pertanyaan interview: strategi & behavioral, persiapan tes online HackerRank DANA (${qaIn(hackerrankDanaModules)} soal pilihan ganda, coding bertahap teruji, dan simulasi 120 menit), 30 konsep Java, Spring Boot & AWS untuk Senior Java Backend, ${qaIn(perLanguage)} soal Go, Python & AI Engineer, TypeScript & Node.js, Kotlin & C#/.NET, ${qaCount('React & Spring Boot Advanced')} soal advanced React & Spring Boot, ${qaCount('Apache Kafka (Java)')} soal Apache Kafka plus cheat sheet, dan ${systemDesign.length} modul system design interview. Jawab dulu di kepala, lalu nilai dirimu.`,
     tracks: [
       track('Cara Menjawab'),
+      ...hackerrankDanaTracks,
       { title: 'Java, Spring Boot & AWS', summary: '30 pertanyaan konsep dasar level senior.' },
       ...interviewLanguageTracks.filter((t) => t.title !== 'Cara Menjawab'),
       { title: 'React & Spring Boot Advanced', summary: 'Soal technical & coding test level advanced.' },
@@ -317,8 +323,8 @@ function mergeInterview(): Curriculum {
       ...systemDesignTracks,
       ARCHIVE_TRACK,
     ],
-    sources: ['Interview Prep Java, Spring & AWS (HTML)', ...((interviewExtra as unknown as { sources: string[] }).sources ?? []), interviewLanguageSource, systemDesignSource],
-    modules: [...strategy, ...modules, ...perLanguage, ...advanced, ...systemDesign, ...archive],
+    sources: ['Interview Prep Java, Spring & AWS (HTML)', ...((interviewExtra as unknown as { sources: string[] }).sources ?? []), interviewLanguageSource, systemDesignSource, hackerrankDanaSource],
+    modules: [...strategy, ...hrDana, ...modules, ...perLanguage, ...advanced, ...systemDesign, ...archive],
   };
 }
 

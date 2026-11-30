@@ -1,0 +1,314 @@
+[
+ {
+  "id": 1,
+  "userId": 1,
+  "userName": "Dewi Lestari",
+  "timestamp": 1764007200000,
+  "txnType": "credit",
+  "amount": "$99.18",
+  "location": {
+   "id": 1,
+   "city": "Bandung"
+  }
+ },
+ {
+  "id": 2,
+  "userId": 1,
+  "userName": "Dewi Lestari",
+  "timestamp": 1764010800000,
+  "txnType": "debit",
+  "amount": "$1,146.47",
+  "location": {
+   "id": 2,
+   "city": "Surabaya"
+  }
+ },
+ {
+  "id": 3,
+  "userId": 1,
+  "userName": "Dewi Lestari",
+  "timestamp": 1764014400000,
+  "txnType": "debit",
+  "amount": "$2,193.76",
+  "location": {
+   "id": 3,
+   "city": "Medan"
+  }
+ },
+ {
+  "id": 4,
+  "userId": 1,
+  "userName": "Dewi Lestari",
+  "timestamp": 1764018000000,
+  "txnType": "credit",
+  "amount": "$3,241.05",
+  "location": {
+   "id": 4,
+   "city": "Jakarta"
+  }
+ },
+ {
+  "id": 5,
+  "userId": 1,
+  "userName": "Dewi Lestari",
+  "timestamp": 1764021600000,
+  "txnType": "debit",
+  "amount": "$4,288.34",
+  "location": {
+   "id": 1,
+   "city": "Bandung"
+  }
+ },
+ {
+  "id": 6,
+  "userId": 1,
+  "userName": "Dewi Lestari",
+  "timestamp": 1764025200000,
+  "txnType": "debit",
+  "amount": "$835.63",
+  "location": {
+   "id": 2,
+   "city": "Surabaya"
+  }
+ },
+ {
+  "id": 7,
+  "userId": 1,
+  "userName": "Dewi Lestari",
+  "timestamp": 1764028800000,
+  "txnType": "credit",
+  "amount": "$1,882.92",
+  "location": {
+   "id": 3,
+   "city": "Medan"
+  }
+ },
+ {
+  "id": 8,
+  "userId": 1,
+  "userName": "Dewi Lestari",
+  "timestamp": 1764032400000,
+  "txnType": "debit",
+  "amount": "$2,930.21",
+  "location": {
+   "id": 4,
+   "city": "Jakarta"
+  }
+ },
+ {
+  "id": 9,
+  "userId": 1,
+  "userName": "Dewi Lestari",
+  "timestamp": 1764036000000,
+  "txnType": "debit",
+  "amount": "$3,977.50",
+  "location": {
+   "id": 1,
+   "city": "Bandung"
+  }
+ },
+ {
+  "id": 10,
+  "userId": 1,
+  "userName": "Dewi Lestari",
+  "timestamp": 1764039600000,
+  "txnType": "credit",
+  "amount": "$524.79",
+  "location": {
+   "id": 2,
+   "city": "Surabaya"
+  }
+ },
+ {
+  "id": 11,
+  "userId": 1,
+  "userName": "Dewi Lestari",
+  "timestamp": 1764043200000,
+  "txnType": "debit",
+  "amount": "$1,572.08",
+  "location": {
+   "id": 3,
+   "city": "Medan"
+  }
+ },
+ {
+  "id": 12,
+  "userId": 2,
+  "userName": "Budi Santoso",
+  "timestamp": 1764046800000,
+  "txnType": "credit",
+  "amount": "$178.37",
+  "location": {
+   "id": 1,
+   "city": "Surabaya"
+  }
+ },
+ {
+  "id": 13,
+  "userId": 2,
+  "userName": "Budi Santoso",
+  "timestamp": 1764050400000,
+  "txnType": "debit",
+  "amount": "$1,225.66",
+  "location": {
+   "id": 2,
+   "city": "Medan"
+  }
+ },
+ {
+  "id": 14,
+  "userId": 2,
+  "userName": "Budi Santoso",
+  "timestamp": 1764054000000,
+  "txnType": "debit",
+  "amount": "$2,272.95",
+  "location": {
+   "id": 3,
+   "city": "Jakarta"
+  }
+ },
+ {
+  "id": 15,
+  "userId": 2,
+  "userName": "Budi Santoso",
+  "timestamp": 1764057600000,
+  "txnType": "credit",
+  "amount": "$3,320.24",
+  "location": {
+   "id": 4,
+   "city": "Bandung"
+  }
+ },
+ {
+  "id": 16,
+  "userId": 2,
+  "userName": "Budi Santoso",
+  "timestamp": 1764061200000,
+  "txnType": "debit",
+  "amount": "$4,367.53",
+  "location": {
+   "id": 1,
+   "city": "Surabaya"
+  }
+ },
+ {
+  "id": 17,
+  "userId": 2,
+  "userName": "Budi Santoso",
+  "timestamp": 1764064800000,
+  "txnType": "debit",
+  "amount": "$914.82",
+  "location": {
+   "id": 2,
+   "city": "Medan"
+  }
+ },
+ {
+  "id": 18,
+  "userId": 2,
+  "userName": "Budi Santoso",
+  "timestamp": 1764068400000,
+  "txnType": "credit",
+  "amount": "$1,962.11",
+  "location": {
+   "id": 3,
+   "city": "Jakarta"
+  }
+ },
+ {
+  "id": 19,
+  "userId": 2,
+  "userName": "Budi Santoso",
+  "timestamp": 1764072000000,
+  "txnType": "debit",
+  "amount": "$3,009.40",
+  "location": {
+   "id": 4,
+   "city": "Bandung"
+  }
+ },
+ {
+  "id": 20,
+  "userId": 2,
+  "userName": "Budi Santoso",
+  "timestamp": 1764075600000,
+  "txnType": "debit",
+  "amount": "$4,056.69",
+  "location": {
+   "id": 1,
+   "city": "Surabaya"
+  }
+ },
+ {
+  "id": 21,
+  "userId": 3,
+  "userName": "Siti & Co",
+  "timestamp": 1764079200000,
+  "txnType": "credit",
+  "amount": "$257.56",
+  "location": {
+   "id": 1,
+   "city": "Medan"
+  }
+ },
+ {
+  "id": 22,
+  "userId": 3,
+  "userName": "Siti & Co",
+  "timestamp": 1764082800000,
+  "txnType": "debit",
+  "amount": "$1,304.85",
+  "location": {
+   "id": 2,
+   "city": "Jakarta"
+  }
+ },
+ {
+  "id": 23,
+  "userId": 3,
+  "userName": "Siti & Co",
+  "timestamp": 1764086400000,
+  "txnType": "debit",
+  "amount": "$2,352.14",
+  "location": {
+   "id": 3,
+   "city": "Bandung"
+  }
+ },
+ {
+  "id": 24,
+  "userId": 3,
+  "userName": "Siti & Co",
+  "timestamp": 1764090000000,
+  "txnType": "credit",
+  "amount": "$3,399.43",
+  "location": {
+   "id": 4,
+   "city": "Surabaya"
+  }
+ },
+ {
+  "id": 25,
+  "userId": 3,
+  "userName": "Siti & Co",
+  "timestamp": 1764093600000,
+  "txnType": "debit",
+  "amount": "$4,446.72",
+  "location": {
+   "id": 1,
+   "city": "Medan"
+  }
+ },
+ {
+  "id": 26,
+  "userId": 3,
+  "userName": "Siti & Co",
+  "timestamp": 1764097200000,
+  "txnType": "debit",
+  "amount": "$994.01",
+  "location": {
+   "id": 2,
+   "city": "Jakarta"
+  }
+ }
+]

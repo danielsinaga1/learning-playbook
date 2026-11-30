@@ -1,0 +1,6 @@
+USER alice 100000
+MERCHANT kopi 70
+PAY p1 alice kopi 15000
+PAY p2 alice kopi 50
+SETTLE kopi
+BALANCE alice

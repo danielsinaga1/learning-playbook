@@ -116,6 +116,52 @@ test('track AI Engineer: Roadmap 8 Tahap tampil tanpa error', async ({ page }) =
   expect(errors).toEqual([]);
 });
 
+test('track Tes HackerRank DANA tampil tanpa error dan soal pilihan ganda bisa dibuka', async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  const lessons: [string, string, boolean][] = [
+    ['#interview.hr-dana-peta-tes', 'Tes HackerRank DANA: Format, Skor & Strategi Waktu', false],
+    ['#interview.hr-dana-cs', 'Section 1 · Computer Science Knowledge: Cheat Sheet & 22 Soal', false],
+    ['#interview.hr-dana-api', 'Section 2 · API & Network: Cheat Sheet & 23 Soal', false],
+    ['#interview.hr-dana-data', 'Section 3 · Data: SQL, Index, Transaksi, Cache & Queue (23 Soal)', true],
+    ['#interview.hr-dana-programming', 'Section 4 · Programming: OOP, Design Pattern & Tebak Output 4 Bahasa (45 Soal)', false],
+    ['#interview.hr-dana-coding-strategi', 'Coding: Strategi per Soal, Batas n, I/O Cepat & 16 Template Pola', true],
+    ['#interview.hr-dana-wallet', 'Coding Bertahap: Layanan Wallet Phase 1 → Phase 2 (+ Versi Cepat)', true],
+    ['#interview.hr-dana-rest-api', 'Coding REST API: Paginasi jsonmock, Parsing Uang & Template Java/Python', true],
+    ['#interview.hr-dana-domain', 'Konteks DANA: Idempotency, Ledger, Konsistensi Saldo & Signature SNAP', true],
+    ['#interview.hr-dana-simulasi', 'Simulasi Tes 120 Menit (Paket B): 20 Soal Baru + 2 Coding', true],
+    ['#interview.hr-dana-rencana', 'Rencana Belajar 2 Hari / 1 Minggu & Checklist Hari-H', false],
+  ];
+  for (const [hash, title, adaKode] of lessons) {
+    await page.goto('/' + hash);
+    await expect(page.locator('.reader-sheet h1')).toHaveText(title);
+    await expect(page.locator('.reading-content table').first()).toBeVisible();
+    if (adaKode) await expect(page.locator('.reading-content pre').first()).toBeVisible();
+  }
+
+  // Soal tebak output: kode + opsi tampil dulu, jawaban baru muncul setelah "Lihat jawaban".
+  await page.goto('/#interview.hr-dana-programming');
+  const soal = page.locator('#q-HRD-PRG-10');
+  await soal.locator('button.qa-q').click();
+  await expect(soal.locator('.qa-prompt pre')).toContainText('Integer c = 128, d = 128;');
+  await expect(soal.locator('.qa-prompt')).toContainText('true false');
+  await expect(soal.locator('.qa-a')).not.toContainText('Jawaban B');
+  await soal.getByRole('button', { name: 'Lihat jawaban' }).click();
+  await expect(soal.locator('.qa-a')).toContainText('Jawaban B');
+
+  // Kunci simulasi dihitung dari opsi yang sudah diacak: setiap sel berisi A–D.
+  await page.goto('/#interview.hr-dana-simulasi');
+  await page.getByText('Kunci jawaban pilihan ganda').click();
+  const kunci = page.locator('.reading-content details[open] table').last();
+  await expect(kunci).toContainText('SIM-16–20');
+  await expect(kunci).not.toContainText('?');
+
+  await page.goto('/#interview');
+  await expect(page.getByText('Tes HackerRank DANA: Backend Engineer', { exact: true }).first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('review materi Java (ConcurrentHashMap, 5 API, Strategy, anotasi Spring Boot 4) tampil tanpa error', async ({ page }) => {
   test.setTimeout(120_000);
   const errors: string[] = [];

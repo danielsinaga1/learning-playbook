@@ -1,0 +1,9 @@
+CREATE alice
+CREATE bob
+TRANSFER tx9 alice bob 500
+TOPUP alice 1000
+TRANSFER tx9 alice bob 500
+TRANSFER tx10 alice bob 500
+BALANCE alice
+BALANCE bob
+TRANSFER tx9 alice bob 700

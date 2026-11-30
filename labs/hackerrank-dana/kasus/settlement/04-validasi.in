@@ -1,0 +1,23 @@
+USER ani 5000
+USER ani 1
+USER bob -5
+MERCHANT warung 50
+MERCHANT warung 60
+PAY p1 zed warung 100
+PAY p2 ani nowhere 100
+PAY p3 ani warung 0
+PAY p4 ani warung 6000
+PAY p5 ani warung 5000
+BALANCE ani
+BALANCE bob
+SETTLE nowhere
+REFUND r1 p4 100
+REFUND r2 p9 100
+REFUND r3 p5 0
+REFUND r4 p5 5001
+PAY p4 ani warung 6000
+PAY p4 ani warung 1
+FOO
+PAY p6 ani warung
+MERCHANT m abc
+SETTLE warung

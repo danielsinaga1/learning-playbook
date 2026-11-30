@@ -1,0 +1,19 @@
+CREATE alice
+CREATE alice
+TOPUP carol 5000
+TOPUP alice 0
+TOPUP alice -10
+TOPUP alice abc
+TOPUP alice
+BALANCE carol
+TRANSFER t1 alice carol 100
+TRANSFER t2 alice alice 100
+TRANSFER t3 alice bob 100
+CREATE bob
+TRANSFER t4 alice bob 0
+TRANSFER t5 alice bob 100
+WITHDRAW alice 10
+
+
+TOP x
+BALANCE alice

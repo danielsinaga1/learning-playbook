@@ -1,0 +1,10 @@
+CREATE alice
+CREATE bob
+TOPUP alice 100000
+TRANSFER tx1 alice bob 30000
+TRANSFER tx1 alice bob 30000
+TRANSFER tx1 alice bob 50000
+TRANSFER tx2 bob alice 50000
+BALANCE alice
+BALANCE bob
+TOP 2

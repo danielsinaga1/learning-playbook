@@ -1,0 +1,15 @@
+CREATE dina
+CREATE budi
+CREATE andi
+TOP 3
+TOPUP dina 1000
+TOPUP budi 1000
+TOPUP andi 1000
+TRANSFER a1 dina andi 300
+TRANSFER a2 budi andi 300
+TRANSFER a3 andi dina 100
+TOP 2
+TOP 5
+TOP 0
+TRANSFER a4 andi budi 200
+TOP 1

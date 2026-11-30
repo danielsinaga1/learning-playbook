@@ -1,0 +1,23 @@
+OK
+ERROR user exists
+ERROR invalid amount
+OK
+ERROR merchant exists
+ERROR user not found
+ERROR merchant not found
+ERROR invalid amount
+ERROR insufficient balance
+OK 25
+0
+ERROR user not found
+ERROR merchant not found
+ERROR payment not found
+ERROR payment not found
+ERROR invalid amount
+ERROR refund exceeds payment
+ERROR insufficient balance
+ERROR inconsistent request
+ERROR unknown command
+ERROR invalid input
+ERROR invalid input
+4975
