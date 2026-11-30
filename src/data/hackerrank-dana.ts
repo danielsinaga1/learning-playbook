@@ -3,11 +3,14 @@ import { callout, code, heading, paragraph, references, table } from './lesson-k
 import { caraLatihan, hrDanaSource, KUNCI, type ModulHR, ol, pendalaman, pg, terverifikasi, TRACK_HR, ul } from './hackerrank-dana-kit';
 import { hrApiModule, hrCsModule } from './hackerrank-dana-section12';
 import { hrDataModule, hrProgrammingModule } from './hackerrank-dana-section34';
+import { hrCodeReviewModule, hrDesainModule, hrLeadModule, hrSpringModule } from './hackerrank-dana-lead';
 
 /*
- * Track "Tes HackerRank DANA: Backend Engineer": materi tes online (pilihan ganda + coding bertahap),
- * terpisah dari track interview lain yang membahas live coding, system design, dan behavioral.
- * Semua kode diambil dari labs/hackerrank-dana dan diuji (Java 72 test, Python 14 test, 50 snippet tebak output).
+ * Track "Tes HackerRank DANA: SDE Lead (Backend)": materi tes online (pilihan ganda + coding bertahap,
+ * ditambah tipe soal senior: code review, project Spring Boot, desain tertulis), terpisah dari track
+ * interview lain yang membahas live coding, system design, dan behavioral.
+ * Semua kode diambil dari labs/hackerrank-dana dan diuji (Java 72 test, Python 14 test,
+ * 50 snippet tebak output, Spring 31 test).
  */
 
 export const hackerrankDanaSource = hrDanaSource;
@@ -15,7 +18,7 @@ export const hackerrankDanaSource = hrDanaSource;
 export const hackerrankDanaTracks: Track[] = [
   {
     title: TRACK_HR,
-    summary: 'Tes online 120 menit: 20 pilihan ganda (CS, API & Network, Data, Programming) + 2 soal coding bertahap. Cheat sheet, 160 soal pilihan ganda berpembahasan, solusi coding teruji, simulasi penuh, dan rencana belajar.',
+    summary: 'Tes online 120 menit untuk posisi Software Development Engineer Lead (Backend): 20 pilihan ganda (CS, API & Network, Data, Programming) + 2 soal coding bertahap, plus tipe soal senior (code review, project Spring Boot, desain tertulis). Cheat sheet, 182 soal pilihan ganda berpembahasan, solusi coding teruji, simulasi penuh, dan rencana belajar.',
   },
 ];
 
@@ -40,6 +43,7 @@ const petaTes: ModulHR = {
   level: 'Easy',
   blocks: [
     callout('info', 'Materi tidak resmi', 'Disusun dari dokumen persiapan pribadi (PDF, 26 November 2026) lalu diperluas dan diverifikasi. Ini bukan materi dari DANA maupun HackerRank, dan formatnya bisa berbeda di tes kamu: selalu ikuti halaman instruksi tes. Semua data contoh fiktif.'),
+    callout('tip', 'Posisi: SDE Lead (Backend)', 'PDF ditulis untuk "Backend Engineer", sedangkan posisi yang dilamar adalah **Software Development Engineer Lead (Backend)**. Semua modul di bawah tetap berlaku. Untuk level Lead, baca juga [ekspektasi Lead & tipe soal tambahan](#interview.hr-dana-lead): code review, project Spring Boot, dan desain tertulis.'),
     paragraph('Tes ini berisi **22 soal dalam 120 menit**: 20 pilihan ganda (4 section × 5 soal) dan 2 soal coding. Kuncinya: selesaikan pilihan ganda dalam **±30 menit** supaya **±80 menit** tersisa untuk coding, karena dua soal coding memakan porsi waktu dan skor terbesar.'),
     table(['No', 'Section', 'Jumlah', 'Target waktu', 'Fokus yang diuji', 'Modul di track ini'], [
       ['1', 'Computer Science Knowledge', '5 pilihan ganda', '7 menit', 'Struktur data, Big-O, OS, concurrency, distributed systems', '[Section 1](#interview.hr-dana-cs)'],
@@ -56,7 +60,7 @@ const petaTes: ModulHR = {
       '**Navigasi section:** di sebagian tes HackerRank, section yang sudah di-submit tidak bisa dibuka lagi. Baca halaman instruksi sebelum mulai supaya tahu aturannya.',
       '**Skor coding dihitung per test case.** Kirim solusi yang benar dulu walau belum optimal (brute force), baru dioptimasi. Solusi bagus yang tidak sempat selesai bernilai nol.',
       '**Phase 1 → Phase 2:** formatnya bisa dua soal terpisah, atau Phase 2 melanjutkan kode Phase 1 dengan aturan baru. Tulis Phase 1 rapi dan modular supaya mudah diperluas (contoh lengkap di [Wallet Phase 1 → 2](#interview.hr-dana-wallet)).',
-      '**Bahasa:** pakai bahasa terkuatmu. Lowongan yang dilamar menyebut Java, Golang, Node.js, dan Python; stack utama backend DANA adalah Java, Spring, dan Spring Boot.',
+      '**Bahasa:** pakai bahasa terkuatmu. PDF menyebut Java, Golang, Node.js, dan Python; lowongan Lead dan Senior backend DANA menekankan Java, Spring, dan Spring Boot.',
       '**Coba Sample Test dulu** (tombol di halaman awal tes) untuk mengecek editor, cara membaca input/output, dan bahasa yang dipilih.',
     ),
     heading('Lingkungan eksekusi HackerRank'),
@@ -74,7 +78,7 @@ const petaTes: ModulHR = {
     paragraph('Track ini khusus **tes online** (pilihan ganda cepat + coding berbatas waktu). Tahap sesudahnya menguji hal lain, dan materinya sudah ada di track interview lain:'),
     table(['Tahap', 'Bentuk', 'Yang dinilai', 'Belajar di'], [
       ['Tes online HackerRank', '20 pilihan ganda + 2 coding, 120 menit, sendirian', 'Hafal konsep, membaca kode dengan cepat, solusi benar dalam batas waktu', 'Track ini'],
-      ['User interview', 'Live coding + system design bersama engineer', 'Cara berpikir, komunikasi, desain sistem', '[Live coding: pola & template](#interview.hr-dana-coding-strategi), [System Design Interview](#interview.sd-kerangka-estimasi), [Design Sistem Pembayaran](#interview.sd-sistem-pembayaran)'],
+      ['User interview', 'Live coding + system design bersama engineer; untuk Lead juga kepemimpinan teknis', 'Cara berpikir, komunikasi, desain sistem, cara me-review dan memutuskan trade-off', '[Live coding: pola & template](#interview.hr-dana-coding-strategi), [System Design Interview](#interview.sd-kerangka-estimasi), [Design Sistem Pembayaran](#interview.sd-sistem-pembayaran), [Soal situasional Lead](#interview.hr-dana-desain-tertulis)'],
       ['Interview HR', 'Percakapan', 'Motivasi, pengalaman, kecocokan', '[Strategi & Behavioral](#interview.iv-strategi-behavioral)'],
     ]),
     paragraph('Alur rekrutmen menurut ulasan kandidat Software Development Engineer DANA tahun 2022 di Glassdoor (urutannya bisa sudah berubah): (1) tes coding HackerRank, (2) user interview berisi live coding dan system design, dengan satu kandidat mendapat soal tanda kurung mirip Valid Parentheses, (3) interview HR, (4) offering. Topik yang disebut kandidat lain: struktur data, algoritma, OOP, design pattern, arsitektur sistem, SQL, dan message queue.'),
@@ -87,7 +91,8 @@ const petaTes: ModulHR = {
         { title: 'Coding bertahap: Wallet Phase 1 → 2', text: '[Solusi PDF yang diuji ulang](#interview.hr-dana-wallet), plus versi cepat untuk Phase 2 yang menuntut performa.' },
         { title: 'Coding REST API', text: '[Paginasi gaya jsonmock](#interview.hr-dana-rest-api) dengan template Java dan Python.' },
         { title: 'Konteks domain pembayaran', text: '[Idempotency, ledger, konsistensi saldo, signature SNAP](#interview.hr-dana-domain) — terverifikasi dari SDK resmi DANA.' },
-        { title: 'Simulasi penuh 120 menit', text: '[Paket B](#interview.hr-dana-simulasi): 20 soal baru + 2 coding dengan solusi dan kasus uji.' },
+        { title: 'Level Lead: tipe soal senior', text: '[Ekspektasi & pembagian waktu](#interview.hr-dana-lead) · [Code review PR transfer](#interview.hr-dana-code-review) · [Spring & project Wallet API](#interview.hr-dana-spring) · [Desain tertulis & situasional](#interview.hr-dana-desain-tertulis).' },
+        { title: 'Simulasi penuh 120 menit', text: '[Paket B](#interview.hr-dana-simulasi): 20 soal baru + 2 coding dengan solusi dan kasus uji, plus blok tambahan untuk Lead.' },
         { title: 'Rencana & checklist', text: '[Rencana 2 hari / 1 minggu dan checklist hari-H](#interview.hr-dana-rencana).' },
       ],
     },
@@ -113,7 +118,7 @@ const petaTes: ModulHR = {
   ],
 };
 
-/* ───────────── 6. Coding: strategi & template ───────────── */
+/* ───────────── 7. Coding: strategi & template ───────────── */
 
 const codingStrategi: ModulHR = {
   id: 'hr-dana-coding-strategi',
@@ -654,7 +659,7 @@ public final class TokenBucket {
   ],
 };
 
-/* ───────────── 7. Wallet Phase 1 → 2 ───────────── */
+/* ───────────── 8. Wallet Phase 1 → 2 ───────────── */
 
 const wallet: ModulHR = {
   id: 'hr-dana-wallet',
@@ -1124,7 +1129,7 @@ if __name__ == "__main__":
   ],
 };
 
-/* ───────────── 8. REST API ───────────── */
+/* ───────────── 9. REST API ───────────── */
 
 const restApi: ModulHR = {
   id: 'hr-dana-rest-api',
@@ -1525,7 +1530,7 @@ class RestTest {
   ],
 };
 
-/* ───────────── 9. Konteks DANA ───────────── */
+/* ───────────── 10. Konteks DANA ───────────── */
 
 const domain: ModulHR = {
   id: 'hr-dana-domain',
@@ -1841,7 +1846,7 @@ public final class SnapSignature {
   ],
 };
 
-/* ───────────── 10. Simulasi Paket B ───────────── */
+/* ───────────── 14. Simulasi Paket B ───────────── */
 
 const simulasi: ModulHR = {
   id: 'hr-dana-simulasi',
@@ -2453,10 +2458,17 @@ ERROR invalid input
       'Coding: Phase 1 lulus kedua contoh dan kasus 03; Phase 2 lulus contoh Phase 2 dan kasus 04. Catat berapa menit tersisa di setiap phase.',
       'Review 15 menit: tulis tiga hal yang membuang waktu paling banyak, dan satu kebiasaan yang akan diubah di tes sungguhan.',
     ),
+    heading('Tambahan untuk posisi Lead (40 menit, hari lain)'),
+    paragraph('Kalau tesmu ternyata memuat tipe soal senior, latih juga dua blok ini dengan timer, terpisah dari simulasi 120 menit di atas:'),
+    ul(
+      '**Code review, 20 menit:** [PR transfer saldo](#interview.hr-dana-code-review). Target: minimal 8 dari 11 temuan rubrik, semua Blocker tertulis.',
+      '**Desain tertulis, 20 menit:** soal transfer P2P di [Desain Tertulis](#interview.hr-dana-desain-tertulis) dengan kerangka 8 bagian; bandingkan dengan contoh jawaban.',
+      '**Opsional, 50 menit:** [project Wallet API](#interview.hr-dana-spring) dari README soal sampai 14 hidden test lulus.',
+    ),
   ],
 };
 
-/* ───────────── 11. Rencana belajar & checklist ───────────── */
+/* ───────────── 15. Rencana belajar & checklist ───────────── */
 
 const rencana: ModulHR = {
   id: 'hr-dana-rencana',
@@ -2502,9 +2514,20 @@ const rencana: ModulHR = {
       'Section 1–4 selesai sekitar menit ke-30; cek sisa waktu tiap pindah section.',
       'Tiap soal coding di-submit begitu lulus sample test, baru dioptimasi.',
     ] },
+    heading('Tambahan untuk posisi SDE Lead'),
+    paragraph('Kerjakan setelah rencana di atas, atau selipkan di hari 5–6 bila waktumu seminggu.'),
+    { type: 'checklist', id: 'hrd-rencana-lead', items: [
+      'Baca [ekspektasi Lead dan tipe soal tambahan](#interview.hr-dana-lead), lalu siapkan pembagian waktu untuk tiap skenario.',
+      'Kerjakan [code review PR transfer](#interview.hr-dana-code-review) 20 menit tanpa melihat rubrik; target ≥ 8 dari 11 temuan.',
+      'Hafalkan lima perilaku `@Transactional` dan kerjakan 7 soal di [Spring & Project API](#interview.hr-dana-spring).',
+      'Kerjakan project Wallet API dari README soal dalam 50 menit, lalu jalankan hidden test.',
+      'Tulis jawaban desain transfer P2P dalam 20 menit dengan [kerangka 8 bagian](#interview.hr-dana-desain-tertulis).',
+      'Siapkan dua cerita STAR kepemimpinan: satu insiden produksi, satu keputusan teknis yang diperdebatkan.',
+    ] },
     heading('Setelah tes'),
     ul(
       'Tahap berikutnya (menurut ulasan kandidat): user interview berisi live coding dan system design. Latih menjelaskan solusi sambil menulis: [Strategi Interview](#interview.iv-strategi-behavioral), [System Design: Kerangka 45 Menit](#interview.sd-kerangka-estimasi), [Design Sistem Pembayaran](#interview.sd-sistem-pembayaran).',
+      'Untuk posisi Lead, siapkan juga pembahasan kepemimpinan teknis: cara kamu me-review kode dan membimbing engineer ([Code Review](#interview.hr-dana-code-review)), menangani insiden, dan memutuskan trade-off desain ([soal situasional](#interview.hr-dana-desain-tertulis)).',
       'Catat topik soal yang muncul (tanpa menyalin soalnya) untuk bahan review interview berikutnya.',
     ),
     heading('Sumber'),
@@ -2515,6 +2538,8 @@ const rencana: ModulHR = {
       ['SDK resmi dana-id/dana-java (DanaSignatureUtil, DanaHeaderUtil)', 'https://github.com/dana-id/dana-java'],
       ['UAT script resmi dana-id/uat-script (skenario Inconsistent Request & idempotency)', 'https://github.com/dana-id/uat-script'],
       ['Built In — lowongan Software Backend Engineer Lead DANA (sudah ditutup per 10 Februari 2026)', 'https://builtin.com/job/li-software-backend-engineer-lead/8011093'],
+      ['HackerRank — Code Review Questions (cocok untuk kandidat senior)', 'https://hackerrank-knowledge-base.help.usepylon.com/articles/4262355406-code-review-questions'],
+      ['HackerRank — soal project Front-end/Back-end/Full-stack (skor unit test)', 'https://hackerrank-knowledge-base.help.usepylon.com/articles/1570281449'],
       ['jsonmock HackerRank (contoh endpoint)', 'https://jsonmock.hackerrank.com/api/transactions?page=1'],
       ['Apache Kafka 4.2.0 — share groups production-ready', 'https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/'],
       ['PostgreSQL 18 — skip scan', 'https://www.postgresql.org/docs/release/18/'],
@@ -2528,6 +2553,7 @@ const rencana: ModulHR = {
 
 export const hackerrankDanaModules: ModulHR[] = [
   petaTes,
+  hrLeadModule,
   hrCsModule,
   hrApiModule,
   hrDataModule,
@@ -2536,9 +2562,12 @@ export const hackerrankDanaModules: ModulHR[] = [
   wallet,
   restApi,
   domain,
+  hrCodeReviewModule,
+  hrSpringModule,
+  hrDesainModule,
   simulasi,
   rencana,
 ];
 
-/** Kode modul pendek dan tetap (HR1 … HR11) untuk daftar di kurikulum interview. */
+/** Kode modul pendek dan tetap (HR1 … HR15) untuk daftar di kurikulum interview. */
 export const HR_DANA_CODE: Record<string, string> = Object.fromEntries(hackerrankDanaModules.map((m, i) => [m.id, `HR${i + 1}`]));

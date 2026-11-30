@@ -25,7 +25,7 @@ dan tiap dokumen sumber menjadi **track** (submodul) di dalam kurikulumnya.
 | **Cloud & DevOps** | AWS untuk Java Developer · Docker · Kubernetes · Platform Engineering & SRE | AWS Roadmap (HTML), Docker-Kubernetes + Modul DevOps V2.pdf (bagian baru), Panduan_Backend_Platform_Engineering |
 | **Software Testing & QA** | Fondasi (+ FSD vs TSD) · Praktik · Automation · API Testing & TDD · Lanjutan & Snippet | Software_Testing_Lengkap, API Testing.pdf, End to End API Testing.pdf, TDD.pdf, FSD dan TSD.pdf |
 | **LLM** | Peta Belajar (termasuk program Hacktiv8) · AI Engineer: Roadmap 8 Tahap · Fase 0 · Fase 1 · RAG: Panduan Lengkap · AI Engineer: Fondasi · Pola Agent AI · LangChain & LangGraph · Observability & Produksi · Fase 2–4 · Proyek Akhir Terpadu · Referensi: Cheatsheet ML, DL & AI | 03-DataAI-Roadmap-Komprehensif, 03-DataAI-Fase1…4, Belajar_Hacktiv8, Retrieval Augmented Generation.pdf, All Cheatsheet ML DL AI (Stanford & MIT).pdf |
-| **Interview Prep** | Cara Menjawab · Tes HackerRank DANA: Backend Engineer · Java, Spring Boot & AWS · Go · Python & AI Engineer · TypeScript & Node.js · Kotlin & C#/.NET · React & Spring Boot Advanced · Apache Kafka (Java) · System Design Interview | Interview Prep (HTML), 50_Soal_Advanced_React_SpringBoot, Apache Kafka.pdf, dokumentasi resmi tiap bahasa |
+| **Interview Prep** | Cara Menjawab · Tes HackerRank DANA: SDE Lead (Backend) · Java, Spring Boot & AWS · Go · Python & AI Engineer · TypeScript & Node.js · Kotlin & C#/.NET · React & Spring Boot Advanced · Apache Kafka (Java) · System Design Interview | Interview Prep (HTML), 50_Soal_Advanced_React_SpringBoot, Apache Kafka.pdf, dokumentasi resmi tiap bahasa |
 | **English Learning** | Mulai di Sini (peta CEFR) · Vocabulary (4 track) · Vocabulary Lanjutan · Grammar Dasar · Struktur Kalimat · Adjectives & Numbers · Pengucapan & Listening · 16 Tenses · Grammar Menengah · English Profesional · Grammar & Strategi TOEFL · IELTS (5 track) · IELTS Vocabulary Booster | English_Vocabulary_and_Phrasal_Verbs_v3, English_Komprehensif v2 (dua file identik), Panduan_Master_IELTS.pdf, Ringkasan_IELTS_Vocabulary_Booster.pdf, Materi 1-4 (Parts of Speech, Phrase/Clause/Sentence, Sentence Structure, Superlative & Ordinal) |
 
 Kurikulum hasil konversi dokumen juga punya track **Arsip Sumber** (lihat di bawah).
@@ -56,7 +56,7 @@ Python & AI → produksi & interview) dengan checklist kriteria lulus tiap fase,
 | Web & Keamanan | Internet & HTTP: cara kerja internet, HTTP, desain REST API, CORS · Keamanan: OWASP Top 10:2025, injection, XSS & CSRF, autentikasi, otorisasi, secret & supply chain, checklist produksi | `web-security.ts` |
 | Interview Prep | Strategi & behavioral (STAR); 61 soal Go, Python & AI Engineer, TypeScript & Node.js, Kotlin & C#/.NET | `interview-languages.ts` |
 | Interview Prep | System design: kerangka 45 menit & estimasi, URL shortener, rate limiter, chat, news feed, sistem pembayaran, 15 soal trade-off | `system-design-interview.ts` |
-| Interview Prep | Tes HackerRank DANA: format & strategi waktu, cheat sheet + 113 soal untuk 4 section pilihan ganda, coding bertahap, REST API, konteks pembayaran, simulasi 120 menit, rencana belajar | `hackerrank-dana*.ts` |
+| Interview Prep | Tes HackerRank DANA (SDE Lead Backend): format & strategi waktu, cheat sheet + 113 soal untuk 4 section pilihan ganda, coding bertahap, REST API, konteks pembayaran, modul Lead (code review, Spring & project API, desain tertulis), simulasi 120 menit, rencana belajar | `hackerrank-dana*.ts` |
 
 Highlighter mendukung Kotlin dan Swift. Jalur Belajar menautkan materi-materi ini ke fase dan rute yang sesuai. Versi yang disebut di materi diperiksa pada **30 Oktober 2026** (tambahan 2 November 2026 diperiksa pada tanggal itu).
 
@@ -223,33 +223,43 @@ Materi ada di [`src/data/java-backend-review.ts`](src/data/java-backend-review.t
 
 Klaim bahwa `@Cacheable(sync = true)` mencegah stampede juga diperjelas, karena RedisCache bawaan tidak mengunci per key.
 
-### Tes HackerRank DANA: Backend Engineer (27 November 2026)
+### Tes HackerRank DANA: SDE Lead (Backend) (27 & 30 November 2026)
 
 Dokumen persiapan tes online (PDF 22 halaman: 20 pilihan ganda dalam 4 section + 2 soal coding bertahap, 120 menit)
 dijadikan track tersendiri di Interview Prep, tepat setelah "Cara Menjawab". Track ini khusus tahap tes online dan
 dipisahkan dari track interview lain (live coding, system design, behavioral) yang ditautkan sebagai tahap berikutnya.
 Materi tidak resmi; semua data contoh fiktif.
 
+Pada 30 November 2026 track disesuaikan untuk posisi yang dilamar, **Software Development Engineer Lead (Backend)**:
+judul track diganti dan empat modul level Lead ditambahkan (HR2, HR11–HR13), berdasarkan lowongan Lead/Senior backend
+DANA dan tipe soal HackerRank untuk kandidat senior (Code Review, project back-end, subjektif/diagram).
+
 | Modul | Isi |
 |---|---|
 | HR1 Format, Skor & Strategi Waktu | Pembagian waktu per section, skor per test case, Phase 1 → 2, lingkungan eksekusi HackerRank per bahasa (terverifikasi), beda tahap tes vs interview |
-| HR2–HR5 Section 1–4 | Cheat sheet yang diperluas + 22/23/23/45 soal pilihan ganda berpembahasan (CS, API & Network, Data, Programming 4 bahasa) |
-| HR6 Strategi & 16 Template | Batas n → kompleksitas, I/O cepat, kesalahan yang menggagalkan test, template pola Java 8+ |
-| HR7 Wallet Phase 1 → 2 | Solusi PDF diuji ulang, keputusan desain idempotency, temuan performa (TOP sort-ulang 18–26× lebih lambat) dan versi cepat, versi Python |
-| HR8 REST API | Format jsonmock (diperiksa langsung), template Java/Python, soal latihan nominal string, jebakan encoding |
-| HR9 Konteks DANA | Idempotency `partnerReferenceNo` dan `4045418 Inconsistent Request`, ledger double-entry, pembayaran JDBC idempotent, signature SNAP dari SDK resmi |
-| HR10 Simulasi Paket B | 20 soal baru + soal coding settlement & refund (Phase 1/2) dengan kasus uji dan kunci |
-| HR11 Rencana & checklist | Rencana 2 hari / 1 minggu dan checklist hari-H yang tersimpan |
+| HR2 Posisi SDE Lead | Ekspektasi Lead dari lowongan DANA, tipe soal senior di HackerRank dan cara skornya, pembagian waktu per skenario, 4 soal |
+| HR3–HR6 Section 1–4 | Cheat sheet yang diperluas + 22/23/23/45 soal pilihan ganda berpembahasan (CS, API & Network, Data, Programming 4 bahasa) |
+| HR7 Strategi & 16 Template | Batas n → kompleksitas, I/O cepat, kesalahan yang menggagalkan test, template pola Java 8+ |
+| HR8 Wallet Phase 1 → 2 | Solusi PDF diuji ulang, keputusan desain idempotency, temuan performa (TOP sort-ulang 18–26× lebih lambat) dan versi cepat, versi Python |
+| HR9 REST API | Format jsonmock (diperiksa langsung), template Java/Python, soal latihan nominal string, jebakan encoding |
+| HR10 Konteks DANA | Idempotency `partnerReferenceNo` dan `4045418 Inconsistent Request`, ledger double-entry, pembayaran JDBC idempotent, signature SNAP dari SDK resmi |
+| HR11 Code Review | Cara menulis komentar yang dinilai, latihan PR transfer saldo (Spring + JdbcTemplate) dengan rubrik 11 temuan yang masing-masing dibuktikan test, versi perbaikan, 6 soal |
+| HR12 Spring & Project API | Lima perilaku `@Transactional` yang terbukti, soal project Wallet API gaya HackerRank dengan 14 hidden test, 7 soal |
+| HR13 Desain Tertulis & Situasional | Kerangka 8 bagian, contoh jawaban transfer P2P (estimasi, saga lintas shard, rekonsiliasi), soal situasional kepemimpinan, 5 soal |
+| HR14 Simulasi Paket B | 20 soal baru + soal coding settlement & refund (Phase 1/2) dengan kasus uji dan kunci, plus blok tambahan Lead |
+| HR15 Rencana & checklist | Rencana 2 hari / 1 minggu, checklist tambahan Lead, dan checklist hari-H yang tersimpan |
 
 Verifikasi di [`labs/hackerrank-dana`](labs/hackerrank-dana):
 - `java/`: 72 test (H2 untuk SQL, isolation level, locking, dan pembayaran idempotent; server tiruan untuk REST; kompilasi `--release 8` untuk semua solusi editor HackerRank).
 - `python/`: 14 test dengan kasus golden yang sama.
 - `tebak-output/`: 50 snippet Java, Go, Python, Node.js dijalankan; kunci soal diambil dari output nyata (49 cocok, 1 race condition hanya dicetak).
-- 78 blok kode di modul identik dengan file lab. Opsi pilihan ganda diacak secara deterministik (kecuali soal asli PDF) supaya kunci tidak menumpuk di satu huruf.
+- `spring/`: 31 test di Spring Boot 4.1.2 (Spring Framework 7.0.10) + H2: 11 temuan code review dibuktikan pada kode PR dan versi perbaikannya (termasuk 400 transfer paralel tanpa deadlock), 6 test perilaku `@Transactional`, 14 hidden test project Wallet API.
+- 95 blok kode di modul identik dengan file lab; 182 soal pilihan ganda. Opsi pilihan ganda diacak secara deterministik (kecuali soal asli PDF) supaya kunci tidak menumpuk di satu huruf.
 
 Temuan saat verifikasi: solusi wallet di PDF benar secara fungsional, tetapi `TOP` yang mengurutkan ulang setiap
 panggilan butuh 14,5–27 detik untuk input berat `TOP` (versi `TreeSet` 0,8–1 detik); di Node.js, urutan `nextTick` vs Promise
-berbeda antara CommonJS dan ES module. Klaim tentang DANA dicocokkan dengan SDK `dana-id/dana-java` dan `dana-id/uat-script`.
+berbeda antara CommonJS dan ES module; di Spring Framework 7, `HttpStatus.UNPROCESSABLE_ENTITY` sudah deprecated dan diganti
+`UNPROCESSABLE_CONTENT`. Klaim tentang DANA dicocokkan dengan SDK `dana-id/dana-java` dan `dana-id/uat-script`.
 
 Materi ada di [`src/data/hackerrank-dana.ts`](src/data/hackerrank-dana.ts) dan file `hackerrank-dana-*.ts`.
 
@@ -381,7 +391,7 @@ src/
     roadmap.ts, dev-tools.ts, web-security.ts, kotlin.ts, csharp.ts,
     php.ts, cpp.ts, swift.ts                       Kurikulum tulisan tangan: Jalur Belajar, Git & Shell, Web & Keamanan, Kotlin, C# & .NET, PHP & Laravel, C & C++, Swift & iOS
     html-css.ts, interview-languages.ts, system-design-interview.ts   HTML & CSS Dasar, interview per bahasa, system design interview
-    hackerrank-dana.ts, hackerrank-dana-*.ts       Track Tes HackerRank DANA (kit soal, Section 1–4, coding, simulasi)
+    hackerrank-dana.ts, hackerrank-dana-*.ts       Track Tes HackerRank DANA (kit soal, Section 1–4, coding, modul Lead, simulasi)
   assets/                 Dua slide asli Belajar_Hacktiv8 (WebP)
 public/media/             Gambar halaman & ilustrasi (greedy/, rag/, stanford/, coding-interview/, reactjs/, sql-notes/,
                           api-testing-ci/, api-testing-bdd/, microservices-patterns/), dirujuk sebagai media/...

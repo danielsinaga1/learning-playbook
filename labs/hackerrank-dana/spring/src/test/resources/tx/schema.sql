@@ -1,0 +1,2 @@
+CREATE TABLE catatan (isi VARCHAR(50));
+CREATE TABLE audit (isi VARCHAR(50));

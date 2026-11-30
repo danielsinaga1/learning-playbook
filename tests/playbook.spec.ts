@@ -122,6 +122,7 @@ test('track Tes HackerRank DANA tampil tanpa error dan soal pilihan ganda bisa d
   page.on('pageerror', (error) => errors.push(error.message));
   const lessons: [string, string, boolean][] = [
     ['#interview.hr-dana-peta-tes', 'Tes HackerRank DANA: Format, Skor & Strategi Waktu', false],
+    ['#interview.hr-dana-lead', 'Posisi SDE Lead (Backend): Ekspektasi, Tipe Soal Tambahan & Pembagian Waktu', false],
     ['#interview.hr-dana-cs', 'Section 1 · Computer Science Knowledge: Cheat Sheet & 22 Soal', false],
     ['#interview.hr-dana-api', 'Section 2 · API & Network: Cheat Sheet & 23 Soal', false],
     ['#interview.hr-dana-data', 'Section 3 · Data: SQL, Index, Transaksi, Cache & Queue (23 Soal)', true],
@@ -130,6 +131,9 @@ test('track Tes HackerRank DANA tampil tanpa error dan soal pilihan ganda bisa d
     ['#interview.hr-dana-wallet', 'Coding Bertahap: Layanan Wallet Phase 1 → Phase 2 (+ Versi Cepat)', true],
     ['#interview.hr-dana-rest-api', 'Coding REST API: Paginasi jsonmock, Parsing Uang & Template Java/Python', true],
     ['#interview.hr-dana-domain', 'Konteks DANA: Idempotency, Ledger, Konsistensi Saldo & Signature SNAP', true],
+    ['#interview.hr-dana-code-review', 'Lead: Soal Code Review — PR Transfer Saldo dengan 11 Masalah', true],
+    ['#interview.hr-dana-spring', 'Lead: Spring & Spring Boot — Jebakan @Transactional dan Soal Project Wallet API', true],
+    ['#interview.hr-dana-desain-tertulis', 'Lead: Jawaban Desain Tertulis & Soal Situasional', true],
     ['#interview.hr-dana-simulasi', 'Simulasi Tes 120 Menit (Paket B): 20 Soal Baru + 2 Coding', true],
     ['#interview.hr-dana-rencana', 'Rencana Belajar 2 Hari / 1 Minggu & Checklist Hari-H', false],
   ];
@@ -157,8 +161,13 @@ test('track Tes HackerRank DANA tampil tanpa error dan soal pilihan ganda bisa d
   await expect(kunci).toContainText('SIM-16–20');
   await expect(kunci).not.toContainText('?');
 
+  // Rubrik code review tersembunyi sampai dibuka.
+  await page.goto('/#interview.hr-dana-code-review');
+  await page.getByText('Rubrik: 11 temuan beserta bukti test').click();
+  await expect(page.locator('.reading-content details[open] table').first()).toContainText('DuplicateKeyException');
+
   await page.goto('/#interview');
-  await expect(page.getByText('Tes HackerRank DANA: Backend Engineer', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('Tes HackerRank DANA: SDE Lead (Backend)', { exact: true }).first()).toBeVisible();
   expect(errors).toEqual([]);
 });
 

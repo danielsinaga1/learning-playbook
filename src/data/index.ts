@@ -303,7 +303,7 @@ function mergeInterview(): Curriculum {
   const strategy = languages.filter((m) => m.id === 'iv-strategi-behavioral');
   const perLanguage = languages.filter((m) => m.id !== 'iv-strategi-behavioral');
   const systemDesign = systemDesignModules.map((m, i) => ({ ...m, code: `SD${i + 1}` }));
-  /** Tes online HackerRank DANA: track terpisah dari interview live (kode HR1 … HR11). */
+  /** Tes online HackerRank DANA: track terpisah dari interview live (kode HR1 … HR15). */
   const hrDana = hackerrankDanaModules.map((m) => ({ ...m, code: HR_DANA_CODE[m.id] }));
   const track = (title: string) => interviewLanguageTracks.find((t) => t.title === title)!;
   /** Hitung soal di blok qa, termasuk yang ada di dalam details/tabs. */

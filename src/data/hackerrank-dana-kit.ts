@@ -2,15 +2,16 @@ import type { Block, Module, QAItem } from '../types';
 import { callout, paragraph } from './lesson-kit';
 
 /*
- * Track "Tes HackerRank DANA: Backend Engineer" di kurikulum Interview Prep.
- * Sumber: PDF persiapan pribadi (26 November 2026), diperluas dan diverifikasi dengan lab labs/hackerrank-dana.
+ * Track "Tes HackerRank DANA: SDE Lead (Backend)" di kurikulum Interview Prep.
+ * Sumber: PDF persiapan pribadi (26 November 2026), diperluas dan diverifikasi dengan lab labs/hackerrank-dana;
+ * disesuaikan untuk posisi Software Development Engineer Lead (Backend) pada 30 November 2026.
  * ID latihan berawalan HRD- (unik di kurikulum interview).
  */
 
-export const TRACK_HR = 'Tes HackerRank DANA: Backend Engineer';
+export const TRACK_HR = 'Tes HackerRank DANA: SDE Lead (Backend)';
 
 export const hrDanaSource =
-  'Persiapan Tes HackerRank DANA — Backend Engineer 2026 (PDF pribadi, 26 November 2026), diperluas dan diverifikasi dengan lab labs/hackerrank-dana (27 November 2026)';
+  'Persiapan Tes HackerRank DANA — Backend Engineer 2026 (PDF pribadi, 26 November 2026), diperluas dan diverifikasi dengan lab labs/hackerrank-dana (27 November 2026), ditambah modul level Lead untuk posisi Software Development Engineer Lead (Backend) (30 November 2026)';
 
 export type ModulHR = Omit<Module, 'code'>;
 
