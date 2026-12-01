@@ -42,6 +42,10 @@ import { webSecurityCurriculum } from './web-security';
 import { interviewLanguageModules, interviewLanguageSource, interviewLanguageTracks } from './interview-languages';
 import { withMcq } from './mcq';
 import { HR_DANA_CODE, hackerrankDanaModules, hackerrankDanaSource, hackerrankDanaTracks } from './hackerrank-dana';
+import { aiNativeSource, aiNativeTracks } from './ai-native-kit';
+import { aiNativeModulesA } from './ai-native-senior';
+import { aiNativeModulesB } from './ai-native-senior-2';
+import { aieToolCallingModule, aiLanggraphToolsSource } from './ai-langgraph-tools';
 import { systemDesignModules, systemDesignSource, systemDesignTracks } from './system-design-interview';
 import { englishFoundationArchives, englishFoundationModules, englishFoundationSources, englishFoundationTracks } from './english-foundations';
 import { englishRoadmapModules, englishRoadmapSource, englishRoadmapTracks } from './english-roadmap';
@@ -249,12 +253,13 @@ const llm = numbered({
       [...llmTracks.slice(0, aiEngineerIndex), ...aiEngineerTracks, ...llmTracks.slice(aiEngineerIndex)],
       agentPatternTracks, aiEngineerTracks[0].title, 'after'),
     aiRoadmapTracks, 'Peta Belajar', 'after'),
-  sources: [...(llmBase.sources ?? []), aiEngineerSource, agentPatternSource, aiRoadmapSource],
+  sources: [...(llmBase.sources ?? []), aiEngineerSource, agentPatternSource, aiRoadmapSource, aiLanggraphToolsSource],
   intro: [
     { type: 'callout', tone: 'tip', title: 'Jalur praktik AI Engineer', text: 'Baru mulai? Ikuti [Roadmap 8 Tahap](#llm.ai8-peta-8-tahap): dari fondasi Python sampai red team, dengan proyek perbankan yang teruji. Ingin langsung membangun agent? Ikuti modul mulai dari [Peta Stack & Jalur Belajar](#llm.aie-roadmap-stack): Python modern dan Claude API, lalu track Pola Agent AI ([Peta Pola Agent](#llm.agent-peta-pola): tool calling, planning, memory, multi-agent, human approval, evaluasi) tanpa framework, kemudian LangChain v1, LangGraph, Langfuse, full stack FastAPI + Next.js, dan proyek akhir.' },
     ...(llmBase.intro ?? []),
   ],
-  modules: [
+  // Tool calling mendalam (LangChain v1 & LangGraph) menyusul modul LangGraph dasar.
+  modules: insertModulesAfter([
     ...aiRoadmapModules,
     ...aiEngineerModules,
     ...agentPatternModules,
@@ -265,7 +270,7 @@ const llm = numbered({
       source: 'Belajar Hacktiv8 (outline program Applied AI Engineer)',
     })),
     ...gen(llmGen).modules,
-  ],
+  ], [{ after: 'aie-langgraph-dasar', module: aieToolCallingModule }]),
 });
 
 /** Jawaban advanced (50 soal) untuk pertanyaan yang sudah ada → ditambahkan sebagai pendalaman. */
@@ -309,6 +314,8 @@ function mergeInterview(): Curriculum {
   const systemDesign = systemDesignModules.map((m, i) => ({ ...m, code: `SD${i + 1}` }));
   /** Tes online HackerRank DANA: track terpisah dari interview live (kode HR1 … HR15). */
   const hrDana = hackerrankDanaModules.map((m) => ({ ...m, code: HR_DANA_CODE[m.id] }));
+  /** Persiapan interview Senior AI Native Software Engineer (kode AN1 … AN8). */
+  const aiNative = [...aiNativeModulesA, ...aiNativeModulesB].map((m, i) => ({ ...m, code: `AN${i + 1}` }));
   const track = (title: string) => interviewLanguageTracks.find((t) => t.title === title)!;
   /** Hitung soal di blok qa, termasuk yang ada di dalam details/tabs. */
   const qaInBlocks = (blocks: Block[]): number => blocks.reduce((k, b) => k + (b.type === 'qa' ? b.items.length : b.type === 'details' ? qaInBlocks(b.blocks) : b.type === 'tabs' ? b.tabs.reduce((t, tab) => t + qaInBlocks(tab.blocks), 0) : 0), 0);
@@ -316,9 +323,10 @@ function mergeInterview(): Curriculum {
   return {
     ...interview,
     title: 'Interview Prep: Bahasa, System Design & Kafka',
-    description: `Pertanyaan interview: strategi & behavioral, persiapan tes online HackerRank DANA (${qaIn(hackerrankDanaModules)} soal pilihan ganda, coding bertahap teruji, dan simulasi 120 menit), 30 konsep Java, Spring Boot & AWS untuk Senior Java Backend, ${qaIn(perLanguage)} soal Go, Python & AI Engineer, TypeScript & Node.js, Kotlin & C#/.NET, ${qaCount('React & Spring Boot Advanced')} soal advanced React & Spring Boot, ${qaCount('Apache Kafka (Java)')} soal Apache Kafka plus cheat sheet, dan ${systemDesign.length} modul system design interview. Jawab dulu di kepala, lalu nilai dirimu.`,
+    description: `Pertanyaan interview: strategi & behavioral, persiapan Senior AI Native Software Engineer (${aiNative.length} modul: Claude Code di produksi, review output agent, multi-tenant & RLS, SPA + API di AWS, domain HSE, solutioning, dan ${qaIn(aiNative)} soal), persiapan tes online HackerRank DANA (${qaIn(hackerrankDanaModules)} soal pilihan ganda, coding bertahap teruji, dan simulasi 120 menit), 30 konsep Java, Spring Boot & AWS untuk Senior Java Backend, ${qaIn(perLanguage)} soal Go, Python & AI Engineer, TypeScript & Node.js, Kotlin & C#/.NET, ${qaCount('React & Spring Boot Advanced')} soal advanced React & Spring Boot, ${qaCount('Apache Kafka (Java)')} soal Apache Kafka plus cheat sheet, dan ${systemDesign.length} modul system design interview. Jawab dulu di kepala, lalu nilai dirimu.`,
     tracks: [
       track('Cara Menjawab'),
+      ...aiNativeTracks,
       ...hackerrankDanaTracks,
       { title: 'Java, Spring Boot & AWS', summary: '30 pertanyaan konsep dasar level senior.' },
       ...interviewLanguageTracks.filter((t) => t.title !== 'Cara Menjawab'),
@@ -327,8 +335,8 @@ function mergeInterview(): Curriculum {
       ...systemDesignTracks,
       ARCHIVE_TRACK,
     ],
-    sources: ['Interview Prep Java, Spring & AWS (HTML)', ...((interviewExtra as unknown as { sources: string[] }).sources ?? []), interviewLanguageSource, systemDesignSource, hackerrankDanaSource],
-    modules: [...strategy, ...hrDana, ...modules, ...perLanguage, ...advanced, ...systemDesign, ...archive],
+    sources: ['Interview Prep Java, Spring & AWS (HTML)', ...((interviewExtra as unknown as { sources: string[] }).sources ?? []), interviewLanguageSource, systemDesignSource, hackerrankDanaSource, aiNativeSource],
+    modules: [...strategy, ...aiNative, ...hrDana, ...modules, ...perLanguage, ...advanced, ...systemDesign, ...archive],
   };
 }
 

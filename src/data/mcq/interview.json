@@ -1252,5 +1252,353 @@
   "Saga memberi isolasi penuh seperti transaksi lokal, sedangkan 2PC selalu lebih cepat dan didukung semua broker pesan modern",
   "Keduanya tidak bisa dipakai di arsitektur microservices, sehingga konsistensi hanya lewat batch",
   "2PC memakai kompensasi, sedangkan saga mengunci semua service sampai transaksi selesai"
+ ],
+ "AIN-01": [
+  "Cerita end-to-end dengan angka: tiket, rencana, test, review, rilis, hasil produksi, termasuk kesalahan agent yang kamu tangkap",
+  "Daftar lengkap tool AI yang pernah dicoba beserta lama pemakaiannya, karena keluasan tool menunjukkan kematangan",
+  "Jumlah baris kode yang ditulis agent selama setahun terakhir sebagai bukti produktivitas yang paling terukur",
+  "Sertifikat kursus prompt engineering dan AI tooling, karena menunjukkan dasar teori yang diakui secara resmi"
+ ],
+ "AIN-02": [
+  "Akui terus terang, jelaskan padanan dari stack yang dikuasai, rencana ramp-up konkret, dan contoh pernah cepat pindah stack",
+  "Klaim pernah memakai .NET di proyek sampingan agar tidak tersisih, lalu pelajari dasar-dasarnya malam ini juga sebelum interview dimulai",
+  "Alihkan pembicaraan ke Java karena interviewer biasanya tidak mengejar nice-to-have yang tidak tertulis di CV",
+  "Katakan bahwa dengan AI coding agent bahasa pemrograman tidak lagi penting, jadi pengalaman .NET tidak relevan"
+ ],
+ "AIN-03": [
+  "Ambiguitas diselesaikan lewat percakapan singkat atau pairing, lalu keputusannya dicatat ringkas di tiket atau PR",
+  "Semua keputusan cukup disampaikan lisan agar tim tidak terbebani dokumentasi yang jarang dibaca orang",
+  "Setiap diskusi harus diawali dokumen desain lengkap agar percakapan berjalan efisien dan tetap terarah",
+  "Komunikasi sebaiknya lewat chat tertulis saja karena lebih mudah dicari daripada panggilan atau rapat tatap muka mingguan"
+ ],
+ "AIN-04": [
+  "Pertanyaan yang membuka cara kerja nyata: guardrail AI, definisi selesai, isolasi tenant, dan sumber insiden terbesar",
+  "Pertanyaan tentang sejarah perusahaan dan visi misinya untuk menunjukkan bahwa kamu sudah membaca website",
+  "Pertanyaan tentang gaji, cuti, dan fasilitas kerja jarak jauh agar ekspektasi jelas sejak wawancara teknis yang pertama kali",
+  "Tidak perlu bertanya apa pun supaya interviewer tidak menganggap kamu ragu atau kurang memahami posisinya"
+ ],
+ "AIN-05": [
+  "Edit tetap terjadi karena exit 1 adalah error non-blocking; kebijakan ditegakkan dengan exit 2 atau JSON deny",
+  "Edit dibatalkan karena semua exit code bukan nol dari hook PreToolUse dianggap sebagai penolakan oleh Claude Code",
+  "Claude Code menanyakan konfirmasi ke pengguna, lalu menjalankan edit bila pengguna menyetujuinya di prompt",
+  "Seluruh sesi dihentikan karena hook gagal, sehingga pengguna harus memulai sesi baru dari awal lagi"
+ ],
+ "AIN-06": [
+  "Aturan itu hanya mengatur tool Read; perintah shell seperti cat .env tetap bisa membaca, jadi tutup lewat Bash atau sandbox",
+  "Aturan deny hanya berlaku di mode plan, sehingga di mode acceptEdits berkas .env tetap bisa dibaca oleh agent tanpa peringatan apa pun",
+  "Path relatif ./.env tidak didukung, sehingga aturan itu diabaikan dan harus diganti path absolut agar berlaku",
+  "Claude Code selalu membaca .env saat startup untuk memuat variabel lingkungan, jadi aturan deny tidak berguna"
+ ],
+ "AIN-07": [
+  "Perintah build dan test, invariant yang tidak boleh dilanggar, peta kode singkat, definisi selesai; di bawah 200 baris",
+  "Seluruh panduan gaya kode tim beserta contoh, supaya agent tidak perlu menjalankan formatter atau linter lagi",
+  "Kredensial staging dan URL database agar agent bisa menjalankan integration test tanpa bertanya ke manusia",
+  "Salinan lengkap dokumentasi arsitektur dan semua ADR, karena konteks yang lebih panjang selalu menghasilkan jawaban agent yang lebih baik"
+ ],
+ "AIN-08": [
+  "Investigasi yang membaca banyak berkas, review dengan instruksi dan tool khusus, atau kerja paralel; konteks utama tetap bersih",
+  "Untuk setiap perubahan kecil, karena subagent selalu lebih murah dan lebih cepat daripada sesi utama",
+  "Hanya ketika sesi utama kehabisan kuota, karena subagent memakai model gratis yang jauh lebih ringan",
+  "Saat butuh seluruh riwayat percakapan, karena subagent mewarisi semua pesan dari sesi utamanya"
+ ],
+ "AIN-09": [
+  "Tidak; checkpoint hanya mencakup edit lewat tool file Claude, jadi perubahan lewat Bash dipulihkan dengan git",
+  "Ya; /rewind memulihkan seluruh working tree ke kondisi saat checkpoint dibuat, termasuk hasil semua perintah Bash",
+  "Ya, asalkan Bash dijalankan di mode acceptEdits, karena mode itu mencatat setiap perubahan berkas di disk",
+  "Tidak, karena /rewind hanya memutar balik percakapan dan tidak pernah menyentuh berkas apa pun di disk"
+ ],
+ "AIN-10": [
+  "Lead time, ukuran PR dan waktu review, change failure rate, defect yang lolos, dan porsi PR yang membawa test relevan",
+  "Jumlah baris kode yang ditulis AI per sprint, karena langsung menunjukkan berapa banyak pekerjaan manual yang berhasil dihemat",
+  "Persentase saran AI yang diterima engineer, karena saran yang diterima berarti kualitasnya sudah memadai",
+  "Jumlah prompt per engineer per hari, karena adopsi yang tinggi pasti berbanding lurus dengan produktivitas"
+ ],
+ "AIN-11": [
+  "SQL, RLS, dan konteks tenant tidak pernah dijalankan; butuh integration test ke PostgreSQL nyata dengan kasus lintas tenant",
+  "Mock sudah cukup selama coverage baris mencapai 100%, karena semua cabang kode sudah dieksekusi oleh test itu",
+  "Test hijau di CI sudah membuktikan kebenaran, karena CI menjalankan test di lingkungan yang bersih dan terisolasi setiap kali",
+  "Masalahnya hanya nama test yang kurang deskriptif; isi test dengan mock sudah benar untuk lapisan repository"
+ ],
+ "AIN-12": [
+  "Apakah test gagal saat perilaku diubah; suite gaya agent hanya membunuh 1 dari 10 mutan, suite batas 10 dari 10",
+  "Persentase baris yang dieksekusi test; mutation testing hanyalah nama lain untuk coverage cabang yang lebih detail",
+  "Kecepatan eksekusi test; mutan dipakai untuk mencari test yang lambat agar pipeline CI menjadi lebih singkat",
+  "Jumlah test per fungsi; mutation testing gagal bila ada fungsi yang hanya punya satu test di dalam suite"
+ ],
+ "AIN-13": [
+  "Test disetujui dulu sebagai kontrak, hook PostToolUse menandai pelemahan, dan diff test di-review terpisah dari kode",
+  "Larang agent menyentuh folder test sama sekali, sehingga test baru untuk setiap fitur selalu ditulis manual oleh manusia",
+  "Jalankan ulang test sampai hijau tiga kali berturut-turut, karena perubahan expected biasanya akibat test flaky",
+  "Naikkan target coverage ke 95%, sehingga agent tidak mungkin mengubah expected tanpa terdeteksi oleh CI"
+ ],
+ "AIN-14": [
+  "Batas keamanan, concurrency dan transaksi, migrasi data produksi, perubahan sangat kecil, dan masalah yang belum jelas",
+  "Semua kode backend, karena agent hanya andal untuk kode frontend yang hasilnya bisa dilihat langsung di layar",
+  "Hanya saat agent sedang tidak tersedia, karena kode buatan agent selalu lebih konsisten daripada kode manual",
+  "Boilerplate CRUD dan test tambahan, karena pekerjaan repetitif adalah yang paling rawan halusinasi agent"
+ ],
+ "AIN-15": [
+  "Cek paketnya ada, pemilik, umur, unduhan, repo, lisensi; waspadai nama halusinasi (slopsquatting); periksa diff lockfile",
+  "Terima saja bila npm install berhasil, karena registry npm sudah memindai semua paket dari malware sebelum paket itu terbit",
+  "Ganti versinya ke latest agar selalu mendapat patch keamanan terbaru dari maintainer paket tersebut setiap saat",
+  "Minta agent menulis ulang paket itu di dalam repo agar tidak ada dependensi eksternal sama sekali di proyek"
+ ],
+ "AIN-16": [
+  "Kegagalan database tampil sebagai \"tidak ada insiden terbuka\", jadi keputusan keselamatan diambil dari data yang salah",
+  "Membuat log error terlalu banyak sehingga biaya CloudWatch naik dan dashboard monitoring menjadi sulit dibaca",
+  "Menyebabkan memory leak karena array kosong baru dibuat setiap kali terjadi exception di jalur pencarian insiden aplikasi",
+  "Melanggar gaya kode TypeScript strict, sehingga build gagal di CI walaupun perilakunya sebenarnya sudah aman"
+ ],
+ "AIN-17": [
+  "Pemilik tabel melewati RLS kecuali FORCE, superuser dan BYPASSRLS selalu melewati, jadi policy diam-diam tidak berlaku",
+  "Pemilik tabel tidak bisa menjalankan SELECT tanpa GRANT eksplisit, sehingga semua query aplikasi akan gagal",
+  "Role pemilik tidak didukung connection pool, sehingga aplikasi akan kehabisan koneksi saat beban sedang tinggi di jam sibuk",
+  "PostgreSQL menolak login role pemilik dari jaringan, sehingga role itu hanya bisa dipakai lewat koneksi lokal"
+ ],
+ "AIN-18": [
+  "Nilai menempel di koneksi; request berikutnya yang lupa set membaca tenant sebelumnya. Pakai SET LOCAL dalam transaksi",
+  "SET hanya berlaku untuk satu statement, sehingga query kedua dalam request yang sama tidak lagi tersaring oleh policy RLS",
+  "SET membuat PostgreSQL mengunci tabel sampai koneksi dikembalikan ke pool, sehingga throughput turun drastis",
+  "Tidak ada risiko, karena connection pool selalu menjalankan DISCARD ALL setiap kali koneksi dipinjam ulang"
+ ],
+ "AIN-19": [
+  "Pemeriksaan FK melewati RLS: baris bisa menunjuk data tenant lain dan beda error jadi oracle keberadaan; pakai FK komposit",
+  "FK menyalin data induk ke tabel anak, sehingga kolom milik tenant lain ikut terbaca saat SELECT pada tabel anak",
+  "FK mematikan RLS pada tabel induk selama transaksi berjalan, sehingga query lain di transaksi itu ikut bocor",
+  "FK biasa aman; kebocoran hanya mungkin bila policy RLS ditulis tanpa WITH CHECK pada tabel induknya"
+ ],
+ "AIN-20": [
+  "Tenant butuh isolasi fisik, residensi data, kunci enkripsi sendiri, atau bebannya besar; biaya dan operasi lebih tinggi",
+  "Selalu untuk semua tenant, karena pool dengan RLS tidak pernah dianggap aman oleh auditor keamanan atau regulator mana pun",
+  "Saat jumlah tenant ribuan dan masing-masing kecil, karena silo paling murah dioperasikan pada skala besar",
+  "Hanya untuk lingkungan development, karena silo memudahkan pengujian tanpa perlu data seed per tenant"
+ ],
+ "AIN-21": [
+  "View berjalan dengan hak pemiliknya; pemilik superuser melewati RLS sehingga semua tenant terlihat; pakai security_invoker",
+  "View tidak bisa dibaca role aplikasi karena superuser tidak bisa memberi GRANT pada objek miliknya sendiri",
+  "View menyimpan salinan data saat dibuat, sehingga isinya basi dan tidak mengikuti perubahan tabel asalnya",
+  "Tidak ada masalah selama view tidak memakai JOIN, karena RLS hanya dilewati pada view yang menggabungkan beberapa tabel sekaligus"
+ ],
+ "AIN-22": [
+  "Token B: GET 404 identik dengan ID tak ada, PUT 404 dan data A tidak berubah, list tanpa data A, header tenant diabaikan",
+  "Token tenant B: GET 403 agar jelas bahwa data ada tetapi tidak berhak, sedangkan PUT cukup diuji manual oleh QA",
+  "Cukup satu test GET dengan token tenant A, karena bila filter tenant benar untuk A maka otomatis benar untuk B",
+  "Uji PUT dengan token admin internal saja, karena pengguna biasa tidak mungkin mengetahui ID milik tenant lain"
+ ],
+ "AIN-23": [
+  "Header dikendalikan klien, jadi pengguna cukup menggantinya untuk membaca tenant lain; tenant harus dari klaim token",
+  "Header tidak diteruskan oleh CloudFront secara bawaan, sehingga nilainya selalu kosong saat request sampai ke server API",
+  "Header kustom memperlambat CORS preflight, sehingga lebih efisien bila tenant dikirim lewat query string saja",
+  "Header boleh dipakai asalkan nilainya dienkripsi Base64 di klien sebelum dikirim ke server API aplikasi"
+ ],
+ "AIN-24": [
+  "Biasanya Fargate: pool koneksi stabil tanpa cold start; Lambda cocok untuk trafik bergelombang dan perlu RDS Proxy",
+  "Selalu Lambda, karena serverless otomatis lebih murah dan tidak pernah butuh pengaturan koneksi database",
+  "Selalu EC2 tanpa container, karena .NET tidak dapat berjalan di ECS Fargate maupun di AWS Lambda sama sekali",
+  "Lambda, karena EF Core menutup koneksi setelah setiap query sehingga jumlah koneksi database tidak pernah jadi masalah"
+ ],
+ "AIN-25": [
+  "Respons request tenant A datang setelah pengguna pindah ke B, lalu data A tampil atau tersimpan di cache tenant B",
+  "Token tenant B ditolak server karena token A masih tersimpan di cookie, sehingga pengguna terpaksa login ulang dari awal",
+  "Halaman memuat ulang dua kali saat ganti tenant, sehingga pemakaian kuota API menjadi dua kali lipat",
+  "Router Vue kehilangan riwayat navigasi, sehingga tombol back browser membawa pengguna keluar dari aplikasi"
+ ],
+ "AIN-26": [
+  "WebApplicationFactory<Program> dengan HttpClient in-memory, dependensi diganti lewat ConfigureTestServices",
+  "NUnit TestCase dengan Moq untuk setiap controller, karena ASP.NET Core tidak mendukung test integrasi in-process",
+  "Selenium yang menjalankan aplikasi lewat Kestrel di port acak, karena tidak ada TestServer di .NET modern",
+  "Postman collection yang dijalankan Newman di CI, karena test HTTP di .NET harus berjalan di luar proses"
+ ],
+ "AIN-27": [
+  "Test sukses, validasi, otorisasi, lintas tenant; migrasi kompatibel mundur; log tanpa data pribadi; OpenAPI diperbarui",
+  "Kode sudah di-merge ke main dan demo ke product owner berhasil; test bisa menyusul di sprint berikutnya",
+  "Coverage baris di atas 80% dan tanpa warning linter; kasus lintas tenant cukup dijamin oleh RLS di database",
+  "Fitur sudah berjalan di laptop developer dan QA manual tidak menemukan bug pada skenario utamanya"
+ ],
+ "AIN-28": [
+  "Skrip di halaman (XSS, dependensi tersusupi) bisa membaca dan mengirimnya; simpan di memori atau pakai BFF cookie HttpOnly",
+  "localStorage terhapus setiap kali tab ditutup, sehingga pengguna terpaksa login ulang setiap kali membuka aplikasi di browser",
+  "Browser membatasi localStorage hanya 512 byte, sehingga JWT dengan klaim tenant tidak muat disimpan di sana",
+  "localStorage tidak tersedia di Vue, sehingga token harus disimpan di cookie biasa yang dibuat oleh JavaScript"
+ ],
+ "AIN-29": [
+  "Hazard adalah sumber potensi bahaya; risk adalah kombinasi kemungkinan dan konsekuensi bahaya itu menimbulkan kerugian",
+  "Hazard adalah insiden yang sudah terjadi; risk adalah insiden yang belum terjadi tetapi sudah dilaporkan oleh pekerja lapangan",
+  "Keduanya sinonim di standar ISO 45001, hanya berbeda pemakaian antara industri tambang dan industri migas",
+  "Hazard dipakai untuk bahaya lingkungan, sedangkan risk khusus untuk cedera pada pekerja di lapangan"
+ ],
+ "AIN-30": [
+  "LTIFR 2,5 dan TRIR OSHA 1,0",
+  "LTIFR 0,25 dan TRIR OSHA 10,0",
+  "LTIFR 2,5 dan TRIR OSHA 5,0",
+  "LTIFR 5,0 dan TRIR OSHA 1,0"
+ ],
+ "AIN-31": [
+  "Elimination, substitution, isolation, engineering, administrative, PPE",
+  "PPE, administrative, engineering, isolation, substitution, elimination",
+  "Engineering, elimination, substitution, PPE, isolation, administrative",
+  "Administrative, elimination, engineering, substitution, isolation, PPE"
+ ],
+ "AIN-32": [
+  "Site terpencil sering tanpa sinyal; laporan dibuat di lokasi lalu disinkron dengan ID klien, antrean, dan idempotency",
+  "Regulator mewajibkan laporan insiden disimpan di perangkat selama 30 hari sebelum boleh dikirim ke server pusat perusahaan",
+  "Aplikasi offline-first lebih murah karena tidak membutuhkan server API maupun database di sisi cloud",
+  "Supaya data insiden tidak pernah meninggalkan perangkat pekerja demi menjaga privasi data medis mereka"
+ ],
+ "AIN-33": [
+  "Recall kelas berat dan confusion matrix per kelas, karena insiden serius yang tergolong ringan paling mahal akibatnya",
+  "Akurasi total di atas 95%, karena metrik tunggal paling mudah dipantau oleh manajemen dan auditor eksternal",
+  "Latensi rata-rata model, karena supervisor membutuhkan hasil klasifikasi dalam hitungan milidetik setelah laporan dikirim",
+  "Precision kelas ringan, karena laporan ringan adalah mayoritas dan paling sering dibaca oleh supervisor"
+ ],
+ "AIN-34": [
+  "Tetap memberi rekomendasi jelas dengan alasan, risiko, dan kondisi berubah pikiran, lalu menggerakkan langkah berikutnya",
+  "Menyajikan sebanyak mungkin opsi agar pengambil keputusan punya kebebasan penuh untuk memilih sendiri",
+  "Memutuskan sendiri tanpa melibatkan orang lain, karena senior engineer seharusnya tidak perlu persetujuan dari siapa pun lagi",
+  "Menunggu instruksi tertulis dari manajer sebelum mengusulkan opsi, agar tidak melangkahi proses yang ada"
+ ],
+ "AIN-35": [
+  "Menjadi pembanding biaya dan risiko, kadang memang terbaik, dan memaksa kamu menjelaskan nilai nyata perubahan",
+  "Karena template ADR resmi mewajibkan minimal tiga opsi, sehingga opsi itu hanya pelengkap formalitas saja",
+  "Supaya manajer melihat semua opsi lain mahal, sehingga lebih mudah menyetujui opsi yang kamu sukai sejak awal diskusi",
+  "Karena opsi minimal selalu menjadi rekomendasi akhir dalam kerangka pengambilan keputusan yang matang"
+ ],
+ "AIN-36": [
+  "Putuskan lewat percakapan singkat, lalu tulis catatan keputusan sekitar sepuluh baris di tiket atau PR",
+  "Rekam semua rapat dan simpan videonya, sehingga tidak perlu menulis catatan keputusan dalam bentuk apa pun",
+  "Tulis dokumen desain lengkap sebelum setiap percakapan, supaya diskusi hanya berupa persetujuan formal",
+  "Andalkan ingatan tim, karena keputusan yang penting pasti diingat oleh orang yang terlibat di dalamnya"
+ ],
+ "AIN-37": [
+  "Two-way mudah dibalik dan bisa diputuskan cepat lewat eksperimen; one-way seperti model tenancy butuh analisis dalam",
+  "Two-way melibatkan dua tim, sedangkan one-way cukup diputuskan oleh satu tim tanpa koordinasi lintas tim",
+  "Two-way butuh persetujuan dua level manajer, sedangkan one-way bisa diputuskan oleh engineer secara mandiri tanpa rapat",
+  "One-way adalah keputusan tanpa rollback plan, jadi semua keputusan di SaaS harus dibuat sebagai two-way"
+ ],
+ "AIN-38": [
+  "Bawa data, usulkan satu eksperimen kecil dengan ukuran dan batas waktu, tawarkan diri menjalankannya, tinjau bersama",
+  "Eskalasikan langsung ke manajer agar perubahan proses diputuskan dari atas dan tim wajib mengikutinya tanpa perlu diskusi lagi",
+  "Ubah proses sendiri tanpa memberi tahu siapa pun, lalu tunjukkan hasilnya setelah terbukti berhasil",
+  "Tunggu retrospektif tahunan agar semua keluhan bisa dibahas sekaligus dalam satu forum yang resmi"
+ ],
+ "AIN-39": [
+  "Plan mode to learn the pattern, an approved plan, failing tests first, small steps, my own checks, full diff review",
+  "Describe the feature in one prompt, let the agent run unattended overnight, and merge it if the CI pipeline is green",
+  "Let the agent write the code first, then ask it to generate tests that match whatever the code currently does",
+  "Use the agent only for documentation and commit messages, keeping all production code fully handwritten"
+ ],
+ "AIN-40": [
+  "Context in a short CLAUDE.md, checks the agent can run itself, and permission rules and hooks for hard rules",
+  "A very long system prompt listing every coding convention, so the agent never needs to read the codebase itself",
+  "Approve every single tool call manually, since automated rules can never be trusted in a large codebase",
+  "Switch to a bigger model whenever results drift, because larger models do not need repository context"
+ ],
+ "AIN-41": [
+  "A green PR whose test mocked the database; a real-Postgres test exposed injection, a leaky tenant setting, swallowed errors",
+  "The agent refused to write code for a sensitive feature, so I had to escalate to my manager for approval",
+  "The agent produced code with a different naming style, which I fixed by running the formatter before merge",
+  "The agent ran out of context in a long session, so I restarted it and the second attempt worked fine"
+ ],
+ "AIN-42": [
+  "Authorization, tenant isolation, crypto, concurrency and migrations by hand; patterned, easy-to-verify work delegated",
+  "Everything new by hand and only bug fixes delegated, because agents are unreliable when starting a feature from scratch",
+  "Frontend by hand and backend delegated, because backend code is more standardised across different companies",
+  "Nothing by hand, because reviewing agent output is always faster than writing any code yourself"
+ ],
+ "AIN-43": [
+  "Check scope against the plan, read tests first, review security-relevant parts line by line, split it if too big",
+  "Skim the summary the agent wrote, because it already lists every change and the reasons behind each of them in detail",
+  "Approve if CI passes and coverage did not drop, since large PRs cannot realistically be read line by line",
+  "Ask a second agent to approve it, so that the review is independent of the agent that wrote the code"
+ ],
+ "AIN-44": [
+  "Tenant from the token, one tenant-scoped data path, and RLS with FORCE, a non-owner role, SET LOCAL, composite FKs",
+  "A tenant_id WHERE clause added by developers to each query, checked carefully during code review before every release",
+  "One schema per tenant selected through search_path, which makes isolation automatic without any further rules",
+  "Encrypting each tenant's rows with its own key, so a query for the wrong tenant returns unreadable data"
+ ],
+ "AIN-45": [
+  "Contain via a flag, preserve logs, assess scope, tell the incident lead, security and legal early, then fix and add the test",
+  "Ask the customer for a screenshot first, and wait for more reports before treating it as a real incident",
+  "Hot-fix the query immediately and redeploy, then close the ticket once the customer confirms it is gone",
+  "Restore the database from last night's backup so that any leaked data is removed from the whole system"
+ ],
+ "AIN-46": [
+  "Real-DB API integration tests as the core, unit tests for rules, contract checks, component tests, a few Playwright journeys",
+  "Mostly end-to-end Playwright tests for every screen, since they test the real system exactly like users do",
+  "Unit tests with mocked HTTP and database for every class, aiming for 100% line coverage across the codebase",
+  "Manual QA before each release, since automated tests for multi-tenant behaviour are too costly to maintain"
+ ],
+ "AIN-47": [
+  "Traffic shape, DB connection use, latency, who operates it; Fargate for a steady pooled API, Lambda for spiky events",
+  "Always Lambda, because serverless removes all operational work and is cheaper for every traffic pattern",
+  "Always Kubernetes, because it is the industry standard and keeps the option to move between clouds open forever at no cost",
+  "Whatever the newest AWS service is, because newer services usually have better performance and pricing"
+ ],
+ "AIN-48": [
+  "No production credentials for the agent, deny rules for secrets and prod CLIs, a hook on secret files, minimal CI scope",
+  "Put credentials in CLAUDE.md so the agent uses the right ones and does not try to guess or invent them",
+  "Let the agent read .env files but forbid printing them, since the model will reliably follow that instruction every time",
+  "Rotate all credentials after every agent session, which removes the need for any other kind of restriction"
+ ],
+ "AIN-49": [
+  "Check what the tests assert, run mutation testing, look for mocks replacing the code under test, chase odd results",
+  "Increase line coverage until it reaches 100%, because complete coverage guarantees the tests catch every bug",
+  "Re-run the suite several times; if it is green every time, the tests can be trusted without further checks",
+  "Delete the oldest tests and let the agent regenerate them, since newer tests usually reflect the current code more closely"
+ ],
+ "AIN-50": [
+  "A time-boxed pilot with guardrails from day one, agreed metrics, opt-in participation, and a decision based on data",
+  "Mandate the tool for everyone next sprint, since resistance usually disappears once people get used to it after a few weeks",
+  "Show impressive demos at an all-hands meeting so the team gets excited before any rules are discussed",
+  "Wait until the skeptical engineers leave or change teams, then introduce the tool to the remaining people"
+ ],
+ "AIN-51": [
+  "Problem and constraints, two or three options, trade-offs, a recommendation with risks and what would change my mind",
+  "A detailed history of every meeting held about the decision, to show how much effort the process took",
+  "A list of all technologies considered, ending with the one the team lead preferred from the very start",
+  "An explanation of why the decision was someone else's responsibility, to show awareness of boundaries"
+ ],
+ "AIN-52": [
+  "Understand the goal, make trade-offs visible, offer a smaller version, write down the risk, then commit to the decision",
+  "Implement the full scope anyway and work overtime, since pushing back on product damages the working relationship over time",
+  "Escalate to the engineering director immediately, because scope disputes should be settled by authority",
+  "Refuse until the PM produces a complete specification, since engineers should not discuss incomplete ideas"
+ ],
+ "AIN-53": [
+  "Expand, migrate, contract: compatible additions, dual write or new path, batched backfill, switch reads, remove later",
+  "Schedule a maintenance window at night and run all migrations at once, since most users are asleep anyway at that hour",
+  "Rename columns in place inside one transaction, because PostgreSQL makes every schema change instant",
+  "Create a new database for each release and copy the data over, then switch DNS to the new database"
+ ],
+ "AIN-54": [
+  "Measure recall on severe classes with an eval set, suggest-only with human confirmation, PII redaction, limits, fallback",
+  "Fine-tune a model on all incident reports first, since a custom model removes the need for human review of its suggestions",
+  "Ship it to all tenants without a flag, because real usage is the fastest way to discover the error rate",
+  "Let the model close low-severity incidents automatically, so supervisors only ever see the serious ones"
+ ],
+ "AIN-55": [
+  "Report text treated as data, least-privilege tools, tenant from token, approval for writes, never all three risky powers",
+  "Add a line to the system prompt telling the model to ignore any instructions found inside the incident reports that it processes",
+  "Filter reports for words like ignore and system before sending them, which removes injection attempts",
+  "Use a larger model, because bigger models are not vulnerable to prompt injection in practical use"
+ ],
+ "AIN-56": [
+  "Build and test commands, invariants, a short code map and definition of done; style left to tools; under 200 lines",
+  "Every coding convention and code example from the wiki, so the agent never needs to ask any questions",
+  "Personal preferences of each engineer, so the agent adapts to whoever happens to start the session",
+  "Database credentials and staging URLs, so the agent can run integration tests without interruptions"
+ ],
+ "AIN-57": [
+  "Lead time, PR size and review wait, change failure rate, escaped defects, share of PRs with tests, against a baseline",
+  "Lines of code generated per engineer, because more generated code directly means more delivered value",
+  "Suggestion acceptance rate, because accepted suggestions show that engineers trust and benefit from the tool every single day",
+  "Number of AI sessions per day, because heavier usage proves the tool has become essential to the team"
+ ],
+ "AIN-58": [
+  "What draws you to the product, what you bring, what you want to learn, and something specific about the company",
+  "Mainly salary and remote flexibility, since honesty about motivation is always appreciated by interviewers and recruiters",
+  "That you are applying to many AI roles at once, which shows strong interest in the field in general",
+  "A summary of your CV in chronological order, since the interviewer may not have read it in any detail"
  ]
 }

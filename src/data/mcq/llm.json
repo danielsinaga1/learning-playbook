@@ -376,5 +376,47 @@
   "`thread_id` terlalu panjang untuk dikirim di body request, sehingga harus dikirim lewat query string agar bisa di-cache CDN",
   "Klien tidak bisa membuat string acak yang cukup unik, sehingga dua user bisa mendapat `thread_id` yang sama",
   "`thread_id` harus berupa angka berurutan yang dibuat database agar checkpointer bisa mengurutkannya"
+ ],
+ "LGT-01": [
+  "Argumen diisi model dan bisa dipalsukan; tenant diambil dari ToolRuntime.context yang diisi server dari token",
+  "Skema JSON tidak mendukung tipe string untuk ID, sehingga tenant_id harus dikirim lewat header HTTP saja",
+  "Model tidak bisa membaca argumen bernama tenant_id karena kata itu termasuk daftar kata kunci yang dicadangkan",
+  "Argumen tambahan memperlambat tool calling, sehingga semua ID sebaiknya dihilangkan dari skema setiap tool"
+ ],
+ "LGT-02": [
+  "Exception dilempar dan run graf gagal; bawaannya hanya ToolInvocationError yang diubah menjadi ToolMessage error",
+  "ToolNode mengubah semua exception menjadi ToolMessage error berisi stack trace lengkap untuk dibaca model",
+  "ToolNode mengulang tool sampai tiga kali dengan backoff eksponensial sebelum akhirnya mengembalikan pesan error ke model",
+  "Exception diabaikan dan ToolNode mengembalikan ToolMessage kosong berstatus success ke model tanpa pesan"
+ ],
+ "LGT-03": [
+  "ToolInvocationError tak lagi ditangani, jadi argumen tidak valid dari model membuat graf crash; pakai union tipe",
+  "Handler itu menangkap semua exception karena anotasi tipe diabaikan oleh ToolNode saat runtime Python",
+  "Handler membuat semua tool berjalan serial, sehingga parallel tool calls tidak lagi didukung oleh ToolNode",
+  "Tidak ada efek samping; handler custom hanya ditambahkan di atas handler bawaan yang tetap aktif seperti biasa"
+ ],
+ "LGT-04": [
+  "retry_on bawaan mengulang semua exception tak terklasifikasi, termasuk tidak ditemukan dan tool tulis; batasi keduanya",
+  "Retry bawaan hanya aktif untuk model OpenAI, sehingga tool yang dipanggil model Claude tidak pernah diulang",
+  "Middleware ini menonaktifkan HumanInTheLoopMiddleware, sehingga aksi tulis berjalan tanpa persetujuan manusia sama sekali",
+  "Setelan bawaan mengulang tanpa jeda sama sekali, sehingga layanan eksternal pasti terkena rate limit"
+ ],
+ "LGT-05": [
+  "Pertama di daftar adalah lapisan terluar; ToolError di luar, Retry di dalam dengan on_failure=\"error\"",
+  "Urutan tidak berpengaruh karena LangChain mengurutkan middleware otomatis berdasarkan jenis hook-nya",
+  "Terakhir di daftar adalah lapisan terluar, jadi ToolRetryMiddleware harus ditaruh paling awal di daftar",
+  "Keduanya tidak bisa dipakai bersamaan dan create_agent melempar error konfigurasi saat graf dibangun"
+ ],
+ "LGT-06": [
+  "content ringkas untuk model, artifact berisi data lengkap untuk aplikasi atau UI tanpa dikirim ke model",
+  "content dan artifact sama-sama dikirim ke model, sehingga model bisa memilih format yang paling cocok dipakai",
+  "artifact disimpan otomatis ke checkpointer sebagai memori jangka panjang untuk percakapan berikutnya",
+  "content untuk log server dan artifact untuk model, supaya log tidak memuat data mentah yang sensitif"
+ ],
+ "LGT-07": [
+  "Tool tidak dijalankan; model menerima ToolMessage error berisi alasan penolakan lalu melanjutkan percakapan",
+  "Seluruh run dihentikan dan model tidak menerima informasi apa pun sampai pengguna memulai thread baru",
+  "Tool tetap dijalankan dalam mode dry-run dan hasil simulasinya dikirim ke model sebagai ToolMessage sukses",
+  "Model menerima pesan sistem baru yang melarang pemanggilan tool itu sepanjang sisa thread yang sama"
  ]
 }

@@ -223,6 +223,55 @@ Materi ada di [`src/data/java-backend-review.ts`](src/data/java-backend-review.t
 
 Klaim bahwa `@Cacheable(sync = true)` mencegah stampede juga diperjelas, karena RedisCache bawaan tidak mengunci per key.
 
+### Persiapan Senior AI Native Software Engineer (1 Desember 2026)
+
+Masukan: JD "Senior AI Native Software Engineer". Isinya: 6+ tahun mengirim software produksi dengan AI coding agent;
+presisi dan skeptis terhadap output agent; SPA + API cloud dan SaaS multi-tenant dengan test sebagai bagian fitur;
+agency dalam solutioning. Nice-to-have: Claude Code, .NET, Vue, PostgreSQL, AWS, dan sektor risk/HSE/resources.
+Materi yang sudah ada (RAG, pola agent, LangChain/LangGraph dasar, C#/.NET, Vue, keamanan web) tidak ditulis ulang
+dan hanya ditautkan. Track baru berada di Interview Prep, tepat setelah "Cara Menjawab"; contoh lisannya berbahasa
+Inggris karena JD-nya berbahasa Inggris.
+
+| Modul | Isi |
+|---|---|
+| AN1 Peta JD & Rencana H-1 | Requirement → sinyal yang diuji → bukti yang dibawa, peta materi baru vs lama, rencana 7 jam, pitch 60 detik, pertanyaan balik |
+| AN2 Claude Code di Produksi | Loop plan → test → implement → verify → review, CLAUDE.md dan rules, permission dan mode, dua hook teruji, subagent, skill, `claude -p`, GitHub Actions, worktree, metrik dampak |
+| AN3 Presisi & Skeptis | Brief untuk agent, katalog kegagalan agent, PR agent yang hijau tetapi bocor (5 temuan teruji), mutation testing (suite lemah 1/10 vs kuat 10/10), kapan menulis sendiri |
+| AN4 Multi-Tenant & RLS | Silo/bridge/pool, isolasi berlapis, RLS yang benar, lima jebakan RLS yang terbukti, filter tenant EF Core 10, test lintas tenant |
+| AN5 SPA + API di Cloud | Arsitektur AWS, Fargate vs Lambda, auth SPA, API dengan 9 test, klien SPA yang aman saat ganti tenant, strategi test, peta Java/Spring → .NET |
+| AN6 Domain Risk & HSE | Istilah inti, matriks risiko, LTIFR/TRIFR/TRIR, hierarki kontrol, critical control (ICMM), fitur yang lazim, AI yang aman di aplikasi keselamatan |
+| AN7 Solutioning | Kerangka 5 langkah, dua contoh lengkap, catatan keputusan 10 baris, memperbaiki proses, 3 templat STAR |
+| AN8 Simulasi | 20 pertanyaan dengan jawaban contoh berbahasa Inggris, narasi live coding dengan agent, system design HSE SaaS dengan triase AI |
+| LLM: Tool Calling Mendalam (LangChain v1 & LangGraph) | ToolRuntime untuk tenant, skema yang dilihat model, ToolNode dan error, ToolError/ToolRetry/ToolCallLimit/HumanInTheLoop middleware, interrupt & resume, model tiruan untuk test |
+
+Verifikasi di [`labs/ai-native`](labs/ai-native):
+- `saas-hse`: 40 test di Node.js 25 dengan PGlite 0.6.1 (PostgreSQL 19), mencakup RLS, API, hook Claude Code, klien SPA,
+  review PR agent, dan mutation testing.
+- `langgraph-tools`: 25 test di LangChain 1.5.2 dan LangGraph 1.2.24, memakai model tiruan sehingga tanpa API key.
+- 29 blok kode di modul identik dengan file lab.
+- 65 soal baru (AIN-01 sampai AIN-58, LGT-01 sampai LGT-07) punya pilihan ganda.
+- Fakta Claude Code dicek ke dokumentasi resmi dan `claude --help` versi 2.1.316.
+
+Temuan saat lab:
+- **RLS:**
+  - Foreign key biasa menembus RLS dan menjadi oracle keberadaan data tenant lain.
+  - View milik superuser menembus RLS.
+  - `SET` tingkat sesi bocor ke request berikutnya di koneksi pool.
+  - Setelah `SET LOCAL` selesai, `current_setting` bernilai string kosong, sehingga cast ke `uuid` error.
+- **LangGraph/LangChain:**
+  - `ToolNode` bawaan hanya menangani argumen tidak valid.
+  - Handler custom menghapus penanganan bawaan itu.
+  - `ToolRetryMiddleware` bawaan mengulang semua exception.
+- **Mutation testing:** runner yang dipanggil dari dalam `node --test` selalu "hijau" karena `NODE_TEST_CONTEXT` diwarisi
+  proses anak.
+
+Belum diverifikasi: potongan C# (EF Core named query filter) di AN4 berasal dari dokumentasi dan tidak dikompilasi,
+karena SDK .NET tidak terpasang di mesin uji.
+
+Materi ada di [`src/data/ai-native-senior.ts`](src/data/ai-native-senior.ts),
+[`src/data/ai-native-senior-2.ts`](src/data/ai-native-senior-2.ts), [`src/data/ai-native-kit.ts`](src/data/ai-native-kit.ts),
+dan [`src/data/ai-langgraph-tools.ts`](src/data/ai-langgraph-tools.ts).
+
 ### Pelengkap roadmap Java Backend (1 Desember 2026)
 
 Masukan: carousel "Java Backend Roadmap" (19 topik, 224 butir). Setiap butir dipetakan ke materi yang sudah ada, dan
@@ -327,6 +376,7 @@ Topik yang belum tercakup dokumen sumber ditulis tangan dan digabung lewat `src/
 | Java & Spring Boot | Java Inti: OOP, String & Exception, Collections & Generics, Maven/Gradle + JUnit, NIO.2 & JDBC, Concurrency & JMM, JVM & GC · Spring: JPA mendalam, Cache/Scheduling/OpenAPI, messaging andal, GraalVM Native | `java-core.ts` |
 | Java (Struktur Data & Algoritma) | Big-O (pembuka track Struktur Data), Heap & Priority Queue, Trie, Union-Find, algoritma graf & topological sort, binary search sebagai pola, bit manipulation | `dsa-extra.ts` |
 | Java & Spring Boot | Pelengkap roadmap Java Backend: 16 modul dasar bahasa sampai JVM, refleksi, JPMS, jaringan, dan kriptografi (lihat bagian di atas) | `java-roadmap-bahasa.ts`, `java-roadmap-platform.ts` |
+| LLM | Tool Calling Mendalam: LangChain v1 & LangGraph (ToolRuntime, ToolNode, middleware error/retry/limit/approval, test dengan model tiruan) | `ai-langgraph-tools.ts` |
 | Go | String/rune & time, pola concurrency, reflection & struct tag, CLI dengan cobra, WebSocket & SSE, runtime & GC tuning | `go-extra.ts` |
 | JavaScript & TypeScript | JavaScript Lanjutan: error & debugging, regex & Intl, iterator/generator/Proxy, DOM & Web API, tooling, proyek vanilla JS · TypeScript Tingkat Mahir: conditional types & infer, mapped & template literal types, declaration files, decorators & API client type-safe | `js-advanced.ts` |
 | JavaScript & TypeScript | TanStack Query mendalam, React Hook Form + Zod, Node realtime, BullMQ & Redis, upload & object storage · Vue & Nuxt: Vue 3 dasar, komponen, Pinia & Router, Nuxt, proyek Pencatat Keuangan | `js-ecosystem.ts` |

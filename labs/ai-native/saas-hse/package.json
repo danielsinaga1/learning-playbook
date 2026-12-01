@@ -1,0 +1,16 @@
+{
+  "name": "saas-hse-lab",
+  "private": true,
+  "type": "module",
+  "description": "Lab Senior AI Native Software Engineer: isolasi multi-tenant PostgreSQL (PGlite), API, hook Claude Code, dan domain HSE",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\" \"latihan/**/*.test.ts\"",
+    "mutasi": "node mutasi/jalankan.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.1"
+  }
+}
