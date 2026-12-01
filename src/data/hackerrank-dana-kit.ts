@@ -1,5 +1,6 @@
 import type { Block, Module, QAItem } from '../types';
 import { callout, paragraph } from './lesson-kit';
+import { urutanAcak } from './acak';
 
 /*
  * Track "Tes HackerRank DANA: SDE Lead (Backend)" di kurikulum Interview Prep.
@@ -29,19 +30,6 @@ const URUTAN_ASLI = new Set([
   'HRD-DATA-01', 'HRD-DATA-02', 'HRD-DATA-03', 'HRD-DATA-04', 'HRD-DATA-05',
   'HRD-PRG-01', 'HRD-PRG-10', 'HRD-PRG-11', 'HRD-PRG-27', 'HRD-PRG-28', 'HRD-PRG-35', 'HRD-PRG-41',
 ]);
-
-/** Permutasi deterministik dari ID soal (FNV-1a + LCG), supaya kunci tidak menumpuk di satu huruf. */
-function urutanAcak(id: string, n: number): number[] {
-  let h = 2166136261;
-  for (const ch of id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
-  const idx = Array.from({ length: n }, (_, i) => i);
-  for (let i = n - 1; i > 0; i--) {
-    h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
-    const j = h % (i + 1);
-    [idx[i], idx[j]] = [idx[j], idx[i]];
-  }
-  return idx;
-}
 
 /** Kunci akhir setelah opsi diacak, untuk tabel kunci simulasi. */
 export const KUNCI = new Map<string, string>();

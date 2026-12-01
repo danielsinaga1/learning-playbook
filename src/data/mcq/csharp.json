@@ -1,0 +1,302 @@
+{
+ "CS-01": [
+  "`decimal` berbasis desimal dengan presisi 28–29 digit sehingga 0.1 tersimpan tepat; `double` biner sehingga penjumlahan berulang meleset",
+  "`double` berbasis desimal dengan presisi 15 digit sehingga 0.1 tersimpan tepat; `decimal` biner tetapi lebih cepat untuk perhitungan uang",
+  "`decimal` lebih cepat dihitung daripada `double` di semua CPU modern, sehingga cocok untuk transaksi bervolume tinggi",
+  "`double` tidak bisa diserialisasi ke JSON oleh System.Text.Json tanpa konverter khusus"
+ ],
+ "CS-02": [
+  "Membungkus pernyataan ke method entry point pada class yang dibuat otomatis; `args` tersedia dan `await` boleh dipakai langsung",
+  "Mengubah file menjadi skrip yang ditafsirkan baris demi baris saat runtime, sehingga `args` dan `await` tidak tersedia di dalamnya",
+  "Membuat semua file di proyek boleh berisi top-level statements yang dijalankan berurutan sesuai nama file",
+  "Menjalankan setiap pernyataan di thread terpisah agar program lebih cepat selesai"
+ ],
+ "CS-03": [
+  "Method turunan menyembunyikan (hiding) method induk; lewat variabel bertipe induk, method induk yang dipanggil",
+  "Method turunan otomatis meng-override method induk seperti di Java, sehingga lewat variabel bertipe induk method turunan yang dipanggil",
+  "Kedua method dipanggil berurutan, dimulai dari method induk lalu method turunan",
+  "Kompilasi gagal karena dua method dengan nama sama di hierarki yang sama"
+ ],
+ "CS-04": [
+  "Record untuk data yang identitasnya ditentukan nilai (DTO, value object, pesan); class untuk entitas dengan identitas dan perilaku berubah",
+  "Record untuk entitas EF Core yang identitasnya ditentukan ID dan sering diubah; class untuk DTO yang dibandingkan berdasarkan nilai propertinya",
+  "Record selalu lebih cepat daripada class, sehingga sebaiknya dipakai untuk semua tipe di aplikasi",
+  "Record hanya boleh berisi properti bertipe string dan angka, tanpa method, sehingga tidak cocok untuk value object"
+ ],
+ "CS-05": [
+  "Hanya terlihat di dalam assembly yang sama; berguna menyembunyikan implementasi di balik interface publik library",
+  "Hanya terlihat oleh class turunan, termasuk di assembly lain; berguna untuk method yang boleh di-override pemakai library",
+  "Terlihat di semua assembly seperti `public`, tetapi tidak muncul di dokumentasi XML",
+  "Hanya terlihat di dalam class yang sama, persis seperti `private`"
+ ],
+ "CS-06": [
+  "Hasil `Where` lazy, jadi `Count()` dan `foreach` masing-masing mengenumerasi ulang dan memanggil API lagi; materialisasi sekali dengan `ToList()`",
+  "Hasil `Where` langsung dimaterialisasi, tetapi `Count()` dan `foreach` berjalan paralel sehingga API dipanggil dari dua thread sekaligus",
+  "`foreach` mengubah urutan elemen hasil `Where`, sehingga hitungan dan isi yang ditampilkan tidak cocok",
+  "`Count()` tidak bisa dipakai pada hasil `Where` yang lambda-nya memanggil API, sehingga kode gagal dikompilasi"
+ ],
+ "CS-07": [
+  "`First` melempar bila kosong; `FirstOrDefault` mengembalikan default; `Single` menegaskan tepat satu elemen dan melempar bila 0 atau lebih",
+  "`First` mengembalikan default bila kosong; `FirstOrDefault` melempar bila ada lebih dari satu; `Single` mengambil elemen terakhir",
+  "Ketiganya mengembalikan null bila koleksi kosong, dan hanya berbeda pada kecepatan eksekusinya",
+  "`Single` sama dengan `First`, tetapi hanya bisa dipakai pada koleksi berisi angka"
+ ],
+ "CS-08": [
+  "`x ?? y` menghasilkan x bila tidak null, selain itu y, tanpa mengubah x; `x ??= y` mengubah x menjadi y hanya bila x null",
+  "`x ?? y` mengubah x menjadi y bila x null; `x ??= y` hanya menghasilkan nilai tanpa mengubah x, sehingga aman dipakai di ekspresi",
+  "`??=` membandingkan x dan y lalu mengembalikan boolean yang menyatakan keduanya sama",
+  "`??` hanya bisa dipakai untuk tipe angka, sedangkan `??=` hanya untuk string"
+ ],
+ "CS-09": [
+  "C# belum mengenal hierarki tertutup, jadi compiler tidak bisa memastikan tak ada turunan lain; tanpa `_` muncul warning dan bisa melempar",
+  "C# sudah mengenal hierarki tertutup untuk record, tetapi arm `_` tetap wajib agar switch expression dieksekusi lebih cepat saat runtime nanti",
+  "Record tidak bisa dipakai sebagai pola di switch expression tanpa arm `_` sebagai penampung",
+  "Arm `_` dibutuhkan agar compiler bisa mengurutkan arm lain dari yang paling umum"
+ ],
+ "CS-10": [
+  "Hanya bila Anda tahu pasti nilai tidak null tetapi compiler tidak bisa membuktikannya, misalnya properti navigasi EF Core",
+  "Setiap kali muncul warning nullable, agar build bersih, karena operator itu juga memeriksa null saat runtime dan melempar exception yang jelas",
+  "Untuk mengubah nilai null menjadi string kosong secara otomatis saat dibaca",
+  "Untuk membuat variabel non-nullable boleh berisi null saat runtime"
+ ],
+ "CS-11": [
+  "Await satu per satu membuat pekerjaan berurutan sehingga waktunya dijumlahkan; `Task.WhenAll` menjalankan I/O bersamaan",
+  "Await satu per satu tetap menjalankan I/O bersamaan, tetapi `Task.WhenAll` lebih cepat karena memakai thread pool khusus yang lebih besar",
+  "`Task.WhenAll` membuat CPU bekerja dua kali lebih cepat dengan memakai dua core sekaligus",
+  "`await` berurutan selalu menyebabkan deadlock di ASP.NET Core"
+ ],
+ "CS-12": [
+  "Thread request diblokir menunggu I/O sehingga thread pool kehabisan thread di bawah beban; exception juga dibungkus `AggregateException`",
+  "`.Result` menjalankan method secara sinkron di thread lain, sehingga request dijalankan dua kali dan setiap efek sampingnya tercatat ganda",
+  "`.Result` selalu mengembalikan null di ASP.NET Core karena tidak ada SynchronizationContext",
+  "Tidak ada masalah selama tidak deadlock, karena ASP.NET Core menambah thread otomatis tanpa batas"
+ ],
+ "CS-13": [
+  "`throw;` melempar ulang dengan stack trace asli; `throw ex;` mereset stack trace ke baris catch",
+  "`throw ex;` melempar ulang dengan stack trace asli; `throw;` mereset stack trace ke baris catch saat ini",
+  "`throw ex;` menambahkan exception asli sebagai inner exception secara otomatis",
+  "Keduanya identik dan menghasilkan stack trace yang sama"
+ ],
+ "CS-14": [
+  "Informasi tipe tersedia saat runtime (`typeof(T)`, `is T`, `new()`), dan `List<int>` menyimpan int tanpa boxing",
+  "Informasi tipe dihapus lebih awal saat kompilasi, sehingga generic C# lebih cepat tetapi `List<int>` tetap menyimpan int dengan boxing",
+  "Generic C# hanya bisa dipakai untuk tipe referensi, sehingga semua nilai primitif dibungkus objek",
+  "Generic C# dikompilasi menjadi kode terpisah untuk setiap pemanggil saat runtime"
+ ],
+ "CS-15": [
+  "Untuk objek `IDisposable`/`IAsyncDisposable`; `Dispose` dipanggil otomatis di akhir scope termasuk saat exception",
+  "Untuk objek `IDisposable`; `Dispose` dipanggil otomatis saat garbage collector berjalan, bukan di akhir scope, sehingga resource dilepas belakangan",
+  "Untuk mengimpor namespace di tengah method agar tidak perlu ditulis di bagian atas file",
+  "Untuk membuat variabel global yang tidak bisa dibebaskan garbage collector"
+ ],
+ "CS-16": [
+  "Minimal API memeriksa setiap parameter; tipe yang terdaftar di container DI disuntikkan sebagai service",
+  "Minimal API membuat instance baru dari setiap parameter interface lewat refleksi, tanpa memeriksa container DI",
+  "Repository dibaca dari body JSON request, lalu dikonversi menjadi objek service",
+  "Parameter bertipe interface selalu bernilai null di Minimal API kecuali diberi `[FromServices]`"
+ ],
+ "CS-17": [
+  "File itu ikut di-commit dan masuk image; gunakan user-secrets di lokal, environment variable, atau secret manager di server",
+  "File itu otomatis dienkripsi saat build, tetapi dekripsinya lambat sehingga password sebaiknya di-hardcode di kode",
+  "appsettings.json hanya dibaca saat build, sehingga password tidak pernah sampai ke runtime aplikasi",
+  "appsettings.json tidak bisa dibaca di Linux, sehingga password harus dipindah ke registry Windows"
+ ],
+ "CS-18": [
+  "Untuk query baca saja yang tidak akan memanggil `SaveChanges`; tanpa tracking EF tak menyimpan snapshot sehingga lebih cepat dan hemat",
+  "Untuk query yang akan mengubah lalu menyimpan entitas, karena tanpa tracking `SaveChanges` lebih cepat menulis semua perubahan ke database",
+  "Untuk memaksa EF memakai stored procedure, bukan SQL yang dihasilkan dari LINQ",
+  "Untuk mematikan logging SQL sementara agar log produksi tidak penuh saat query dijalankan berulang kali"
+ ],
+ "CS-19": [
+  "`db.Produk` adalah `IQueryable`, jadi lambda menjadi expression tree yang diterjemahkan ke SQL; data baru diambil saat `ToListAsync`",
+  "`db.Produk` adalah `IEnumerable`, sehingga EF memuat semua produk lalu memfilter di memori secara diam-diam sebelum `ToListAsync` dipanggil",
+  "PostgreSQL tidak mendukung pencarian teks dari EF Core, sehingga filter dijalankan di aplikasi",
+  "`Contains` hanya bekerja pada list di memori, sehingga query ditolak saat diterjemahkan"
+ ],
+ "CS-20": [
+  "Aktifkan logging SQL atau tracing; bila jumlah query naik seiring jumlah baris itu N+1, lalu perbaiki dengan proyeksi atau `Include`",
+  "Lihat ukuran file migrasi; bila migrasi bertambah besar setiap rilis, itu tanda N+1 yang perlu diperbaiki dengan index baru",
+  "N+1 tidak bisa terjadi di EF Core karena semua relasi dimuat otomatis dengan JOIN",
+  "Hitung jumlah class entity di proyek; bila lebih dari jumlah tabel, terjadi N+1"
+ ],
+ "CS-21": [
+  "Authorization butuh `HttpContext.User` yang diisi autentikasi; bila terbalik user dianggap anonim dan endpoint menolak dengan 401",
+  "Authentication butuh hasil authorization untuk memilih skema token; bila terbalik token tidak pernah divalidasi dan semua request lolos",
+  "`UseAuthentication` hanya berlaku untuk cookie, sehingga urutannya tidak berpengaruh untuk JWT",
+  "Urutan middleware tidak berpengaruh di ASP.NET Core karena semuanya dijalankan paralel"
+ ],
+ "CS-22": [
+  "401 berarti tidak terautentikasi (token tidak ada, kedaluwarsa, atau tidak valid); 403 berarti token valid tetapi tidak memenuhi policy",
+  "403 berarti tidak terautentikasi (token tidak ada atau kedaluwarsa); 401 berarti token valid tetapi user tidak memenuhi policy endpoint",
+  "401 untuk user tanpa role apa pun, sedangkan 403 khusus untuk token yang sudah kedaluwarsa",
+  "Keduanya sama dan bisa dipakai bergantian tanpa memengaruhi cara klien menangani error autentikasi"
+ ],
+ "CS-27": [
+  "Hosted service singleton sehingga DbContext jadi captive dependency yang membengkak dan tak thread-safe; buat scope per unit kerja",
+  "Hosted service transient sehingga DbContext dibuat ulang setiap detik dan koneksi database cepat habis; pakai `AddDbContextPool` saja",
+  "`BackgroundService` tidak bisa menerima parameter constructor apa pun dari container DI",
+  "DbContext otomatis ditutup setiap 1 menit oleh EF Core, sehingga service akan error"
+ ],
+ "CS-28": [
+  "Unbounded tanpa batas sehingga memori bisa terus naik; bounded membatasi kapasitas, dan `Wait` memberi backpressure bila tiap item penting",
+  "Bounded tanpa batas sehingga memori bisa terus naik; unbounded membatasi kapasitas, dan `Wait` membuang item lama saat penuh",
+  "Unbounded lebih aman karena tidak pernah kehabisan memori, sedangkan bounded selalu membuang item",
+  "`Wait` membuat consumer berhenti permanen sampai aplikasi di-restart, sehingga hanya cocok untuk job sekali jalan"
+ ],
+ "CS-29": [
+  "Job berjalan tiga kali per interval; jadikan idempoten dan pakai lock terdistribusi, Quartz clustering, atau CronJob terpisah",
+  "Job hanya berjalan di replika pertama secara otomatis, sehingga risikonya hanya bila replika pertama mati di tengah sinkronisasi",
+  "Kubernetes membatalkan job ganda dengan sendirinya karena semua replika berbagi satu scheduler",
+  "Tidak ada risiko, karena replika berbagi memori dan state job yang sama"
+ ],
+ "CS-30": [
+  "B tidak menerima pesan karena koneksi dan group disimpan di memori tiap instance; pakai Redis backplane atau Azure SignalR Service",
+  "B menerima pesan dua kali, karena load balancer meneruskan setiap pesan group ke semua instance sekaligus",
+  "SignalR menyimpan group di database secara default, sehingga B tetap menerima pesan",
+  "Load balancer meneruskan pesan ke semua instance secara otomatis, sehingga B tetap menerima pesan tanpa konfigurasi"
+ ],
+ "CS-31": [
+  "Hub bersifat transient: dibuat per pemanggilan lalu dibuang, jadi nilai field hilang; simpan state di singleton, database, atau Redis",
+  "Hub bersifat singleton yang dibagi semua koneksi, sehingga field bisa tertimpa koneksi lain dan perlu dikunci dengan `lock`",
+  "Field Hub disimpan otomatis ke cookie klien dan dikirim ulang di setiap pemanggilan",
+  "Hub hanya boleh punya method statis, sehingga field instance tidak bisa diakses"
+ ],
+ "CS-32": [
+  "User id dibaca dari claim NameIdentifier; dengan `MapInboundClaims = false`, `sub` tidak dipetakan sehingga `UserIdentifier` null",
+  "User id dibaca dari claim `sub`; dengan `MapInboundClaims = false`, `sub` diubah menjadi NameIdentifier sehingga id berganti format",
+  "JWT tidak didukung di SignalR, sehingga koneksi selalu dianggap anonim walaupun token dikirim di query string",
+  "`Clients.User` hanya bekerja untuk user yang punya role admin di claim token JWT-nya"
+ ],
+ "CS-33": [
+  "Banyak request bersamaan menjalankan query mahal saat entri populer kedaluwarsa; HybridCache membuat satu pemanggil menjalankan factory",
+  "Banyak request bersamaan menulis entri yang sama sehingga cache korup; HybridCache mengunci seluruh cache selama factory berjalan sampai selesai",
+  "`IMemoryCache` sudah menjamin satu factory per key, sehingga HybridCache hanya menambah lapisan kedua",
+  "Stampede terjadi saat cache terlalu besar; HybridCache mengompresi entri agar muat"
+ ],
+ "CS-34": [
+  "Output caching menyimpan respons HTTP utuh untuk GET publik yang identik; HybridCache menyimpan data di level service untuk respons personal",
+  "Output caching menyimpan data di level service untuk respons personal per user; HybridCache menyimpan respons HTTP utuh untuk GET publik yang identik",
+  "Keduanya identik; HybridCache hanya nama baru untuk output caching yang diperkenalkan di .NET 9",
+  "HybridCache hanya untuk file statis seperti gambar dan CSS, sedangkan data aplikasi wajib memakai output caching"
+ ],
+ "CS-35": [
+  "Partisi per user/API key mengisolasi klien boros sehingga hanya ia yang mendapat 429, sementara klien lain tetap dilayani",
+  "Limiter global lebih adil karena membagi kuota rata ke semua klien, sehingga partisi per user hanya berguna untuk mempercepat API",
+  "Limiter global tidak didukung ASP.NET Core sejak .NET 7, sehingga partisi per user adalah satu-satunya pilihan",
+  "Partisi per user membuat API lebih cepat karena request diproses paralel"
+ ],
+ "CS-36": [
+  "EF Core menerima `FormattableString` dan membuat parameter dari argumen; Dapper menerima string biasa sehingga input jadi bagian SQL",
+  "Dapper menerima `FormattableString` dan membuat parameter dari argumen; EF Core menerima string biasa tetapi meng-escape tanda kutip",
+  "EF Core otomatis menolak semua input pengguna yang berisi kata kunci SQL",
+  "Interpolasi di Dapper hanya berbahaya untuk angka, bukan untuk string yang otomatis diberi tanda kutip"
+ ],
+ "CS-37": [
+  "Menyebut kolom tempat objek berikutnya dimulai pada hasil JOIN (default `Id`), lalu fungsi map menggabungkan objek-objeknya",
+  "Menyebut kolom yang dipakai untuk membagi hasil query menjadi beberapa halaman, lalu fungsi map menggabungkan semua halaman",
+  "Memisahkan transaksi baca dan tulis ke dua koneksi database yang berbeda agar JOIN lebih cepat",
+  "Memecah satu query besar menjadi beberapa request ke database agar setiap request tidak melewati batas waktu"
+ ],
+ "CS-38": [
+  "Ukur dulu SQL dan rencana eksekusinya; perbaiki index/N+1 di EF bila itu masalahnya, dan pakai Dapper hanya untuk query di luar LINQ",
+  "Langsung ganti seluruh aplikasi ke Dapper, karena Dapper selalu lebih cepat daripada EF Core untuk semua jenis query",
+  "Tambahkan server database kedua agar laporan dijalankan di replika, tanpa perlu mengukur penyebab lambatnya",
+  "Laporan 4 detik itu normal untuk data bulanan, jadi tidak perlu tindakan"
+ ],
+ "CS-39": [
+  "Aturan bisnis jadi bergantung pada detail persistensi; domain bersih bisa diuji tanpa database dan mapping EF ditaruh di Infrastructure",
+  "EF Core tidak bisa dipasang di proyek class library, sehingga Domain harus berupa proyek web",
+  "Domain akan berjalan lebih lambat karena setiap entity membawa change tracker",
+  "Paket EF Core terlalu besar untuk proyek Domain dan membuat build gagal karena batas ukuran assembly"
+ ],
+ "CS-40": [
+  "Result untuk kegagalan yang diharapkan dalam alur bisnis; exception untuk kondisi tak terduga seperti database mati atau bug",
+  "Exception untuk kegagalan yang diharapkan dalam alur bisnis seperti validasi; result untuk kondisi tak terduga seperti database mati",
+  "Selalu exception, karena result pattern menambah alokasi dan membuat kode lebih panjang",
+  "Selalu result, karena exception tidak boleh dipakai di aplikasi .NET modern"
+ ],
+ "CS-41": [
+  "Tidak harus; ekstrak bila yang sama adalah aturan bisnis atau pola muncul tiga kali lebih, karena abstraksi salah mengikat fitur",
+  "Ya, setiap kode mirip wajib diekstrak segera ke service bersama, karena vertical slice melarang duplikasi antar fitur",
+  "Tidak, karena slice tidak boleh berbagi kode sama sekali dalam kondisi apa pun",
+  "Ya, karena duplikasi kode selalu membuat aplikasi lebih lambat dan menambah ukuran binary"
+ ],
+ "CS-42": [
+  "`Span<T>` adalah `ref struct` yang bisa menunjuk memori stack; disimpan di heap atau melewati `await` bisa menunjuk frame yang hilang",
+  "`Span<T>` adalah class biasa di heap, tetapi tidak thread-safe sehingga compiler melarangnya disimpan di field atau dipakai melewati `await`",
+  "Field class tidak boleh bertipe generic, sehingga `Span<T>` harus diubah menjadi array",
+  "`Span<T>` hanya bisa berisi byte, sehingga tidak cocok disimpan di field class yang bertipe generic"
+ ],
+ "CS-43": [
+  "Selalu `Return` di `finally`, jangan pakai array setelah dikembalikan, jangan bergantung pada `Length`, dan bersihkan bila berisi data sensitif",
+  "Array sewaan tidak perlu dikembalikan karena GC mengurusnya, tetapi `Length`-nya selalu sama persis dengan ukuran yang diminta",
+  "Array sewaan hanya boleh dipakai di thread utama dan harus dikembalikan sebelum `await` pertama dijalankan",
+  "Array sewaan otomatis dibersihkan saat dikembalikan, sehingga aman untuk data sensitif"
+ ],
+ "CS-44": [
+  "`ValueTask` hanya menghemat alokasi bila sering selesai sinkron, dan punya batasan: hanya boleh di-await sekali dan tidak bersamaan",
+  "`ValueTask` selalu menghemat alokasi di semua kasus dan bisa di-await berkali-kali, sehingga cocok menggantikan `Task` sepenuhnya di semua API",
+  "`ValueTask` hanya didukung di .NET Framework, bukan di .NET modern, sehingga kode baru wajib memakai `Task`",
+  "`ValueTask` tidak bisa di-await dan harus dikonversi ke `Task` lebih dulu"
+ ],
+ "CS-45": [
+  "Tanpa TLS tidak ada negosiasi ALPN, sehingga endpoint `Http1AndHttp2` melayani HTTP/1.1; buat endpoint `Http2` khusus atau aktifkan TLS",
+  "Tanpa TLS, gRPC .NET memaksa HTTP/3 di atas UDP, sehingga klien Go yang hanya mendukung TCP gagal menegosiasikan protokol",
+  "gRPC .NET tidak kompatibel dengan klien Go karena format protobuf-nya berbeda",
+  "Klien Go harus mengirim JSON, bukan protobuf, karena service .NET hanya menerima JSON lewat HTTP/1.1"
+ ],
+ "CS-46": [
+  "CancellationToken hanya membatalkan di klien; deadline juga dikirim ke server lewat `grpc-timeout` sehingga server ikut batal",
+  "Deadline hanya membatalkan di klien; CancellationToken dikirim ke server lewat header sehingga server ikut batal dan meneruskan sisa waktu",
+  "Keduanya identik; deadline hanya nama lain untuk CancellationToken",
+  "Deadline hanya berlaku untuk streaming, sedangkan unary call selalu memakai CancellationToken saja"
+ ],
+ "CS-47": [
+  "Biner protobuf hanya membawa nomor field dan tipe; mengubah/memakai ulang nomor membuat klien lama salah membaca data, jadi tandai `reserved`",
+  "Biner protobuf membawa nama field di setiap pesan, sehingga mengubah nomor aman tetapi mengubah nama membuat klien lama salah membaca datanya",
+  "Nomor field menentukan urutan alfabet field di hasil serialisasi JSON, sehingga mengubahnya merusak tampilan API",
+  "Mengganti nomor field membuat file `.proto` lebih kecil dan klien lebih cepat mem-parse pesan biner"
+ ],
+ "CS-23": [
+  "xUnit membuat instance class test baru per test, jadi constructor menjadi setup dan `Dispose` menjadi teardown",
+  "xUnit memakai satu instance class untuk semua test, jadi setup ditulis di constructor statis yang hanya berjalan sekali",
+  "`[SetUp]` dipindahkan ke file konfigurasi JSON terpisah di xUnit",
+  "xUnit tidak mendukung persiapan data sama sekali sebelum test"
+ ],
+ "CS-24": [
+  "Aplikasi yang diuji adalah aplikasi asli (routing, middleware, validasi, DI); hanya dependensi eksternal tertentu yang diganti",
+  "Test berjalan tanpa HTTP sama sekali karena `ConfigureTestServices` memanggil handler langsung tanpa melewati middleware apa pun",
+  "`ConfigureTestServices` mematikan semua middleware agar test lebih cepat",
+  "Program terpisah tidak bisa memakai DI, sehingga semua dependensi harus dibuat manual"
+ ],
+ "CS-25": [
+  "Stage SDK besar dan berisi tool build; stage runtime hanya berisi runtime dan hasil publish sehingga image kecil dan lebih aman",
+  "Stage `aspnet` mengompilasi ulang kode di server saat container start, sehingga stage SDK hanya untuk menjalankan test",
+  "Dua stage membuat aplikasi berjalan di dua container sekaligus, satu untuk build dan satu untuk melayani request",
+  "Docker mewajibkan minimal dua stage untuk aplikasi .NET agar image bisa dijalankan di Linux"
+ ],
+ "CS-26": [
+  "Saat database bermasalah, liveness gagal dan semua pod di-restart bersamaan, memperparah beban; liveness cukup memeriksa proses hidup",
+  "Saat database bermasalah, readiness gagal sehingga Kubernetes ikut me-restart database; liveness sebaiknya tidak memeriksa apa pun sama sekali",
+  "Kubernetes mengabaikan liveness bila endpoint-nya sama dengan readiness, sehingga pod tidak pernah di-restart",
+  "Readiness tidak bisa memeriksa database, sehingga hanya liveness yang boleh berisi pengecekan koneksi apa pun"
+ ],
+ "CS-48": [
+  "Kontrak JSON meminta akhiran `Z`; `DateTime` UTC ditulis dengan `Z`, `DateTimeOffset` dengan `+00:00`, dan Npgsql memetakan ke `DateTime` UTC",
+  "System.Text.Json tidak mendukung `DateTimeOffset`, sehingga semua tanggal harus memakai `DateTime` agar bisa diserialisasi ke JSON",
+  "`DateTime` lebih presisi daripada `DateTimeOffset` untuk menyimpan waktu transaksi",
+  "`DateTimeOffset` tidak bisa disimpan di PostgreSQL lewat Npgsql, sehingga kolom tanggal harus bertipe teks"
+ ],
+ "CS-49": [
+  "Minimal API membalas 400 dengan body kosong karena exception binding hanya dilempar di Development, jadi klien gagal mem-parse respons",
+  "Minimal API membalas 200 dengan `jumlah` bernilai null, karena binding yang gagal diabaikan di Production demi ketersediaan layanan bagi klien",
+  "Nilai `\"abc\"` otomatis diubah menjadi 0 oleh System.Text.Json, sehingga transaksi tersimpan dengan jumlah nol",
+  "Aplikasi crash dan di-restart oleh container orchestrator, sehingga request berikutnya ikut gagal sementara"
+ ],
+ "CS-50": [
+  "DELETE cukup satu perintah dan jumlah baris menentukan 204/404; PUT mengembalikan objek lengkap sehingga lebih sederhana memuat lalu mengubah",
+  "DELETE harus memuat entitas agar audit log berjalan, sedangkan PUT cukup `ExecuteUpdateAsync` karena change tracker tidak mendukung update entitas",
+  "PUT tidak didukung change tracker EF Core, sehingga entitas harus dimuat manual lalu disalin field demi field",
+  "`ExecuteDeleteAsync` tidak bisa dipakai untuk delete bersyarat, sehingga entitas selalu harus dimuat lebih dulu"
+ ]
+}

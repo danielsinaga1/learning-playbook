@@ -1,0 +1,194 @@
+{
+ "RSI-01": [
+  "String memegang buffer heap; bila keduanya valid terjadi double free, jadi kepemilikan dipindah, sedangkan i32 mengimplementasikan Copy",
+  "String memegang buffer heap yang otomatis di-clone saat assignment, sedangkan i32 dipindah karena tidak mengimplementasikan Copy",
+  "i32 disimpan di heap dan String di stack, sehingga assignment String hanya menyalin pointer ke stack yang sama",
+  "String bersifat immutable sehingga tidak bisa dipakai dua kali, sedangkan i32 bisa diubah kapan saja"
+ ],
+ "RSI-02": [
+  "Saat fungsi hanya membaca teks; `&str` menerima String, literal, dan potongan tanpa memaksa pemanggil menyerahkan kepemilikan",
+  "Saat fungsi perlu menyimpan teks itu di struct untuk dipakai lama, karena `&str` selalu hidup lebih lama daripada `String` aslinya",
+  "Selalu, karena `String` tidak bisa dikirim ke fungsi lain tanpa diubah menjadi `&str` lebih dulu",
+  "Hanya bila teks lebih dari 255 karakter, karena `String` yang pendek otomatis disimpan inline di stack"
+ ],
+ "RSP-01": [
+  "`len()` menghitung byte UTF-8; é bisa satu code point (2 byte) atau `e` + aksen gabungan (3 byte); pakai segmentasi grapheme",
+  "`len()` menghitung code point Unicode; é selalu satu code point, sehingga selisihnya berasal dari spasi tersembunyi di akhir string",
+  "`len()` mengembalikan nilai acak untuk teks non-ASCII karena Rust tidak menjamin encoding string",
+  "Rust menambahkan satu byte terminator null di akhir string tertentu yang ikut dihitung `len()`"
+ ],
+ "RSP-02": [
+  "Package bisa berisi crate library dan binary; `main.rs` akar crate binary sehingga `crate::` menunjuk binary, library lewat nama package",
+  "Package dan crate sama saja; `use kas::` dipakai karena `use crate::` hanya berlaku di dalam folder `tests/` dan `benches/` saja",
+  "`use crate::` tidak lagi didukung sejak edisi Rust 2021, sehingga semua path harus diawali nama package",
+  "`main.rs` selalu menjadi bagian dari crate library, sehingga `crate::` dan `kas::` menunjuk tempat yang sama"
+ ],
+ "RSP-03": [
+  "Feature digabung di seluruh pohon dependensi, jadi satu crate yang mengaktifkan `no-std-io` merusak crate lain; buat feature aditif `std-io`",
+  "Feature tidak digabung antar crate, sehingga `no-std-io` hanya aktif untuk crate yang memintanya dan tidak memengaruhi crate lain di pohon dependensi",
+  "Feature hanya bisa diaktifkan dari crate binary, sehingga library tidak boleh mendefinisikan feature sendiri",
+  "Nama feature tidak boleh mengandung tanda hubung, sehingga Cargo menolak manifest library itu"
+ ],
+ "RSL-01": [
+  "Closure dijalankan sekali, dipindah ke thread lain, dan bisa hidup lebih lama dari pemanggil; `move` memindahkan kepemilikan tangkapan",
+  "Closure bisa dijalankan berkali-kali di thread pemanggil; `move` membuatnya meminjam variabel tangkapan sampai thread utama selesai berjalan",
+  "`'static` berarti closure tidak boleh menangkap variabel apa pun, sehingga `move` dipakai untuk menghapus semua tangkapan",
+  "`FnOnce` berarti thread hanya boleh dibuat satu kali dalam program, dan `move` mengunci batas itu"
+ ],
+ "RSL-02": [
+  "Iterator bersifat lazy: `map` baru menghitung saat consumer seperti `collect`, `sum`, atau `for` memanggil `next()`",
+  "Iterator bersifat eager: `map` langsung menghitung semua elemen, tetapi hasilnya dibuang karena tidak disimpan ke variabel apa pun",
+  "`iter()` membuat salinan vector, sehingga hasil `map` hanya tersimpan di salinan yang langsung di-drop",
+  "Closure `|x| x * 2` tidak boleh mengalikan referensi, sehingga compiler melewati pemanggilan itu dengan warning"
+ ],
+ "RSL-03": [
+  "Yang pertama menyimpan semua hasil sukses dan gagal; yang kedua berhenti di error pertama dan mengembalikan `Err`, atau `Ok(Vec)` bila semua sukses",
+  "Yang pertama berhenti di error pertama dan mengembalikan `Err`; yang kedua menyimpan semua hasil sukses dan gagal ke dalam satu vector",
+  "Yang kedua mengabaikan semua error dan hanya menyimpan hasil yang sukses ke dalam vector",
+  "Yang pertama gagal dikompilasi, karena `Vec` tidak boleh berisi tipe `Result` yang punya varian error"
+ ],
+ "RSL-04": [
+  "Ukuran `List` tak terhingga karena memuat `List` langsung; `Box<List>` menyimpan pointer berukuran tetap ke heap",
+  "Ukuran `List` tak terhingga karena memuat `i32`; `Box<List>` menyimpan seluruh list di stack agar ukurannya bisa dihitung compiler",
+  "Rust melarang enum rekursif dalam bentuk apa pun, sehingga `Box` hanya menyembunyikan pesan errornya",
+  "Enum tidak boleh punya varian yang berisi angka dan varian kosong sekaligus, sehingga `Nil` harus diberi nilai"
+ ],
+ "RSL-05": [
+  "`RefCell` menegakkan aturan pinjaman saat runtime; ada `borrow_mut()` yang masih aktif ketika pinjaman lain diminta",
+  "`RefCell` menegakkan aturan pinjaman saat kompilasi, tetapi compiler gagal mendeteksi bug ini sehingga perlu dilaporkan",
+  "`RefCell` hanya boleh dipinjam sekali seumur program, sehingga pinjaman kedua selalu panic",
+  "Panic itu terjadi karena `RefCell` dipakai dari dua thread berbeda tanpa dibungkus `Mutex` lebih dulu"
+ ],
+ "RSL-06": [
+  "`Rc` memperbarui hitungan referensi tanpa atomik sehingga tidak `Send`; `Arc` memakai operasi atomik sehingga aman lintas thread",
+  "`Rc` memperbarui hitungan referensi secara atomik tetapi tidak `Sync`; `Arc` menyalin data ke setiap thread sehingga aman dipakai",
+  "`Rc` sudah deprecated sejak Rust 2021, sehingga compiler menolaknya di kode baru",
+  "`Rc` hanya bisa menyimpan angka dan tipe Copy, sedangkan `Arc` bisa menyimpan tipe apa saja termasuk String"
+ ],
+ "RSL-07": [
+  "Masih ada `Sender` yang hidup, biasanya yang asli di thread utama; panggil `drop(tx)` setelah membagikan clone-nya",
+  "Masih ada `Receiver` yang hidup di thread worker; panggil `drop(rx)` di setiap worker agar loop di thread utama bisa selesai",
+  "Channel Rust tidak pernah selesai dengan sendirinya, sehingga harus dihentikan dengan `process::exit`",
+  "Pesan terakhir hilang di dalam channel, sehingga loop `for` terus menunggu pesan pengganti yang tidak pernah datang"
+ ],
+ "RSL-08": [
+  "Setiap file di `tests/` adalah crate terpisah yang hanya melihat item `pub`, sehingga tes memverifikasi API publik",
+  "Setiap file di `tests/` dikompilasi di crate yang sama, tetapi fungsi privat disembunyikan agar tes berjalan lebih cepat",
+  "Fungsi privat dihapus compiler sebelum integration test dijalankan dalam mode debug",
+  "File di `tests/` hanya dijalankan di mode release, sehingga semua fungsi privat sudah di-inline dan tidak bisa dipanggil"
+ ],
+ "RSL-09": [
+  "Dependensi opsional hanya dikompilasi bila feature aktif (build lebih cepat, binary lebih kecil), dan `dep:` mencegah feature implisit",
+  "Dependensi opsional tetap dikompilasi tetapi tidak di-link, dan `dep:` membuat serde_json otomatis aktif di semua crate pengguna library ini",
+  "Feature membuat kode JSON berjalan lebih cepat saat runtime karena dioptimasi khusus",
+  "Tanpa feature, crate tidak bisa dipublish ke crates.io bila punya dependensi besar"
+ ],
+ "RSL-10": [
+  "Aturan elision mengikat output ke `&mut self`, sehingga hasil dianggap masih meminjam parser dan panggilan kedua ditolak",
+  "Aturan elision mengikat output ke teks asli secara otomatis, sehingga tidak ada perubahan perilaku sama sekali pada parser",
+  "Parser otomatis di-clone setiap kali `kata_berikut` dipanggil, sehingga referensinya selalu baru",
+  "Program gagal kompilasi karena `Option` tidak boleh berisi referensi tanpa lifetime eksplisit"
+ ],
+ "RSL-11": [
+  "`T: 'static` berarti tipe tidak mengandung referensi yang bisa kedaluwarsa; String dimiliki penuh closure, yang ditolak `&String`",
+  "`T: 'static` berarti nilai harus hidup sampai program selesai, sehingga String perlu dibocorkan dengan `Box::leak` lebih dulu sebelum dikirim",
+  "`thread::spawn` hanya menerima literal string, sehingga String harus diubah ke `&'static str`",
+  "String otomatis disimpan sebagai konstanta global saat dikirim ke thread lain"
+ ],
+ "RSL-12": [
+  "Saat butuh yang tak bisa dilakukan fungsi: jumlah argumen variabel, membuat item baru, sintaks khusus, atau `stringify!` identifier",
+  "Saat butuh pesan error yang lebih jelas dan dukungan IDE yang lebih baik, karena macro diperiksa lebih dulu sebelum tipe",
+  "Selalu, karena macro selalu lebih cepat daripada fungsi generic saat runtime",
+  "Saat fungsi punya lebih dari tiga parameter yang tipenya berbeda, karena generic tidak mendukung banyak parameter"
+ ],
+ "RSP-04": [
+  "`join!` mem-poll di task saat ini dan selesai sebelum fungsi berlanjut; `spawn` bisa berjalan lebih lama, jadi future harus `'static`",
+  "`join!` menyalin semua variabel lokal ke heap sebelum mem-poll, sedangkan `spawn` hanya menerima future tanpa parameter apa pun",
+  "`spawn` hanya bekerja di runtime single-thread, sehingga pinjaman lokal tidak bisa dibagikan",
+  "`join!` menjalankan setiap future di thread terpisah, sehingga pinjaman lokal disalin otomatis"
+ ],
+ "RSP-05": [
+  "Bila `sleep` menang, future `read_exact` di-drop dan byte yang sudah terbaca hilang karena tidak cancellation safe",
+  "Bila `sleep` menang, `read_exact` dilanjutkan di iterasi berikutnya dari posisi terakhir, tetapi buffer dibaca dua kali",
+  "`select!` menjalankan kedua cabang sampai selesai, sehingga data terbaca dua kali dari socket",
+  "`sleep(1s)` menutup koneksi TCP secara otomatis saat waktunya habis"
+ ],
+ "RSP-06": [
+  "`Pending` berarti belum selesai; executor hanya mem-poll ulang setelah waker dipanggil, jadi tanpa waker task menggantung selamanya",
+  "`Pending` berarti belum selesai; executor mem-poll ulang setiap 1 ms tanpa perlu waker, sehingga task tetap selesai walaupun lambat",
+  "Tanpa waker, future langsung mengembalikan `Ready` dengan nilai default tipe output",
+  "`Pending` berarti future gagal dan langsung di-drop oleh executor, lalu error-nya diteruskan ke task induk"
+ ],
+ "RSP-07": [
+  "Tidak; aturan borrow tetap dicek, `unsafe` hanya membuka kemampuan tertentu seperti dereference raw pointer dan memanggil `unsafe fn`",
+  "Ya; semua pengecekan compiler termasuk borrow checker dan pengecekan tipe dimatikan di dalam blok `unsafe` sampai blok itu berakhir sepenuhnya",
+  "Tidak; `unsafe` hanya menonaktifkan pengecekan tipe, sedangkan borrow checker tetap aktif",
+  "Ya, tetapi hanya untuk variabel bertipe angka dan pointer; referensi biasa tetap diperiksa borrow checker"
+ ],
+ "RSP-08": [
+  "`CString` sementara di-drop di akhir pernyataan sehingga `p` menjadi dangling pointer; simpan `CString` di variabel selama C memakainya",
+  "`as_ptr()` mengembalikan salinan string di heap C, sehingga C menerima data lama yang tidak pernah diperbarui lagi oleh kode Rust",
+  "`unwrap()` selalu panic pada string satu huruf karena `CString` butuh minimal dua karakter",
+  "C tidak bisa membaca string yang hanya berisi satu huruf tanpa panjang eksplisit"
+ ],
+ "RSP-09": [
+  "bindgen membuat deklarasi Rust dari header C agar Rust memanggil C; cbindgen membuat header C dari crate Rust agar C memanggil Rust",
+  "cbindgen membuat deklarasi Rust dari header C agar Rust memanggil C; bindgen membuat header C dari crate Rust agar C memanggil Rust",
+  "bindgen khusus untuk pustaka C++, sedangkan cbindgen khusus untuk pustaka C, dan keduanya menghasilkan kode Rust",
+  "Keduanya sama; cbindgen hanya versi baru dari bindgen yang mendukung lebih banyak platform target"
+ ],
+ "RSP-10": [
+  "`layer` membungkus seluruh router termasuk fallback (path tak dikenal jadi 401); `route_layer` hanya berjalan bila ada route yang cocok",
+  "`route_layer` membungkus seluruh router termasuk fallback (path tak dikenal jadi 401); `layer` hanya berjalan bila ada route yang cocok",
+  "Keduanya identik; `route_layer` hanya alias lama dari `layer` yang dipertahankan demi kompatibilitas versi Axum",
+  "`layer` hanya berjalan untuk request GET, sedangkan `route_layer` berlaku untuk semua method HTTP"
+ ],
+ "RSP-11": [
+  "Error internal bisa memuat detail sensitif (query SQL, nama tabel, path); detail dicatat di log, klien hanya menerima kode stabil",
+  "Error internal selalu berisi pesan yang terlalu panjang untuk header HTTP, sehingga Axum otomatis memotongnya menjadi teks generik",
+  "Klien tidak bisa menampilkan teks lebih dari 50 karakter di layar aplikasi",
+  "Pesan generik membuat respons lebih cepat dikompresi oleh server"
+ ],
+ "RSP-12": [
+  "Router adalah tower `Service`, jadi request dikirim langsung tanpa jaringan: lebih cepat, tanpa rebutan port, dan tetap lewat middleware",
+  "`oneshot` melewati semua middleware dan langsung memanggil handler, sehingga tes lebih sederhana dan tidak bergantung pada auth sama sekali",
+  "`oneshot` menjalankan server di port acak secara otomatis lalu memanggilnya dengan reqwest",
+  "reqwest tidak bisa dipakai di dalam tes Rust karena tes tidak boleh membuka koneksi jaringan"
+ ],
+ "RSP-13": [
+  "Kode di library bisa diuji dan dipakai ulang tanpa menjalankan proses; `main.rs` cukup parse argumen, panggil library, dan atur exit code",
+  "`lib.rs` dikompilasi lebih cepat daripada `main.rs`, sehingga logika berat dipindahkan ke sana agar build inkremental lebih cepat selesai",
+  "`main.rs` tidak boleh berisi lebih dari 100 baris menurut aturan Cargo, sehingga logika harus dipindah ke library",
+  "clap hanya bisa dipakai di `lib.rs`, bukan di `main.rs`, karena makro derive-nya butuh crate library"
+ ],
+ "RSP-14": [
+  "`fs::write` memotong lalu menulis ulang sehingga file bisa rusak bila proses mati di tengah; `rename` di filesystem yang sama atomik",
+  "`fs::write` menulis ke salinan sementara lalu mengganti file secara atomik, sehingga `.tmp` hanya dipakai agar penulisan lebih cepat",
+  "File `.tmp` lebih cepat ditulis karena tidak dienkripsi oleh sistem operasi",
+  "`rename` otomatis membuat backup versi lama di folder yang sama, sehingga data lama selalu bisa dipulihkan"
+ ],
+ "RSP-15": [
+  "Tanpa `black_box`, compiler bisa menghitung hasil saat kompilasi atau membuang pemanggilan, sehingga benchmark mengukur hampir nol",
+  "Tanpa `black_box`, criterion tidak bisa menyerialisasi input ke laporan HTML, sehingga hasil benchmark tidak pernah tersimpan ke disk",
+  "`black_box` membuat benchmark berjalan di thread terpisah dari thread utama",
+  "`black_box` menyembunyikan output benchmark dari terminal agar hasil pengukuran tidak terganggu proses I/O"
+ ],
+ "RSP-16": [
+  "`Vec`/`String` sering tumbuh melewati kapasitas sehingga dialokasi ulang dan disalin; praalokasi dengan `with_capacity`, lalu ukur ulang",
+  "`memcpy` yang lebar menandakan bug compiler yang menyalin data berulang kali, sehingga harus dilaporkan ke tim Rust lebih dulu",
+  "Fungsi Anda memanggil jaringan terlalu sering, sehingga buffer socket disalin berulang kali",
+  "Program kekurangan thread; tambahkan thread pool agar alokasi dibagi ke beberapa core"
+ ],
+ "RSP-17": [
+  "wasm-bindgen memetakan `u64` ke BigInt, jadi pemanggil harus mengirim `5n`; atau pakai `f64`/`u32` bila nilainya kecil",
+  "wasm-bindgen memetakan `u64` ke string desimal, jadi pemanggil harus mengirim `\"5\"` agar presisi angka besar tetap terjaga",
+  "Fungsi Rust harus diberi akhiran `_js` agar bisa dipanggil dari JavaScript",
+  "WebAssembly tidak mendukung angka bulat sama sekali, hanya float, sehingga semua integer harus dikonversi"
+ ],
+ "RSP-18": [
+  "`cdylib` menghasilkan `.wasm` untuk JavaScript, `rlib` membuat crate tetap bisa dipakai dan dites sebagai dependensi Rust native",
+  "`rlib` menghasilkan `.wasm` untuk JavaScript, sedangkan `cdylib` dibutuhkan agar crate bisa dites dengan `cargo test` seperti biasa",
+  "`cdylib` tidak bisa dibangun tanpa `rlib` karena keduanya berbagi metadata",
+  "`rlib` membuat ukuran `.wasm` lebih kecil karena kode yang tidak dipakai dibuang saat proses linking"
+ ]
+}

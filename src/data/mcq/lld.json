@@ -1,0 +1,578 @@
+{
+ "LL1-Q1": [
+  "Mencegah data race dan aliasing berbahaya, mis. iterator invalidation saat satu referensi mengubah koleksi yang sedang dibaca",
+  "Mencegah memory leak, karena dua `&mut` ke data yang sama membuat compiler lupa membebaskan memori saat keduanya keluar scope",
+  "Agar kode berjalan lebih cepat di mode debug karena compiler tidak perlu melacak banyak referensi sekaligus",
+  "Karena borrow checker hanya mampu melacak satu variabel yang bisa diubah di setiap fungsi"
+ ],
+ "LL1-Q2": [
+  "Box/unique_ptr untuk satu pemilik di heap; Rc untuk banyak pemilik dalam satu thread; Arc/shared_ptr untuk lintas thread",
+  "Box/unique_ptr untuk banyak pemilik lintas thread; Rc untuk satu pemilik di heap; Arc/shared_ptr untuk data statis global",
+  "Rc dipakai di semua kasus karena hitungan referensinya atomik dan aman dipakai dari thread mana pun",
+  "Ketiganya sama saja; pilihan di antara mereka hanya soal gaya penulisan tim dan tidak memengaruhi kepemilikan"
+ ],
+ "LL1-Q3": [
+  "Perilaku yang tak didefinisikan standar; compiler boleh mengasumsikan UB tak terjadi, jadi hasil bisa diam-diam salah antar build",
+  "Perilaku yang tak didefinisikan standar, tetapi selalu langsung menghentikan program dengan pesan error yang jelas di setiap compiler",
+  "Fitur yang belum didokumentasikan tetapi stabil dan aman dipakai di produksi selama compiler tidak diganti",
+  "Warning compiler yang bisa diabaikan dengan aman selama semua test unit dan integrasi tetap lulus"
+ ],
+ "LL1-Q4": [
+  "`String`/`std::string` memiliki buffer-nya; `&str`/`string_view` hanya meminjam tampilan ke data milik pihak lain",
+  "`&str`/`string_view` memiliki buffer-nya; `String`/`std::string` hanya meminjam tampilan ke data milik pihak lain",
+  "Keduanya sama-sama memiliki salinan data sendiri; perbedaannya hanya ukuran maksimum teks yang bisa disimpan",
+  "`string_view` menyalin data ke stack setiap kali dipakai sebagai argumen fungsi, sehingga selalu memiliki datanya"
+ ],
+ "LL1-Q5": [
+  "Dispatch tak langsung lewat vtable mencegah inlining; generic/template dimonomorfisasi sehingga bisa di-inline (kode lebih besar)",
+  "Generic/template memakai vtable sehingga tidak bisa di-inline; `dyn Trait` dimonomorfisasi dan selalu menghasilkan kode lebih kecil",
+  "`dyn Trait` menyalin objek ke heap setiap kali method dipanggil, sehingga biayanya terutama alokasi memori",
+  "Tidak ada biaya apa pun; keduanya identik setelah kompilasi teroptimasi karena vtable selalu di-inline"
+ ],
+ "LL1-Q6": [
+  "Build debug mematikan optimasi dan menambah pengecekan, sehingga angkanya tidak mewakili kode yang berjalan di produksi",
+  "Build debug selalu lebih cepat daripada release karena tidak ada optimasi yang memakan waktu, sehingga hasilnya terlalu optimis",
+  "Benchmark tidak bisa dijalankan sama sekali tanpa simbol debug, sehingga hasil release tidak tersedia",
+  "Build debug memakai algoritma standar library yang berbeda dari release, sehingga kompleksitasnya berubah"
+ ],
+ "LL2-Q1": [
+  "Compiler dan CPU boleh menata ulang akses dengan asumsi tak ada race, sehingga hasil bisa nilai robek atau perilaku arbitrer",
+  "Hasilnya selalu sama dengan salah satu urutan eksekusi thread yang mungkin, sehingga cukup diuji dengan semua urutan itu satu per satu",
+  "Karena data race selalu menyebabkan crash segera di CPU modern, sehingga mudah dideteksi saat test",
+  "Karena data race hanya terjadi di CPU lama tanpa cache koheren, sehingga UB adalah label untuk hardware lama"
+ ],
+ "LL2-Q2": [
+  "Release di penulis dan Acquire di pembaca menjamin isi objek terlihat; dengan Relaxed pembaca bisa melihat pointer baru tetapi isi lama",
+  "Acquire di penulis dan Release di pembaca menjamin isi objek terlihat; Relaxed sudah cukup bila pointer dibaca di thread yang sama saja",
+  "Relaxed selalu lebih aman karena tidak memasang barrier apa pun di CPU, sehingga tidak ada reorder yang terjadi",
+  "Release/Acquire hanya diperlukan untuk variabel bertipe bilangan pecahan yang ukurannya lebih dari satu word"
+ ],
+ "LL2-Q3": [
+  "Nilai berubah A→B→A sehingga CAS mengira tak ada perubahan; epoch-based reclamation menunda pembebasan memori sampai aman",
+  "Counter versi overflow kembali ke A; epoch-based reclamation memperbesar ukuran counter menjadi 128 bit agar tidak pernah overflow",
+  "Dua lock diambil dengan urutan terbalik oleh dua thread; epoch mengurutkan pengambilan lock berdasarkan waktu",
+  "Deadlock antara thread A dan B; epoch memberi prioritas pada thread tertua agar deadlock pecah sendiri"
+ ],
+ "LL2-Q4": [
+  "Saat kontensi rendah/sedang, kebenaran dan keterbacaan lebih penting, atau benchmark tak menunjukkan keuntungan lock-free berarti",
+  "Saat kontensi sangat tinggi di banyak core, karena sharding + Mutex selalu mengalahkan struktur lock-free di beban yang sangat berat",
+  "Tidak pernah; lock-free selalu lebih baik untuk semua beban kerja karena tidak pernah ada thread yang menunggu",
+  "Hanya bila program berjalan di mesin dengan satu core, karena lock-free tidak berguna tanpa paralelisme"
+ ],
+ "LL2-Q5": [
+  "Task bisa suspend sambil memegang lock sehingga worker lain yang butuh lock terblokir/deadlock; pakai `tokio::sync::Mutex` atau lepas dulu",
+  "Lock otomatis dilepas saat `.await`, sehingga data bisa rusak karena task lain mengubahnya sebelum task pertama selesai memakai lock itu",
+  "`std::Mutex` tidak bisa dipakai di kode Rust async sama sekali, sehingga kode itu bahkan gagal dikompilasi",
+  "`.await` menyalin lock ke setiap task yang berjalan bersamaan, sehingga datanya diubah dari banyak salinan"
+ ],
+ "LL2-Q6": [
+  "Task async murah (state machine kecil) dan dijadwalkan kooperatif oleh runtime; OS thread punya stack besar dan preemptif oleh kernel",
+  "OS thread murah (state machine kecil) dan dijadwalkan kooperatif; task async punya stack besar dan dijadwalkan preemptif oleh kernel OS",
+  "Keduanya dijadwalkan kernel dengan cara dan biaya yang sama; runtime async hanya memberi nama yang berbeda",
+  "Task async selalu berjalan paralel di core yang berbeda, sedangkan OS thread berjalan bergantian di satu core"
+ ],
+ "LL3-Q1": [
+  "Syscall masuk kernel, VFS meneruskan ke filesystem, data diambil dari page cache atau disk lewat driver, lalu disalin ke buffer user",
+  "Aplikasi membaca disk langsung lewat driver di user space, lalu kernel hanya mencatat jumlah byte yang dibaca untuk keperluan statistik",
+  "CPU menyalin seluruh file ke register sebelum aplikasi bisa membacanya, lalu kernel mengembalikan pointer",
+  "Data dikirim lewat jaringan ke server penyimpanan, lalu dikembalikan ke aplikasi tanpa melewati kernel"
+ ],
+ "LL3-Q2": [
+  "Minor: halaman sudah ada di memori dan hanya perlu dipetakan (murah); major: halaman harus dibaca dari disk (mahal)",
+  "Major: halaman sudah ada di memori dan hanya perlu dipetakan (murah); minor: halaman harus dibaca dari disk (mahal)",
+  "Keduanya selalu menyebabkan crash proses dengan sinyal SIGSEGV, sehingga harus dicegah dengan mengunci memori",
+  "Minor terjadi di CPU, sedangkan major terjadi di GPU saat memori kartu grafis penuh"
+ ],
+ "LL3-Q3": [
+  "Variabel berbeda di cache line yang sama membuat core saling meng-invalidasi; deteksi dengan `perf c2c`, perbaiki dengan padding",
+  "Thread memakai variabel yang benar-benar sama sehingga harus dikunci; deteksi dengan `perf c2c`, perbaiki dengan Mutex per variabel",
+  "Cache L1 terlalu besar untuk multicore sehingga harus dimatikan agar core tidak saling menunggu",
+  "False sharing hanya terjadi di bahasa yang memakai garbage collector, karena objeknya dipindah-pindah di heap"
+ ],
+ "LL3-Q4": [
+  "mmap cocok untuk akses acak berulang ke file besar; buffered read untuk akses sekuensial sekali lewat atau kontrol error I/O yang jelas",
+  "mmap cocok untuk akses sekuensial sekali lewat; buffered read untuk akses acak berulang ke file besar yang dibagi antar banyak proses",
+  "mmap selalu lebih cepat untuk semua pola akses dan ukuran file, karena tidak ada salinan data sama sekali",
+  "Buffered read tidak bisa membaca file yang lebih besar dari 1 GB, sehingga file besar wajib memakai mmap"
+ ],
+ "LL3-Q5": [
+  "CPU banyak menunggu memori (memory-bound): perbaiki locality data, layout struktur, atau pola akses",
+  "CPU terlalu banyak melakukan komputasi berat (compute-bound): kurangi operasi aritmetika atau pakai instruksi SIMD",
+  "Disk terlalu lambat untuk menyimpan log aplikasi, sehingga CPU menunggu operasi tulis selesai",
+  "Program menunggu respons jaringan dari layanan lain, sehingga CPU tidak menjalankan instruksi apa pun"
+ ],
+ "LL3-Q6": [
+  "fsync menunggu data benar-benar sampai di media permanen; wajib saat harus menjamin durabilitas, mis. sebelum ack commit ke klien",
+  "fsync menunggu data selesai dikompresi di page cache; wajib hanya untuk file log debug yang dibaca saat aplikasi restart berikutnya",
+  "fsync menghapus cache sistem operasi secara permanen setiap kali dipanggil, sehingga pembacaan berikutnya lambat",
+  "fsync hanya diperlukan saat menulis file yang lebih besar dari 1 GB, karena file kecil langsung durable"
+ ],
+ "LL4-Q1": [
+  "Jawaban kuat menyebut invariant spesifik yang bisa dicek (mis. ukuran tak negatif, urutan terjaga) beserta test atau property test-nya",
+  "Jawaban kuat menyebut fitur yang paling banyak dipakai pengguna dan jumlah test yang lulus di CI, tanpa perlu merinci invariant apa pun",
+  "Cukup menyebut bahwa semua test lulus di pipeline, karena test yang lulus sudah membuktikan invariant terjaga",
+  "Menyebut bahasa pemrograman dan framework yang dipakai, karena pilihan itu sudah menjamin invariant terjaga"
+ ],
+ "LL4-Q2": [
+  "Test contoh memeriksa input tertentu; test properti memeriksa aturan untuk banyak input acak, mis. decode(encode(x)) == x",
+  "Test properti memeriksa input tertentu yang dipilih manual; test contoh memeriksa aturan untuk banyak input acak dari generator",
+  "Keduanya sama; perbedaannya hanya framework yang dipakai, misalnya JUnit untuk contoh dan QuickCheck untuk properti",
+  "Test properti hanya memeriksa nama variabel dan tipe data, sedangkan test contoh memeriksa logika bisnis"
+ ],
+ "LL4-Q3": [
+  "Rata-rata menyembunyikan ekor distribusi; laporkan persentil seperti p50, p99, dan p99.9 beserta kondisi beban",
+  "Rata-rata selalu lebih tinggi daripada p99 sehingga terlalu pesimis; laporkan nilai minimum agar kemampuan sistem terlihat",
+  "Cukup laporkan nilai minimum dari semua percobaan, karena itulah kemampuan terbaik sistem yang sebenarnya",
+  "Rata-rata tidak bisa dihitung untuk data latensi, sehingga laporan cukup memakai nilai maksimum"
+ ],
+ "LL4-Q4": [
+  "Hardware dan beban sama, build teroptimasi, warm-up, banyak pengulangan dengan variansi dilaporkan, dan parameter setara",
+  "Memilih hasil terbaik dari beberapa percobaan untuk setiap kandidat, karena hasil terbaik menunjukkan potensi sebenarnya",
+  "Mematikan semua optimasi compiler agar semua kandidat setara dan tidak ada yang diuntungkan oleh compiler",
+  "Menjalankan setiap kandidat sekali di mesin yang berbeda agar hasilnya mewakili variasi hardware"
+ ],
+ "LL4-Q5": [
+  "Mode gagal yang eksplisit dan bisa diprediksi, mis. backpressure atau load shedding, bukan antrean tak terbatas sampai memori habis",
+  "Membiarkan antrean tumbuh tanpa batas agar tidak ada request yang ditolak, lalu menambah memori saat penggunaan mendekati batas fisik",
+  "Diam-diam membuang data tanpa memberi sinyal ke pemanggil agar latensi tetap rendah saat beban puncak",
+  "Restart otomatis setiap kali kapasitas penuh, agar antrean kosong kembali dan request baru bisa masuk"
+ ],
+ "LL4-Q6": [
+  "Tunjuk bagian unsafe/konkuren yang spesifik dan buktinya: invariant terdokumentasi, sanitizer/Miri/loom, stress test, dan review",
+  "Menyatakan semua bagian aman karena sudah dicoba manual berkali-kali dan compiler tidak pernah memberi warning apa pun selama build",
+  "Menghindari pertanyaan, karena proyek yang ditulis dengan baik tidak mungkin punya UB maupun race condition",
+  "Menyebut bahwa semua test unit sudah lulus, karena test unit otomatis menangkap race dan UB"
+ ],
+ "DB1-Q1": [
+  "Fanout besar membuat tree dangkal sehingga lookup butuh sedikit I/O; satu node seukuran page agar satu baca memuat banyak key",
+  "Fanout besar membuat tree lebih tinggi sehingga lebih seimbang; satu node dibuat lebih kecil dari page agar lebih banyak node muat",
+  "Fanout tidak berhubungan dengan ukuran page maupun jumlah I/O; fanout hanya memengaruhi ukuran file index",
+  "Fanout besar membuat setiap node lebih kecil dari satu byte, sehingga tree muat di cache CPU"
+ ],
+ "DB1-Q2": [
+  "Cek memtable, immutable memtable, lalu SSTable per level dari yang terbaru; bloom filter dan index blok memangkas file yang dibaca",
+  "Cek SSTable level paling bawah dulu karena paling lengkap, lalu naik ke level atas dan memtable bila key belum juga ditemukan",
+  "Baca semua SSTable sekaligus secara paralel lalu ambil versi yang paling tua karena itu versi aslinya",
+  "LSM tidak mendukung pembacaan per key, hanya scan rentang dari SSTable paling tua ke paling baru"
+ ],
+ "DB1-Q3": [
+  "WAL menjamin perubahan yang tercatat durable bisa dipulihkan setelah crash; ack setelah record WAL di-fsync (sesuai mode)",
+  "WAL menjamin data sudah ada di tabel utama sebelum ack; write boleh di-ack begitu record masuk ke buffer WAL di memori",
+  "WAL hanya dipakai untuk audit dan replikasi, bukan untuk memulihkan data setelah server crash",
+  "Write boleh di-ack sebelum WAL ditulis agar latensi rendah, karena replika akan menyalin datanya nanti"
+ ],
+ "DB1-Q4": [
+  "Space amp = ukuran di disk/data hidup; write amp = byte ditulis/byte data; read amp = I/O per baca; leveled: space rendah, write tinggi",
+  "Space amp = I/O per baca; write amp = ukuran di disk/data hidup; read amp = byte ditulis per byte data; leveled: write amp paling rendah",
+  "Ketiganya selalu bernilai tepat 1 pada leveled compaction, karena setiap data hanya ditulis satu kali",
+  "Amplification hanya berlaku untuk database in-memory, karena database berbasis disk tidak menulis ulang data"
+ ],
+ "DB1-Q5": [
+  "Tombstone menandai hapus agar versi lama tak muncul lagi; boleh dibuang setelah compaction mencapai level terbawah tanpa snapshot",
+  "Tombstone menyimpan backup data yang dihapus agar bisa dipulihkan, dan boleh dibuang langsung setelah perintah delete di-commit",
+  "Tombstone hanya diperlukan untuk tabel berukuran kecil, karena tabel besar langsung menghapus data di tempat",
+  "Tombstone dibuang setiap kali memtable di-flush ke disk, karena saat itu versi lama sudah tidak relevan"
+ ],
+ "DB1-Q6": [
+  "Titik di mana key ditulis utuh, sehingga pembaca bisa binary search di blok lalu memindai maju tanpa mendekode dari awal blok",
+  "Titik di mana database di-restart setelah crash, sehingga compaction bisa melanjutkan blok yang terputus di tengah jalan tanpa mengulang",
+  "Penanda versi format file SSTable agar pembaca lama tahu cara mendekode blok yang ditulis versi baru",
+  "Batas ukuran maksimum key di setiap blok, sehingga key yang lebih panjang dipindah ke blok berikutnya"
+ ],
+ "DB2-Q1": [
+  "Non-repeatable read: baris sama memberi nilai berbeda saat dibaca ulang; phantom: query sama memberi himpunan baris berbeda",
+  "Phantom: baris sama memberi nilai berbeda saat dibaca ulang; non-repeatable read: query sama memberi himpunan baris berbeda",
+  "Keduanya sama; perbedaannya hanya istilah yang dipakai vendor database yang berbeda di dokumentasinya",
+  "Phantom terjadi karena baris dikunci terlalu lama oleh transaksi lain sehingga query membaca versi yang salah"
+ ],
+ "DB2-Q2": [
+  "Dua transaksi membaca snapshot sama lalu mengubah baris berbeda, sehingga invariant gabungan dilanggar (dua dokter jaga sama-sama keluar)",
+  "Dua transaksi mengubah baris yang sama dan yang terakhir menimpa yang pertama, karena snapshot isolation tidak mendeteksi konflik tulis apa pun",
+  "Snapshot isolation tidak mendukung UPDATE sama sekali, sehingga perubahan harus memakai DELETE lalu INSERT",
+  "Snapshot isolation selalu mencegah semua anomali, sehingga contoh dokter jaga hanya terjadi di READ COMMITTED"
+ ],
+ "DB2-Q3": [
+  "Strict 2PL menahan lock tulis sampai commit/abort, sehingga tak ada dirty read dan cascading abort; recovery cukup membatalkan yang gagal",
+  "Strict 2PL melepas semua lock tulis di awal fase shrinking, sehingga recovery harus membatalkan berantai semua transaksi yang membacanya",
+  "Strict 2PL menghapus kebutuhan WAL untuk recovery karena perubahan baru ditulis setelah commit",
+  "Strict 2PL hanya mengunci tabel, bukan baris, sehingga recovery cukup memulihkan tabel yang terkunci"
+ ],
+ "DB2-Q4": [
+  "Versi terlihat bila `xmin` sudah commit dan termasuk snapshot, serta `xmax` kosong, belum commit, atau commit setelah snapshot",
+  "Versi terlihat bila `xmax` sudah commit sebelum snapshot diambil, dan `xmin` kosong atau milik transaksi yang masih aktif saat itu",
+  "Semua versi selalu terlihat oleh semua snapshot, lalu aplikasi yang memilih versi terbaru untuk ditampilkan",
+  "Versi terlihat bila `xmin` lebih besar dari semua transaksi aktif, sehingga versi terbaru selalu menang"
+ ],
+ "DB2-Q5": [
+  "Agar perubahan di data page selalu bisa di-redo/undo dari log; bila page ditulis sebelum log lalu crash, perubahan tak bisa dipulihkan",
+  "Agar ukuran WAL lebih kecil; bila urutannya dibalik, WAL menjadi dua kali lebih besar tetapi recovery tetap berjalan dengan benar seperti biasa",
+  "Urutan tidak penting asalkan keduanya ditulis sebelum checkpoint berikutnya dijalankan database",
+  "WAL ditulis belakangan agar commit lebih cepat, karena page data sudah cukup untuk recovery setelah crash"
+ ],
+ "DB2-Q6": [
+  "Crash bisa terjadi di tengah recovery sehingga log diputar ulang lebih dari sekali; replay idempoten (mis. LSN di page) memberi hasil sama",
+  "Agar recovery bisa berjalan paralel tanpa batas di semua core, karena operasi idempoten tidak membutuhkan urutan apa pun sama sekali",
+  "Agar ukuran log lebih kecil setelah recovery selesai, karena record idempoten bisa dihapus lebih awal",
+  "Karena log hanya boleh dibaca satu kali oleh database, sehingga replay kedua akan membaca log kosong"
+ ],
+ "DB3-Q1": [
+  "IR aljabar relasional memungkinkan transformasi setara (pushdown predikat, reorder join) dan pemilihan rencana berbasis biaya",
+  "IR aljabar relasional membuat query lebih panjang agar mudah dibaca developer, sedangkan AST sama sekali tidak bisa dieksekusi komputer",
+  "AST hanya dipakai untuk bahasa non-SQL seperti GraphQL, sehingga query SQL langsung diubah menjadi IR",
+  "IR dibutuhkan agar hasil query selalu terurut, karena AST tidak menyimpan informasi urutan baris"
+ ],
+ "DB3-Q2": [
+  "Saat input sudah terurut pada kunci join (atau hasil perlu terurut), atau data terlalu besar untuk hash table di memori",
+  "Saat kedua input kecil dan belum terurut, karena sort-merge tidak membutuhkan memori tambahan sama sekali dibanding hash join",
+  "Saat join memakai kondisi `!=` antar kolom, karena hash join hanya mendukung kesamaan dan sort-merge mendukung semua operator",
+  "Hanya bila salah satu tabel kosong, karena sort-merge bisa langsung berhenti tanpa membaca tabel lain"
+ ],
+ "DB3-Q3": [
+  "Asumsi independensi antar kolom yang berkorelasi, statistik usang, dan error yang berlipat melewati banyak join",
+  "Jumlah index yang terlalu sedikit di tabel, karena optimizer hanya bisa mengestimasi kardinalitas untuk kolom yang ber-index",
+  "Penggunaan huruf kapital pada kata kunci SQL, karena parser membaca kata kunci kapital sebagai nama kolom",
+  "Ukuran halaman disk yang terlalu kecil, sehingga optimizer salah menghitung jumlah halaman per tabel"
+ ],
+ "DB3-Q4": [
+  "Iterator memproses satu baris per `next()` dengan overhead per baris; vectorized memproses batch kolom berurutan, ramah cache dan SIMD",
+  "Vectorized memproses satu baris per `next()` dengan overhead per baris; iterator memproses batch kolom sehingga lebih ramah cache CPU",
+  "Keduanya identik di level CPU; perbedaannya hanya nama yang dipakai di makalah database yang berbeda",
+  "Iterator lebih ramah cache karena memakai rekursi yang menyimpan setiap baris di stack terdekat"
+ ],
+ "DB3-Q5": [
+  "Perbarui statistik (ANALYZE), periksa korelasi atau predikat sulit, pertimbangkan statistik multi-kolom, lalu cek ulang rencananya",
+  "Abaikan saja, karena estimasi kardinalitas tidak memengaruhi rencana eksekusi yang dipilih optimizer selama index yang cocok tersedia",
+  "Hapus semua index di tabel tersebut agar optimizer selalu memakai full scan yang hasilnya bisa diprediksi",
+  "Tambahkan RAM ke server database, karena estimasi yang meleset selalu berasal dari buffer pool yang terlalu kecil"
+ ],
+ "DB3-Q6": [
+  "Index menyimpan nilai kolom asli, bukan hasil fungsi, sehingga `lower(email) = ?` tak memakainya kecuali dibuat index ekspresi",
+  "Index menyimpan hasil semua fungsi bawaan, tetapi database melarang fungsi di WHERE sehingga query dijalankan di sisi klien aplikasi",
+  "Index otomatis dihapus begitu ada fungsi di query, lalu dibuat ulang setelah query selesai dijalankan",
+  "Fungsi membuat query selalu dialihkan ke replika yang tidak punya index, sehingga terjadi full scan"
+ ],
+ "DB4-Q1": [
+  "Tiap term punya daftar doc ID terurut (terkompresi, dengan skip list); AND memotong dua daftar seperti merge dan melompat via skip pointer",
+  "Tiap term menyimpan seluruh isi dokumen yang memuatnya; AND dieksekusi dengan memindai semua dokumen di index lalu mencocokkan teksnya",
+  "Posting list hanya menyimpan satu dokumen per term, sehingga AND cukup membandingkan dua ID dokumen",
+  "AND dieksekusi dengan mengurutkan ulang semua dokumen berdasarkan skor sebelum dipotong sesuai term"
+ ],
+ "DB4-Q2": [
+  "IDF memberi bobot tinggi pada term langka; term yang muncul di hampir semua dokumen punya IDF mendekati nol",
+  "IDF memberi bobot tertinggi pada kata paling umum, karena kata yang sering muncul paling menggambarkan isi dokumen",
+  "IDF dipakai untuk mengurutkan dokumen berdasarkan tanggal, sehingga dokumen terbaru mendapat bobot tertinggi",
+  "IDF hanya menghitung panjang setiap dokumen, sehingga dokumen pendek selalu mendapat skor tertinggi"
+ ],
+ "DB4-Q3": [
+  "k1 mengatur saturasi frekuensi term (kapan kemunculan tambahan berhenti menambah skor); b mengatur normalisasi panjang dokumen",
+  "k1 mengatur normalisasi panjang dokumen; b mengatur saturasi frekuensi term sehingga kemunculan tambahan selalu menambah skor dokumen",
+  "k1 mengatur jumlah hasil yang dikembalikan, sedangkan b mengatur bahasa analyzer yang dipakai saat indexing",
+  "k1 dan b mengatur jumlah shard dan replika index, sehingga nilainya bergantung pada ukuran cluster"
+ ],
+ "DB4-Q4": [
+  "Query context menghitung skor relevansi; filter context hanya ya/tidak tanpa skor sehingga lebih cepat dan bisa di-cache",
+  "Filter context menghitung skor relevansi yang lebih akurat; query context hanya ya/tidak sehingga bisa di-cache Elasticsearch",
+  "Keduanya identik; perbedaannya hanya di nama klausa JSON yang dipakai saat menulis query",
+  "Query context bisa di-cache, sedangkan filter context selalu dihitung ulang karena hasilnya bergantung skor"
+ ],
+ "DB4-Q5": [
+  "Skor bergantung pada statistik term dan query (IDF, jumlah term, panjang dokumen), sehingga skalanya relatif terhadap query itu",
+  "Skor BM25 dinormalisasi ke 0–1 untuk setiap query, tetapi tetap tidak sebanding karena setiap query memakai index yang berbeda",
+  "Skor BM25 selalu acak di setiap eksekusi, sehingga query yang sama pun memberi skor berbeda",
+  "BM25 hanya memberi skor 0 atau 1 untuk setiap dokumen, sehingga perbandingan antar query tidak bermakna"
+ ],
+ "DB4-Q6": [
+  "NDCG memperhitungkan posisi dan relevansi bertingkat (relevan di atas bernilai lebih); precision@k hanya menghitung jumlah relevan",
+  "Precision@k memperhitungkan posisi dan relevansi bertingkat; NDCG hanya menghitung jumlah dokumen relevan di k teratas hasil pencarian",
+  "Keduanya identik; perbedaannya hanya cara penulisan rumus di makalah information retrieval",
+  "NDCG hanya mengukur kecepatan query dalam milidetik, sedangkan precision@k mengukur kualitas hasil"
+ ],
+ "CD1-Q1": [
+  "Warp adalah kelompok thread (32 di NVIDIA) yang menjalankan instruksi sama; divergence membuat cabang dijalankan berurutan",
+  "Warp adalah kelompok thread yang menjalankan instruksi berbeda secara bebas; divergence membuat GPU menyalin warp ke SM lain",
+  "Warp adalah satu GPU penuh; divergence membuat GPU berhenti dan dijalankan ulang",
+  "Warp adalah memori bersama per block; divergence membuat memori itu cepat penuh dan harus dikosongkan"
+ ],
+ "CD1-Q2": [
+  "Register paling cepat dan terkecil per thread; shared memory cepat on-chip per block; global memory terbesar tetapi paling lambat",
+  "Global memory paling cepat dan terkecil; shared memory dibagi seluruh GPU; register terbesar tetapi paling lambat karena di luar chip",
+  "Shared memory dibagi seluruh GPU dan paling lambat dari ketiganya karena berada di luar chip",
+  "Ketiganya sama cepat; perbedaannya hanya kapasitas dan siapa yang boleh menulis ke dalamnya"
+ ],
+ "CD1-Q3": [
+  "Thread berdekatan dalam warp mengakses alamat berurutan, sehingga hardware menggabungkannya menjadi sedikit transaksi memori",
+  "Setiap thread mengakses alamat acak agar beban terbagi merata ke semua bank memori, sehingga tidak ada antrean di controller",
+  "Semua thread menulis ke alamat yang sama agar cache selalu hangat dan transaksi memori digabung",
+  "Data disalin ke CPU dulu sebelum diproses agar aksesnya berurutan dan tidak membebani bandwidth GPU"
+ ],
+ "CD1-Q4": [
+  "Hitung arithmetic intensity (FLOP per byte) dan bandingkan dengan roofline, atau lihat utilisasi bandwidth vs compute di profiler",
+  "Hitung jumlah baris kode kernel; kernel panjang hampir selalu compute-bound, sedangkan kernel pendek hampir selalu memory-bound di GPU",
+  "Kernel selalu compute-bound bila memakai tipe float, dan memory-bound bila memakai tipe integer",
+  "Lihat suhu GPU saat kernel berjalan; kernel yang membuat GPU panas pasti compute-bound"
+ ],
+ "CD1-Q5": [
+  "Saat beban kecil, sekuensial, atau penuh percabangan, atau transfer data melebihi waktu komputasi, mis. satu request kecil bercabang",
+  "Saat operasi matriks besar diulang berkali-kali, karena data yang sama harus dipindah ke GPU di setiap iterasi perhitungan berikutnya",
+  "GPU cocok untuk semua beban kerja tanpa kecuali, asalkan kernel ditulis dengan CUDA versi terbaru",
+  "Saat data sangat besar dan bisa diproses paralel, karena memori GPU terlalu kecil untuk menampungnya"
+ ],
+ "CD1-Q6": [
+  "Transfer host-device lewat PCIe bisa mendominasi waktu total; speedup kernel saja menyesatkan bila data dipindah setiap kali",
+  "Transfer host-device hanya terjadi sekali saat driver dipasang, sehingga biayanya cukup dicatat terpisah dari waktu kernel yang diukur",
+  "Transfer selalu gratis di GPU modern dengan memori bersama, sehingga cukup melaporkan waktu kernel",
+  "Biaya transfer hanya memengaruhi konsumsi listrik, bukan waktu total eksekusi program"
+ ],
+ "CD2-Q1": [
+  "Safety: sesuatu yang buruk tidak pernah terjadi (pelanggaran punya contoh berhingga); liveness: sesuatu yang baik akhirnya terjadi",
+  "Liveness: sesuatu yang buruk tidak pernah terjadi (pelanggaran punya contoh berhingga); safety: sesuatu yang baik akhirnya terjadi",
+  "Safety untuk keamanan jaringan dari penyerang, sedangkan liveness untuk uptime server dalam SLA",
+  "Safety dan liveness adalah dua nama untuk hal yang sama, yaitu sistem tidak pernah berhenti merespons"
+ ],
+ "CD2-Q2": [
+  "TLA+ memeriksa model desain abstrak, sehingga bug desain ketahuan sebelum coding, tetapi implementasi tetap bisa menyimpang",
+  "TLA+ membaca kode Java secara langsung dan menjamin implementasi bebas bug, sehingga test terpisah tidak lagi diperlukan di proyek",
+  "TLA+ hanya memeriksa sintaks kode sumber, sehingga bug desain baru ketahuan saat pengujian integrasi",
+  "TLA+ menjamin implementasi bebas bug selama spesifikasinya lulus model checker tanpa error"
+ ],
+ "CD2-Q3": [
+  "Jumlah state tumbuh eksponensial terhadap variabel dan proses; kelola dengan model kecil, batas konstanta, simetri, dan abstraksi",
+  "Jumlah state tumbuh linear terhadap waktu eksekusi; kelola dengan menambah RAM dan menjalankan model checker lebih lama dari biasanya",
+  "Diatasi dengan menjalankan model checker sekali saja lalu menyimpan hasilnya untuk dipakai ulang",
+  "Hanya terjadi di bahasa pemrograman interpretasi, sehingga spesifikasi yang dikompilasi aman dari masalah ini"
+ ],
+ "CD2-Q4": [
+  "Tanpa fairness, model checker boleh menganggap proses berhenti melangkah selamanya, sehingga liveness gagal karena eksekusi tak realistis",
+  "Tanpa fairness, model checker tidak bisa memeriksa safety, sehingga invariant dasar ikut gagal walaupun desainnya sebenarnya benar",
+  "Fairness hanya dibutuhkan untuk sistem satu proses, karena sistem terdistribusi selalu adil dengan sendirinya",
+  "Fairness membuat model checker berjalan lebih cepat karena jumlah state yang dijelajahi berkurang"
+ ],
+ "CD2-Q5": [
+  "Saat desain konkuren/terdistribusi kompleks, biaya bug tinggi (data, uang, keselamatan), dan bug sulit direproduksi dengan test",
+  "Saat deadline sangat dekat dan tim belum punya test sama sekali, karena verifikasi formal lebih cepat daripada menulis test biasa",
+  "Untuk semua proyek, termasuk halaman web statis, agar seluruh kode perusahaan terverifikasi formal",
+  "Hanya bila tim tidak punya reviewer kode, karena verifikasi formal menggantikan code review sepenuhnya"
+ ],
+ "CD2-Q6": [
+  "Jejak langkah dari state awal ke state yang melanggar properti; baca transisi dan nilai variabel tiap langkah untuk menemukan penyebabnya",
+  "Contoh kode implementasi yang benar, yang dihasilkan TLC dari spesifikasi agar bisa langsung disalin ke dalam proyek oleh tim",
+  "Grafik performa model checker per detik yang menunjukkan kapan jumlah state mulai meledak saat pemeriksaan",
+  "Daftar kesalahan sintaks di file spesifikasi yang harus diperbaiki sebelum model bisa dijalankan"
+ ],
+ "CD3-Q1": [
+  "Fase 1 prepare/promise memakai quorum untuk nomor tertinggi dan nilai yang mungkin terpilih; fase 2 accept memakai quorum yang beririsan",
+  "Fase 1 menulis nilai ke semua node tanpa quorum; fase 2 memakai quorum untuk menghapus nilai lama yang tidak terpilih oleh proposer",
+  "Paxos tidak memakai quorum sama sekali; setiap node langsung menerima nilai pertama yang diusulkan kepadanya",
+  "Quorum hanya dipakai di fase 2, sedangkan fase 1 cukup dijawab oleh satu node acceptor mana pun"
+ ],
+ "CD3-Q2": [
+  "Node Byzantine bisa berbohong; dengan 3f+1, setiap dua quorum 2f+1 beririsan minimal f+1 node, jadi selalu ada node jujur di irisan",
+  "Node Byzantine hanya bisa crash; 3f+1 diperlukan karena 2f+1 terlalu lambat mencapai keputusan di jaringan yang padat dan sibuk",
+  "3f+1 hanya diperlukan untuk crash fault biasa, sedangkan node Byzantine cukup dideteksi lewat tanda tangan",
+  "Karena setiap node butuh dua cadangan yang siap menggantikannya bila node utama berbohong"
+ ],
+ "CD3-Q3": [
+  "Fungsi merge harus komutatif, asosiatif, dan idempoten (membentuk join-semilattice)",
+  "Fungsi merge harus komutatif dan asosiatif saja, karena idempotensi otomatis dijamin oleh jaringan yang tidak menggandakan pesan",
+  "Fungsi merge harus mengurutkan data secara alfabet sebelum digabung agar semua replika setuju urutannya",
+  "Fungsi merge harus berjalan di satu node koordinator saja yang menentukan hasil akhir untuk replika lain"
+ ],
+ "CD3-Q4": [
+  "Saldo rekening dengan aturan tidak boleh negatif: invariant global butuh koordinasi, sedangkan CRDT hanya menjamin konvergensi",
+  "Counter jumlah like di postingan, karena dua replika yang menambah bersamaan bisa menghasilkan jumlah akhir yang berbeda selamanya",
+  "Daftar keranjang belanja kolaboratif yang diubah beberapa perangkat, karena item bisa hilang saat digabung",
+  "Dokumen teks yang diedit beberapa orang secara bersamaan, karena urutan ketikan tidak bisa digabung otomatis"
+ ],
+ "CD3-Q5": [
+  "Raft untuk konsensus kuat dengan crash fault, PBFT bila ada node tak tepercaya, CRDT untuk ketersediaan offline tanpa koordinasi",
+  "Raft untuk sistem dengan node yang bisa berbohong, PBFT untuk crash fault biasa, CRDT untuk transaksi bank yang butuh konsistensi kuat",
+  "Selalu pakai PBFT karena paling aman untuk semua kasus, termasuk sistem internal yang semua node-nya tepercaya",
+  "CRDT untuk semua sistem baru karena paling sederhana dan tidak pernah membutuhkan koordinasi apa pun"
+ ],
+ "CD3-Q6": [
+  "State-based mengirim seluruh state (sederhana, tahan duplikasi, pesan besar); operation-based mengirim operasi kecil tetapi butuh pengiriman andal",
+  "Operation-based mengirim seluruh state (tahan duplikasi); state-based mengirim operasi kecil tetapi butuh pengiriman andal sesuai kausalitas",
+  "Keduanya identik dari sisi ukuran pesan dan jaminan pengiriman; bedanya hanya bahasa implementasinya",
+  "Operation-based mengirim seluruh database di setiap operasi agar replika selalu identik"
+ ],
+ "CD4-Q1": [
+  "Koordinasi menangani jadwal, kepemilikan tugas, dan konsistensi status; GPU hanya mengerjakan komputasi deterministik pada data yang diserahkan",
+  "GPU menjalankan protokol konsensus dan penjadwalan sekaligus agar latensi rendah, sedangkan CPU hanya menyalin data ke memori GPU saja",
+  "Tidak perlu pembagian karena GPU mengatur antrean, kepemilikan tugas, dan status dirinya sendiri",
+  "Koordinasi dan komputasi dicampur dalam satu kernel GPU agar tidak ada biaya komunikasi antar komponen"
+ ],
+ "CD4-Q2": [
+  "Jawaban kuat menyebut invariant spesifik (mis. satu tugas dimiliki satu worker) dan cara implementasi memeriksanya ulang lewat assert/test",
+  "Jawaban kuat menyatakan invariant tidak perlu diperiksa di kode karena TLA+ sudah lulus, lalu menyebut jumlah baris spesifikasinya saja",
+  "Cukup menyebut bahwa model checker TLA+ lulus tanpa error, karena itu bukti implementasi juga benar",
+  "Menyebut jumlah state yang dijelajahi model checker, karena angka itu sudah membuktikan implementasi benar"
+ ],
+ "CD4-Q3": [
+  "Deteksi lewat heartbeat/lease, kembalikan tugas ke antrean, dan jalankan ulang secara idempoten agar hasil ganda tak merusak keadaan",
+  "Hentikan seluruh sistem sampai worker kembali hidup, agar tidak ada tugas yang dijalankan dua kali oleh worker yang berbeda-beda",
+  "Hapus semua hasil sebelumnya lalu mulai seluruh pekerjaan dari awal agar tidak ada hasil setengah jadi",
+  "Abaikan saja karena worker GPU tidak pernah mati di tengah jalan selama driver-nya diperbarui"
+ ],
+ "CD4-Q4": [
+  "Ukur waktu koordinasi dan komputasi secara terpisah (tracing/timer per tahap), lalu laporkan rasionya pada beban realistis",
+  "Ukur hanya waktu total dari awal sampai akhir, karena rincian per tahap mengganggu performa dan membuat angka pengukuran tidak valid",
+  "Tebak dari spesifikasi GPU dan jaringan yang dipakai, karena pengukuran langsung mengganggu performa",
+  "Overhead koordinasi selalu nol pada sistem yang dirancang baik, sehingga tidak perlu diukur sama sekali"
+ ],
+ "CD4-Q5": [
+  "Jawaban kuat menyebut satu keputusan spesifik, alternatif yang dipertimbangkan, trade-off, dan bukti yang mendasari pilihan",
+  "Jawaban kuat menyebut teknologi favorit tim dan menyatakan bahwa semua keputusan lain mudah karena mengikuti praktik umum industri",
+  "Menyalahkan anggota tim lain atas keputusan yang sulit, agar pewawancara melihat Anda tidak membuat kesalahan",
+  "Menyebut bahwa tidak ada keputusan yang benar-benar sulit karena semua mengikuti dokumentasi"
+ ],
+ "CD4-Q6": [
+  "Refleksi yang baik menyebut perubahan konkret berdasarkan bukti (metrik, insiden, hasil test), bukan sekadar \"akan lebih rapi\"",
+  "Refleksi yang baik menyatakan tidak ada yang perlu diubah, karena mengakui kesalahan memberi kesan proyek gagal kepada pewawancara",
+  "Menyebut ingin memakai bahasa pemrograman yang lebih populer agar lebih mudah merekrut anggota tim",
+  "Menyebut ingin menambah semua fitur sekaligus sejak awal agar proyek terlihat lebih lengkap"
+ ],
+ "GC1-Q1": [
+  "Watt adalah daya (laju energi), kWh adalah energi (daya × waktu); mencampurnya membuat perhitungan energi dan emisi salah berlipat",
+  "kWh adalah daya (laju energi), watt adalah energi (daya × waktu); keduanya bisa dikonversi langsung tanpa memperhatikan durasi pemakaian",
+  "Keduanya satuan yang sama dengan nama berbeda, sehingga bisa dijumlahkan langsung dalam satu perhitungan",
+  "Watt hanya dipakai untuk baterai, sedangkan kWh hanya dipakai untuk menghitung tagihan data center"
+ ],
+ "GC1-Q2": [
+  "Intensitas karbon listrik berbeda menurut lokasi dan waktu (batu bara vs terbarukan), sehingga energi sama menghasilkan emisi berbeda",
+  "Server yang lebih cepat selalu lebih ramah lingkungan, sehingga beban yang selesai lebih dulu selalu punya jejak karbon lebih kecil dari lainnya",
+  "Jejak karbon hanya bergantung pada ukuran kode yang dijalankan, bukan pada sumber listriknya",
+  "Energi selalu dihitung salah oleh alat ukur yang berbeda, sehingga angka emisi tidak pernah bisa dibandingkan"
+ ],
+ "GC1-Q3": [
+  "PUE = total energi fasilitas / energi IT; tidak menunjukkan efisiensi beban kerja maupun intensitas karbon sumber listriknya",
+  "PUE = energi IT / total energi fasilitas; angka ini langsung menunjukkan emisi karbon total dan efisiensi setiap aplikasi yang berjalan",
+  "PUE menunjukkan jumlah server aktif di data center dibanding total kapasitas rak yang tersedia",
+  "PUE adalah ukuran kecepatan jaringan di data center dibanding kapasitas maksimumnya"
+ ],
+ "GC1-Q4": [
+  "Embodied dari pembuatan hingga pembuangan hardware; operational dari listrik; embodied dominan saat listrik bersih atau hardware cepat diganti",
+  "Embodied dari listrik saat dipakai; operational dari pembuatan hardware; embodied dominan saat listrik berasal dari batu bara dan gas alam",
+  "Embodied carbon hanya dihitung untuk perangkat laptop, bukan untuk server di data center",
+  "Keduanya selalu sama besar di semua kasus, sehingga cukup menghitung salah satunya lalu mengalikannya dua"
+ ],
+ "GC1-Q5": [
+  "Mesin tetap memakai daya saat idle; tanpa baseline, energi idle ikut dihitung sebagai energi beban kerja sehingga hasilnya membengkak",
+  "Mesin tidak memakai daya saat idle, tetapi baseline diperlukan agar alat ukur sempat hangat sebelum pengukuran beban kerja dimulai",
+  "Baseline membuat hasil terlihat lebih buruk agar laporan aman bila nanti diaudit pihak luar",
+  "Idle tidak memakai daya sama sekali di server modern, sehingga baseline selalu bernilai nol"
+ ],
+ "GC1-Q6": [
+  "Faktor emisi, metode alokasi, dan pengukuran punya ketidakpastian besar; angka presisi tunggal memberi kesan akurasi palsu",
+  "Karbon tidak bisa diukur sama sekali, sehingga laporan hanya boleh berisi rentang perkiraan tanpa angka pusat apa pun di dalamnya",
+  "Agar laporan terlihat lebih panjang dan lebih meyakinkan bagi pembaca yang tidak teknis",
+  "Karena angka presisi tunggal dilarang oleh regulasi pelaporan emisi di semua negara"
+ ],
+ "GC2-Q1": [
+  "Kode lebih cepat lewat paralelisme berlebih atau spin-wait bisa memakai lebih banyak core dan daya, sehingga total energi lebih tinggi",
+  "Kode lebih cepat selalu memakai energi lebih sedikit, karena waktu eksekusi adalah satu-satunya faktor dalam konsumsi energi sebuah program",
+  "Kode yang lebih lambat selalu lebih hemat energi, karena CPU bekerja pada frekuensi rendah lebih lama",
+  "Kecepatan kode tidak berhubungan dengan energi sama sekali, karena daya CPU selalu konstan"
+ ],
+ "GC2-Q2": [
+  "Cache menghemat komputasi dan I/O berulang, tetapi mengorbankan memori yang selalu menyala dan risiko data basi",
+  "Cache menghilangkan kebutuhan database sepenuhnya, sehingga tidak ada yang dikorbankan selain sedikit ruang disk",
+  "Cache hanya menghemat ruang disk, bukan komputasi, sehingga dampak energinya hampir tidak ada",
+  "Cache selalu menambah energi tanpa manfaat apa pun karena memori cache harus terus disalin ulang"
+ ],
+ "GC2-Q3": [
+  "Server yang jarang terpakai tetap memakai daya idle besar dan membawa embodied carbon, sehingga energi per unit kerja tinggi",
+  "Over-provisioning menghemat listrik karena beban terbagi ke banyak server, sehingga setiap server bekerja lebih ringan dan lebih efisien",
+  "Server idle tidak memakai listrik sama sekali, sehingga over-provisioning hanya membuang biaya sewa",
+  "Server berlebih otomatis mati saat tidak dipakai, sehingga tidak ada energi yang terbuang"
+ ],
+ "GC2-Q4": [
+  "Waktu dan energi tambahan untuk menyalakan instance/runtime dari nol; scale-to-zero hemat energi idle tetapi menambah latensi start",
+  "Waktu tambahan karena server terlalu dingin suhunya; scale-to-zero menghilangkan cold start sehingga tidak ada trade-off yang perlu dipilih",
+  "Cold start membuat aplikasi lebih hemat tanpa kekurangan apa pun bagi pengguna maupun tim",
+  "Cold start hanya terjadi di laptop pengembang, bukan di server produksi yang selalu menyala"
+ ],
+ "GC2-Q5": [
+  "Availability lebih tinggi biasanya butuh redundansi lebih (replika, region tambahan) yang selalu menyala, sehingga energi naik",
+  "Availability lebih tinggi menurunkan energi, karena sistem yang jarang down tidak perlu menyalakan ulang server secara berkala",
+  "99.99% hanya butuh monitoring tambahan tanpa infrastruktur baru, sehingga energinya tidak berubah",
+  "SLO tidak berhubungan dengan infrastruktur maupun energi, hanya dengan kontrak dan denda layanan"
+ ],
+ "GC2-Q6": [
+  "Optimasi energi bisa mengorbankan latensi, biaya, atau ketersediaan; stakeholder perlu memutuskan dengan informasi yang jelas",
+  "Optimasi energi tidak pernah punya kekurangan, tetapi stakeholder perlu tahu agar anggaran listrik bisa segera dikurangi tahun ini",
+  "Agar keputusan bisa diubah diam-diam bila hasilnya buruk tanpa perlu menjelaskan ulang ke stakeholder",
+  "Agar stakeholder tidak perlu terlibat dalam keputusan teknis yang sudah diambil tim engineering"
+ ],
+ "GC3-Q1": [
+  "Shifting memindahkan waktu/lokasi beban (batch malam saat listrik bersih); shaping mengubah intensitas beban (turunkan kualitas video)",
+  "Shaping memindahkan waktu/lokasi beban (batch malam saat listrik bersih); shifting mengubah intensitas beban (turunkan kualitas video)",
+  "Shaping hanya untuk hardware, sedangkan shifting hanya untuk software yang berjalan di cloud publik",
+  "Keduanya sama; perbedaannya hanya istilah yang dipakai penyedia cloud yang berbeda di dokumentasinya"
+ ],
+ "GC3-Q2": [
+  "Job yang ditunda, dihentikan, atau dipindah lalu dijalankan ulang tidak boleh menghasilkan efek ganda",
+  "Scheduler tidak bisa membaca job yang tidak idempoten, sehingga job itu selalu dijalankan di region dengan listrik paling kotor",
+  "Agar job bisa berjalan tanpa data masukan, sehingga scheduler bebas memindahkannya ke region mana pun",
+  "Agar job berjalan lebih cepat di region baru karena region baru selalu memakai hardware terbaru"
+ ],
+ "GC3-Q3": [
+  "Cocok: batch fleksibel waktu dan lokasi (training, laporan, backup); tidak cocok: interaktif berbatas latensi atau terikat lokasi data",
+  "Cocok: beban interaktif berbatas latensi dan deadline ketat; tidak cocok: batch fleksibel seperti training, laporan, dan backup harian",
+  "Semua beban cocok tanpa kecuali bila memakai cloud publik yang punya banyak region",
+  "Hanya beban dengan deadline ketat yang cocok, karena beban itu paling banyak memakai listrik saat jam sibuk"
+ ],
+ "GC3-Q4": [
+  "Tool memakai metodologi, faktor emisi, dan batas cakupan berbeda, sehingga angkanya tidak langsung sebanding",
+  "Semua tool memakai rumus dan faktor emisi yang sama persis, sehingga perbedaan angka hanya berasal dari pembulatan",
+  "Angka karbon selalu sama di semua tool akuntansi karena semuanya memakai data dari penyedia cloud",
+  "Tool yang berbeda hanya berbeda warna grafiknya, sedangkan angka di baliknya selalu identik"
+ ],
+ "GC3-Q5": [
+  "Mengklaim dampak lingkungan tanpa bukti terukur; hindari dengan metodologi transparan, baseline, data terverifikasi, dan keterbatasan",
+  "Menghemat terlalu banyak energi sehingga performa layanan turun; hindari dengan membatasi optimasi energi maksimal 10% per kuartal",
+  "Memakai cloud publik untuk semua beban kerja tanpa memeriksa sumber listrik region yang dipilih",
+  "Memakai warna hijau di dashboard karbon sehingga pembaca mengira sistem sudah ramah lingkungan"
+ ],
+ "GC3-Q6": [
+  "Mengurangi energi menurunkan emisi di mana pun dan kapan pun; shifting hanya memindahkan beban, jadi efisiensi memberi dampak dasar lebih besar",
+  "Efisiensi lebih mahal daripada shifting, sehingga harus dikerjakan lebih dulu selagi anggaran proyek masih tersedia di awal tahun anggaran",
+  "Carbon-shifting dilarang regulasi sebelum efisiensi energi selesai diaudit pihak ketiga",
+  "Urutan keduanya tidak penting sama sekali, karena total emisi yang dihemat akan sama apa pun yang dikerjakan lebih dulu"
+ ],
+ "GC4-Q1": [
+  "Scope eksplisit menentukan apa yang dihitung dan tidak, sehingga hasil bisa diverifikasi, dibandingkan, dan tak terlihat dimanipulasi",
+  "Scope eksplisit memungkinkan emisi yang sulit diukur diabaikan tanpa disebutkan, sehingga audit bisa selesai jauh lebih cepat",
+  "Scope tidak memengaruhi kredibilitas hasil audit karena angka akhirnya tetap sama",
+  "Agar audit bisa selesai tanpa mengumpulkan data, karena scope yang jelas sudah cukup sebagai hasil audit"
+ ],
+ "GC4-Q2": [
+  "Memetakan peluang berdasarkan dampak reduksi vs usaha, sehingga quick wins (dampak tinggi, usaha rendah) dikerjakan lebih dulu",
+  "Memetakan peluang berdasarkan biaya vs popularitas, sehingga peluang termahal dikerjakan lebih dulu agar program terlihat serius",
+  "Mengurutkan peluang reduksi secara alfabet agar setiap tim mendapat giliran yang adil untuk dikerjakan",
+  "Menghapus semua peluang berdampak kecil tanpa analisis agar daftar pekerjaan lebih pendek"
+ ],
+ "GC4-Q3": [
+  "Mengukur terisolasi memungkinkan atribusi dampak ke setiap perubahan; bila digabung, efek saling menutupi dan tak jelas mana yang berhasil",
+  "Mengukur gabungan lebih akurat karena efek setiap perubahan saling menguatkan, sehingga total penghematan terlihat lebih besar di laporan",
+  "Alat ukur energi hanya bisa dipakai satu kali per proyek, sehingga pengukuran harus digabung",
+  "Agar laporan akhir lebih pendek, karena pengukuran terpisah menghasilkan terlalu banyak tabel untuk dibaca stakeholder"
+ ],
+ "GC4-Q4": [
+  "Specific, Measurable, Achievable, Relevant, Time-bound; mis. turunkan emisi pipeline CI 30% dari baseline Q1 sebelum akhir Q3",
+  "Simple, Modern, Accurate, Random, Technical; mis. kurangi emisi sebanyak mungkin secepatnya tanpa angka agar target tetap fleksibel",
+  "Target tanpa angka agar tim bisa menyesuaikan kapan saja sesuai kondisi bisnis yang berubah",
+  "\"Kurangi emisi sebanyak mungkin secepatnya\", karena target tanpa angka memberi tim ruang untuk berinovasi"
+ ],
+ "GC4-Q5": [
+  "Tanpa pemilik dan pemantauan rutin, hasil reduksi memudar dan regresi tidak terdeteksi",
+  "Governance hanya formalitas untuk auditor eksternal, sedangkan pemantauan rutin justru menambah emisi dari dashboard yang menyala",
+  "Monitoring otomatis menghemat energi dengan sendirinya, sehingga governance tidak lagi diperlukan",
+  "Agar dokumen audit bisa dihapus setelah selesai karena hasilnya sudah tercatat di dashboard"
+ ],
+ "GC4-Q6": [
+  "Jelaskan dalam bahasa dampak (biaya, waktu, pengalaman pengguna) dengan angka sederhana, pilihan yang ada, dan rekomendasi jelas",
+  "Gunakan istilah teknis sebanyak mungkin dan kirim seluruh data mentah, agar stakeholder melihat bahwa analisisnya mendalam dan lengkap",
+  "Sembunyikan trade-off agar rencana cepat disetujui, lalu jelaskan dampaknya setelah implementasi selesai",
+  "Kirim laporan tanpa ringkasan dan biarkan stakeholder menyimpulkan sendiri trade-off yang ada"
+ ]
+}

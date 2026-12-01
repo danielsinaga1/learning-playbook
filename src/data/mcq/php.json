@@ -1,0 +1,236 @@
+{
+ "PHP-01": [
+  "Kutip ganda memproses interpolasi variabel dan escape seperti `\\n`; kutip tunggal literal (hanya `\\'` dan `\\\\`)",
+  "Kutip tunggal memproses interpolasi variabel dan escape seperti `\\n`; kutip ganda literal kecuali untuk `\\\"` dan `\\\\`",
+  "Keduanya identik dalam semua kasus; perbedaannya hanya kebiasaan penulisan di tim PHP",
+  "Kutip ganda hanya dipakai untuk teks berbahasa Inggris agar karakter khusus tidak rusak"
+ ],
+ "PHP-02": [
+  "Fungsi string bawaan bekerja per byte dan `é` di UTF-8 memakai 2 byte; pakai `mb_strlen` untuk menghitung karakter",
+  "Fungsi string bawaan bekerja per code point, tetapi PHP menambahkan satu byte terminator null di akhir setiap string UTF-8",
+  "`strlen` ikut menghitung spasi tersembunyi di akhir string yang dibuat dari literal",
+  "`strlen` menghitung setiap huruf vokal beraksen sebagai dua huruf terpisah"
+ ],
+ "PHP-03": [
+  "`??` memilih `$b` hanya bila `$a` null/tak terdefinisi; `?:` memilih `$b` bila `$a` falsy, termasuk `0`, `\"\"`, dan `\"0\"`",
+  "`?:` memilih `$b` hanya bila `$a` null/tak terdefinisi; `??` memilih `$b` bila `$a` falsy, termasuk `0`, `\"\"`, dan `\"0\"`",
+  "Keduanya selalu identik untuk semua nilai, sehingga bisa dipakai bergantian tanpa risiko",
+  "`??` hanya untuk nilai angka, sedangkan `?:` hanya untuk nilai string"
+ ],
+ "PHP-04": [
+  "`array_filter` mempertahankan kunci asli, sehingga hasilnya menjadi object JSON; `array_values` mengindeks ulang",
+  "`array_filter` mengindeks ulang kunci secara otomatis, tetapi mengubah semua nilai menjadi string sehingga perlu dikonversi lagi",
+  "`array_filter` membalik urutan elemen, dan `array_values` mengembalikan urutan aslinya",
+  "`array_values` diperlukan agar elemen bernilai null ikut terhapus dari hasil filter"
+ ],
+ "PHP-05": [
+  "Closure biasa hanya melihat variabel di `use` dan bisa banyak pernyataan; arrow function menangkap otomatis by value, satu ekspresi",
+  "Closure biasa menangkap semua variabel luar otomatis by reference; arrow function hanya melihat variabel yang ditulis di klausa `use`",
+  "Keduanya identik; `fn` hanya penulisan singkat yang diperkenalkan di PHP 7.4",
+  "Arrow function menangkap variabel luar by reference sehingga perubahan ikut terlihat"
+ ],
+ "PHP-06": [
+  "Abstract class untuk hubungan \"adalah\" dengan kerangka bersama (satu parent); trait untuk kemampuan kecil lintas class",
+  "Trait untuk hubungan \"adalah\" dengan kerangka bersama, karena satu class bisa mewarisi banyak abstract class sekaligus di PHP",
+  "Abstract class bisa diwarisi banyak sekaligus, sedangkan trait hanya boleh satu per class",
+  "Trait hanya boleh dipakai satu per class dan tidak boleh punya method abstrak"
+ ],
+ "PHP-07": [
+  "`from()` melempar `ValueError` bila nilai tidak cocok; `tryFrom()` mengembalikan `null`, cocok untuk input pengguna",
+  "`from()` mengembalikan `null` bila nilai tidak cocok; `tryFrom()` melempar `ValueError`, sehingga cocok untuk data dari database",
+  "`tryFrom()` mencoba mencocokkan nilai dengan semua case secara acak sampai ada yang cocok",
+  "Keduanya identik; `tryFrom()` hanya alias lama yang dipertahankan"
+ ],
+ "PHP-08": [
+  "Propertinya `readonly`; value object immutable aman dibagi tanpa efek samping dan tidak bisa berubah diam-diam",
+  "Membuat objek baru lebih hemat memori daripada mengubah properti, karena PHP menyalin seluruh objek setiap kali properti diubah",
+  "`$this->jumlah` hanya bisa dibaca dari luar class, sehingga method di dalam class pun tidak bisa mengubahnya",
+  "PHP tidak mengizinkan method mengubah properti apa pun di dalam class"
+ ],
+ "PHP-09": [
+  "`Exception` untuk kondisi yang bisa diantisipasi; `Error` untuk bug/kegagalan engine; tangkap `Throwable` hanya di batas terluar",
+  "`Error` untuk input salah yang bisa diantisipasi; `Exception` untuk bug engine; tangkap `Throwable` di setiap method bisnis agar aman",
+  "`Exception` dan `Error` identik sejak PHP 8, sehingga `Throwable` cukup ditangkap di mana saja",
+  "`Error` hanya dilempar saat PHP kehabisan memori, bukan untuk bug lain"
+ ],
+ "PHP-10": [
+  "`src/Infra/RepositoriPdo.php`, dengan huruf besar-kecil yang sama persis",
+  "`src/Dompet/Infra/RepositoriPdo.php`, karena prefiks namespace ikut menjadi folder",
+  "`vendor/Dompet/Infra/RepositoriPdo.php`, karena semua class autoload disimpan di vendor",
+  "`src/infra/repositoripdo.php`, karena PSR-4 tidak peduli huruf kapital"
+ ],
+ "PHP-11": [
+  "`install` memasang versi persis dari `composer.lock` sehingga reprodusibel; `update` bisa membawa versi baru yang belum diuji",
+  "`install` selalu memasang versi terbaru semua paket sesuai `composer.json`, sedangkan `update` hanya memperbarui lock file tanpa memasang",
+  "`update` tidak didukung di server Linux karena butuh akses ke Packagist",
+  "`update` lebih cepat karena tidak membaca lock file sama sekali, sehingga cocok untuk pipeline CI"
+ ],
+ "PHP-12": [
+  "`match` adalah ekspresi bernilai, memakai `===`, tanpa fallthrough, dan melempar `UnhandledMatchError` bila tak ada yang cocok",
+  "`match` adalah pernyataan seperti `switch`, memakai `==`, mendukung fallthrough, dan diam-diam mengembalikan null bila tidak ada yang cocok",
+  "`match` hanya bisa dipakai untuk membandingkan string, bukan angka atau enum",
+  "`match` wajib diberi `break` di setiap cabang seperti `switch`, dan hanya bisa membandingkan nilai string"
+ ],
+ "PHP-13": [
+  "Saat ingin mempertahankan sintaks properti sambil memvalidasi/menormalisasi nilai atau menyediakan properti terhitung",
+  "Saat operasi punya efek samping besar dan butuh parameter tambahan, karena hook bisa menerima argumen seperti method biasa",
+  "Selalu, karena getter dan setter biasa sudah dihapus di PHP 8.4",
+  "Hanya untuk properti statis yang dibagi semua instance, karena hook tidak bisa mengakses `$this`"
+ ],
+ "PHP-14": [
+  "`readonly` hanya boleh diisi sekali; `public private(set)` boleh diubah berkali-kali tetapi hanya dari dalam class",
+  "`public private(set)` hanya boleh diisi sekali; `readonly` boleh diubah berkali-kali tetapi hanya dari dalam class itu sendiri",
+  "Keduanya identik; `public private(set)` hanya sintaks baru untuk `readonly`",
+  "`public private(set)` membuat properti tidak bisa dibaca dari luar class"
+ ],
+ "PHP-15": [
+  "Struktur SQL diparse lebih dulu, lalu nilai parameter dikirim terpisah dan selalu diperlakukan sebagai data",
+  "Struktur SQL dan nilai digabung di sisi PHP, lalu PDO menghapus kata kunci SQL berbahaya sebelum query dikirim ke database",
+  "Prepared statement mengenkripsi seluruh query sehingga database tidak bisa membaca input sisipan",
+  "Database menolak semua parameter yang berisi spasi atau tanda kutip"
+ ],
+ "PHP-16": [
+  "Identifier tidak bisa di-bind; cocokkan dengan whitelist kolom (atau `match`), pakai default, dan batasi arah ASC/DESC",
+  "Bind `?urut` sebagai parameter biasa, karena PDO otomatis mengenali nama kolom dan memasukkannya ke query tanpa tanda kutip",
+  "Escape dengan `addslashes` lalu sambungkan nama kolom langsung ke teks query",
+  "Gunakan `ORDER BY RAND()` bila parameter tidak dikenal agar tidak bisa ditebak"
+ ],
+ "PHP-17": [
+  "Transaksi tetap terbuka (lock tertahan, state bisa bocor di koneksi persisten); selalu `rollBack()` di catch lalu lempar ulang",
+  "PDO otomatis melakukan commit atas semua perubahan yang sudah berjalan saat exception keluar dari blok `try`",
+  "Tidak ada efek; exception otomatis membatalkan transaksi seketika di sisi database",
+  "Database langsung menghapus tabel yang terlibat dalam transaksi agar tidak ada data setengah jadi"
+ ],
+ "PHP-18": [
+  "Route model binding memanggil `findOrFail`, melempar `ModelNotFoundException` yang menjadi respons 404",
+  "Route model binding memanggil `find`, sehingga controller menerima `$transaksi` bernilai null dan harus memeriksanya sendiri",
+  "Respons 500 karena query gagal saat mencari id yang tidak ada di database",
+  "Laravel membuat transaksi baru dengan id 999 secara otomatis"
+ ],
+ "PHP-19": [
+  "`{{ }}` melewatkan nilai ke `htmlspecialchars`; `{!! !!}` mencetak HTML mentah sehingga input bisa menjadi stored XSS",
+  "`{!! !!}` melewatkan nilai ke `htmlspecialchars` dua kali; `{{ }}` mencetak HTML mentah tetapi memvalidasi tag berbahaya",
+  "Keduanya sama-sama melakukan escape; `{!! !!}` hanya lebih cepat karena tidak memakai cache",
+  "`{{ }}` hanya bisa dipakai untuk nilai angka, bukan teks"
+ ],
+ "PHP-20": [
+  "Middleware CSRF memverifikasi token yang membuktikan form berasal dari aplikasi sendiri; tanpa token Laravel menolak dengan 419",
+  "Middleware CSRF mengenkripsi seluruh isi form termasuk password sebelum dikirim, sehingga form tanpa `@csrf` dikirim dalam teks polos",
+  "`@csrf` mempercepat pengiriman form dengan mengompresi isinya sebelum dikirim ke server",
+  "Form tanpa `@csrf` dikirim ulang otomatis oleh browser sampai server menerimanya, sehingga data bisa tersimpan ganda"
+ ],
+ "PHP-21": [
+  "Mengakses relasi di dalam loop menghasilkan 1 + N query; atasi dengan eager loading `with()`/`load()` dan `preventLazyLoading()`",
+  "Mengakses relasi di dalam loop menghasilkan N + 1 tabel sementara; atasi dengan menambah index di setiap kolom foreign key relasi itu",
+  "Eloquent otomatis menggabungkan semua query relasi menjadi satu JOIN, jadi N+1 tidak terjadi",
+  "N+1 adalah jumlah kolom maksimum per tabel yang didukung Eloquent sebelum query dipecah"
+ ],
+ "PHP-22": [
+  "Agar tidak bisa diisi dari input pengguna; isi lewat relasi `$request->user()->transaksi()->create($data)`",
+  "Agar Laravel mengisi `user_id` secara otomatis dari session login tanpa kode tambahan apa pun di controller atau relasi",
+  "Karena kolom foreign key tidak boleh diisi sama sekali, bahkan oleh kode aplikasi",
+  "Karena `$fillable` hanya berlaku untuk kolom bertipe string"
+ ],
+ "PHP-23": [
+  "`rollback` menjalankan `down()` untuk batch terakhir; `fresh` men-drop semua tabel tanpa `down()` lalu migrate ulang dari awal",
+  "`fresh` menjalankan `down()` untuk batch terakhir; `rollback` men-drop semua tabel tanpa `down()` lalu migrate ulang dari awal",
+  "`rollback` menghapus seluruh database beserta user dan hak aksesnya",
+  "Keduanya identik; `fresh` hanya nama baru untuk `rollback` yang diperkenalkan di Laravel versi terbaru"
+ ],
+ "PHP-24": [
+  "`validated()` hanya berisi field di `rules()` yang lolos validasi; `all()` membawa field tak terduga seperti `is_admin`",
+  "`all()` hanya berisi field di `rules()` yang lolos validasi, tetapi `validated()` lebih cepat karena tidak memakai database",
+  "`all()` tidak bisa membaca input yang dikirim dalam format JSON",
+  "`all()` otomatis memvalidasi semua field sebelum dikembalikan"
+ ],
+ "PHP-25": [
+  "Resource menjadi kontrak: field, format, dan nama key dipilih eksplisit, sehingga kolom internal tak bocor dan JSON stabil",
+  "Resource membuat query database lebih sedikit secara otomatis, karena relasi dimuat ulang dalam satu query untuk setiap respons",
+  "Resource mengenkripsi seluruh respons JSON sebelum dikirim ke klien",
+  "Model Eloquent tidak bisa dikembalikan langsung dari controller"
+ ],
+ "PHP-26": [
+  "Handler Laravel mengubah `ModelNotFoundException` menjadi `NotFoundHttpException` (asli sebagai `previous`) sebelum render callback",
+  "Render callback hanya bisa menangkap exception HTTP, sehingga `ModelNotFoundException` harus dilempar ulang secara manual di controller",
+  "`NotFoundHttpException` lebih cepat ditangkap karena tidak membawa stack trace",
+  "`ModelNotFoundException` tidak pernah dilempar oleh Laravel, sehingga callback untuknya tidak akan pernah dipanggil"
+ ],
+ "PHP-27": [
+  "Token untuk klien non-browser (mobile, CLI, server); SPA cookie untuk frontend first-party karena cookie `HttpOnly` aman dari XSS",
+  "Token untuk SPA first-party di domain yang sama, karena token di localStorage lebih aman dari serangan XSS daripada cookie `HttpOnly`",
+  "SPA mode tidak mendukung CSRF, sehingga hanya cocok untuk API internal",
+  "Keduanya sama; pilihan mode hanya soal selera tim karena keamanan dan cara kerjanya identik di semua klien"
+ ],
+ "PHP-28": [
+  "Agar penyerang tidak bisa mengetahui email mana yang terdaftar (user enumeration)",
+  "Agar pesan error lebih pendek dan respons login bisa dikirim lebih cepat ke klien yang sedang menunggu",
+  "Agar pengguna yang lupa password terpaksa mendaftar ulang",
+  "Karena Laravel tidak bisa membedakan kedua kasus tersebut"
+ ],
+ "PHP-29": [
+  "Gate adalah closure untuk aturan umum tanpa model; Policy adalah class yang mengelompokkan aturan untuk satu model",
+  "Policy adalah closure untuk aturan umum tanpa model; Gate adalah class yang mengelompokkan aturan untuk satu model tertentu",
+  "Policy tidak bisa dipanggil dengan `can()` di controller maupun Blade",
+  "Keduanya identik; Policy hanya nama lama untuk Gate yang dipertahankan sejak Laravel 5"
+ ],
+ "PHP-30": [
+  "`SerializesModels` hanya menyimpan class dan ID model, lalu mengambil model segar saat job berjalan; payload kecil dan tidak basi",
+  "`SerializesModels` menyimpan seluruh atribut model termasuk password ke queue, sehingga job tidak perlu membaca database lagi saat berjalan",
+  "Array tidak bisa dimasukkan ke queue Laravel dalam bentuk apa pun, sehingga hanya model yang bisa dikirim",
+  "Job tidak bisa membaca database saat dijalankan oleh worker, sehingga semua data harus dikirim lengkap di payload"
+ ],
+ "PHP-31": [
+  "Worker bisa mengambil job sebelum transaksi selesai lalu tak menemukan data atau memproses data batal; `afterCommit()` menunda",
+  "Job otomatis ikut di-rollback bersama transaksi, sehingga `afterCommit()` hanya mencegah job yang sama dijalankan dua kali oleh worker",
+  "Transaksi database tidak bisa dipakai bersama queue di Laravel, sehingga dispatch di dalam transaksi selalu melempar exception",
+  "Job dijalankan dua kali karena transaksi yang gagal dicoba ulang otomatis oleh Laravel beserta job-nya"
+ ],
+ "PHP-32": [
+  "Setiap server menjalankan `schedule:run` sendiri; `onOneServer()` memakai lock atomik di cache bersama agar tugas berjalan sekali",
+  "Setiap server berbagi satu scheduler, tetapi `onOneServer()` memindahkan jadwal ke cron Linux agar tidak bergantung pada cache bersama",
+  "`onOneServer()` mematikan server lain sementara tugas berjalan, lalu menyalakannya kembali setelah tugas selesai",
+  "Tanpa `onOneServer()`, jadwal tidak pernah berjalan di server mana pun"
+ ],
+ "PHP-33": [
+  "Migrasi dijalankan sekali, lalu setiap test dibungkus transaksi yang di-rollback sehingga cepat dan terisolasi",
+  "Migrasi dijalankan ulang sebelum setiap test, lalu file database dihapus setelahnya sehingga setiap test mulai dari nol",
+  "Menyalin database produksi ke lingkungan test sebelum suite dijalankan",
+  "Menghapus semua tabel tanpa membuat ulang setelah setiap test"
+ ],
+ "PHP-34": [
+  "Test tidak bergantung jaringan/API pihak ketiga, bisa simulasi error, dan request tak sengaja ke layanan asli membuat test gagal",
+  "`Http::fake()` mempercepat API sungguhan dengan cache, dan `preventStrayRequests()` mencatat request yang lambat ke log",
+  "Keduanya hanya dipakai untuk mengukur performa HTTP client di test, bukan untuk mengisolasi jaringan",
+  "`preventStrayRequests()` mematikan semua test yang memakai HTTP agar suite test berjalan lebih cepat di CI"
+ ],
+ "PHP-35": [
+  "Config cache membekukan nilai dari environment; saat build variabel produksi belum ada, jadi cache dibuat saat start",
+  "`optimize` mengompilasi seluruh kode menjadi binary, sehingga harus dijalankan di mesin produksi dengan arsitektur CPU yang sama",
+  "Build gagal bila Dockerfile menjalankan perintah artisan apa pun",
+  "`optimize` tidak bisa dijalankan di dalam container Docker"
+ ],
+ "PHP-36": [
+  "State di static/singleton bocor antar-request dan memori bisa naik; hindari state request di singleton, uji, dan pakai `--max-requests`",
+  "Setiap request boot ulang framework dua kali sehingga lebih lambat; atasi dengan menonaktifkan service provider yang jarang dipakai aplikasi",
+  "Octane tidak mendukung database relasional, hanya Redis, sehingga semua query Eloquent harus dipindah dulu",
+  "Octane hanya bisa berjalan di server Windows, sehingga container Linux harus diganti sebelum migrasi dilakukan"
+ ],
+ "PHP-37": [
+  "Tanpa `user_id` di key, user B bisa melihat angka user A; cache dihapus saat transaksi user itu dibuat, diubah, atau dihapus",
+  "`user_id` membuat ukuran cache lebih kecil, dan cache dihapus setiap satu jam tanpa memperhatikan perubahan data",
+  "Cache tidak perlu dihapus karena ringkasan transaksi selalu sama",
+  "Cache dihapus setiap kali ada user mana pun yang login, sehingga ringkasan selalu dihitung ulang untuk semua user"
+ ],
+ "PHP-38": [
+  "`JsonResource::withoutWrapping()` (tanpa `{\"data\": ...}`) dan render `ValidationException` menjadi 400 `{\"error\": ...}` sesuai kontrak",
+  "Mengubah semua route menjadi POST dan memakai XML sebagai format respons, karena kontrak tidak mendukung GET maupun JSON",
+  "Mengganti Laravel ke Lumen dan mematikan validasi agar respons lebih ringkas",
+  "Menambahkan `{\"data\": ...}` ke semua respons dan mengubah validasi menjadi 422"
+ ],
+ "PHP-39": [
+  "Agar id non-angka tidak sampai ke query (error 500 bigint vs teks di PostgreSQL); route tak cocok sehingga klien dapat 404 rapi",
+  "Agar id dienkripsi di URL sehingga pengguna tidak bisa menebak id transaksi milik orang lain",
+  "Karena Laravel tidak mendukung id lebih dari 10 digit di parameter route",
+  "Agar id selalu dikonversi ke huruf sebelum dikirim ke database, sehingga query memakai kolom bertipe teks"
+ ]
+}

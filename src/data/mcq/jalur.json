@@ -1,0 +1,110 @@
+{
+ "CS-01": [
+  "15 juga habis dibagi 3, jadi cabang \"Fizz\" terpenuhi lebih dulu dan cabang \"FizzBuzz\" tidak pernah tercapai",
+  "15 juga habis dibagi 5, jadi cabang \"Buzz\" terpenuhi lebih dulu; urutan cek 3 terhadap cek 15 sendiri tidak berpengaruh",
+  "15 mencetak \"Fizz\" lalu \"FizzBuzz\" di baris yang sama, karena kedua kondisi bernilai true dan keduanya dieksekusi",
+  "Program gagal dikompilasi karena operator `%` tidak boleh dipakai dua kali dalam satu rangkaian `if`/`elif`"
+ ],
+ "CS-02": [
+  "Bila semua elemen negatif, `maks = 0` menghasilkan 0, padahal 0 bahkan tidak ada di daftar",
+  "Bila semua elemen positif, `maks = 0` menghasilkan 0 karena `>` tidak pernah true",
+  "Supaya daftar kosong otomatis tertangani tanpa perlu pengecekan panjang tambahan sebelum loop",
+  "Supaya loop lebih cepat, karena perbandingan bisa dimulai dari elemen kedua dan menghemat satu iterasi"
+ ],
+ "CS-03": [
+  "Format memeriksa teks bisa diubah jadi angka; aturan bisnis memeriksa nilainya masuk akal, jadi `\"-5\"` lolos format tetapi ditolak",
+  "Format memastikan nilainya masuk akal (mis. 1–120); aturan bisnis memastikan teks bisa diubah ke angka, jadi `\"abc\"` lolos aturan bisnis",
+  "Format memeriksa panjang teks yang dikirim klien, sedangkan aturan bisnis memeriksa tipe data setelah teks diubah ke angka",
+  "Keduanya sama saja; validasi format yang ketat sudah cukup untuk menolak umur yang tidak masuk akal seperti -5"
+ ],
+ "CS-04": [
+  "0.1 tak bisa direpresentasikan tepat dalam biner; pakai `BigDecimal` dari string atau integer sen dengan pembulatan eksplisit",
+  "`double` hanya 32 bit sehingga kurang presisi; ganti ke `float` yang 64 bit agar penjumlahan harga selalu tepat sampai sen terakhir",
+  "Cukup panggil `Math.round` sekali di akhir laporan, karena galat floating point tidak pernah terakumulasi antar transaksi",
+  "Selisih berasal dari printer struk yang membulatkan angka; nilai di memori sebenarnya sudah tepat sampai sen terakhir"
+ ],
+ "CS-05": [
+  "`length()` menghitung char UTF-16; emoji di luar BMP memakai surrogate pair sehingga dihitung 2, pakai `codePointCount`",
+  "`length()` menghitung byte UTF-8, sehingga setiap huruf Latin dihitung 1 byte dan setiap emoji dihitung tepat 4 karakter",
+  "Emoji disimpan sebagai gambar kecil di dalam string, sehingga panjangnya dihitung dari ukuran file gambar tersebut",
+  "Java tidak mendukung emoji di `String`, sehingga `length()` mengembalikan -1 untuk teks yang berisi emoji apa pun"
+ ],
+ "CS-06": [
+  "Setiap pemanggilan menambah frame di stack thread yang jauh lebih kecil dari heap (diatur `-Xss`), jadi stack habis lebih dulu",
+  "Setiap pemanggilan menyimpan semua objek lokal di heap, dan error muncul saat GC terlalu lambat membersihkan heap yang penuh tersebut",
+  "JVM membatasi kedalaman rekursi tepat 1.000 level untuk semua thread, berapa pun ukuran stack yang diatur lewat `-Xss`",
+  "Rekursi menyalin isi heap ke stack di setiap panggilan, sehingga stack cepat penuh walaupun heap masih kosong"
+ ],
+ "CS-07": [
+  "Memori JVM bukan hanya heap (metaspace, stack thread, buffer native, GC), jadi RSS melewati limit dan cgroup mengirim SIGKILL (137)",
+  "`-Xmx` diabaikan di dalam container, sehingga heap tumbuh tanpa batas sampai melewati limit memori",
+  "Exit code 137 berarti aplikasi crash karena `NullPointerException` saat startup, lalu Kubernetes mencoba menyalakannya lagi",
+  "Kubernetes me-restart pod karena liveness probe terlalu sering dijalankan, bukan karena penggunaan memori container"
+ ],
+ "CS-08": [
+  "Pantau jumlah fd di `/proc/PID/fd` dari waktu ke waktu dan jenisnya dengan `lsof`; biasanya ada file atau koneksi yang tidak ditutup",
+  "Naikkan `ulimit -n` setinggi mungkin, karena batas file descriptor bawaan Linux memang terlalu kecil untuk server dan itu solusi permanen",
+  "Error ini berarti disk server penuh, jadi cukup hapus file log lama lalu restart server agar koneksi diterima lagi",
+  "Restart server setiap beberapa jam lewat cron, karena error ini memang normal pada server Linux yang berjalan lama"
+ ],
+ "CS-09": [
+  "SIGTERM tidak sampai ke aplikasi, misalnya karena `CMD` shell form membuat `/bin/sh` menjadi PID 1, lalu container dibunuh SIGKILL",
+  "SIGTERM langsung membunuh proses tanpa memberi kesempatan handler berjalan, sehingga handler shutdown hanya berguna untuk sinyal SIGINT",
+  "Handler shutdown hanya berjalan bila aplikasi ditulis di Go atau Rust; runtime lain mengabaikan sinyal dari container",
+  "Deploy selalu memutus request yang berjalan; satu-satunya cara aman adalah menjadwalkan deploy di tengah malam"
+ ],
+ "CS-10": [
+  "`Refused`: host membalas RST (tak ada yang listen di port itu); `timed out`: tak ada balasan, biasanya firewall atau host mati",
+  "`Refused`: firewall membuang paket tanpa balasan; `timed out`: host membalas RST karena tidak ada proses yang listen di port itu",
+  "Keduanya berarti password database salah; hanya teks pesan error-nya yang berbeda tergantung versi driver JDBC",
+  "`Timed out` selalu karena query terlalu lambat, sedangkan `refused` berarti tabel yang diminta tidak ada di database"
+ ],
+ "CS-11": [
+  "Layanan pembayaran sudah menutup koneksi tetapi aplikasi kita belum memanggil `close()`; ini kebocoran resource di kode kita",
+  "Aplikasi kita sudah menutup koneksi tetapi layanan pembayaran belum mengirim FIN balik; ini masalah di sisi layanan pembayaran",
+  "Layanan pembayaran sedang down dan menolak semua koneksi baru, sehingga koneksi lama tertahan di antrean kernel",
+  "Normal untuk koneksi keep-alive; kernel akan membersihkan koneksi `CLOSE_WAIT` itu sendiri dalam satu detik"
+ ],
+ "CS-12": [
+  "DNS cukup satu tanya-jawab kecil tanpa perlu handshake TCP; HTTP/3 memakai QUIC di atas UDP yang mengatur keandalannya sendiri",
+  "UDP lebih aman karena terenkripsi bawaan, sedangkan TCP mengirim data dalam teks polos, sehingga DNS dan HTTP/3 wajib memakai UDP",
+  "DNS dan HTTP/3 tidak butuh data sampai lengkap, sehingga paket yang hilang dibiarkan saja tanpa dikirim ulang",
+  "UDP dipakai karena TCP tidak didukung di jaringan seluler modern dan sebagian besar jaringan Wi-Fi publik"
+ ],
+ "CS-13": [
+  "Ada test yang cukup untuk membuktikan perilaku tidak berubah; tanpa test, setiap langkah berisiko memasukkan bug diam-diam",
+  "Ada persetujuan manajer, karena refactoring selalu mengubah perilaku fitur yang dipakai pengguna",
+  "Semua dependency sudah diperbarui ke versi terbaru, karena refactoring pada versi lama akan sia-sia saat upgrade",
+  "Kode sudah diberi komentar lengkap di setiap baris, agar perubahan struktur tidak membingungkan reviewer"
+ ],
+ "CS-14": [
+  "Hasilnya hanya bergantung pada argumen, jadi test cukup memberi dua tanggal; versi `date.today()` berubah sesuai hari test berjalan",
+  "Versi dengan `date.today()` lebih mudah dites karena test tidak perlu menyiapkan tanggal, dan hasilnya selalu sama di setiap kali run",
+  "Fungsi dengan argumen selalu dieksekusi lebih cepat daripada fungsi tanpa argumen, sehingga test-nya selesai lebih cepat",
+  "`date.today()` tidak bisa dipanggil sama sekali dari dalam fungsi test, sehingga versi itu tidak bisa dites"
+ ],
+ "CS-15": [
+  "Perubahan perilaku tenggelam di antara perubahan struktur, sulit direview dan di-revert; pecah jadi PR refactor lalu PR fitur",
+  "Tidak masalah; PR besar justru lebih efisien karena reviewer cukup membaca sekali dan riwayat git menjadi lebih ringkas dan rapi",
+  "Masalahnya hanya nama branch yang tidak deskriptif; cukup ganti nama branch sebelum merge agar riwayat jelas",
+  "Rename file selalu merusak riwayat git dan blame, jadi rename seharusnya dilarang dalam PR apa pun"
+ ],
+ "CS-16": [
+  "Liskov Substitution; perbaiki abstraksinya, misalnya pisahkan kemampuan terbang menjadi interface `BisaTerbang`",
+  "Single Responsibility; pindahkan `terbang()` ke class utilitas statis",
+  "Open/Closed; tambahkan `if (this instanceof Penguin)` di method `Burung.terbang()` agar penguin dilewati",
+  "Tidak ada yang dilanggar; melempar exception adalah cara normal dan disarankan untuk menolak operasi turunan"
+ ],
+ "CS-17": [
+  "Service terikat ke implementasi konkret yang memanggil jaringan; Dependency Inversion lewat interface `PaymentGateway` yang diinjeksi",
+  "Interface Segregation; pecah `CheckoutService` menjadi sepuluh class kecil yang masing-masing membuat `HttpPaymentGateway`-nya sendiri",
+  "Masalahnya hanya performa; cukup cache objek `HttpPaymentGateway` di field static agar tidak dibuat ulang tiap request",
+  "Open/Closed; konstruktor tidak boleh membuat objek apa pun, jadi semua dependensi harus dibuat sebagai field statis"
+ ],
+ "CS-18": [
+  "Belum tentu; DRY soal pengetahuan yang sama, dan bila aturannya bisa berubah karena alasan berbeda, menyatukannya menambah coupling",
+  "Wajib, karena DRY melarang dua potongan kode identik apa pun alasan bisnis di baliknya, dan duplikasi kode selalu menambah jumlah bug",
+  "Tidak boleh disatukan dalam kondisi apa pun, karena menyatukan dua fungsi validasi selalu melanggar SRP",
+  "Wajib, karena dua fungsi identik membuat ukuran aplikasi lebih besar dan waktu eksekusi menjadi lebih lambat"
+ ]
+}

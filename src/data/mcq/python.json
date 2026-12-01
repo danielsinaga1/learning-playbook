@@ -1,0 +1,224 @@
+{
+ "PYF-01": [
+  "0.1 tak bisa direpresentasikan tepat dalam biner; untuk uang pakai `Decimal(\"0.1\")` dari string atau int satuan terkecil",
+  "0.1 tak bisa direpresentasikan tepat dalam biner; untuk uang pakai `Decimal(0.1)` dari float agar presisi aslinya ikut terbawa",
+  "Hasilnya False karena urutan operasi; tulis `0.2 + 0.1` agar perbandingannya bernilai True",
+  "Python membulatkan setiap operasi float ke dua desimal; pakai `round()` di setiap langkah perhitungan uang"
+ ],
+ "PYF-02": [
+  "`-7 // 2` = -4 karena `//` membulatkan ke bawah (floor); `int(-3.5)` = -3 karena memotong ke arah nol",
+  "`-7 // 2` = -3 karena `//` memotong ke arah nol; `int(-3.5)` = -4 karena membulatkan ke bawah (floor)",
+  "Keduanya -3, karena Python selalu memotong bagian desimal ke arah nol untuk bilangan negatif",
+  "Keduanya -4, karena Python selalu membulatkan ke bawah untuk semua operasi bilangan negatif"
+ ],
+ "PYF-03": [
+  "`print` hanya menampilkan ke layar; `return` mengirim nilai ke pemanggil sehingga bisa disimpan, dihitung, atau dites",
+  "`print` mengirim nilai ke pemanggil sekaligus menampilkannya; `return` hanya menghentikan fungsi tanpa membawa nilai apa pun",
+  "`return` hanya boleh dipakai satu kali dalam satu program, sedangkan `print` boleh dipakai berkali-kali",
+  "Keduanya sama saja; `return` hanya lebih cepat karena tidak perlu menulis apa pun ke layar"
+ ],
+ "PYF-04": [
+  "Ada assignment ke `total` di fungsi, jadi `total` dianggap lokal di seluruh fungsi dan dibaca sebelum punya nilai",
+  "Variabel global hanya bisa dibaca setelah `import builtins`, sehingga `total` belum terlihat di dalam fungsi saat `+=` dijalankan",
+  "`+=` tidak didukung untuk bilangan bulat di Python, sehingga harus ditulis `total = total + n` agar berjalan",
+  "Nama `total` adalah kata kunci khusus Python yang tidak boleh dipakai sebagai nama variabel global"
+ ],
+ "PYF-05": [
+  "`sorted(nama for nama, n in nilai.items() if n >= 60)`",
+  "`sorted(nama for nama, n in nilai.items() if nama >= 60)`",
+  "`sorted(n for nama, n in nilai.items() if n >= 60)`",
+  "`[nama for nama in nilai.values() if nama >= 60].sort()`"
+ ],
+ "PYF-06": [
+  "`{v: k for k, v in d.items()}`; bila ada nilai sama, kunci belakangan menimpa yang lebih dulu sehingga data hilang diam-diam",
+  "`{v: k for k, v in d.items()}`; bila ada nilai sama, Python melempar `KeyError` sehingga duplikat langsung ketahuan saat dibalik",
+  "`d.reverse()`; bila ada nilai sama, kunci-kuncinya otomatis digabung menjadi list di bawah nilai itu",
+  "`dict(reversed(d))`; bila ada nilai sama, kunci yang lebih dulu dipertahankan dan sisanya dibuang"
+ ],
+ "PYF-07": [
+  "`tambah_nilai` mengubah `skor` karena memutasi objek yang sama; `ganti` tidak, karena hanya mengarahkan nama lokal ke list baru",
+  "Keduanya mengubah `skor`, karena list selalu dikirim by reference sehingga assignment ke parameter juga mengganti list pemanggil",
+  "`ganti` mengubah `skor`, sedangkan `tambah_nilai` tidak, karena `append` hanya bekerja pada salinan lokal list",
+  "Keduanya tidak mengubah `skor`, karena Python selalu menyalin argumen sebelum fungsi dijalankan"
+ ],
+ "PYF-08": [
+  "`else` hanya berjalan bila `try` selesai tanpa exception; `finally` selalu berjalan untuk pembersihan",
+  "`else` berjalan saat exception terjadi dan tidak tertangkap; `finally` hanya berjalan bila blok `try` selesai dengan sukses",
+  "Keduanya selalu berjalan setiap kali, dengan `else` dieksekusi lebih dulu daripada `finally`",
+  "`finally` hanya berjalan bila ada `return` di blok `try`, sedangkan `else` berjalan di semua kasus lain"
+ ],
+ "PYF-09": [
+  "`from e` menyimpan exception asli sebagai `__cause__`, sehingga traceback menunjukkan penyebab aslinya secara eksplisit",
+  "`from e` menyembunyikan exception asli dari traceback, sehingga pengguna hanya melihat pesan `KasError` yang lebih rapi dan aman",
+  "Tanpa `from e`, program langsung keluar tanpa mencetak traceback apa pun ke layar maupun log",
+  "`from e` menyalin pesan error ke file log secara otomatis tanpa perlu konfigurasi `logging`"
+ ],
+ "PYF-10": [
+  "Kode di dalamnya hanya berjalan saat file dijalankan langsung; tanpa itu kode level atas ikut berjalan setiap module di-import",
+  "Kode di dalamnya hanya berjalan saat module di-import oleh file lain; tanpa itu kode level atas tidak pernah berjalan sama sekali",
+  "Supaya file bisa dikompilasi menjadi binary yang bisa dijalankan di komputer tanpa interpreter Python",
+  "Tanpa itu, Python menolak menjalankan file dan menampilkan pesan error tentang fungsi `main`"
+ ],
+ "PYF-11": [
+  "`logging` punya level yang bisa diatur tanpa ubah kode, menyertakan waktu dan module, bisa diarahkan ke file, dan menyertakan traceback",
+  "`logging` lebih cepat karena tidak menulis ke mana pun sampai aplikasi selesai, lalu semua pesan dicetak sekaligus di bagian akhir eksekusi",
+  "`print` tidak bisa menampilkan teks berbahasa Indonesia dengan benar di terminal Windows maupun Linux",
+  "`print` otomatis dihapus oleh interpreter saat program dijalankan di mode produksi dengan flag `-O`"
+ ],
+ "PYI-01": [
+  "Generator menghasilkan nilai satu per satu, sedangkan list comprehension membangun seluruh list di memori lebih dulu",
+  "List comprehension menghasilkan nilai satu per satu, sedangkan generator menyalin seluruh data ke memori sebelum dijumlahkan",
+  "Generator mengompresi data di memori, sehingga ukurannya selalu lebih kecil daripada list berisi data yang sama",
+  "Keduanya sama saja; tanda kurung siku hanya gaya penulisan yang dipilih oleh programmer"
+ ],
+ "PYI-02": [
+  "Fungsi hasil dekorasi kehilangan `__name__`, docstring, dan signature asli, sehingga log dan framework yang membacanya bisa salah",
+  "Fungsi hasil dekorasi dijalankan dua kali setiap dipanggil, karena wrapper dan fungsi asli sama-sama terdaftar di namespace module",
+  "Python melempar `SyntaxError` saat module di-import, karena decorator tanpa `wraps` dianggap tidak lengkap",
+  "Decorator tidak akan berjalan sama sekali tanpa `functools.wraps`, sehingga fungsi asli dipanggil apa adanya"
+ ],
+ "PYI-03": [
+  "`requests` blocking sehingga event loop berhenti 2 detik per panggilan dan request lain mengantre; pakai `httpx.AsyncClient` atau endpoint `def`",
+  "`async def` membuat `requests.get` otomatis asinkron, sehingga 50 request tetap selesai sekitar 2 detik secara paralel tanpa perubahan kode",
+  "Setiap request mendapat event loop sendiri, sehingga panggilan blocking di satu request tidak memengaruhi request lain",
+  "FastAPI otomatis menjalankan `requests` di thread terpisah untuk endpoint `async def`, sehingga tidak ada efeknya"
+ ],
+ "PYP-01": [
+  "`from ... import` membuat nama baru di `kas.laporan`; patch di tempat nama dicari: `patch(\"kas.laporan.ambil_kurs\")`",
+  "`from ... import` menyalin kode fungsi ke `kas.laporan`; patch harus memakai `patch.object(kas.kurs, \"ambil_kurs\")` dengan `autospec`",
+  "`patch` hanya bekerja untuk method kelas, sehingga fungsi level module tidak pernah bisa diganti dengan mock",
+  "`patch` harus dipanggil sebelum interpreter Python dijalankan agar pengaruhnya terlihat di module lain"
+ ],
+ "PYP-02": [
+  "Data bocor antartes sehingga hasil bergantung urutan; engine di scope session, tetapi tiap tes dibungkus transaksi yang di-rollback",
+  "Data bocor antartes; ubah scope menjadi `module` agar setiap file tes mendapat database bersih dan urutan tes tidak lagi berpengaruh",
+  "Scope session menghapus database setelah setiap tes, sehingga data yang disisipkan tes sebelumnya selalu hilang",
+  "Tidak ada masalah; scope session memang wajib dipakai untuk semua fixture yang membuka database"
+ ],
+ "PYP-03": [
+  "pytest tidak punya event loop; mode strict hanya menjalankan tes bertanda `@pytest.mark.asyncio`, jadi tambahkan marker atau mode auto",
+  "Mode strict menolak semua tes yang memakai `await`, sehingga tes asinkron harus diubah menjadi `asyncio.run` di dalam tes biasa",
+  "`async def` tidak boleh dipakai di file tes, karena pytest hanya bisa memanggil fungsi sinkron",
+  "pytest-asyncio hanya mendukung Python 2, sehingga harus diganti dengan plugin lain untuk Python 3"
+ ],
+ "PYP-04": [
+  "`dependencies` adalah kebutuhan runtime yang ikut metadata wheel; `dependency-groups` hanya untuk pengembangan dan tidak ikut terpublish",
+  "`dependencies` untuk pengembangan lokal; `dependency-groups` adalah kebutuhan runtime yang ikut metadata wheel dan terpasang di produksi",
+  "Keduanya ikut terpasang otomatis saat pengguna memasang paket dari PyPI dengan `pip install`",
+  "`dependency-groups` hanya berlaku di Windows, sedangkan `dependencies` berlaku di semua sistem operasi"
+ ],
+ "PYP-05": [
+  "Pin persis mudah bentrok dengan library lain yang butuh versi berbeda; library menyatakan rentang, versi persis ada di lock file aplikasi",
+  "Pin persis membuat paket ditolak saat dipublish ke PyPI, karena PyPI hanya menerima rentang versi untuk setiap dependensi",
+  "Versi `>=` selalu memasang versi paling pertama yang pernah dirilis, sehingga perilakunya lebih stabil",
+  "`==` hanya bekerja untuk paket bawaan Python, sehingga tidak bisa dipakai untuk paket dari PyPI"
+ ],
+ "PYP-06": [
+  "Memanggil fungsi langsung jauh lebih cepat, bisa memakai fixture seperti `capsys`/`monkeypatch`, dan coverage ikut terhitung",
+  "`subprocess.run` lebih lambat tetapi coverage-nya terhitung otomatis, sedangkan memanggil `main` langsung tidak tercatat coverage",
+  "`subprocess` tidak bisa dipakai di dalam pytest, karena pytest menangkap semua stdout proses anak",
+  "Memanggil `main` langsung otomatis memasang entry point `kas` ke PATH sebelum tes berjalan"
+ ],
+ "PYP-07": [
+  "Nama folder masuk ke perintah shell, sehingga `x; rm -rf ~` mengeksekusi perintah tambahan; berikan argumen sebagai list tanpa shell",
+  "Nama folder masuk ke perintah shell, tetapi aman asalkan dibungkus tanda kutip ganda di f-string seperti `\"{folder}\"` sebelum dijalankan",
+  "`shell=True` membuat perintah sedikit lebih lambat, dan selain itu tidak ada risiko lain sama sekali",
+  "`git -C` tidak didukung di Windows, sehingga perintah itu selalu gagal di mesin pengembang"
+ ],
+ "PYF-12": [
+  "Objek yang sama menurut `__eq__` harus punya hash sama, jadi Python mengisi `__hash__ = None`; definisikan `__hash__` dari field yang sama",
+  "Python mengubah objek menjadi list saat `__eq__` didefinisikan, sehingga objek tidak bisa di-hash sampai `__eq__` dihapus dari kelas",
+  "Python melarang objek dari kelas buatan sendiri dimasukkan ke set, berapa pun method yang didefinisikan",
+  "Set hanya bisa menyimpan string dan angka, sehingga objek harus diubah menjadi string lebih dulu"
+ ],
+ "PYF-13": [
+  "`property` adalah data descriptor yang dicari sebelum `__dict__`; `cached_property` hanya punya `__get__`, jadi `__dict__` didahulukan",
+  "`cached_property` adalah data descriptor yang dicari sebelum `__dict__`; `property` hanya punya `__get__`, jadi `__dict__` didahulukan",
+  "`property` tidak boleh punya nilai di `__dict__` karena aturan sintaks kelas, sedangkan `cached_property` boleh",
+  "`cached_property` menghapus isi `__dict__` instance setiap kali dipanggil, lalu mengisinya ulang"
+ ],
+ "PYF-14": [
+  "Saat harus mengubah proses pembuatan kelas itu sendiri, misalnya namespace kustom lewat `__prepare__` atau perilaku kelas sebagai objek",
+  "Setiap kali ingin membuat registri kelas turunan, karena `__init_subclass__` tidak bisa menyimpan referensi ke subclass yang baru dibuat",
+  "Metaclass selalu lebih cepat daripada `__init_subclass__`, sehingga sebaiknya dipakai di semua kelas",
+  "Setiap kali sebuah kelas punya lebih dari lima method atau lebih dari satu kelas induk"
+ ],
+ "PYF-15": [
+  "Di build ber-GIL hanya satu thread menjalankan bytecode pada satu waktu; pakai `ProcessPoolExecutor`, library pelepas GIL, atau free-threaded",
+  "8 worker terlalu sedikit untuk mengimbangi I/O disk; naikkan menjadi 64 thread agar GIL dibagi rata dan parsing berjalan paralel",
+  "JSON tidak bisa diparse di thread selain main thread, karena module `json` tidak thread-safe",
+  "`ThreadPoolExecutor` hanya bekerja paralel di Linux, sehingga di sistem operasi lain berjalan serial"
+ ],
+ "PYF-16": [
+  "Thread bisa menjalankan bytecode paralel, tetapi build ini opsional, race condition tetap perlu lock, dan ekstensi C lama mengaktifkan GIL",
+  "Thread bisa menjalankan bytecode paralel dan semua race condition otomatis hilang, karena setiap objek kini dilindungi lock internal",
+  "Program single-thread menjadi dua kali lebih cepat tanpa overhead apa pun dibanding build biasa",
+  "GIL dihapus permanen dari semua build Python 3.14, termasuk build standar yang dipasang dari python.org"
+ ],
+ "PYF-17": [
+  "Kunci cache menyertakan `self`, sehingga instance tidak pernah dibebaskan (memory leak) dan cache dibagi semua instance",
+  "Kunci cache tidak menyertakan `self`, sehingga semua instance mendapat hasil milik instance pertama walaupun datanya berbeda",
+  "`lru_cache` membuat method menjadi statis, sehingga method kehilangan akses ke atribut instance",
+  "Cache dihapus setiap kali method dipanggil, sehingga dekorator itu tidak memberi manfaat apa pun"
+ ],
+ "PYF-18": [
+  "Bila prioritas sama, tuple membandingkan elemen kedua (dict) yang tak mendukung `<`; tambahkan pemecah seri `(prioritas, next(counter), tugas)`",
+  "Bila prioritas sama, heapq membandingkan `id()` kedua dict, tetapi gagal bila dict kosong; tambahkan key `\"id\"` ke setiap dict tugas",
+  "`heapq` hanya menerima angka, sehingga tuple harus diubah menjadi float sebelum di-push ke heap",
+  "Heap harus diurutkan ulang dengan `sort()` setelah setiap push agar perbandingannya konsisten"
+ ],
+ "PYF-19": [
+  "`list.pop(0)` menggeser semua elemen sehingga O(n) per operasi; pakai `collections.deque` dan `popleft()` yang O(1)",
+  "`list.pop(0)` mengembalikan elemen terakhir, sehingga BFS diam-diam berubah menjadi DFS yang menjelajah jalur sangat panjang",
+  "BFS memang O(V²) dan tidak bisa dipercepat dengan struktur data apa pun di Python",
+  "Graf 10⁵ node terlalu besar untuk Python, apa pun algoritma dan struktur datanya"
+ ],
+ "PYF-20": [
+  "(1) `(3, 4)`; (2) error karena 3 dan 4 tidak cocok; (3) error karena dibandingkan dari kanan 3 vs 2 tidak cocok",
+  "(1) `(3, 4)`; (2) error karena 3 dan 4 tidak cocok; (3) `(2, 3)` karena dimensi 2 dicocokkan mulai dari sisi kiri",
+  "(1) error; (2) `(3, 4)`; (3) `(2, 3)`, karena dimensi yang lebih kecil selalu diperluas",
+  "Ketiganya error, karena operasi elemen per elemen mewajibkan shape yang sama persis"
+ ],
+ "PYF-21": [
+  "`data[mask] = 0` memanggil `__setitem__` pada `data` asli; `data[mask]` di sisi kanan memakai boolean indexing yang selalu menghasilkan copy",
+  "Boolean indexing selalu menghasilkan view, tetapi `sub[:] = 0` hanya mengubah elemen pertama view karena slicing kosong",
+  "NumPy mengunci `data` setelah perbandingan `>` dijalankan, sehingga perubahan lewat variabel lain ditolak diam-diam",
+  "`sub[:] = 0` hanya mengubah salinan bertipe list Python, bukan array NumPy aslinya"
+ ],
+ "PYF-22": [
+  "`df[mask]` menghasilkan objek baru sehingga assignment kolom terjadi pada salinan; pakai `df.loc[df[\"jumlah\"] < 0, \"jumlah\"] = 0`",
+  "`df[mask]` menghasilkan view, tetapi kolom angka bersifat read-only; pakai `df[\"jumlah\"].replace(-1, 0)` agar perubahan tersimpan",
+  "Nilai 0 tidak bisa disimpan di kolom bertipe float tanpa konversi tipe kolom lebih dulu",
+  "Assignment harus diakhiri `df.commit()` agar perubahan tersimpan ke DataFrame asli"
+ ],
+ "PYF-23": [
+  "Tabel `user` punya `user_id` duplikat sehingga baris transaksi berlipat; cegah dengan `validate=\"many_to_one\"` dan cek duplikat",
+  "Tabel `transaksi` punya `user_id` null sehingga merge menambahkan baris kosong; cegah cukup dengan `how=\"inner\"` saja",
+  "`merge` selalu menambah sekitar 30% baris sebagai indeks bantu sementara yang dihapus saat disimpan",
+  "`merge` menggandakan data setiap kali kolom kuncinya bernama `user_id` di kedua tabel"
+ ],
+ "PYF-24": [
+  "`agg` meringkas menjadi satu baris per grup; `transform` mengembalikan hasil sepanjang DataFrame asli sehingga bisa jadi kolom baru",
+  "`transform` meringkas menjadi satu baris per grup; `agg` mengembalikan hasil sepanjang DataFrame asli sehingga bisa jadi kolom baru",
+  "`agg` hanya mengubah tipe data kolom, sedangkan `transform` hanya mengubah nama kolom hasil grup",
+  "Keduanya sama; `transform` hanya nama lama dari `agg` yang dipertahankan demi kompatibilitas"
+ ],
+ "PYF-25": [
+  "Relasi lazy butuh session saat diakses; setelah session ditutup objek detached, jadi pakai `selectinload`, perluas session, atau DTO",
+  "Relasi lazy dimuat saat objek dibuat, tetapi session yang ditutup menghapus objek dari database sehingga relasinya ikut hilang",
+  "`transaksi` tidak pernah bisa diakses di luar class model, karena atribut relasi bersifat privat",
+  "SQLAlchemy 2.0 tidak mendukung relationship sama sekali, sehingga relasi harus di-query manual"
+ ],
+ "PYF-26": [
+  "Autogenerate membacanya sebagai drop + add column sehingga isi kolom hilang; ubah migrasi menjadi `alter_column(..., new_column_name=...)`",
+  "Autogenerate mendeteksi rename dengan benar, tetapi Alembic menolak menjalankannya sampai opsi `--sql` ditambahkan ke perintah upgrade database",
+  "Alembic menolak membuat migrasi bila ada atribut model yang diganti nama tanpa anotasi khusus",
+  "Rename membuat seluruh tabel ikut terhapus lalu dibuat ulang tanpa data lama"
+ ],
+ "PYF-27": [
+  "`flush` mengirim perubahan ke database di dalam transaksi berjalan (bisa rollback); `commit` mengakhiri transaksi sehingga permanen",
+  "`commit` mengirim perubahan di dalam transaksi yang masih bisa di-rollback; `flush` mengakhiri transaksi sehingga perubahan permanen",
+  "Keduanya identik; `flush` hanya alias lama dari `commit` yang masih dipertahankan",
+  "`flush` membuang semua perubahan yang belum disimpan, sedangkan `commit` menyimpannya"
+ ]
+}

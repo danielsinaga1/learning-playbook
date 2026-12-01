@@ -1,0 +1,200 @@
+{
+ "WEB-01": [
+  "Request pertama menanggung DNS lookup, TCP handshake, dan TLS handshake; berikutnya memakai ulang koneksi keep-alive",
+  "Request pertama menanggung kompilasi JIT di browser, sedangkan request berikutnya memakai bytecode yang tersimpan di cache disk",
+  "Server menyalakan CPU dari mode tidur hanya setelah ada trafik, sehingga request pertama selalu menunggu CPU aktif",
+  "Browser mengompresi request kedua dan seterusnya dengan gzip, sehingga ukuran request yang dikirim jauh lebih kecil"
+ ],
+ "WEB-02": [
+  "Alamat bind: server yang listen di `127.0.0.1` hanya menerima loopback container itu, jadi ubah ke `0.0.0.0`",
+  "Alamat bind: server yang listen di `0.0.0.0` hanya menerima koneksi dari dalam container, jadi ubah ke `127.0.0.1`",
+  "Firewall container memblokir semua koneksi masuk, jadi container harus dijalankan dengan opsi `--privileged`",
+  "Versi Docker di host harus sama persis dengan versi di dalam container agar port forwarding berfungsi"
+ ],
+ "WEB-03": [
+  "Resolver dan klien menyimpan jawaban lama sampai TTL habis; turunkan TTL sebelum migrasi dan biarkan server lama hidup sementara",
+  "Registrar domain hanya memperbarui DNS sekali sehari, sehingga perubahan record selalu butuh 24 jam untuk aktif di seluruh dunia",
+  "IP baru harus didaftarkan ulang ke ICANN lebih dulu sebelum resolver mau mengembalikannya ke pengguna",
+  "Pengguna terdampak memakai browser lama yang tidak mendukung record DNS bertipe A yang baru"
+ ],
+ "WEB-04": [
+  "PUT mengganti resource di URL tertentu sehingga diulang tetap ke state yang sama; POST ke koleksi membuat resource baru setiap kali",
+  "PUT selalu dilayani dari cache browser sehingga server hanya melihatnya sekali, sedangkan POST tidak pernah di-cache oleh browser",
+  "POST selalu dienkripsi dengan kunci acak, sehingga server memproses setiap pengiriman ulang sebagai request berbeda",
+  "PUT tidak boleh membawa body, sehingga tidak ada data yang bisa berubah saat request diulang"
+ ],
+ "WEB-05": [
+  "`no-cache` boleh menyimpan tetapi wajib revalidasi sebelum dipakai; `no-store` melarang penyimpanan sama sekali",
+  "`no-cache` melarang penyimpanan sama sekali; `no-store` boleh menyimpan tetapi wajib revalidasi ke server sebelum dipakai",
+  "`no-store` berarti respons disimpan selamanya di cache tanpa revalidasi, cocok untuk aset statis",
+  "Keduanya identik dan bisa saling menggantikan di semua browser dan CDN"
+ ],
+ "WEB-06": [
+  "`403` karena identitas diketahui tetapi tidak berhak; token kedaluwarsa menghasilkan `401` karena identitas tak bisa dipastikan",
+  "`401` karena identitas diketahui tetapi tidak berhak; token kedaluwarsa menghasilkan `403` karena izinnya sudah dicabut oleh server",
+  "`404` untuk menyembunyikan endpoint admin, dan `500` untuk token yang sudah kedaluwarsa",
+  "`400` karena request tidak valid untuk user biasa, dan `403` untuk token kedaluwarsa"
+ ],
+ "WEB-07": [
+  "Offset bergeser saat transaksi baru masuk sehingga baris berulang atau terlewat; pakai cursor/keyset berdasarkan `(created_at, id)`",
+  "Offset bergeser karena database tidak menjamin urutan; cukup tambahkan `ORDER BY id DESC` tanpa mengubah pagination berbasis halaman",
+  "Ukuran halaman terlalu kecil; naikkan page size menjadi 1.000 agar pengguna jarang berpindah halaman",
+  "Browser mengirim request scroll dua kali; tambahkan debounce di frontend saja tanpa mengubah API"
+ ],
+ "WEB-08": [
+  "Tolak dengan error (draft IETF menyarankan `422`) karena satu key hanya boleh mewakili satu operasi",
+  "Proses sebagai pembayaran baru, karena body yang berbeda membuat server membuat Idempotency-Key baru secara otomatis",
+  "Kembalikan `200` dengan respons pertama tanpa memeriksa body, karena key yang sama selalu berarti request yang sama",
+  "Timpa pembayaran pertama dengan nominal baru, karena request terakhir dianggap paling benar oleh client"
+ ],
+ "WEB-09": [
+  "Satu format standar (RFC 9457): client cukup satu penangan error, `type` jadi kode error stabil, `status` konsisten dengan HTTP",
+  "Format itu membuat error tidak perlu dicatat lagi di log server, karena detail lengkapnya sudah dikirim ke client dalam respons",
+  "Format itu wajib agar server boleh mengirim status 4xx atau 5xx kepada client yang memakai HTTP/2",
+  "Format itu membuat respons error otomatis dienkripsi, sehingga detail internal aman dari penyadapan"
+ ],
+ "WEB-10": [
+  "Request form sederhana tidak memicu preflight, jadi server tetap memprosesnya; browser hanya memblokir pembacaan respons",
+  "Request form sederhana memicu preflight yang gagal, tetapi browser tetap mengirim request utama dan hanya membuang respons preflight-nya",
+  "Browser mengirim request dua kali, dan hanya request kedua yang diblokir karena header Origin-nya berbeda",
+  "Database menyimpan komentar sebelum CORS diperiksa server, karena bug pada ORM yang dipakai"
+ ],
+ "WEB-11": [
+  "Respons ber-credential wajib menyebut satu origin spesifik; wildcard atau memantulkan origin apa pun membuat situs lain membaca data user",
+  "Kombinasi itu membuat cookie session terhapus di setiap request, sehingga user selalu logout setelah memanggil API",
+  "Browser lama tidak bisa membaca karakter `*` di header, sehingga respons dianggap tidak valid dan dibuang",
+  "`*` hanya boleh dipakai pada HTTP, bukan HTTPS, karena origin HTTPS harus selalu disebutkan"
+ ],
+ "WEB-12": [
+  "Bisa, karena keduanya same-site (`toko.example`); tambahkan token CSRF atau cek `Origin`/`Sec-Fetch-Site` dan cegah takeover subdomain",
+  "Tidak bisa, karena `SameSite=Lax` memblokir semua request dari subdomain lain walaupun keduanya berada di domain induk yang sama",
+  "Tidak bisa, karena cookie tidak pernah dikirim ke subdomain selain subdomain yang pertama kali menyetelnya",
+  "Bisa, tetapi hanya bila pengguna memakai browser lama yang belum mendukung SameSite"
+ ],
+ "SEC-01": [
+  "A01:2025 Broken Access Control; sebelumnya kategori tersendiri (A10:2021)",
+  "A10:2025 Server-Side Request Forgery, tetap menjadi kategori tersendiri seperti di versi 2021",
+  "A05:2025 Injection, digabung bersama SQL injection dan command injection",
+  "Sudah dihapus dari Top 10 karena jarang terjadi di aplikasi modern"
+ ],
+ "SEC-02": [
+  "Tidak benar; XSS (CWE-79) masuk kategori A05:2025 Injection",
+  "Tidak benar; XSS masih kategori tersendiri di A03:2025 seperti pada daftar sebelumnya",
+  "Benar; XSS dihapus karena browser modern sudah mencegahnya secara otomatis",
+  "Benar; XSS dipindahkan ke daftar OWASP Mobile Top 10"
+ ],
+ "SEC-03": [
+  "Saat layanan otorisasi atau fraud timeout, kode menganggap hasilnya \"lolos\"; kondisi luar biasa ditangani dengan memberi akses",
+  "Saat layanan otorisasi timeout, kode menolak semua request; kondisi luar biasa ditangani dengan menutup akses bagi semua pengguna",
+  "Aplikasi menampilkan halaman error 500 tanpa detail stack trace saat database tidak bisa dihubungi",
+  "Login gagal tiga kali berturut-turut lalu akun dikunci selama 15 menit"
+ ],
+ "SEC-04": [
+  "Placeholder hanya menggantikan nilai, bukan identifier; pakai allowlist yang memetakan input ke nama kolom pasti",
+  "Placeholder hanya bekerja di klausa `WHERE`; pakai string concatenation dengan escape tanda kutip untuk nama kolom",
+  "Parameter harus diberi tanda kutip ganda agar database membacanya sebagai nama kolom, bukan nilai",
+  "Database tidak mendukung sort dinamis sama sekali, jadi urutkan hasilnya di aplikasi saja"
+ ],
+ "SEC-05": [
+  "Tidak otomatis; jalur raw ORM (mis. `$queryRawUnsafe`, `createQuery` dari string disambung) tetap rentan bila input disambung",
+  "Ya, ORM memparameterkan semua query tanpa pengecualian, termasuk raw query yang ditulis dengan penyambungan string",
+  "Tidak, ORM justru lebih rentan daripada JDBC biasa di semua kasus karena query dibuat dinamis",
+  "Ya, karena ORM tidak memakai SQL sama sekali saat berbicara dengan database"
+ ],
+ "SEC-06": [
+  "Ya, argument injection: URL berawalan `-` (mis. `--upload-pack=...`) dibaca sebagai opsi git; validasi format dan pakai `--`",
+  "Tidak; tanpa shell, setiap argumen dikirim apa adanya ke git sehingga tidak ada input yang bisa ditafsirkan sebagai opsi baru",
+  "Ya, tetapi risikonya hanya bila `repoURL` lebih dari 255 karakter dan memicu buffer overflow",
+  "Ya, tetapi hanya berupa SQL injection pada database internal git"
+ ],
+ "SEC-07": [
+  "Belum tentu; masih ada `href` berisi `javascript:`, manipulasi DOM langsung, SSR tanpa escape, dan library HTML tanpa sanitasi",
+  "Pasti aman, karena React meng-escape semua nilai di JSX, termasuk atribut `href` yang berisi skema `javascript:` dari input pengguna",
+  "Belum tentu, tetapi satu-satunya celah yang tersisa adalah cookie tanpa atribut `HttpOnly`",
+  "Pasti aman bila aplikasi dilayani lewat HTTPS dengan sertifikat yang valid"
+ ],
+ "SEC-08": [
+  "`'unsafe-inline'` mengizinkan semua skrip inline dan handler seperti `onerror`, padahal itu bentuk payload XSS paling umum",
+  "`'self'` mengizinkan skrip dari semua domain di internet, sehingga `'unsafe-inline'` sebenarnya tidak menambah risiko apa pun",
+  "CSP hanya berlaku untuk gambar dan font, sehingga skrip tidak pernah dibatasi oleh header ini",
+  "CSP yang berisi dua nilai sekaligus otomatis diabaikan oleh browser"
+ ],
+ "SEC-09": [
+  "Tidak; `Lax` tetap mengirim cookie pada navigasi top-level GET, dan akar masalahnya adalah GET yang mengubah state",
+  "Ya; `Lax` memblokir pengiriman cookie untuk semua request lintas situs, termasuk navigasi top-level GET dari sebuah tautan",
+  "Ya, karena parameter `id` berupa angka sehingga tidak bisa disisipi kode berbahaya",
+  "Tidak, tetapi cukup ganti cookie menjadi `SameSite=None` agar aman"
+ ],
+ "SEC-10": [
+  "SHA-256 dirancang cepat sehingga password lemah mudah ditebak offline; Argon2id/bcrypt sengaja lambat dan biayanya bisa diatur",
+  "SHA-256 bisa didekripsi kembali menjadi password asli dengan kunci server, sehingga salt tidak memberi perlindungan tambahan apa pun",
+  "Salt membuat hash menjadi lebih pendek, sehingga hasilnya lebih mudah ditebak dengan rainbow table",
+  "SHA-256 menghasilkan hash berbeda di setiap login, sehingga verifikasi password selalu gagal"
+ ],
+ "SEC-11": [
+  "Tanda tangan dengan algoritma allowlist (tolak `none`), klaim `exp`/`nbf`, serta `iss` dan `aud` yang sesuai",
+  "Decode payload Base64, baca field `role`, lalu periksa apakah tanggal login terakhir masih di hari yang sama",
+  "Panjang token, format Base64-nya, dan jumlah titik pemisah di dalam token",
+  "Ukuran payload, nama user, dan alamat IP terakhir yang tercatat"
+ ],
+ "SEC-12": [
+  "Mengikat authorization code ke client yang memulai alur (`code_challenge`/`code_verifier`), sehingga code yang dicegat tak bisa ditukar",
+  "Mengenkripsi access token dengan kunci milik client, sehingga token yang dicegat tidak bisa dibaca maupun dipakai oleh pihak lain",
+  "Menggantikan refresh token, sehingga sesi pengguna tidak pernah kedaluwarsa selama aplikasi dibuka",
+  "Mempercepat login dengan melewati halaman persetujuan pengguna untuk client yang sudah pernah diizinkan"
+ ],
+ "SEC-13": [
+  "Belum; query harus memastikan order milik user/tenant yang meminta, karena UUID bisa bocor dan login hanya membuktikan identitas",
+  "Sudah, karena UUID acak tidak mungkin ditebak, sehingga hanya pemilik yang pernah melihat ID order itu yang bisa memintanya lagi",
+  "Sudah, karena endpoint `GET` hanya membaca dan tidak mengubah data apa pun",
+  "Belum, tetapi cukup ganti UUID dengan angka berurutan agar mudah dilacak"
+ ],
+ "SEC-14": [
+  "Saat keputusan bergantung pada atribut objek atau konteks (departemen, nilai transaksi, status, waktu), agar role tidak meledak",
+  "Saat aplikasi hanya punya dua jenis pengguna tetap, karena ABAC paling efisien untuk jumlah role yang sangat sedikit dan stabil",
+  "Saat aplikasi tidak menyimpan data sensitif sama sekali",
+  "Saat performa lebih penting daripada keamanan akses"
+ ],
+ "SEC-15": [
+  "Penyerang bisa mengirim field lain seperti `role` atau `tenantId` dan framework mengikatnya (mass assignment); pakai DTO allowlist",
+  "UI yang hanya menampilkan dua field membuat framework menolak field lain, sehingga risikonya hanya performa database yang menurun",
+  "Endpoint `PATCH` tidak didukung browser lama, sehingga request bisa terkirim sebagai `GET`",
+  "Entity hanya bisa diubah lewat `PUT`, sehingga `PATCH` selalu gagal diam-diam"
+ ],
+ "SEC-16": [
+  "Cabut dan rotasi API key sekarang juga, lalu periksa log pemakaian, karena salinannya bisa ada di fork, cache, atau sudah dipindai bot",
+  "Tambahkan file itu ke `.gitignore` dan ubah repo menjadi private, karena force push sudah menghapus key dari semua salinan di internet",
+  "Tidak perlu apa-apa; force push sudah menghapus key dari internet",
+  "Ubah nama variabel key di kode agar bot tidak mengenalinya"
+ ],
+ "SEC-17": [
+  "Menganalisis call graph sehingga hanya melaporkan kerentanan pada fungsi yang benar-benar bisa dipanggil kode",
+  "Memperbaiki kerentanan secara otomatis dengan menulis ulang kode yang memanggil fungsi rentan, tanpa perlu upgrade modul",
+  "Tidak membutuhkan database CVE sama sekali, karena kerentanan ditemukan lewat fuzzing",
+  "Memeriksa kode JavaScript dan Python sekaligus dalam satu kali jalan"
+ ],
+ "SEC-18": [
+  "`npm ci` memasang versi persis dari lockfile, gagal bila tidak sinkron, dan tidak mengubah lockfile, sehingga build reprodusibel",
+  "`npm ci` selalu memasang versi terbaru setiap paket dan memperbarui lockfile, sehingga CI selalu menguji dependensi paling baru",
+  "`npm ci` tidak membutuhkan koneksi internet sama sekali selama build berjalan",
+  "`npm install` tidak membaca `package.json` di lingkungan CI, sehingga dependensi tidak pernah terpasang"
+ ],
+ "SEC-19": [
+  "Preload memaksa HTTPS untuk domain dan semua subdomain, dan keluar dari daftar butuh waktu lama; subdomain HTTP jadi tak bisa diakses",
+  "`preload` hanya didukung browser lama, sehingga header itu tidak berguna dan hanya menambah ukuran respons di setiap request",
+  "`preload` membuat sertifikat TLS kedaluwarsa lebih cepat dari jadwal",
+  "`preload` mematikan cookie di semua subdomain agar sesi tidak bocor dari subdomain yang masih HTTP"
+ ],
+ "SEC-20": [
+  "Aplikasi melihat IP load balancer sebagai `req.ip` untuk semua request; atur `trust proxy` sesuai jumlah proxy tepercaya",
+  "Load balancer mengenkripsi IP klien di header, sehingga rate limiter menganggap semua request berasal dari IP kosong yang sama",
+  "Rate limit Express hanya bekerja di localhost dan tidak bisa dipakai di produksi",
+  "Semua user memang menyerang bersamaan, jadi limit sudah bekerja dengan benar"
+ ],
+ "SEC-21": [
+  "Tampering; server menghitung ulang harga dari katalog dan skema input tidak menerima field `price`",
+  "Spoofing; wajibkan login dua faktor sebelum checkout agar identitas pengubah harga terverifikasi",
+  "Repudiation; simpan log semua checkout agar perubahan harga bisa dibuktikan kemudian",
+  "Denial of Service; tambahkan rate limit pada endpoint checkout agar request manipulasi dibatasi"
+ ]
+}

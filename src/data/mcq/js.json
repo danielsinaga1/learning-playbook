@@ -1,0 +1,614 @@
+{
+ "HC-01": [
+  "Tak ada makna yang bisa dibaca mesin: pembaca layar kehilangan landmark, mesin pencari kehilangan struktur; pakai `<header>`, `<nav>`, `<main>`",
+  "Halaman jadi lebih lambat dimuat karena `div` adalah elemen berat yang harus dihitung ulang setiap kali browser melakukan layout ulang halaman",
+  "CSS tidak bisa diterapkan pada elemen `div` tanpa atribut `role`, sehingga tampilan bergantung pada gaya bawaan browser",
+  "Tidak ada kerugian karena tampilannya sudah benar, dan mesin pencari hanya membaca teks tanpa melihat tag"
+ ],
+ "HC-02": [
+  "Browser memakai rasionya untuk memesan ruang sebelum gambar diunduh, sehingga konten tidak melompat (layout shift/CLS)",
+  "Browser memakai nilainya untuk mengunduh versi gambar yang tepat dari server, sehingga CSS tidak perlu mengatur ukuran lagi",
+  "Karena CSS tidak bisa mengatur ukuran gambar sama sekali tanpa kedua atribut itu di tag HTML",
+  "Agar gambar otomatis dikompresi browser sesuai ukuran tampilannya sebelum ditampilkan ke pengguna"
+ ],
+ "HC-03": [
+  "`alt=\"\"` menandai gambar dekoratif sehingga dilewati pembaca layar; tanpa `alt`, pembaca layar sering membacakan nama file",
+  "Tanpa `alt`, gambar otomatis dianggap dekoratif dan dilewati; `alt=\"\"` membuat pembaca layar membacakan nama file gambar itu",
+  "Keduanya sama, karena pembaca layar modern mengabaikan semua gambar dan hanya membaca teks di sekitarnya",
+  "`alt=\"\"` membuat gambar tidak ditampilkan sama sekali di browser, hanya di pembaca layar"
+ ],
+ "HC-04": [
+  "`div` tak masuk urutan Tab, tak merespons Enter/Spasi, dan tak diumumkan sebagai tombol; `<button>` memberi semuanya bawaan",
+  "`div` masuk urutan Tab dan merespons Enter, tetapi tidak diumumkan sebagai tombol sehingga cukup ditambah `role=\"button\"` saja",
+  "`onclick` tidak lagi bekerja pada elemen `div` di browser modern karena alasan keamanan",
+  "`button` lebih lambat dirender daripada `div` sehingga `div` dipilih untuk performa"
+ ],
+ "HC-05": [
+  "`<a href>` untuk berpindah ke URL lain (bisa dibuka di tab baru, di-bookmark); `<button>` untuk aksi di halaman ini atau mengirim data",
+  "`<button>` untuk berpindah ke URL lain agar tidak membuka tab baru; `<a href>` untuk aksi seperti menghapus atau menyimpan data pengguna",
+  "`<a>` untuk semua aksi karena lebih mudah diberi gaya dan selalu bisa diakses keyboard",
+  "Keduanya sama saja; pilihan di antara keduanya hanya soal gaya tampilan yang diinginkan desainer"
+ ],
+ "HC-06": [
+  "Jangan hapus tanpa pengganti; ubah tampilannya dengan `:focus-visible` yang muncul saat navigasi keyboard dengan kontras cukup",
+  "Hapus saja dengan `outline: none`, karena pengguna keyboard jarang dan browser modern menampilkan fokus dengan cara lain otomatis",
+  "Ganti dengan animasi yang muncul setiap kali mouse melewati elemen, sehingga fokus tetap terlihat",
+  "Sembunyikan outline hanya di halaman beranda, karena halaman lain jarang dinavigasi dengan keyboard"
+ ],
+ "HC-07": [
+  "Crimson, karena specificity `#promo p` (1,0,1) mengalahkan `.kartu .judul` (0,2,0) mulai dari kolom ID",
+  "Navy, karena dua class (0,2,0) lebih kuat daripada satu ID ditambah satu elemen, sebab jumlah selector dihitung lebih dulu",
+  "Navy, karena aturan yang ditulis lebih dulu di stylesheet selalu menang bila keduanya cocok",
+  "Hitam, karena kedua aturan saling membatalkan dan browser kembali ke warna bawaan"
+ ],
+ "HC-08": [
+  "Dengan `content-box` bawaan padding ditambahkan di luar lebar 50%; pasang `box-sizing: border-box`",
+  "Dengan `border-box` bawaan padding ditambahkan di luar lebar 50%; pasang `box-sizing: content-box` agar padding masuk ke dalam",
+  "Padding `1rem` selalu dihitung dua kali oleh browser untuk elemen yang lebarnya memakai persen",
+  "`width` dalam persen tidak didukung untuk dua kolom, sehingga kolom harus memakai `float`"
+ ],
+ "HC-09": [
+  "`rem` relatif terhadap root sehingga konsisten untuk font dan spasi; `em` relatif terhadap font-size elemen itu, cocok untuk padding/ikon",
+  "`em` relatif terhadap root sehingga konsisten untuk font bersarang; `rem` relatif terhadap elemen induk sehingga efeknya berlipat ganda",
+  "`rem` relatif terhadap lebar layar seperti `vw`, sedangkan `em` relatif terhadap tinggi layar",
+  "Keduanya identik di browser modern; perbedaannya hanya ada di browser lama yang tidak mendukung CSS3"
+ ],
+ "HC-10": [
+  "`align-items: center`, karena pada `column` sumbu silang adalah horizontal",
+  "`justify-content: center`, karena `justify-content` selalu bekerja di sumbu horizontal apa pun arah flex-nya",
+  "`text-align: center` pada kontainer flex, karena flex mewarisi perataan teks ke item-itemnya",
+  "`margin: auto` pada kontainer flex, karena kontainer ikut menengahkan seluruh isinya"
+ ],
+ "HC-11": [
+  "`auto-fill` mempertahankan kolom kosong; `auto-fit` meruntuhkannya sehingga item yang ada melebar mengisi baris",
+  "`auto-fit` mempertahankan kolom kosong; `auto-fill` meruntuhkannya sehingga item yang ada melebar mengisi seluruh baris",
+  "Keduanya identik; perbedaannya hanya nama yang dipakai di spesifikasi CSS lama dan baru",
+  "`auto-fill` hanya bisa dipakai di flexbox, sedangkan `auto-fit` khusus untuk grid"
+ ],
+ "HC-12": [
+  "Item flex punya `min-width: auto` sehingga tak mau menyusut di bawah kontennya; tambahkan `min-width: 0` dan `overflow-wrap: anywhere`",
+  "Item flex punya `max-width: auto` sehingga selalu melebar mengikuti konten; cukup tambahkan `flex: 2` agar item lain ikut mengecil di baris itu",
+  "`flex: 1` membuat item selalu dua kali lebih lebar daripada item lain di baris yang sama",
+  "URL panjang tidak bisa ditampilkan di flexbox, sehingga perlu diganti dengan tabel HTML"
+ ],
+ "HC-13": [
+  "Pakai container query: jadikan pembungkus kartu container lalu tulis `@container (min-width: 30rem)`",
+  "Tambah media query khusus untuk sidebar berdasarkan lebar layar, karena media query bisa membaca lebar elemen induk",
+  "Pakai JavaScript untuk mengubah class kartu setiap kali jendela di-resize berdasarkan lebar sidebar",
+  "Buat dua komponen kartu terpisah untuk sidebar dan grid utama, lalu pilih salah satunya saat render"
+ ],
+ "HC-14": [
+  "Nilai `vw` saja tak ikut membesar saat zoom teks dan bisa terlalu kecil/besar; pakai `clamp()` dengan komponen `rem`",
+  "Nilai `vw` ikut membesar saat zoom teks, tetapi terlalu cepat; pakai `px` tetap agar ukuran teks sama di semua perangkat",
+  "`5vw` membuat teks tidak bisa dipilih atau disalin oleh pengguna di perangkat mobile",
+  "`vw` tidak didukung browser mobile sehingga teks kembali ke ukuran bawaan 16px di ponsel"
+ ],
+ "HC-15": [
+  "`a-1200.jpg`, karena butuh 400 × 2 = 800 piksel fisik dan 480w tidak cukup",
+  "`a-480.jpg`, karena lebar layar ponsel 400px dan browser memilih file terkecil yang lebih lebar dari lebar CSS",
+  "Keduanya diunduh bersamaan, lalu browser menampilkan file yang selesai diunduh lebih dulu",
+  "Tidak ada yang diunduh karena nilai `sizes` harus berupa piksel tetap, bukan satuan `vw`"
+ ],
+ "HC-16": [
+  "Judul tautan kartu sudah menyampaikan informasi yang sama, jadi `alt` deskriptif hanya mengulang informasi itu di setiap kartu",
+  "Pembaca layar tidak bisa membaca `alt` gambar yang berada di dalam tautan, sehingga isinya dikosongkan agar tidak membingungkan",
+  "Gambar berupa tangkapan layar tidak boleh punya `alt` menurut aturan aksesibilitas",
+  "`alt` kosong membuat gambar lebih cepat dimuat karena browser melewati deskripsinya"
+ ],
+ "HC-17": [
+  "Membungkus seluruh kartu membuat nama tautan sangat panjang dan tak bisa memuat tautan lain; pseudo-element menjaga satu tautan singkat",
+  "Membungkus seluruh kartu tidak valid di HTML5, sehingga pseudo-element dipakai agar validator tidak melaporkan error struktur dokumen",
+  "Pseudo-element membuat kartu lebih cepat dirender karena tidak ada elemen tambahan",
+  "Agar kartu tidak bisa diklik lewat keyboard dan hanya bisa diaktifkan dengan mouse atau sentuhan"
+ ],
+ "JSD-01": [
+  "`const` hanya mencegah variabel diarahkan ke nilai lain; isi array/objek yang ditunjuk tetap bisa diubah",
+  "`const` membuat array beserta isinya beku, tetapi `push` diizinkan karena membuat salinan array baru di belakang layar",
+  "JavaScript mengabaikan `const` pada array dan objek, sehingga keduanya selalu bisa diubah",
+  "`const` hanya berlaku untuk tipe string dan angka, bukan tipe referensi seperti array dan objek"
+ ],
+ "JSD-02": [
+  "`||` mengganti semua nilai falsy termasuk `0`; pakai `input ?? 10` (dan konversi `Number` karena input form berupa string)",
+  "`??` mengganti semua nilai falsy termasuk `0`; pakai `input || 10` karena `||` hanya mengganti nilai `null` dan `undefined`",
+  "Form selalu mengirim `null` untuk angka 0, sehingga nilai default 10 selalu dipakai",
+  "`0` tidak bisa disimpan di variabel `const`, sehingga nilainya diganti otomatis dengan nilai default"
+ ],
+ "JSD-03": [
+  "number adalah floating point biner sehingga 0.1 dan 0.2 tidak persis; simpan uang sebagai integer satuan terkecil",
+  "number adalah desimal berpresisi tetap, tetapi `===` membandingkan alamat memori sehingga dua angka hasil hitungan selalu berbeda",
+  "JavaScript membulatkan semua angka ke satu desimal sebelum membandingkan dengan `===`",
+  "Simpan uang sebagai float, karena float menjaga presisi asalkan dibulatkan saat ditampilkan"
+ ],
+ "JSD-04": [
+  "`var` hanya punya satu binding `i` untuk seluruh loop dan callback jalan setelah loop selesai; `let` memberi binding per iterasi",
+  "`var` membuat binding baru di setiap iterasi, tetapi `setTimeout` menyalin nilai terakhir loop ke semua callback yang dijadwalkan",
+  "`setTimeout` selalu mencetak nilai terakhir variabel, apa pun cara variabel itu dideklarasikan",
+  "Arrow function tidak bisa membaca variabel loop, sehingga yang tercetak adalah nilai bawaan"
+ ],
+ "JSD-05": [
+  "Fungsi beserta referensi ke variabel di scope tempat ia dibuat; berguna untuk state privat, factory, dan debounce/throttle",
+  "Fungsi beserta salinan nilai variabel saat fungsi dipanggil pertama kali; berguna untuk cache yang tidak pernah berubah lagi",
+  "Cara menutup koneksi jaringan dan stream secara otomatis setelah fungsi selesai dijalankan",
+  "Fungsi yang langsung dihapus dari memori setelah dipanggil satu kali, sehingga tidak bisa dipanggil ulang"
+ ],
+ "JSD-06": [
+  "Sebagai method yang butuh `this` milik objek, sebagai constructor, atau saat butuh `arguments`",
+  "Sebagai callback di dalam method, karena arrow function selalu mengikat `this` ke objek global, bukan ke method pemanggilnya",
+  "Untuk `map` dan `filter` pada array, karena arrow function tidak bisa mengembalikan nilai",
+  "Untuk fungsi singkat satu baris, karena arrow function wajib memakai kurung kurawal"
+ ],
+ "JSD-07": [
+  "Destructuring bersarang membaca `kota` dari `undefined`; beri default `alamat: { kota } = {}` atau pakai `user.alamat?.kota`",
+  "Destructuring bersarang membaca `kota` dari `null`; ganti `const` dengan `let` agar variabel boleh bernilai kosong saat dibaca",
+  "`kota` adalah kata kunci khusus JavaScript sehingga tidak boleh dipakai sebagai nama variabel",
+  "Destructuring tidak mendukung objek bersarang lebih dari satu tingkat di JavaScript modern"
+ ],
+ "JSD-08": [
+  "`_saldo` hanya konvensi dan tetap bisa diakses dari luar; `#saldo` private field yang ditegakkan bahasa",
+  "`#saldo` hanya konvensi dan tetap bisa diakses dari luar; `_saldo` private field yang ditegakkan bahasa sejak ES2022",
+  "Keduanya sama-sama private sungguhan dan tidak bisa dibaca dari luar class dengan cara apa pun",
+  "`_saldo` dienkripsi otomatis oleh engine JavaScript saat objek dibuat dari class itu"
+ ],
+ "JSD-09": [
+  "Tanpa pembanding, `sort` membandingkan elemen sebagai string; untuk angka pakai `(a, b) => a - b`",
+  "Tanpa pembanding, `sort` mengurutkan berdasarkan jumlah digit lalu nilai; untuk angka cukup panggil `sort().reverse()`",
+  "`sort` selalu mengurutkan dari kanan ke kiri untuk array yang berisi angka bulat",
+  "Angka 10 dianggap negatif oleh `sort` karena diawali digit 1 dan diikuti digit 0"
+ ],
+ "JSD-10": [
+  "TypeError karena array kosong tak punya elemen pertama untuk akumulator; selalu beri nilai awal, mis. `0`",
+  "Mengembalikan `undefined` tanpa error karena tidak ada elemen yang dijumlahkan; cukup periksa hasilnya dengan `??`",
+  "Mengembalikan `0` secara otomatis untuk array kosong karena callback-nya menjumlahkan angka",
+  "Mengembalikan array kosong karena `reduce` tidak menjalankan callback sama sekali"
+ ],
+ "JSD-11": [
+  "Untuk kamus dinamis: kunci tipe apa pun, ada `size`, urutan sisip terjaga, bisa diiterasi, tanpa bentrok properti warisan",
+  "Untuk data berstruktur tetap yang dikirim ke API sebagai JSON, karena Map otomatis diserialisasi oleh `JSON.stringify` tanpa kode tambahan",
+  "Map selalu lebih lambat daripada objek, sehingga sebaiknya dihindari untuk data apa pun",
+  "Untuk objek dengan properti tetap yang sudah diketahui saat menulis kode, seperti data pengguna"
+ ],
+ "JSD-12": [
+  "`fetch` hanya menolak Promise untuk kegagalan jaringan atau pembatalan; 404 tetap respons valid, jadi cek `res.ok` lalu `throw`",
+  "`fetch` menolak Promise untuk 404, tetapi `catch` kosong menelan error itu tanpa jejak, sehingga perlu `console.error` di dalamnya",
+  "`fetch` tidak bisa menerima respons 404 sama sekali dan menunggu sampai koneksi timeout",
+  "404 hanya bisa ditangkap dengan `.then()`, bukan dengan `await` di dalam blok `try`"
+ ],
+ "JSD-13": [
+  "Sekitar 3 detik karena berurutan; jalankan paralel dengan `Promise.all` sehingga sekitar 1 detik",
+  "Sekitar 1 detik karena `await` otomatis menjalankan semua request paralel di event loop JavaScript",
+  "Tidak bisa dipercepat karena JavaScript single-thread dan hanya bisa menunggu satu request",
+  "Sekitar 9 detik karena setiap `await` menunggu tiga kali lebih lama daripada request aslinya"
+ ],
+ "JSD-14": [
+  "`forEach` mengabaikan Promise dari callback, jadi \"selesai\" tercetak duluan dan error tak tertangkap; pakai `for...of` atau `Promise.all`",
+  "`forEach` menunggu setiap Promise selesai, tetapi `console.log` dijalankan di thread lain sehingga \"selesai\" muncul lebih dulu di konsol",
+  "`forEach` tidak bisa menerima fungsi async sama sekali dan langsung melempar error",
+  "`hapus` dijalankan dua kali untuk setiap id karena callback async dipanggil ulang"
+ ],
+ "JSD-15": [
+  "`dependencies` dibutuhkan saat aplikasi berjalan; `devDependencies` hanya untuk development dan build",
+  "`devDependencies` dibutuhkan saat aplikasi berjalan di produksi; `dependencies` hanya dipakai saat build dan test lokal",
+  "`dependencies` hanya untuk paket yang ditulis dengan TypeScript dan perlu dikompilasi",
+  "Keduanya selalu dipasang sama persis di semua lingkungan, termasuk build produksi"
+ ],
+ "JSD-16": [
+  "Tombol dibuat ulang setiap render; klik bubble ke `<ul>` sehingga satu listener dengan `closest()` cukup, termasuk untuk tombol baru",
+  "Tombol dibuat sekali saja, tetapi listener per tombol dijalankan dua kali karena klik selalu bubble ke `<ul>` dan memicu duplikat handler",
+  "Listener di `<ul>` lebih cepat karena dijalankan di GPU, bukan di thread utama browser",
+  "Tombol tidak bisa punya event listener sendiri di browser modern karena alasan keamanan"
+ ],
+ "JSA-01": [
+  "`simpan()` langsung mengembalikan Promise dan rejection terjadi setelah blok `try` ditinggalkan; tambahkan `await`",
+  "`simpan()` dijalankan di thread terpisah, sehingga error-nya hanya bisa ditangkap dengan `process.on('uncaughtException')`",
+  "`catch` kosong membatalkan Promise yang sedang berjalan sehingga error tidak pernah terjadi",
+  "`try/catch` tidak bisa dipakai di dalam fungsi async, hanya `.catch()` pada Promise"
+ ],
+ "JSA-02": [
+  "Error asli tetap utuh di `err.cause` (jenis, stack trace, properti), sedangkan menggabungkan string hanya menyisakan teks",
+  "Menggabungkan pesan string mempertahankan stack trace asli, sedangkan `cause` membuang jenis error asli demi pesan yang rapi",
+  "`cause` membuat error tidak bisa ditangkap oleh blok `catch` di pemanggil fungsi",
+  "Tidak ada beda; `cause` hanya dekorasi yang diabaikan runtime dan tidak tampil di log"
+ ],
+ "JSA-03": [
+  "Conditional breakpoint dengan kondisi yang mencirikan data bermasalah (atau logpoint), agar berhenti hanya saat kasus itu terjadi",
+  "Breakpoint biasa di awal loop, lalu tekan Continue sampai transaksi bermasalah muncul, karena kondisi membuat debugger jauh lebih lambat",
+  "`console.log` di setiap iterasi, lalu membaca 10.000 baris output satu per satu",
+  "Hapus kode laporan dan tulis ulang dari awal agar bug yang tersembunyi ikut hilang"
+ ],
+ "JSA-04": [
+  "String tanggal saja diparse sebagai tengah malam UTC (07.00 WIB); untuk tanggal kalender simpan `YYYY-MM-DD` atau `Temporal.PlainDate`",
+  "String tanggal saja diparse sebagai tengah malam waktu lokal, lalu browser menambah 7 jam saat menampilkannya ke pengguna di Jakarta",
+  "`new Date` membaca string itu sebagai bulan-hari-tahun sehingga jam dan tanggalnya bergeser",
+  "Format ISO tidak didukung JavaScript sehingga jamnya diisi nilai acak oleh engine"
+ ],
+ "JSA-05": [
+  "Spasi antara `Rp` dan angka adalah non-breaking space (U+00A0), bukan spasi biasa",
+  "Spasi antara `Rp` dan angka adalah tab (U+0009) yang ditambahkan `Intl.NumberFormat` untuk perataan kolom",
+  "`rupiah()` mengembalikan angka, bukan string, sehingga `toBe` gagal membandingkan",
+  "Format rupiah memakai koma sebagai pemisah ribuan, bukan titik seperti yang ditulis di test"
+ ],
+ "JSA-06": [
+  "Lookahead memeriksa setiap syarat dari posisi yang sama tanpa mengonsumsi karakter, sehingga urutan tak perlu ditulis sebagai permutasi",
+  "Lookahead mengonsumsi karakter yang cocok satu per satu, sehingga setiap syarat harus muncul berurutan dari kiri ke kanan di password",
+  "Lookahead mengenkripsi password lebih dulu sebelum dicocokkan dengan pola lainnya",
+  "Tanpa lookahead, regex tidak bisa mencocokkan karakter angka sama sekali"
+ ],
+ "JSA-07": [
+  "Iterator helpers bersifat lazy: `take(5)` berhenti meminta setelah lima nilai lolos lalu menutup iterator sumber",
+  "Iterator helpers bersifat eager, tetapi generator tak terbatas otomatis berhenti setelah menghasilkan 1.000 nilai",
+  "`toArray()` membatasi hasil ke lima elemen pertama, lalu membuang sisa nilai dari generator",
+  "JavaScript mendeteksi loop tak terbatas lalu menghentikannya otomatis setelah beberapa detik"
+ ],
+ "JSA-08": [
+  "`Reflect.set` menjalankan perilaku default persis (setter, pewarisan, receiver) dan mengembalikan `false` untuk properti read-only",
+  "`Reflect.set` melewati setter dan pewarisan agar lebih cepat, sedangkan `obj[prop] = nilai` memicu trap `set` berulang tanpa akhir",
+  "Mengembalikan `true` selalu lebih aman karena Proxy tidak pernah memeriksa hasilnya",
+  "`obj[prop] = nilai` tidak didukung di dalam trap Proxy dan selalu melempar TypeError"
+ ],
+ "JSA-09": [
+  "Map menyimpan referensi kuat ke elemen sehingga elemen terhapus tak dibersihkan GC (memory leak); pakai `WeakMap`",
+  "Map menyimpan referensi lemah ke elemen sehingga data hilang saat GC berjalan; pakai objek biasa agar datanya bertahan",
+  "Map tidak bisa memakai elemen DOM sebagai kunci, hanya string dan angka seperti objek biasa",
+  "Map membuat DOM dirender lebih lambat karena setiap elemen ikut disalin ke dalam Map"
+ ],
+ "JSA-10": [
+  "`target` adalah elemen terdalam yang diklik; `currentTarget` adalah elemen tempat listener dipasang",
+  "`target` adalah elemen tempat listener dipasang; `currentTarget` adalah elemen terdalam yang benar-benar diklik pengguna",
+  "Keduanya selalu menunjuk elemen yang sama dalam event delegation di dalam tabel",
+  "`currentTarget` hanya tersedia untuk event keyboard, bukan untuk event klik mouse"
+ ],
+ "JSA-11": [
+  "Batalkan request sebelumnya dengan `AbortController` (abaikan `AbortError`), atau hanya render respons dari request terakhir",
+  "Tambahkan debounce saja, karena debounce menjamin respons selalu datang sesuai urutan request yang dikirim ke server pencarian",
+  "Kirim semua request sekaligus lalu ambil respons yang datang paling cepat dari server",
+  "Naikkan timeout request agar respons lama selesai lebih dulu sebelum respons baru datang"
+ ],
+ "JSA-12": [
+  "Header manual menghapus parameter `boundary` yang dibuat browser, sehingga server tak bisa mem-parse body; jangan set Content-Type",
+  "Header manual membuat browser mengirim body dua kali, sehingga server menolak request karena ukurannya melebihi batas upload",
+  "FormData harus dikonversi menjadi string JSON dulu sebelum dikirim lewat `fetch`",
+  "`multipart/form-data` tidak didukung oleh `fetch`, hanya oleh XMLHttpRequest lama"
+ ],
+ "JSA-13": [
+  "Phantom dependency: paket hanya terpasang sebagai dependensi dari dependensi lain; pnpm tidak mengeksposnya, jadi tambahkan eksplisit",
+  "Cache npm yang rusak terbawa ke pnpm, sehingga semua paket harus dipasang ulang setelah folder `node_modules` dihapus seluruhnya",
+  "pnpm membutuhkan import dengan path absolut ke folder `node_modules` untuk setiap paket",
+  "pnpm tidak mendukung paket lodash karena formatnya CommonJS, bukan ESM"
+ ],
+ "JSA-14": [
+  "`^1.4.2` mengizinkan `<2.0.0`; `^0.4.2` hanya `<0.5.0` karena di 0.x perubahan minor dianggap breaking",
+  "`^1.4.2` mengizinkan `<1.5.0`; `^0.4.2` mengizinkan `<1.0.0` karena versi 0.x belum dianggap stabil oleh semver",
+  "Keduanya mengizinkan semua versi di bawah 2.0.0 karena caret selalu mengunci versi major",
+  "Caret hanya mengizinkan perubahan patch untuk semua versi, termasuk versi 1.x"
+ ],
+ "JSA-15": [
+  "Flat config diterapkan berurutan dan objek belakang menimpa yang depan; di akhir ia mematikan aturan gaya yang bentrok dengan Prettier",
+  "Flat config diterapkan dari belakang ke depan, sehingga objek terakhir dibaca pertama dan menjadi dasar untuk semua aturan lain di array",
+  "Urutan di array tidak berpengaruh karena ESLint menggabungkan semua aturan secara setara",
+  "Prettier harus dijalankan sebelum ESLint dimuat ke memori agar formatnya terbaca"
+ ],
+ "JSA-16": [
+  "Bukan bug; event `storage` hanya dikirim ke dokumen lain dengan origin sama, jadi tab sendiri dikabari langsung",
+  "Bug; event `storage` seharusnya dikirim ke semua tab termasuk tab sendiri, jadi localStorage gagal menyimpan data di tab A",
+  "Listener `storage` hanya bekerja di Chrome, tidak di Firefox maupun Safari",
+  "localStorage menyimpan data secara asinkron sehingga event untuk tab sendiri datang belakangan"
+ ],
+ "JSA-17": [
+  "Agar riwayat stabil dengan kurs saat transaksi terjadi, dan render tidak bergantung jaringan",
+  "Agar data di localStorage lebih kecil, karena angka rupiah lebih pendek daripada angka mata uang asing beserta kursnya",
+  "Karena kurs terbaru tidak bisa diambil lagi dari API setelah transaksi dibuat",
+  "Karena kurs mata uang tidak pernah berubah dari hari ke hari di aplikasi ini"
+ ],
+ "JSA-18": [
+  "`ambilKurs` melempar `KursError` dengan `cause`, pesan error tampil, tombol aktif lagi di `finally`, dan transaksi IDR tetap bisa dicatat",
+  "`ambilKurs` mengembalikan kurs nol tanpa error, sehingga transaksi USD tersimpan dengan jumlah IDR nol dan diperbaiki belakangan",
+  "Transaksi otomatis dikonversi dengan kurs acak yang diambil dari cache browser",
+  "Aplikasi crash dan semua data di localStorage terhapus saat API tidak merespons"
+ ],
+ "TSD-01": [
+  "`any` mematikan pemeriksaan; `unknown` menerima apa pun tetapi melarang operasi sampai dipersempit; untuk `JSON.parse` pakai `unknown`",
+  "`unknown` mematikan pemeriksaan; `any` menerima apa pun tetapi melarang operasi sampai dipersempit; untuk `JSON.parse` pakai `any` saja",
+  "Keduanya identik; `unknown` hanya nama baru untuk `any` di TypeScript versi terbaru",
+  "`unknown` tidak bisa menerima objek, hanya nilai primitif seperti string dan angka"
+ ],
+ "TSD-02": [
+  "Tidak; tipe dihapus saat kompilasi, data luar tidak diperiksa, dan `any`/`as`/`!` bisa membohongi compiler",
+  "Ya, asalkan memakai `strict: true`, karena mode itu menambahkan pemeriksaan tipe saat runtime ke kode JavaScript hasil kompilasi",
+  "Ya, TypeScript menjamin tidak ada TypeError di runtime untuk kode yang lolos kompilasi",
+  "Tidak, karena TypeScript sama sekali tidak memeriksa tipe apa pun saat kompilasi"
+ ],
+ "TSD-03": [
+  "`interface` untuk bentuk objek dan kontrak yang bisa di-extend; `type` wajib untuk union, tuple, literal, dan tipe turunan",
+  "`interface` untuk union, tuple, dan literal; `type` hanya untuk bentuk objek yang tidak perlu di-extend oleh modul lain mana pun",
+  "`type` tidak bisa mendeskripsikan bentuk objek sama sekali, hanya tipe primitif",
+  "`interface` hanya boleh dipakai untuk mendeskripsikan class, bukan objek biasa"
+ ],
+ "TSD-04": [
+  "Bila varian baru ditambahkan tanpa `case`, `p` tidak lagi `never` sehingga compiler error",
+  "Bila varian baru ditambahkan tanpa `case`, program dihentikan saat runtime dengan pesan error yang menyebut varian itu",
+  "Menyembunyikan error di cabang default agar compiler tidak memberi warning tentang varian lain",
+  "Mengubah `p` menjadi `any` agar semua varian baru bisa ditangani di cabang default"
+ ],
+ "TSD-05": [
+  "Karena `typeof null === 'object'`, jadi perlu tambahan `x !== null`",
+  "Karena `typeof [] === 'array'`, jadi array harus dikecualikan dengan pengecekan tambahan sebelum dianggap objek",
+  "Karena objek kosong `{}` bernilai `undefined` saat diperiksa dengan `typeof`",
+  "Karena `typeof` hanya bekerja untuk nilai bertipe angka dan string"
+ ],
+ "TSD-06": [
+  "Tipe elemen mengalir ke hasil sehingga salah pakai langsung error; versi `any` menghapus informasi tipe",
+  "Versi `any` lebih aman karena menerima semua data, sedangkan generic menolak array yang elemennya berbeda tipe",
+  "`readonly` membuat array bisa diubah di dalam fungsi tanpa memengaruhi pemanggil",
+  "Generic membuat fungsi berjalan lebih cepat saat runtime karena tipe sudah diketahui"
+ ],
+ "TSD-07": [
+  "Constraint `K extends keyof T` membatasi K ke kunci yang benar-benar ada, sehingga salah ketik tertangkap saat kompilasi",
+  "Constraint `K extends string` membatasi K ke string apa pun, sehingga `'harga'` ditolak karena bukan literal yang dikenal",
+  "`ambilProp` hanya menerima kunci berupa angka, bukan nama properti bertipe string",
+  "`harga` adalah kata kunci khusus TypeScript yang tidak boleh dipakai sebagai nama properti"
+ ],
+ "TSD-08": [
+  "Anotasi mengganti tipe variabel menjadi `Tipe` (informasi spesifik hilang); `satisfies` hanya memeriksa dan mempertahankan tipe sempit",
+  "`satisfies` mengganti tipe variabel menjadi `Tipe` (informasi spesifik hilang); anotasi hanya memeriksa dan mempertahankan tipe literal",
+  "Keduanya identik; `satisfies` hanya gaya penulisan yang lebih baru sejak TypeScript 4.9",
+  "`satisfies` tidak memeriksa kecocokan dengan `Tipe` sama sekali, hanya mendokumentasikannya"
+ ],
+ "TSD-09": [
+  "`res.json()` mengembalikan `any`, jadi anotasi diterima tanpa pemeriksaan; terima sebagai `unknown` lalu validasi",
+  "`res.json()` mengembalikan `unknown`, jadi anotasi `Todo` gagal dikompilasi; tambahkan `as Todo` agar aman dipakai",
+  "`await` tidak bisa dipakai bersama anotasi tipe pada variabel di TypeScript",
+  "`Todo` harus berupa class, bukan interface, agar bisa divalidasi oleh compiler"
+ ],
+ "TSD-10": [
+  "Modul bawah tidak bergantung pada modul lain sehingga bisa diberi tipe lengkap dulu, lalu modul di atasnya langsung mendapat tipe benar",
+  "Modul bawah paling sering dipakai pengguna, sehingga migrasinya memberi dampak terbesar bagi pengguna aplikasi dalam waktu yang singkat",
+  "TypeScript hanya bisa mengompilasi modul utilitas pada tahap awal migrasi",
+  "Agar proyek tidak bisa dijalankan sampai seluruh migrasi selesai dikerjakan"
+ ],
+ "JSE-01": [
+  "Invalidasi memakai key spesifik sehingga hanya satu cache yang stale; `invalidateQueries` mencocokkan prefix, dan key factory menjaga hierarki",
+  "Invalidasi memakai prefix sehingga semua cache dihapus; key factory mencegahnya dengan memberi setiap list key yang benar-benar terpisah total",
+  "Filter \"pengeluaran\" disimpan di server, sehingga cache client tidak bisa diperbarui",
+  "Cache halaman 2 terkunci sampai halaman di-reload pengguna secara manual"
+ ],
+ "JSE-02": [
+  "Setelah 1 menit data lama tampil langsung lalu refetch di background; setelah 10 menit cache sudah dibuang sehingga skeleton tampil lagi",
+  "Setelah 1 menit skeleton tampil karena data sudah stale; setelah 10 menit data lama tampil lagi dari gcTime yang diperpanjang secara otomatis",
+  "Setelah 1 menit dan 10 menit sama-sama menampilkan skeleton karena staleTime bernilai 0",
+  "Setelah 1 menit data tidak di-refetch sama sekali karena masih tersimpan di cache"
+ ],
+ "JSE-03": [
+  "`variables` bila cukup tampil di satu-dua tempat tanpa rollback; `onMutate` bila harus terlihat di banyak query, dengan snapshot dan rollback",
+  "`onMutate` bila cukup tampil di satu-dua tempat; `variables` bila harus terlihat di banyak query karena otomatis menyalin ke semua cache terkait",
+  "Selalu pakai cache, karena `variables` sudah usang di TanStack Query versi terbaru",
+  "Optimistic update tidak didukung TanStack Query tanpa memasang plugin tambahan"
+ ],
+ "JSE-04": [
+  "`field.id` stabil per baris, sedangkan index berubah saat baris dihapus/disisipkan sehingga nilai dan error bergeser ke baris lain",
+  "`key={i}` membuat React me-render ulang semua baris setiap ketikan, sedangkan `field.id` membuat render dua kali lebih cepat di form besar",
+  "`key={i}` membuat form tidak bisa disubmit karena React menganggap key duplikat",
+  "React melarang angka sebagai key dan menampilkan error di konsol browser"
+ ],
+ "JSE-05": [
+  "Request bisa dikirim tanpa UI dan aturan bisnis hanya diketahui server; server membalas 422 dengan peta `path → pesan` lalu `setError`",
+  "Server tidak perlu memvalidasi bila client sudah memakai skema Zod yang sama, karena request tanpa UI tidak bisa mencapai API sama sekali",
+  "Error server ditampilkan sebagai alert global saja, karena field tidak bisa diberi error dari luar form",
+  "Server harus mengirim ulang HTML form lengkap dengan pesan error di setiap field"
+ ],
+ "JSE-06": [
+  "React mereset form uncontrolled setelah action selesai tanpa melempar error; kembalikan nilai di state dan pasang `defaultValue`",
+  "React mereset form hanya bila action melempar error; kembalikan error dari action alih-alih melemparnya agar nilai input tetap terisi",
+  "Browser menghapus nilai input setiap kali ada error validasi yang dikirim server",
+  "`useActionState` tidak menyimpan state apa pun di antara submit form"
+ ],
+ "JSA-19": [
+  "Conditional type dengan parameter telanjang bersifat distributif atas union; bungkus dengan tuple `[T] extends [unknown]`",
+  "Conditional type selalu menggabungkan union menjadi satu tipe, sehingga hasil yang terpisah berasal dari bug pada tipe `Array<T>`",
+  "Union tidak bisa dipakai di dalam conditional type tanpa kata kunci `infer`",
+  "`KeArray` hanya menerima satu tipe, sehingga union dipecah otomatis oleh compiler"
+ ],
+ "JSA-20": [
+  "`never` adalah union tanpa anggota sehingga distribusi tak menjalankan cabang apa pun; bungkus dengan tuple untuk mematikan distribusi",
+  "`never` dianggap `unknown` di posisi parameter, sehingga cabang false dijalankan dan hasilnya selalu `never` tanpa pengecualian apa pun",
+  "`never` tidak bisa dipakai di conditional type sama sekali tanpa membungkusnya",
+  "Bug compiler yang sudah diperbaiki di versi TypeScript terbaru"
+ ],
+ "JSA-21": [
+  "Hanya di sisi kanan `extends` pada conditional type, untuk menangkap bagian tipe yang cocok agar dipakai di cabang true",
+  "Di mana saja sebagai pengganti `any`, untuk membiarkan compiler menebak tipe yang paling cocok dari pemakaian di sekitarnya",
+  "Hanya di dalam deklarasi interface untuk menandai properti yang opsional",
+  "Untuk mengimpor tipe dari modul lain tanpa perlu menulis `import type`"
+ ],
+ "JSA-22": [
+  "Mapped type homomorphic (`keyof T`) mempertahankan `readonly` dan `?` asal; iterasi union literal membuat semua properti wajib",
+  "Iterasi union literal mempertahankan `readonly` dan `?` dari properti asal; mapped type `keyof T` membuat semua properti wajib",
+  "Keduanya membuat semua properti menjadi opsional secara otomatis",
+  "Keduanya selalu mempertahankan modifier dari tipe asal tanpa pengecualian"
+ ],
+ "JSA-23": [
+  "`keyof T` bisa berisi number/symbol sedangkan `Capitalize` hanya menerima string; `string & K` menyaring kunci string saja",
+  "`keyof T` hanya berisi string, tetapi `Capitalize` butuh `string &` agar hasilnya diubah menjadi huruf kapital semua di setiap kunci",
+  "Tanpa `string &`, semua kunci dihapus dari tipe hasil mapped type",
+  "`Capitalize` hanya menerima kata yang sudah diawali huruf kapital"
+ ],
+ "JSA-24": [
+  "Template literal type mencocokkan teks sampai `:` lalu menangkap nama parameter dan merekursi sisa path, menggabungkan hasilnya jadi union",
+  "TypeScript menjalankan regex pada string path saat runtime, lalu menyimpan hasilnya sebagai union di file deklarasi yang dihasilkan",
+  "Nama parameter dibaca dari file konfigurasi router saat proses kompilasi",
+  "Hasilnya selalu `string` biasa karena path tidak bisa dianalisis compiler"
+ ],
+ "JSA-25": [
+  "Resolusi `exports` memilih kondisi pertama yang cocok; dengan `types` di depan TypeScript langsung mendapat file deklarasi benar",
+  "Resolusi `exports` memilih kondisi terakhir yang cocok, sehingga `types` di depan hanya dibaca bila kondisi lain tidak ada di objek itu",
+  "`types` di akhir membuat paket lebih kecil karena file deklarasi tidak ikut dipublish",
+  "Urutan kondisi di objek `exports` tidak berpengaruh sama sekali pada resolusi"
+ ],
+ "JSA-26": [
+  "`declare global` hanya boleh di file modul; tambahkan `export {};` atau tulis interface langsung di file skrip tanpa import/export",
+  "`declare global` hanya boleh di file skrip tanpa export; hapus semua `import` dan `export` dari file `.d.ts` agar augmentasi berlaku",
+  "`Window` tidak bisa di-augment karena merupakan tipe bawaan browser yang dikunci",
+  "Ganti nama file menjadi `global.ts` agar dikompilasi sebagai modul biasa"
+ ],
+ "JSA-27": [
+  "`nodenext`, karena kode hasilnya aman di Node tanpa bundler maupun di bundler",
+  "`bundler`, karena Node tidak mendukung ESM, sehingga library harus selalu dibundel sebelum dipublikasikan ke npm",
+  "`bundler`, karena import tanpa ekstensi lebih rapi dan berjalan di semua lingkungan",
+  "Keduanya sama untuk library yang diterbitkan ke npm dan dipakai di Node maupun bundler"
+ ],
+ "JSA-28": [
+  "Kompilasi atau DI rusak karena NestJS memakai parameter decorator dan `emitDecoratorMetadata` yang tak ada di decorator standar",
+  "Aplikasi berjalan lebih cepat tanpa efek samping, karena NestJS sudah memakai decorator standar sejak versi 10 dan tidak butuh metadata",
+  "Tidak ada efek karena opsi itu hanya memengaruhi editor, bukan hasil kompilasi akhir",
+  "Hanya muncul warning di editor tanpa mengubah perilaku aplikasi saat berjalan"
+ ],
+ "JSA-29": [
+  "Mencegah argumen `awal` ikut jadi kandidat inference, sehingga `T` hanya ditentukan dari `opsi` dan salah ketik tertangkap",
+  "Mencegah argumen `opsi` ikut jadi kandidat inference, sehingga `T` hanya ditentukan dari `awal` dan opsi bebas berisi apa saja",
+  "Membuat `T` selalu bertipe `string` apa pun argumen yang diberikan pemanggil",
+  "Mencegah TypeScript menyimpulkan tipe apa pun sehingga `T` harus ditulis manual"
+ ],
+ "JSA-30": [
+  "Agar wajib-tidaknya argumen bergantung pada rute: tuple opsional bila tak ada isian wajib, tuple wajib bila ada `params`/`body`",
+  "Agar argumen bisa dikirim dalam urutan acak, karena rest parameter mengurutkan ulang argumen berdasarkan nama propertinya secara otomatis",
+  "Karena parameter opsional tidak didukung pada fungsi generic di TypeScript",
+  "Rest parameter lebih cepat dieksekusi daripada parameter opsional biasa"
+ ],
+ "NEXT-01": [
+  "Hanya form yang butuh interaktivitas (`useActionState`), sementara layout dan query tetap di server sehingga JavaScript client lebih kecil",
+  "Server Component tidak bisa menampilkan form HTML sama sekali, sehingga hanya bagian form yang dipindah menjadi Client Component terpisah",
+  "Seluruh aplikasi harus menjadi client agar action bisa dipanggil dari form",
+  "`use client` membuat database bisa diakses langsung dari browser pengguna"
+ ],
+ "NEXT-02": [
+  "Pastikan action benar-benar menulis ke database dan menunggu hasilnya, cek environment DB, filter userId, serta key dan invalidasi cache",
+  "Tambahkan state React yang lebih besar agar target tetap tersimpan di memori browser walaupun halaman di-reload oleh pengguna",
+  "Matikan JavaScript di browser agar form dikirim sebagai POST biasa ke server",
+  "Hapus cache browser pengguna agar data terbaru dari server langsung muncul"
+ ],
+ "NEXT-03": [
+  "Belum; server harus memvalidasi sesi dan mengeksekusi write dengan filter id serta userId pemilik dalam query yang sama",
+  "Sudah, karena id target berupa UUID yang tidak bisa ditebak, sehingga akun B tidak mungkin mengirim id milik akun A ke server",
+  "Sudah, karena tombol hapus disembunyikan sepenuhnya dari tampilan akun B",
+  "Sudah, asalkan aplikasi berjalan di atas HTTPS dengan sertifikat valid"
+ ],
+ "NEXT-04": [
+  "Katalog adalah data bersama yang boleh punya lifetime dan tag publik; dashboard bergantung identitas pengguna sehingga tanpa cache bersama",
+  "Dashboard di-cache publik dengan tag agar cepat, sedangkan katalog tidak boleh di-cache karena harga bisa berubah kapan saja tanpa pemberitahuan",
+  "Keduanya memakai cache global yang sama agar data yang tampil selalu konsisten",
+  "Tidak ada data yang boleh di-cache di Next.js versi terbaru"
+ ],
+ "JSE-15": [
+  "Destrukturisasi menyalin nilai primitif keluar dari proxy reactive sehingga Vue tak melacaknya; akses lewat objek, `toRefs`, atau `ref`",
+  "Destrukturisasi membuat salinan proxy yang terpisah, sehingga perubahan terlacak tetapi UI hanya diperbarui saat halaman di-reload pengguna",
+  "`jumlah++` dilarang di Vue karena state reactive bersifat read-only di komponen",
+  "`reactive` tidak bisa menyimpan angka, hanya objek dan array bersarang"
+ ],
+ "JSE-16": [
+  "`computed` di-cache dan dihitung ulang hanya saat dependensi reaktif berubah; fungsi biasa dijalankan setiap render",
+  "Fungsi biasa di-cache dan dihitung ulang hanya saat dependensi berubah; `computed` dijalankan ulang di setiap render komponen",
+  "`computed` hanya dipakai untuk efek samping seperti fetch data dari API",
+  "Keduanya identik dari sisi performa dan reaktivitas di Vue 3"
+ ],
+ "JSE-17": [
+  "`watch(id)` menerima nilai angka saat itu, bukan sumber reaktif; bungkus dengan getter `watch(() => id, ...)`",
+  "`watch(id)` menerima sumber reaktif dengan benar, tetapi props hasil destrukturisasi selalu read-only sehingga tidak bisa dipantau",
+  "`defineProps` tidak bisa didestrukturisasi di Vue 3.5, sehingga kode itu gagal dikompilasi",
+  "`watch` hanya menerima sumber bertipe string sebagai argumen pertama"
+ ],
+ "JSE-18": [
+  "Composable untuk logika reuse dengan state per pemanggil; provide/inject untuk berbagi ke satu subtree; Pinia untuk state global",
+  "Pinia untuk logika reuse dengan state per komponen; composable untuk state global aplikasi; provide/inject untuk seluruh aplikasi",
+  "Ketiganya identik; perbedaannya hanya gaya penulisan yang dipilih tim",
+  "provide/inject untuk seluruh aplikasi, lengkap dengan dukungan Vue DevTools"
+ ],
+ "JSE-19": [
+  "Store adalah objek reactive; destrukturisasi langsung memutus reaktivitas, jadi pakai `storeToRefs` untuk state dan getter",
+  "Store bukan objek reactive, sehingga nilai saldo hanya diperbarui setelah `useTransaksiStore` dipanggil ulang di setiap render",
+  "Saldo hanya berubah setelah halaman di-reload karena Pinia membaca localStorage",
+  "Pinia tidak mendukung state bertipe angka, hanya string dan objek"
+ ],
+ "JSE-20": [
+  "Router memakai ulang instance komponen sehingga `onMounted` tak jalan lagi; pantau parameter dengan `watch` atau `onBeforeRouteUpdate`",
+  "Router membuat instance komponen baru, tetapi data lama tetap tampil karena `onMounted` berjalan sebelum parameter baru selesai dibaca",
+  "URL berubah tanpa navigasi sungguhan karena Vue Router memakai mode hash",
+  "Data transaksi 2 belum ada di database sehingga data lama tetap ditampilkan"
+ ],
+ "JSE-21": [
+  "`$fetch` di setup berjalan di server lalu diulang di browser saat hidrasi; `useFetch`/`useAsyncData` menyimpan hasil di payload",
+  "`$fetch` di setup hanya berjalan di browser, sehingga HTML hasil SSR selalu kosong dan mesin pencari tidak melihat datanya sama sekali",
+  "SSR tidak mendukung `await` di top-level halaman Nuxt",
+  "`$fetch` tidak bisa dipakai di Nuxt versi terbaru dan sudah dihapus"
+ ],
+ "JSE-22": [
+  "`routeRules` per pola: `/tentang` prerender, `/blog/**` isr/swr, `/laporan/**` `ssr: false`, sisanya SSR",
+  "`routeRules` per pola: `/laporan/**` prerender saat build, `/tentang` `ssr: false`, `/blog/**` SSR penuh di setiap request",
+  "Semua halaman prerender saat build agar konsisten dan cepat dimuat",
+  "Mode render tidak bisa diatur per route di Nuxt, hanya untuk seluruh aplikasi"
+ ],
+ "JSE-23": [
+  "Kembalikan daftar ke snapshot sebelum penghapusan (rollback) lalu tampilkan error dengan opsi coba lagi",
+  "Biarkan item hilang dari daftar karena server akan menyusul menghapusnya saat request berikutnya berhasil dikirim ulang",
+  "Reload halaman otomatis tanpa pesan apa pun kepada pengguna yang menghapus",
+  "Hapus item dari localStorage juga agar data di perangkat tetap konsisten"
+ ],
+ "JSE-24": [
+  "Data dipakai banyak komponen; Pinia memusatkan state dan aksi, terlihat di DevTools, mudah dites, dan menghindari props/emit berantai",
+  "State lokal di `App.vue` tidak bisa menyimpan array objek, sehingga data transaksi wajib dipindahkan ke store Pinia agar bisa disimpan",
+  "Pinia membuat aplikasi tidak lagi membutuhkan API backend untuk data",
+  "Agar komponen tidak perlu dirender ulang saat data transaksi berubah"
+ ],
+ "NODE-01": [
+  "`JSON.parse` sinkron di thread utama sehingga event loop tak memproses request lain; pakai streaming, worker thread, atau payload kecil",
+  "`JSON.parse` berjalan di thread pool libuv dan memakan semua worker, sehingga request lain menunggu worker kosong di antrean yang panjang",
+  "File 200 MB memenuhi disk server sehingga semua endpoint ikut melambat",
+  "Node.js membatasi satu endpoint aktif per detik untuk setiap proses"
+ ],
+ "JSE-07": [
+  "Adapter lintas instance seperti `@socket.io/redis-adapter`, plus sticky session bila memakai long polling",
+  "Sticky session saja sudah cukup, karena user A selalu kembali ke replika yang sama sehingga emit dari replika 2 ikut sampai",
+  "Tambah replika keempat agar beban notifikasi terbagi rata ke semua instance",
+  "Kirim notifikasi dua kali dari setiap replika agar pasti sampai ke user A"
+ ],
+ "JSE-08": [
+  "Koneksi bisa mati diam-diam (Wi-Fi hilang, NAT memutus idle) tanpa FIN; ping/pong dengan batas waktu mendeteksinya",
+  "TCP selalu mengirim FIN saat koneksi putus, tetapi heartbeat diperlukan agar enkripsi TLS diperbarui secara berkala",
+  "Heartbeat mempercepat pengiriman pesan karena koneksi tetap hangat dan siap",
+  "TCP tidak pernah bisa mendeteksi koneksi yang putus dalam kondisi apa pun"
+ ],
+ "JSE-09": [
+  "SSE cukup karena aliran satu arah: HTTP biasa, auth tetap berlaku, reconnect bawaan; WebSocket untuk dua arah latensi rendah",
+  "WebSocket wajib untuk semua notifikasi real-time, karena SSE tidak didukung proxy dan load balancer modern di produksi",
+  "SSE hanya bisa mengirim angka, bukan teks atau JSON, sehingga status job tidak muat",
+  "SSE tidak didukung browser modern sejak tahun 2020 dan sudah dihapus dari standar"
+ ],
+ "JSE-10": [
+  "BullMQ at-least-once sehingga handler harus idempoten: simpan penanda \"sudah dikirim\" dengan unique constraint atau idempotency key",
+  "BullMQ exactly-once, sehingga cukup set `jobId` deterministik agar job yang sama tidak pernah dijalankan dua kali oleh worker mana pun",
+  "Matikan retry agar email tidak pernah terkirim dobel ke pengguna",
+  "Naikkan timeout menjadi 10 menit agar job tidak pernah di-retry oleh BullMQ"
+ ],
+ "JSE-11": [
+  "Dua write bersamaan bisa memperbarui cache dalam urutan beda dari commit DB sehingga nilai lama tertahan; hapus cache dan pasang TTL",
+  "Menghapus cache lebih hemat memori Redis, sedangkan memperbarui cache membuat salinan baru di setiap write ke database utama",
+  "Memperbarui cache selalu menghapus TTL yang sudah dipasang sebelumnya",
+  "Redis tidak bisa memperbarui nilai key yang sudah ada tanpa menghapusnya dulu"
+ ],
+ "JSE-12": [
+  "Cache stampede; pakai lock `SET NX EX`, jitter TTL, dan refresh background untuk key panas",
+  "Deadlock database; tambahkan index pada tabel ringkasan agar query lebih cepat selesai sebelum lock diambil",
+  "SQL injection; validasi semua input pengguna sebelum query ringkasan dijalankan",
+  "Memory leak; restart Redis secara berkala agar memori kembali kosong"
+ ],
+ "JSE-13": [
+  "Pemeriksaan magic bytes menolaknya; bila lolos dan disajikan inline dari origin aplikasi bisa terjadi stored XSS",
+  "Pemeriksaan ekstensi file sudah cukup menolaknya, karena `.jpg` menjamin isi file adalah gambar JPEG yang valid untuk ditampilkan",
+  "`Content-Type` dari klien selalu tepercaya karena dibuat otomatis oleh browser",
+  "File HTML tidak bisa diunggah ke S3 sama sekali karena diblokir oleh AWS"
+ ],
+ "JSE-14": [
+  "Untuk file besar/banyak agar server tak menanggung bandwidth; server tetap mengotorisasi, menentukan key, masa berlaku pendek, dan verifikasi",
+  "Untuk file kecil saja, karena presigned URL membuat server tidak perlu tahu atau mengotorisasi file apa yang diunggah oleh klien sama sekali",
+  "Presigned URL membuat server tidak lagi membutuhkan otorisasi untuk upload",
+  "Server tidak perlu tahu file apa yang diunggah ke bucket oleh pengguna"
+ ]
+}

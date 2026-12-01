@@ -1,0 +1,224 @@
+{
+ "API6-01": [
+  "Rich annotations, XML suite configuration, parallel execution, data providers, and easy Maven/Jenkins/reporting integration",
+  "It is the only Java framework that can send HTTP requests, so REST APIs cannot be tested without TestNG installed in the project",
+  "It generates the API implementation automatically from test classes, so developers only need to write the test suite",
+  "It removes the need for assertions by comparing screenshots of each API response with a saved baseline image"
+ ],
+ "API6-02": [
+  "Match the auth type: credentials for Basic, tokens for OAuth, a header or parameter for API keys, and a Bearer token for JWT",
+  "Disable authentication on the server while the tests run, then re-enable it before the build is deployed to production users",
+  "Send credentials only in the JSON request body for every auth type, because headers are stripped by most test runners",
+  "Hard-code the production admin password in every test so the suite always has the highest level of access"
+ ],
+ "API6-03": [
+  "Check the status code, the response body, required headers, and conformance to the response schema",
+  "Check only that the status code is not 500, because any other status means the server handled the request correctly",
+  "Check only that the response arrived in under one second, because slow responses are the main sign of broken logic",
+  "Compare only the response size in bytes with the previous run, because any content change also changes the size"
+ ],
+ "API6-04": [
+  "Run the same test case with many data sets, e.g. a TestNG `@DataProvider` or external CSV, Excel, or database sources",
+  "Generate random data once during the first run and reuse the same values in production to keep environments consistent",
+  "Write a separate test method for every possible input value so each failure points to exactly one test name",
+  "Test only with the largest possible payload, because smaller inputs are always covered by the large one"
+ ],
+ "API6-05": [
+  "Validate error codes and messages, cover edge cases and invalid inputs, and ensure exceptions become graceful, clear errors",
+  "Treat any 4xx response as a failing test automatically, because a well-built API should never return client errors",
+  "Retry every failed request until it returns 200 so that temporary errors never fail the build pipeline",
+  "Ignore error responses entirely, because only the success paths matter to the users of the API"
+ ],
+ "API6-06": [
+  "Splitting large data into chunks (limit/offset, page/size, or cursor) and verifying each page returns the right records and navigation",
+  "Sending every record in one response and counting them on the client, which proves the server-side page size setting works",
+  "Limiting how many test cases can run at the same time so the API is not overloaded during the test run",
+  "Compressing responses so that the whole data set always fits into a single page of the response"
+ ],
+ "API6-07": [
+  "A collaborative approach where behavior is written in natural language every stakeholder understands, applied to APIs with Cucumber",
+  "A load-testing technique that measures API throughput by describing traffic patterns in natural language for the whole engineering team",
+  "A way to generate API documentation automatically from database schemas and entity classes",
+  "A security standard for encrypting API traffic between test runners and the server under test"
+ ],
+ "API6-08": [
+  "Clearer communication across roles, readable plain-language tests, living documentation, and earlier bug detection",
+  "No automation code is needed at all, because the plain-language scenarios are executed directly by the API server under test",
+  "Tests always run faster than unit tests, because Gherkin scenarios skip the network layer",
+  "It replaces API monitoring in production, so no separate alerting or dashboards are needed"
+ ],
+ "API6-09": [
+  "Cucumber for Gherkin, Rest Assured for HTTP calls, Serenity BDD for reports, TestNG for running, and JBehave",
+  "Kubernetes for Gherkin, Terraform for HTTP calls, Ansible for reports, and Docker Compose for running scenarios",
+  "Photoshop, Figma, and Sketch for designing scenarios visually before converting them into tests",
+  "MySQL, Redis, and MongoDB for storing feature files and step definitions"
+ ],
+ "API6-10": [
+  "A `Feature` with a `Scenario` using Given/When/Then: the endpoint, a POST with a data table, then status 201 and expected fields",
+  "A `Feature` with a `Background` that sends the POST once for all scenarios, then a `Then` step expecting status 200 for every request",
+  "A shell script that calls `curl` in a loop and compares the output with a text file",
+  "A JSON schema file describing the expected response, with no steps at all"
+ ],
+ "API6-11": [
+  "Java methods annotated `@Given`/`@When`/`@Then` whose patterns match the feature steps and call Rest Assured",
+  "Java methods annotated `@Test` whose names must equal the full step text, called in alphabetical order by Cucumber",
+  "SQL stored procedures that are triggered by Cucumber when each step of the scenario runs",
+  "A YAML file that maps every step sentence to a URL and an expected status code"
+ ],
+ "API6-12": [
+  "A class annotated `@CucumberOptions` (features path and glue package) extending `AbstractTestNGCucumberTests`",
+  "A class annotated `@CucumberOptions` that lists every step definition method by name, with no path to the feature files",
+  "A Maven profile that disables TestNG so Cucumber can run the features on its own",
+  "A `main` method that reads and parses every feature file manually at startup"
+ ],
+ "API6-13": [
+  "A domain-specific language for BDD scenarios in plain English, using keywords like Feature, Scenario, Given, When, Then, and And",
+  "A query language for selecting rows from test databases using English keywords like Given, When, and Then instead of plain SQL syntax",
+  "A Java annotation processor that generates REST endpoints from scenario descriptions",
+  "A JSON schema format used to describe API responses in plain English sentences for business readers"
+ ],
+ "API6-14": [
+  "Use `Scenario Outline` with an `Examples` table so the scenario runs once per row",
+  "Use `Background` with a data table so every scenario loops through all the rows automatically",
+  "Data-driven testing is not possible in BDD, so data-heavy cases must stay in plain unit tests",
+  "Copy the scenario manually for each data row and rename it with the row number"
+ ],
+ "API6-15": [
+  "In step definitions, use Rest Assured, e.g. check `response.asString()` or `jsonPath().getString(field)` against expected values",
+  "In the feature file, Gherkin compares the JSON response with the `Then` sentence automatically, so no step definition code is needed",
+  "Convert the JSON response to XML and compare the file sizes with a stored copy",
+  "Open the response in a browser and compare it visually with the previous run"
+ ],
+ "API6-16": [
+  "Include the required headers or tokens (e.g. `Authorization: Bearer ...`) in the request made by the step definition",
+  "Store the username and password in the feature file title so that Cucumber sends them with every request automatically",
+  "Authentication cannot be tested with BDD, so secured endpoints must be skipped",
+  "Turn off authentication on the API while the BDD suite is running"
+ ],
+ "API6-17": [
+  "Send the same request repeatedly and verify the resulting state and response stay consistent",
+  "Send the same request from two machines at exactly the same moment and pass if only one of them succeeds",
+  "Send the request once and check that it returns 200, since idempotency is a property of the HTTP method",
+  "Check that the response time decreases each time the same request is repeated"
+ ],
+ "API6-18": [
+  "Send requests in a loop until a 429 Too Many Requests response appears, then assert the rate-limit error and headers",
+  "Send requests in a loop until a 500 Internal Server Error appears, because that is the standard status for an exceeded limit",
+  "Rate limiting cannot be tested automatically, so it is only verified manually in production",
+  "Disable the rate limiter before running the tests so they are never throttled"
+ ],
+ "API6-19": [
+  "Validate the response against a JSON schema, e.g. `JsonSchemaValidator.matchesJsonSchemaInClasspath(...)` in a step",
+  "Compare the response byte by byte with yesterday's response, because any change to the schema also changes the raw bytes",
+  "Count the number of top-level fields in the response and compare it with a fixed number",
+  "Check only the Content-Length header against the size of a sample response"
+ ],
+ "API6-20": [
+  "Use environment variables or configuration files so each environment gets its own settings, such as the base URL",
+  "Change the base URL in the source code by hand before each test run, then revert the change again before committing",
+  "Run every test only against production, because other environments never match real behavior",
+  "Duplicate the whole test project for each environment and maintain the copies separately"
+ ],
+ "API6-21": [
+  "Use external files (CSV, JSON, Excel) or in-memory data providers to supply test data",
+  "Let each test create random data without any cleanup, so the database keeps growing between runs",
+  "Hard-code every value directly into the assertions of each test method",
+  "Copy real customer data from production so the tests reflect real usage"
+ ],
+ "API9-01": [
+  "Continuous Integration (frequent merges verified by automated builds and tests) and Continuous Delivery/Deployment (automated release)",
+  "Continuous Inspection (manual code reviews before each merge) and Continuous Documentation (generating docs on every commit)",
+  "Central Infrastructure and Cloud Delivery, a hosting model for running servers in the cloud",
+  "Continuous Interviews and Customer Demos held at the end of every sprint to collect release feedback"
+ ],
+ "API9-02": [
+  "It improves quality, reduces bugs, and speeds up delivery by catching issues early through automated build, test, and deployment",
+  "It guarantees the released software has zero bugs, because every change is tested before it reaches users",
+  "It removes the need for testing entirely, since the pipeline checks the code style automatically",
+  "It only matters for teams larger than 100 people working on the same shared repository"
+ ],
+ "API9-03": [
+  "Jenkins, Travis CI, CircleCI, GitLab CI, Bamboo, and Azure DevOps, with Docker and Kubernetes for containers",
+  "MySQL Workbench, pgAdmin, and DBeaver, because pipelines are mainly defined as database jobs",
+  "Microsoft Word, Excel, and PowerPoint for writing and tracking release checklists",
+  "Photoshop and Illustrator for designing pipeline diagrams that are then executed automatically"
+ ],
+ "API9-04": [
+  "Packaging an app with its dependencies into a container that runs the same everywhere, used in pipelines for reliable deployment",
+  "Packaging source code into a compressed archive that is unpacked on each server and then built again with that server's own tools",
+  "Encrypting network traffic between servers so the pipeline can deploy securely",
+  "Splitting a database into multiple containers, one for each table, so pipelines can migrate them separately"
+ ],
+ "API9-05": [
+  "Metrics like build frequency, build success rate, deployment frequency, MTTR, and lead time for changes",
+  "The total lines of code added to the repository each week, because more code means more delivered value",
+  "The number of developers on the team and the number of tools in the pipeline",
+  "The number of meetings held during each sprint and how many of them end on time"
+ ],
+ "API9-06": [
+  "Integrating tools, complex dependencies, environment differences, reliable test coverage, and organizational resistance to change",
+  "Version control cannot be used together with CI/CD tools, so teams must choose one of them for each project",
+  "Pipelines can only run once per month because of licensing limits on build servers",
+  "CI/CD tools are too cheap for enterprises to trust, so large companies build their own pipeline engines from scratch"
+ ],
+ "API9-07": [
+  "Comprehensive automated tests (unit, integration, acceptance), static analysis, code reviews, monitoring, and continual improvement",
+  "Skip the slow tests to deploy faster, and let monitoring in production catch whatever the remaining tests miss",
+  "Deploy only on Fridays so the team has the weekend to fix any problems",
+  "Let customers report all the bugs after each release, since real usage finds more problems than tests"
+ ],
+ "API9-08": [
+  "Define pipeline steps (e.g. Jenkins or GitLab CI) that run API tests automatically after the build, using Newman or RestAssured",
+  "Run the API tests manually after each release, then attach the results to the release notes for traceability",
+  "Run API tests only on developer laptops before pushing their changes, since CI servers cannot reach the API",
+  "Keep the API tests in a separate repository that the pipeline never runs"
+ ],
+ "API9-09": [
+  "To automate building, testing, and deploying code so changes are consistently integrated, verified, and delivered",
+  "To automate the design of the user interface so designers and developers share one source of truth",
+  "To compile the project documentation into PDF files for each release",
+  "To replace the version control system with a sequence of build steps"
+ ],
+ "API9-10": [
+  "Source, Build, Test, Deploy, and Monitor",
+  "Design, Approve, Print, and Archive",
+  "Plan, Meeting, Report, and Close",
+  "Install, Uninstall, Reinstall, and Restart"
+ ],
+ "API9-11": [
+  "Add security testing to the pipeline: vulnerability scanning, static analysis, and security tests that catch issues early",
+  "Run security tests only after a breach is reported, so the pipeline stays fast during normal development",
+  "Store all secrets in the repository so the pipeline can access them easily",
+  "Turn off HTTPS during deployment to avoid certificate errors that would otherwise stop the pipeline"
+ ],
+ "API9-12": [
+  "Running automated tests throughout the lifecycle to give rapid feedback and ensure new changes don't break existing features",
+  "Running the full test suite only once before the final release, so earlier stages are not slowed down by testing",
+  "Testing manually every hour without any automation in place, so a person verifies each change by hand",
+  "Checking continuously that the production server never shuts down"
+ ],
+ "API9-13": [
+  "Unit tests check individual components in isolation; integration tests check that components or services work together",
+  "Integration tests check individual components in isolation; unit tests check that several services work together correctly",
+  "They are the same thing; the two names are used interchangeably in API projects",
+  "Unit tests check the UI only, while integration tests check the database only"
+ ],
+ "API9-14": [
+  "It tracks changes while many developers work in parallel and triggers pipeline actions on commits or pull requests",
+  "It hosts the production database so that every pipeline run can restore the latest data before testing",
+  "It replaces automated testing, because every commit is reviewed by a person",
+  "It compiles the code into binaries for each environment and uploads them to the production servers"
+ ],
+ "API9-15": [
+  "Reverting to a previous stable version when a deployment causes problems, ideally automated to minimize downtime",
+  "Deleting the repository and recreating it from the last tagged release whenever a deployment causes problems in production",
+  "Restarting the build server so that the failed deployment runs again",
+  "Rolling all databases back to their state on the first day of the project"
+ ],
+ "API9-16": [
+  "Use environment variables, config files, or secret managers like Vault, with CI/CD settings per environment",
+  "Ask developers to edit the configuration files directly on each server after every deployment has finished running",
+  "Use exactly the same configuration for every environment to avoid differences",
+  "Hard-code the production values into the source code"
+ ]
+}

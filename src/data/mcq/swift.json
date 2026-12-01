@@ -1,0 +1,188 @@
+{
+ "SW-01": [
+  "`count` menghitung `Character` (grapheme cluster); emoji dengan modifier tetap satu karakter, sedangkan byte dilihat lewat `utf8.count`",
+  "`count` menghitung code point Unicode, sehingga emoji dengan modifier warna kulit dihitung sebagai dua karakter terpisah oleh runtime Swift",
+  "`count` mengabaikan spasi dan emoji, lalu menghitung huruf beraksen sebagai dua karakter terpisah",
+  "`count` menghitung byte UTF-8, tetapi setiap emoji hanya dihitung sebagai satu byte"
+ ],
+ "SW-02": [
+  "`if let` membuka optional hanya di dalam bloknya; `guard let` membukanya untuk sisa scope dan cabang `else` wajib keluar",
+  "`guard let` membuka optional hanya di dalam bloknya; `if let` membukanya untuk sisa scope dan cabang `else` wajib keluar dari fungsi",
+  "`guard let` hanya bisa dipakai di dalam loop, sedangkan `if let` bisa dipakai di mana saja",
+  "Keduanya identik; `guard` hanya gaya penulisan yang lebih disukai komunitas Swift untuk kode baru"
+ ],
+ "SW-03": [
+  "Swift tidak melakukan konversi numerik implisit; tulis `Double(saldo) * 0.11`",
+  "Swift melarang perkalian dengan literal desimal, sehingga `0.11` harus ditulis sebagai `11 / 100`",
+  "`0.11` harus ditulis sebagai string lalu dikonversi dengan `Double(\"0.11\")`",
+  "`Int` di Swift hanya 8 bit sehingga hasil perkalian dengan desimal apa pun selalu overflow"
+ ],
+ "SW-04": [
+  "Array adalah value type, jadi `let` membuat seluruh nilai termasuk isinya immutable; pada class, `let` hanya mengunci referensi",
+  "Array adalah reference type, tetapi `let` pada array ikut mengunci isi; pada class, `let` juga mengunci semua properti objek tanpa kecuali",
+  "`append` hanya tersedia untuk array berisi string, bukan array berisi angka",
+  "Array di Swift selalu berukuran tetap setelah dibuat, berapa pun deklarasinya"
+ ],
+ "SW-05": [
+  "Pola tuple yang mengikat elemen ke `x` dan `y`, dan cabang hanya cocok bila kondisi `where` bernilai true",
+  "Pola tuple yang mengikat elemen ke `x` dan `y`, lalu cabang selalu cocok dan `where` hanya dievaluasi sebagai log debug",
+  "Menjalankan cabang untuk semua tuple tanpa syarat, lalu mengurutkannya berdasarkan nilai x",
+  "Mendeklarasikan dua variabel global baru bernama x dan y yang bisa dipakai di luar switch"
+ ],
+ "SW-06": [
+  "`tanpaCapture` mencetak 50 karena menangkap variabel itu sendiri; `denganCapture` mencetak 10 karena capture list menyalin nilai awal",
+  "`tanpaCapture` mencetak 10 karena menyalin nilai saat closure dibuat; `denganCapture` mencetak 50 karena capture list menangkap variabelnya",
+  "Keduanya mencetak 10, karena closure di Swift selalu menyalin nilai saat dibuat",
+  "Keduanya mencetak 50, karena capture list hanya berlaku untuk objek class"
+ ],
+ "SW-07": [
+  "Objek menahan closure dan closure menahan objek lewat `self` (retain cycle), sehingga `deinit` tak terpanggil; pakai `[weak self]`",
+  "Closure selalu menyalin objek ke heap dua kali, sehingga memori berlipat setiap kali closure dipanggil dari objek yang menyimpannya",
+  "Closure tidak bisa dibebaskan karena dikompilasi statis ke dalam binary aplikasi",
+  "Compiler melarang pemakaian `self` di dalam closure yang disimpan di objek"
+ ],
+ "SW-08": [
+  "Label luar `ke` dipakai pemanggil agar terbaca alami, sedangkan `penerima` dipakai di badan fungsi",
+  "Label luar `ke` dipakai di badan fungsi, sedangkan `penerima` hanya dipakai pemanggil saat menulis argumen",
+  "`ke` menandai parameter sebagai `inout` sehingga nilainya bisa diubah fungsi",
+  "`ke` membuat parameter menjadi opsional dengan nilai default kosong bila pemanggil tidak mengisinya"
+ ],
+ "SW-09": [
+  "Struct disalin saat assignment sehingga `a` dan `b` independen; bila class, keduanya menunjuk objek sama dan `a.saldo` ikut berubah",
+  "Struct berbagi referensi sehingga `a` dan `b` sama, tetapi `setor` tidak tersimpan; bila class, `b` menjadi salinan dan `a` tidak berubah",
+  "`a.saldo` tetap 0 karena method `setor` tidak pernah dipanggil pada salinan",
+  "`setor` gagal karena struct tidak boleh punya method yang mengubah properti"
+ ],
+ "SW-10": [
+  "Raw value konstan yang sama untuk setiap case (bisa dibuat balik via `init?(rawValue:)`); associated value data per instance",
+  "Raw value bisa berbeda di setiap instance case; associated value konstan dan bisa dibuat balik lewat `init?(rawValue:)`",
+  "Raw value hanya bisa dipakai untuk enum berisi angka, bukan string",
+  "Keduanya sama; associated value hanya nama lama dari raw value yang dipakai sebelum Swift 5"
+ ],
+ "SW-11": [
+  "Opaque type menjanjikan satu tipe konkret yang tetap; bila harus berbeda, kembalikan `any Bentuk` atau bungkus dalam enum",
+  "Opaque type boleh mengembalikan tipe apa pun yang memenuhi protocol, tetapi compiler melarang percabangan di fungsi bertipe `some`",
+  "`some` hanya bisa dipakai untuk tipe angka dan string bawaan, sehingga protocol kustom harus memakai `any`",
+  "Compiler tidak bisa membuat dua struct berbeda dalam satu fungsi, sehingga salah satu cabang harus dihapus"
+ ],
+ "SW-12": [
+  "Conditional conformance: `Tumpukan` hanya Equatable bila elemennya Equatable, dan `==` disintesis otomatis",
+  "Semua `Tumpukan` menjadi Equatable tanpa syarat, dan elemen yang bukan Equatable dibandingkan berdasarkan alamat memorinya",
+  "Extension itu menghapus semua method lain dari `Tumpukan` selain `==`",
+  "Elemen otomatis diubah menjadi string lebih dulu agar setiap `Tumpukan` bisa dibandingkan"
+ ],
+ "SW-13": [
+  "Pemanggil mendapat error bertipe konkret sehingga switch exhaustive tanpa cast; untuk API yang error-nya bisa bertambah, pakai `throws`",
+  "Typed throws wajib dipakai di Swift 6 untuk semua fungsi, sehingga `throws` biasa hanya tersisa untuk kompatibilitas kode lama",
+  "`throws` biasa tidak bisa ditangkap dengan `do/catch`, hanya dengan `try?`",
+  "Typed throws membuat fungsi tidak bisa melempar error sama sekali, sehingga semua kegagalan dikembalikan sebagai nil"
+ ],
+ "SW-14": [
+  "Keduanya tak menambah hitungan referensi; `weak` optional dan jadi nil, `unowned` non-optional dan crash bila objek sudah dibebaskan",
+  "Keduanya menambah hitungan referensi; `unowned` optional dan otomatis nil, `weak` non-optional dan crash bila objek sudah dibebaskan",
+  "Keduanya identik; `unowned` hanya nama lama dari `weak` yang dipertahankan demi kompatibilitas Objective-C",
+  "`weak` menambah hitungan referensi, sedangkan `unowned` tidak, sehingga `weak` aman dipakai untuk mencegah siklus"
+ ],
+ "SW-15": [
+  "Semua error diubah menjadi nil tanpa jejak, sehingga penyebab kegagalan tidak terlihat dan tidak tercatat",
+  "Semua error diubah menjadi crash dengan pesan jelas, sehingga aplikasi berhenti di tempat yang tidak terduga saat diuji",
+  "`try?` menjalankan kode yang gagal dua kali sebelum mengembalikan hasil",
+  "`try?` hanya bisa dipakai di dalam fungsi async, sehingga kode sinkron wajib memakai `do/catch`"
+ ],
+ "SW-16": [
+  "`async let` untuk jumlah pekerjaan tetap dengan tipe hasil berbeda; `TaskGroup` untuk jumlah anak dinamis dengan tipe hasil sama",
+  "`TaskGroup` untuk jumlah pekerjaan tetap dengan tipe hasil berbeda; `async let` untuk jumlah anak dinamis dengan tipe hasil yang sama",
+  "`async let` tidak termasuk structured concurrency, sehingga tidak ikut dibatalkan",
+  "Keduanya identik; `TaskGroup` hanya dipakai untuk menjalankan satu task panjang di latar belakang"
+ ],
+ "SW-17": [
+  "`Task { }` sudah asinkron dan mewarisi actor, prioritas, dan task-local; `Task.detached` memutus warisan itu sehingga rawan bug",
+  "`Task { }` selalu berjalan di main thread dan memblokir UI, sehingga `Task.detached` dibutuhkan untuk setiap pekerjaan latar belakang apa pun",
+  "`Task.detached` lebih cepat karena tidak punya prioritas, sehingga selalu dianjurkan",
+  "`Task.detached` tidak bisa menjalankan kode async di dalamnya, sehingga hanya cocok untuk pekerjaan sinkron yang berat"
+ ],
+ "SW-18": [
+  "Tidak di-resume: task menggantung selamanya; di-resume dua kali: crash; jadi setiap jalur callback harus resume tepat sekali",
+  "Tidak di-resume: Swift me-resume otomatis setelah 30 detik dengan error timeout; di-resume dua kali: nilai kedua diabaikan diam-diam",
+  "Continuation tanpa resume langsung mengembalikan nil ke pemanggil",
+  "Resume dua kali mengembalikan nilai dua kali tanpa masalah apa pun"
+ ],
+ "SW-19": [
+  "Actor reentrant: saat suspend di `await`, panggilan lain boleh berjalan, jadi asumsi sebelum `await` bisa tidak berlaku lagi",
+  "Actor tidak reentrant, tetapi `await` menyalin state actor ke thread lain sehingga perubahan di salinan ikut terbawa kembali",
+  "Actor menjalankan semua method secara paralel penuh tanpa isolasi",
+  "Itu bug compiler yang hanya muncul saat dijalankan di simulator"
+ ],
+ "SW-20": [
+  "Struct non-public yang semua propertinya Sendable dianggap Sendable di modulnya; tipe `public` lintas modul ditulis `: Sendable`",
+  "Semua struct selalu Sendable tanpa syarat apa pun, termasuk yang menyimpan referensi class mutable, karena struct disalin",
+  "Struct tidak pernah bisa Sendable, sehingga data lintas actor wajib memakai class",
+  "Sendable hanya berlaku untuk class final, bukan struct, karena struct selalu disalin saat dikirim antar actor"
+ ],
+ "SW-21": [
+  "`@MainActor` mengisolasi semua anggota ke main actor sehingga pemanggil luar wajib `await`; `nonisolated` mengecualikan satu method",
+  "`nonisolated` mengisolasi semua anggota ke main actor; `@MainActor` mengecualikan satu method sehingga bisa dipanggil tanpa `await`",
+  "`@MainActor` membuat class tidak bisa diakses dari luar modulnya, sedangkan `nonisolated` membukanya kembali untuk publik",
+  "`nonisolated` membuat method hanya bisa dipanggil dari main thread, sehingga aman memperbarui UI secara langsung"
+ ],
+ "SW-22": [
+  "Tiap modifier membungkus view sebelumnya: A diberi padding lalu latar mewarnai area lebih besar; B mewarnai teks lalu menambah ruang",
+  "Tiap modifier diterapkan ke view asli tanpa membungkus, sehingga perbedaan tampilan berasal dari cache render yang belum diperbarui",
+  "A membuat warna teks menjadi kuning, sedangkan B membuat latarnya kuning karena padding selalu dihitung terakhir",
+  "Urutan modifier tidak berpengaruh, karena SwiftUI mengurutkannya otomatis"
+ ],
+ "SW-23": [
+  "Tipe konkret hasil komposisi modifier sangat panjang; `some View` adalah opaque type yang tetap diketahui compiler tanpa ditulis",
+  "Tipe konkret tidak didukung SwiftUI, sehingga `some View` dipakai agar body bisa mengembalikan view berbeda di setiap cabang `if`-nya",
+  "`some View` membuat body boleh mengembalikan nil saat data belum siap",
+  "`some View` membuat view dirender langsung di GPU tanpa melewati proses layout SwiftUI"
+ ],
+ "SW-24": [
+  "SwiftUI melacak properti yang benar-benar dibaca setiap `body`, sehingga view hanya dihitung ulang bila properti itu berubah",
+  "SwiftUI menghitung ulang semua view yang memakai objek setiap kali properti apa pun berubah, tetapi sintaks `@Observable` lebih ringkas",
+  "`@Observable` menyimpan seluruh state objek ke iCloud secara otomatis",
+  "`ObservableObject` sudah tidak bisa dipakai di SwiftUI sejak iOS 17, sehingga semua kode lama wajib dimigrasi"
+ ],
+ "SW-25": [
+  "`@Binding` referensi baca-tulis ke nilai milik view lain; `@Bindable` membuat binding ke properti objek `@Observable`",
+  "`@Bindable` referensi baca-tulis ke nilai milik view lain; `@Binding` membuat binding ke properti objek `@Observable`",
+  "`@Binding` hanya bisa dibaca, tidak bisa ditulis oleh view penerima",
+  "Keduanya identik; `@Bindable` hanya dipakai untuk nilai bertipe Int dan Double di form"
+ ],
+ "SW-26": [
+  "Tumpukan layar menjadi data biasa (`[Rute]`): deep link cukup mengisi array, kembali ke root `removeAll()`, dan bisa diuji tanpa UI",
+  "Navigasi tanpa `path` tidak mendukung tombol kembali, sehingga `path` diperlukan agar pengguna bisa kembali ke layar sebelumnya dengan benar",
+  "`path` membuat ukuran aplikasi lebih kecil karena layar dibuat malas, bukan karena navigasi menjadi berbasis data",
+  "`path` hanya bekerja di iPad dengan tampilan split view, sehingga iPhone membutuhkan navigasi berbeda"
+ ],
+ "SW-27": [
+  "Dari sisi transport request berhasil; `URLSession` hanya melempar untuk kegagalan koneksi atau timeout, jadi status dicek manual",
+  "`URLSession` mengubah 404 menjadi 200 secara otomatis agar aplikasi tidak crash saat server sedang mengembalikan halaman error HTML",
+  "`data(for:)` tidak bisa menerima respons error, sehingga 404 dibuang diam-diam",
+  "404 hanya dianggap sukses saat aplikasi dijalankan di simulator, sehingga bug ini tidak muncul di perangkat asli"
+ ],
+ "SW-28": [
+  "`@Query` mengambil model sesuai filter dan memperbarui view otomatis; `ModelContext` tempat `insert`, `delete`, `fetch`, `save`",
+  "`@Query` tempat `insert`, `delete`, dan `save`; `ModelContext` hanya mengambil model sesuai filter dan memperbarui view otomatis",
+  "Keduanya hanya bisa dipakai bersama Core Data, bukan SwiftData, karena SwiftData punya mekanisme observasi sendiri",
+  "`ModelContext` adalah server database jarak jauh milik Apple yang menyinkronkan data lewat iCloud"
+ ],
+ "SW-29": [
+  "Agar dependensi bisa diganti: `ArtikelAPI` di aplikasi, repository palsu di test, sehingga test cepat dan bisa menguji jalur error",
+  "Agar ViewModel lebih cepat, karena `any` membuat compiler memakai static dispatch untuk semua pemanggilan method repository",
+  "`ArtikelAPI` tidak bisa dipakai langsung di SwiftUI tanpa protocol, karena view hanya menerima tipe abstrak",
+  "Protocol membuat aplikasi tetap berjalan tanpa koneksi internet karena data otomatis diambil dari cache"
+ ],
+ "SW-30": [
+  "`#expect` mencatat kegagalan lalu test berlanjut; `#require` menghentikan test bila gagal dan bisa membuka optional",
+  "`#expect` menghentikan test bila gagal dan bisa membuka optional; `#require` mencatat kegagalan lalu test tetap berlanjut",
+  "Keduanya identik; `#require` hanya nama lama dari `#expect`",
+  "`#require` hanya bisa dipakai di test UI, bukan unit test, karena ia menunggu elemen layar muncul"
+ ],
+ "SW-31": [
+  "Internal tester (anggota tim, hingga 100) bisa langsung menguji; external tester (hingga 10.000) setelah build lolos Beta App Review",
+  "External tester (hingga 100) bisa langsung menguji; internal tester (hingga 10.000) baru bisa setelah build lolos Beta App Review dari Apple",
+  "Internal tester harus membayar akun developer sendiri sebelum diundang, sehingga tim kecil sebaiknya memakai external",
+  "Keduanya dibatasi 10 orang per build TestFlight, dan semuanya harus lolos Beta App Review lebih dulu"
+ ]
+}

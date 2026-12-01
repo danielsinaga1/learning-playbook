@@ -1,0 +1,1256 @@
+{
+ "BHV-01": [
+  "Struktur sekarang → sebelumnya → kenapa di sini, 60–90 detik, fokus pada yang relevan dan diakhiri jembatan ke posisi",
+  "Bacakan riwayat CV lengkap sejak kuliah secara kronologis, karena interviewer ingin memastikan tidak ada pengalaman yang terlewat",
+  "Ceritakan hobi dan keluarga lebih dulu agar suasana terasa akrab sebelum masuk ke pengalaman kerja",
+  "Jawab satu kalimat saja agar interviewer yang menentukan bagian mana yang ingin ditanyakan lebih lanjut"
+ ],
+ "BHV-02": [
+  "Proyek dengan kompleksitas teknis dan dampak bisnis jelas, bagian yang benar-benar kamu pegang, dan siap ditanya alternatif serta keputusan",
+  "Proyek terbesar perusahaan walau kamu hanya terlibat sedikit, karena skala proyek lebih penting daripada peran pribadimu di dalamnya saat itu",
+  "Proyek pribadi tanpa hasil atau angka apa pun, karena menunjukkan inisiatif tanpa perlu dibuktikan",
+  "Proyek yang paling mudah dijelaskan agar interviewer tidak sempat menanyakan detail teknis yang sulit"
+ ],
+ "BHV-03": [
+  "Tidak setuju dengan data dan hormat (mis. dokumen alternatif), lalu tetap berkomitmen pada keputusan akhir (disagree and commit)",
+  "Tidak setuju dengan data dan hormat, lalu tetap mengerjakan versi sendiri diam-diam bila kamu yakin pendapatmu yang paling benar",
+  "Ceritakan saat kamu menang argumen dan pihak lain terbukti salah, agar terlihat kemampuan teknismu",
+  "Katakan kamu tidak pernah berbeda pendapat dengan siapa pun agar terlihat mudah bekerja sama"
+ ],
+ "BHV-04": [
+  "Kesalahan nyata, akui tanggung jawab, jelaskan perbaikan, lalu apa yang berubah dalam cara kerjamu",
+  "Kesalahan rekan kerja yang kamu temukan dan perbaiki, karena menunjukkan ketelitian tanpa mengakui kelemahan diri sendiri",
+  "Jawab \"saya terlalu perfeksionis\" sebagai kelemahan, karena itu sebenarnya kelebihan yang dicari perusahaan",
+  "Katakan kamu tidak pernah membuat kesalahan berarti selama bekerja agar terlihat bisa diandalkan"
+ ],
+ "BHV-05": [
+  "Kelola scope dan ekspektasi: pecah pekerjaan, tandai yang wajib, sepakati penundaan dengan PM, dan rilis bertahap",
+  "Kerjakan semua permintaan sekaligus dengan lembur setiap hari tanpa memberi tahu siapa pun, agar tim tidak terganggu perubahannya",
+  "Tolak perubahan prioritas karena rencana awal sudah disepakati di awal sprint dan harus dihormati",
+  "Kerjakan bagian yang paling mudah lebih dulu agar progres terlihat cepat oleh atasan dan PM"
+ ],
+ "BHV-06": [
+  "Tunjukkan cara belajarmu: sumber resmi, prototipe kecil, menguji skenario gagal, lalu berbagi ke tim",
+  "Tunjukkan bahwa kamu langsung memakai teknologi itu di produksi, karena masalah nyata adalah cara belajar paling cepat",
+  "Ceritakan bahwa kamu menunggu pelatihan resmi dari kantor sebelum menyentuh teknologi baru",
+  "Cukup katakan \"saya belajar sendiri dari YouTube\", karena detail cara belajar tidak relevan bagi interviewer"
+ ],
+ "BHV-07": [
+  "Pisahkan kritik terhadap kode dari diri, ceritakan perubahan konkret yang kamu ambil, dan cara kamu memberi feedback ke orang lain",
+  "Ceritakan bagaimana kamu membuktikan reviewer salah dengan data, karena itu menunjukkan kepercayaan diri dan kedalaman teknis yang kuat",
+  "Katakan kamu selalu menyetujui semua kritik tanpa diskusi agar proses review cepat selesai",
+  "Katakan kamu jarang menerima kritik karena kodemu hampir selalu benar sejak pertama ditulis"
+ ],
+ "BHV-08": [
+  "Jawab positif dan berorientasi ke depan, hubungkan dengan hal spesifik perusahaan yang sudah diriset, tanpa menjelekkan kantor lama",
+  "Jelaskan kekurangan kantor lama secara rinci agar interviewer mengerti alasan pindah, lalu sebutkan gaji sebagai alasan utama yang jujur",
+  "Katakan kamu melamar ke banyak perusahaan sekaligus dan memilih yang paling cepat merespons",
+  "Jawab bahwa gajinya lebih besar, itu saja, karena kejujuran paling dihargai oleh tim rekrutmen"
+ ],
+ "J-01": [
+  "JVM menjalankan bytecode; JRE = JVM + library standar untuk menjalankan; JDK = JRE + compiler dan tools pengembangan",
+  "JRE = JVM + compiler untuk mengembangkan aplikasi; JDK = JVM + library standar untuk menjalankan aplikasi di server produksi",
+  "JDK menjalankan bytecode, JVM berisi compiler, dan JRE dipakai khusus untuk debugging",
+  "Ketiganya sama saja; namanya hanya berbeda di setiap versi Java yang dirilis Oracle"
+ ],
+ "J-02": [
+  "`==` membandingkan referensi (objek yang sama), `.equals()` membandingkan isi bila di-override",
+  "`==` membandingkan isi objek, sedangkan `.equals()` membandingkan alamat memori kecuali di-override class itu",
+  "`.equals()` hanya bekerja untuk tipe primitif seperti `int` dan `char`, bukan untuk objek",
+  "Keduanya selalu identik untuk String karena semua String otomatis disimpan di string pool"
+ ],
+ "J-03": [
+  "Array of buckets: key di-hash ke bucket, collision di list yang menjadi Red-Black Tree bila panjang, dan resize saat load factor 0.75",
+  "Array of buckets: key di-hash ke bucket, collision ditolak dengan exception, dan resize terjadi saat semua bucket sudah terisi penuh semua",
+  "Memakai binary search tree sejak awal tanpa hashing, sehingga lookup selalu O(log n) untuk semua key",
+  "Menyimpan setiap entri di file terpisah di disk agar tidak membebani memori heap JVM"
+ ],
+ "J-04": [
+  "ArrayList akses index O(1) dan praktis hampir selalu lebih cepat (cache locality); LinkedList insert di ujung O(1), akses index O(n)",
+  "LinkedList akses index O(1) karena menyimpan pointer ke setiap node; ArrayList lebih lambat karena harus menggeser elemen setiap baca",
+  "ArrayList tidak bisa menambah elemen setelah dibuat karena ukurannya tetap seperti array biasa",
+  "Keduanya identik secara performa untuk semua operasi, sehingga pilihan hanya soal gaya"
+ ],
+ "J-05": [
+  "Objek tak bisa diubah setelah dibuat; String immutable demi keamanan, string pool, thread-safety, dan cache hashCode",
+  "Objek tak bisa dibaca thread lain setelah dibuat; String immutable agar setiap thread punya salinan sendiri di stack",
+  "String immutable agar bisa disimpan langsung ke database tanpa konversi tipe apa pun",
+  "String immutable karena Java tidak punya tipe karakter tunggal untuk menyimpan huruf"
+ ],
+ "J-06": [
+  "Runnable lebih fleksibel daripada extend Thread, Callable bisa mengembalikan nilai, dan ExecutorService mengelola thread pool",
+  "Callable lebih fleksibel daripada extend Thread, Runnable bisa mengembalikan nilai, dan ExecutorService membuat thread baru per tugas",
+  "Thread adalah satu-satunya cara menjalankan kode paralel di Java tanpa library tambahan",
+  "ExecutorService membuat satu thread baru untuk setiap baris kode yang dijalankan"
+ ],
+ "J-07": [
+  "`map()` transformasi 1-ke-1; `flatMap()` 1-ke-banyak lalu diratakan menjadi satu stream",
+  "`flatMap()` transformasi 1-ke-1; `map()` 1-ke-banyak lalu diratakan menjadi satu stream secara otomatis",
+  "`map()` hanya untuk struktur `Map`, sedangkan `flatMap()` khusus untuk struktur `List`",
+  "`flatMap()` mengurutkan elemen hasil transformasi, sedangkan `map()` tidak mengurutkan"
+ ],
+ "J-08": [
+  "Checked wajib di-handle/declare dan dicek saat compile (mis. `IOException`); unchecked adalah `RuntimeException` yang tak wajib di-catch",
+  "Unchecked wajib dideklarasikan dan dicek saat compile (mis. `NullPointerException`); checked tidak wajib di-catch oleh pemanggil sama sekali",
+  "Checked terjadi saat runtime, sedangkan unchecked terjadi saat proses kompilasi kode",
+  "Keduanya tidak bisa ditangkap dengan try-catch biasa, hanya dengan handler global"
+ ],
+ "J-09": [
+  "Membersihkan objek tanpa referensi; heap dibagi Young dan Old Gen, minor GC cepat vs full GC lebih lambat, dengan G1 atau ZGC",
+  "Membersihkan semua variabel lokal setiap selesai satu baris kode, lalu memadatkan heap saat aplikasi sedang tidak dipakai pengguna",
+  "Developer harus memanggil `free()` untuk setiap objek yang selesai dipakai, seperti di bahasa C",
+  "Membersihkan memori hanya saat aplikasi dimatikan, sehingga heap terus bertambah selama berjalan"
+ ],
+ "J-10": [
+  "HTTP Client (11), records dan pattern matching, sealed classes dan switch expression (17), virtual threads (21)",
+  "Lambda dan Stream API pertama kali di Java 17, generics baru di Java 21, dan garbage collector dihapus di Java 21 demi performa",
+  "Generics dan annotations yang baru muncul di Java 21 untuk menggantikan reflection",
+  "Java 21 menghapus garbage collector demi performa aplikasi berlatensi rendah"
+ ],
+ "S-01": [
+  "IoC memindahkan kontrol pembuatan objek ke framework; DI menyuntikkan dependency, dan constructor injection paling disarankan",
+  "IoC memindahkan kontrol pembuatan objek ke controller; DI hanya bisa dilakukan lewat field `@Autowired` di setiap class yang ada",
+  "IoC berarti semua objek dibuat dengan `new` di controller lalu diteruskan ke service",
+  "IoC adalah nama lain dari garbage collector yang dikelola oleh Spring"
+ ],
+ "S-02": [
+  "Gabungan `@Configuration`, `@EnableAutoConfiguration`, dan `@ComponentScan`",
+  "Gabungan `@Service`, `@Repository`, dan `@Controller` yang mendaftarkan semua bean secara otomatis",
+  "Anotasi yang hanya mengaktifkan logging dan banner saat aplikasi Spring Boot mulai berjalan",
+  "Anotasi untuk menjalankan aplikasi Spring tanpa membutuhkan JVM terpasang di server"
+ ],
+ "S-03": [
+  "Semuanya membuat bean; bedanya semantik, `@Repository` menambah exception translation, `@RestController` = `@Controller` + `@ResponseBody`",
+  "Semuanya membuat bean; bedanya `@Service` otomatis membuka transaksi, dan `@Repository` otomatis membuat tabel baru di database",
+  "`@Component` tidak membuat bean sama sekali, hanya menandai class untuk dokumentasi",
+  "`@Controller` hanya dipakai untuk aplikasi desktop, bukan aplikasi web"
+ ],
+ "S-04": [
+  "singleton (default, 1 per container), prototype (baru tiap diminta), request/session untuk web; singleton tak otomatis thread-safe",
+  "prototype (default, baru tiap diminta), singleton (1 per HTTP request), request/session untuk web; singleton otomatis thread-safe semua",
+  "Scope hanya mengatur nama bean di container, bukan jumlah instance yang dibuat",
+  "Default-nya prototype dan setiap bean otomatis thread-safe tanpa sinkronisasi"
+ ],
+ "S-05": [
+  "Spring membungkus method dengan proxy: mulai transaksi, commit bila sukses, rollback untuk RuntimeException; self-invocation tak lewat proxy",
+  "Spring membungkus method dengan proxy: rollback untuk semua exception termasuk checked, dan self-invocation juga lewat proxy yang sama",
+  "`@Transactional` bekerja paling baik pada method private karena tidak bisa dipanggil dari luar",
+  "Transaksi dimulai otomatis untuk semua method di semua bean tanpa membutuhkan proxy"
+ ],
+ "S-06": [
+  "Modul monitoring/management produksi dengan endpoint seperti `/actuator/health`, `/metrics`, dan `/loggers`",
+  "Modul untuk membuat UI admin otomatis dari entity JPA, lengkap dengan form tambah, ubah, dan hapus data",
+  "Alat untuk menulis dan menjalankan migrasi skema database secara berurutan",
+  "Pengganti Spring Security untuk aplikasi internal yang tidak butuh login"
+ ],
+ "S-07": [
+  "`@RestControllerAdvice` dengan `@ExceptionHandler` untuk menangani exception dari semua controller secara terpusat dan konsisten",
+  "try-catch di setiap method controller, karena penanganan terpusat menyembunyikan konteks error dari developer yang men-debug",
+  "Mengembalikan status 200 untuk semua error agar klien tidak bingung membaca status code",
+  "Menangkap exception di filter servlet lalu mencetaknya ke console tanpa respons khusus"
+ ],
+ "S-08": [
+  "EAGER memuat relasi langsung, LAZY saat diakses; N+1 = 1 query list + N query relasi, atasi dengan JOIN FETCH, `@EntityGraph`, atau batch",
+  "LAZY memuat relasi langsung, EAGER saat diakses; N+1 = query yang punya N+1 kolom, diatasi dengan menambah index di setiap kolom tabel",
+  "EAGER selalu lebih cepat sehingga masalah N+1 tidak pernah terjadi pada relasi mana pun",
+  "LAZY memuat setiap relasi dua kali, sekali saat query dan sekali saat diakses"
+ ],
+ "S-09": [
+  "Spring Security dengan JWT: token di header Bearer, filter chain memvalidasi tiap request (stateless), plus method security",
+  "Spring Security dengan session di memori tanpa autentikasi, lalu CORS sebagai kontrol akses utama untuk semua endpoint REST",
+  "Menyimpan username dan password di query string setiap request agar mudah divalidasi",
+  "Mengandalkan HTTPS saja tanpa mekanisme autentikasi lain karena koneksi sudah terenkripsi"
+ ],
+ "S-10": [
+  "API Gateway, service discovery, config terpusat, resilience (Resilience4j), dan komunikasi sync (REST) atau async (Kafka/SQS)",
+  "Satu database bersama untuk semua service tanpa gateway, karena join antar tabel lebih mudah daripada memanggil API service lain",
+  "Semua service dikemas dalam satu JAR besar agar proses deploy menjadi sederhana",
+  "Komunikasi antar service hanya lewat file yang dibagi di disk jaringan bersama"
+ ],
+ "A-01": [
+  "Region adalah lokasi geografis; AZ adalah data center terpisah dalam satu region, dan multi-AZ dipakai untuk high availability",
+  "AZ adalah lokasi geografis; region adalah data center terpisah dalam satu AZ, dan multi-region dipakai untuk high availability",
+  "Region dan AZ sama-sama nama lain untuk satu server fisik di data center AWS",
+  "Data otomatis direplikasi ke semua region di dunia tanpa konfigurasi apa pun"
+ ],
+ "A-02": [
+  "User untuk identitas manusia, Role di-assume sementara oleh service, Policy dokumen JSON permission; aplikasi di EC2 memakai IAM Role",
+  "User untuk service, Role untuk identitas manusia dengan password permanen, dan aplikasi di EC2 memakai access key yang di-hardcode di kode",
+  "Policy hanya mengatur tagihan dan anggaran, bukan izin akses ke layanan AWS",
+  "Role adalah password permanen untuk user yang dipakai saat login ke console"
+ ],
+ "A-03": [
+  "EC2 untuk VM kontrol penuh, Lambda untuk fungsi serverless event-driven (maks 15 menit), ECS/Fargate untuk container tanpa kelola server",
+  "Lambda untuk aplikasi yang berjalan terus-menerus berhari-hari, EC2 untuk fungsi event-driven pendek, dan ECS hanya untuk menjalankan database",
+  "EC2 tidak bisa menjalankan aplikasi Java maupun container, hanya aplikasi statis",
+  "ECS hanya dipakai untuk menjalankan database terkelola seperti RDS"
+ ],
+ "A-04": [
+  "Object storage (bucket → object → key) dengan kelas Standard, IA, Glacier, dan Intelligent-Tiering",
+  "Block storage yang di-mount seperti disk lokal ke EC2, dengan kelas gp3, io2, dan st1 untuk database transaksional",
+  "Database relasional untuk menyimpan transaksi dengan dukungan JOIN dan ACID",
+  "Layanan DNS untuk mengelola domain dan sertifikat TLS aplikasi"
+ ],
+ "A-05": [
+  "RDS relasional dengan SQL, JOIN, dan ACID; DynamoDB NoSQL key-value serverless dengan latensi rendah dan scaling horizontal",
+  "DynamoDB relasional dengan JOIN kompleks dan ACID penuh; RDS NoSQL key-value yang scaling horizontal secara otomatis tanpa batas",
+  "Keduanya identik; perbedaannya hanya pada harga per jam dan region yang tersedia",
+  "RDS adalah layanan object storage untuk menyimpan file dan gambar"
+ ],
+ "A-06": [
+  "VPC jaringan privat, subnet public/private, Security Group firewall instance yang stateful, NACL firewall subnet yang stateless",
+  "VPC jaringan privat, subnet public/private, Security Group firewall subnet yang stateless dan bisa deny, NACL firewall instance stateful",
+  "Database sebaiknya diletakkan di public subnet agar mudah diakses aplikasi dari mana saja",
+  "VPC adalah layanan email internal AWS untuk notifikasi antar layanan"
+ ],
+ "A-07": [
+  "ALB (layer 7) atau NLB (layer 4) membagi trafik ke target, dan Auto Scaling Group menambah/mengurangi instance sesuai metric",
+  "ALB (layer 4) atau NLB (layer 7) membagi trafik, dan Auto Scaling Group mengubah ukuran disk instance sesuai penggunaan CPU saat itu",
+  "Load balancer menyimpan data aplikasi sementara saat instance sedang sibuk",
+  "Auto Scaling hanya mengubah ukuran disk EBS, bukan jumlah instance"
+ ],
+ "A-08": [
+  "SQS queue (pull, satu pesan satu consumer); SNS pub/sub (push ke banyak subscriber); pola fan-out SNS → banyak SQS",
+  "SNS queue (pull, satu pesan satu consumer); SQS pub/sub (push ke banyak subscriber); pola fan-out SQS → banyak SNS",
+  "SQS mengirim satu pesan ke semua subscriber sekaligus seperti siaran",
+  "Keduanya hanya dipakai untuk mengirim email notifikasi ke pengguna"
+ ],
+ "A-09": [
+  "CloudWatch Logs, Metrics, dan Alarms, plus X-Ray untuk distributed tracing",
+  "CloudTrail untuk metric performa aplikasi dan IAM untuk alert, ditambah S3 untuk dashboard real-time",
+  "Cukup SSH ke setiap server dan membaca file log satu per satu saat ada masalah",
+  "S3 untuk menyimpan metric real-time aplikasi yang dibaca dashboard"
+ ],
+ "A-10": [
+  "Secrets Manager (dengan rotasi) atau Parameter Store `SecureString`, diintegrasikan ke Spring sebagai property",
+  "Simpan di `application.properties` yang di-commit, lalu batasi akses repository ke tim backend saja agar tetap aman",
+  "Hardcode di kode sumber agar mudah dicari saat terjadi insiden di produksi",
+  "Kirim lewat email terenkripsi ke setiap anggota tim yang membutuhkan"
+ ],
+ "GOI-01": [
+  "Goroutine dikelola runtime Go dengan stack kecil yang tumbuh, dijadwalkan M:N (G, M, P) dengan work stealing; OS thread mahal",
+  "Goroutine dikelola kernel dengan stack tetap 8 MB, dijadwalkan 1:1 ke OS thread sehingga jumlahnya dibatasi jumlah core CPU mesin",
+  "Setiap goroutine memakai satu OS thread permanen sampai goroutine itu selesai",
+  "Goroutine sama dengan OS thread; perbedaannya hanya nama di dokumentasi Go"
+ ],
+ "GOI-02": [
+  "Unbuffered: send menunggu receiver; buffered: blok saat penuh/kosong; channel nil blok selamanya, send ke tertutup panic, receive dapat zero value",
+  "Unbuffered: send tak pernah blok; buffered: blok saat kosong saja; channel nil langsung panic, send ke tertutup mengembalikan error biasa ke pengirim",
+  "Buffered selalu membuat kode lebih cepat daripada unbuffered dalam semua kasus",
+  "Receive dari channel yang sudah tertutup selalu menyebabkan panic"
+ ],
+ "GOI-03": [
+  "`select` menunggu salah satu case siap dan memilih acak bila beberapa siap; timeout dengan `ctx.Done()`/`time.After`, non-blocking dengan `default`",
+  "`select` selalu memilih case pertama yang ditulis bila beberapa siap; timeout dengan `default`, dan non-blocking dengan `time.After` saja",
+  "`select` tidak bisa dipakai untuk timeout maupun operasi non-blocking di Go",
+  "`default` membuat `select` blok selamanya sampai ada channel yang siap"
+ ],
+ "GOI-04": [
+  "WaitGroup untuk menunggu goroutine, Mutex/RWMutex melindungi state; map biasa tak aman karena tulis bersamaan adalah data race fatal",
+  "WaitGroup menggantikan mutex untuk state bersama; map biasa aman dibaca dan ditulis bersamaan karena runtime menguncinya secara otomatis",
+  "RWMutex selalu lebih cepat daripada Mutex untuk semua pola akses data",
+  "Map bawaan Go sudah thread-safe sejak Go 1.9 sehingga tidak perlu dikunci"
+ ],
+ "GOI-05": [
+  "Membawa sinyal pembatalan, deadline, dan nilai request-scoped; pembatalan parent merambat ke semua turunan secara kooperatif",
+  "Membawa sinyal pembatalan dan membunuh goroutine turunan secara paksa begitu parent dibatalkan, tanpa perlu dicek di kode sama sekali",
+  "Menyimpan konfigurasi aplikasi global yang dibaca sekali saat startup",
+  "Menggantikan channel untuk mengirim data antar goroutine yang berjalan"
+ ],
+ "GOI-06": [
+  "Data race: `count++` bukan atomik sehingga update saling menimpa; deteksi dengan `-race`, perbaiki dengan `atomic.Int64` atau mutex",
+  "WaitGroup tidak menunggu goroutine selesai, sehingga `fmt.Println` jalan duluan; cukup tambahkan `time.Sleep` sebelum mencetak hasilnya",
+  "`GOMAXPROCS=1` cukup untuk memperbaikinya karena goroutine tidak lagi berjalan paralel",
+  "Kodenya benar dan selalu mencetak 1000 di setiap eksekusi pada mesin mana pun"
+ ],
+ "GOI-07": [
+  "Channel job dan hasil, N worker dengan WaitGroup, producer menutup channel job, goroutine lain menutup hasil, tiap send punya jalur `ctx.Done()`",
+  "Channel job dan hasil, N worker yang masing-masing menutup channel job setelah selesai, dan context diabaikan agar semua job pasti selesai diproses",
+  "Satu goroutine baru untuk setiap job tanpa batas jumlah worker yang berjalan",
+  "Proses semua job secara berurutan di goroutine utama agar hasilnya terurut"
+ ],
+ "GOI-08": [
+  "`2 2`, karena `append` tanpa alokasi baru menulis ke backing array yang sama sehingga `b` dan `c` berbagi memori",
+  "`1 2`, karena setiap `append` selalu membuat salinan backing array baru sehingga `b` dan `c` punya memori terpisah",
+  "`0 0`, karena `append` pada slice dengan kapasitas tersisa tidak mengubah panjang slice hasilnya",
+  "Panic index out of range, karena `b[3]` berada di luar panjang slice `a` yang hanya 3 elemen"
+ ],
+ "GOI-09": [
+  "Interface berisi (tipe, nilai); pointer nil yang dibungkus tetap punya tipe sehingga interface tidak nil; kembalikan literal `nil`",
+  "Interface hanya berisi nilai; pointer nil yang dibungkus diubah menjadi error kosong `\"\"` sehingga perbandingannya selalu bernilai false",
+  "`== nil` tidak bisa dipakai untuk membandingkan nilai bertipe error di Go",
+  "Compiler mengubah semua perbandingan dengan nil menjadi false untuk tipe pointer"
+ ],
+ "GOI-10": [
+  "Periksa error segera, wrap dengan `%w`, pakai `errors.Is` untuk sentinel dan `errors.As` untuk tipe error, `panic` hanya untuk bug",
+  "Periksa error segera, wrap dengan `%v` agar rantai terjaga, pakai `errors.As` untuk sentinel dan `errors.Is` untuk tipe error kustom",
+  "Gunakan panic/recover untuk semua alur error agar kode lebih ringkas dibaca",
+  "Log dan return error yang sama di setiap lapisan agar jejaknya lengkap di log"
+ ],
+ "GOI-11": [
+  "`2 1 0 10`",
+  "`2 1 0 5`",
+  "`3 3 3 10`",
+  "`0 1 2 5`"
+ ],
+ "GOI-12": [
+  "Pakai untuk struktur data/algoritma yang sama untuk banyak tipe; bila perilaku berbeda per tipe, itu tugas interface",
+  "Pakai untuk perilaku yang berbeda per tipe; bila struktur data sama untuk banyak tipe, itu tugas interface dan type switch",
+  "Selalu ganti semua interface dengan generics karena generics selalu lebih cepat",
+  "Generics wajib untuk setiap fungsi yang menerima slice sebagai parameter"
+ ],
+ "GOI-13": [
+  "Compiler menentukan variabel di stack atau lolos ke heap; GC concurrent mark-and-sweep, dituning lewat `GOGC`, `GOMEMLIMIT`, dan alokasi",
+  "Semua variabel disimpan di heap; GC generasional yang memindahkan objek seperti Java, dituning lewat `GOGC=0` agar GC dimatikan sepenuhnya",
+  "Escape analysis menghapus variabel yang tidak dipakai sebelum program dijalankan",
+  "GC Go hanya berjalan sekali saat program selesai dieksekusi"
+ ],
+ "GOI-14": [
+  "Mulai sederhana, kelompokkan paket per domain di `internal/`, entry point di `cmd/`, dan DI manual di `main`",
+  "Ikuti golang-standards/project-layout secara penuh karena itu standar resmi tim Go, lalu kelompokkan per lapisan teknis",
+  "Kelompokkan per lapisan teknis (models, controllers, services) langsung di root proyek",
+  "Tulis semua kode di satu file `main.go` agar mudah dicari dan dibaca"
+ ],
+ "GOI-15": [
+  "Table-driven test dengan `t.Run` subtest, helper seperti `t.Cleanup`/`t.TempDir`, `httptest` untuk handler, benchmark dan fuzzing bawaan",
+  "Satu fungsi test raksasa untuk semua kasus tanpa subtest, karena `go test` lebih cepat menjalankan satu fungsi besar daripada banyak",
+  "Wajib memakai framework mock eksternal untuk setiap test unit di proyek Go",
+  "Hanya test manual lewat Postman karena Go tidak punya framework test bawaan"
+ ],
+ "PYI-01": [
+  "`['a']` lalu `['a', 'b']`, karena default dievaluasi sekali saat `def`; pakai `None` sebagai default",
+  "`['a']` lalu `['b']`, karena setiap pemanggilan membuat list default baru yang kosong sebelum item ditambahkan",
+  "Error saat `def` dijalankan, karena Python melarang objek mutable seperti list menjadi nilai default parameter",
+  "`['a', 'b']` dua kali, karena kedua print baru dievaluasi setelah semua pemanggilan selesai"
+ ],
+ "PYI-02": [
+  "GIL: satu thread menjalankan bytecode; threading untuk I/O, multiprocessing untuk CPU-bound, asyncio untuk I/O konkurensi tinggi",
+  "GIL: satu proses per core; threading untuk CPU-bound murni Python, asyncio untuk paralel di banyak core, multiprocessing untuk I/O",
+  "GIL membuat semua kode multi-thread otomatis thread-safe, sehingga lock tidak pernah dibutuhkan di Python",
+  "asyncio membuat kode CPU-bound berjalan paralel di semua core tanpa perlu proses tambahan"
+ ],
+ "PYI-03": [
+  "Fungsi dengan `yield` yang menghasilkan nilai satu per satu secara lazy, memori konstan, hanya bisa diiterasi sekali",
+  "Fungsi dengan `yield` yang menghitung semua nilai di awal lalu menyimpannya, sehingga bisa diiterasi berkali-kali dan punya `len()`",
+  "Fungsi yang selalu berjalan di thread terpisah agar tidak memblokir program utama saat menghasilkan nilai",
+  "List yang otomatis diurutkan dan disimpan di disk agar hemat memori saat datanya besar"
+ ],
+ "PYI-04": [
+  "Fungsi yang menerima fungsi dan mengembalikan pembungkus; decorator berargumen butuh tiga lapis dan `functools.wraps`",
+  "Fungsi yang menerima fungsi dan mengubah kode sumbernya di disk; decorator berargumen cukup satu lapis tanpa fungsi pembungkus",
+  "Cara mendeklarasikan tipe data variabel yang diperiksa interpreter saat runtime",
+  "Komentar khusus yang dibaca Python saat runtime untuk mengubah perilaku fungsi itu"
+ ],
+ "PYI-05": [
+  "Menjamin setup dan cleanup berpasangan lewat `with` walau ada exception; dibuat dengan `__enter__`/`__exit__` atau `@contextmanager`",
+  "Menjamin setup dan cleanup lewat `with`, tetapi cleanup dilewati bila terjadi exception agar error asli tidak tertutup oleh error lain",
+  "Pengganti try/except yang menelan semua error di dalam blok sehingga program tidak pernah berhenti",
+  "Objek global yang menyimpan konfigurasi aplikasi dan hanya bisa dipakai untuk file teks"
+ ],
+ "PYI-06": [
+  "Dataclass ringan tanpa validasi runtime untuk objek internal; Pydantic memvalidasi dan menserialisasi di batas sistem",
+  "Dataclass memvalidasi tipe saat runtime untuk data dari luar; Pydantic objek ringan tanpa validasi untuk domain internal",
+  "Keduanya identik; Pydantic hanya nama lama dari dataclass sebelum Python 3.7 dirilis",
+  "Pydantic hanya untuk model database, sedangkan dataclass hanya untuk respons API"
+ ],
+ "PYI-07": [
+  "Type hint tak ditegakkan saat runtime; nilainya dari type checker dan library yang membacanya; Protocol memberi structural typing",
+  "Type hint ditegakkan saat runtime sehingga Python menolak argumen bertipe salah; Protocol mewajibkan pewarisan eksplisit dari induk",
+  "Generics tidak didukung di Python, sehingga koleksi hanya bisa diberi tipe `list` tanpa parameter",
+  "Type hint hanya berlaku di dalam class dan diabaikan sepenuhnya di fungsi biasa"
+ ],
+ "PYI-08": [
+  "Virtual environment per proyek, `pyproject.toml` sebagai standar, lock file untuk build reprodusibel, dan pisahkan dependency dev",
+  "Pasang semua paket secara global agar bisa dipakai semua proyek, lalu catat versinya di `requirements.txt` tanpa lock file apa pun",
+  "Gunakan `pip install` tanpa versi di image produksi agar selalu mendapat perbaikan keamanan terbaru",
+  "`setup.py` adalah standar baru yang menggantikan `pyproject.toml` untuk semua proyek Python"
+ ],
+ "PYI-09": [
+  "`requests.get` dan `time.sleep` blocking sehingga membekukan event loop; pakai `httpx.AsyncClient`/`asyncio.sleep` atau endpoint `def`",
+  "FastAPI otomatis menjalankan semua kode blocking di thread terpisah walau endpoint ditulis `async def`, jadi tidak ada masalah apa pun",
+  "Masalahnya hanya parameter `kode` di URL yang tidak di-encode sebelum dikirim ke API kurs",
+  "`async def` tidak boleh mengembalikan JSON sehingga respons harus dibuat manual dengan Response"
+ ],
+ "PYI-10": [
+  "Ingestion dengan metadata, chunking per struktur, hybrid retrieval dengan filter ACL dan rerank, jawaban bersitasi, plus evaluasi",
+  "Fine-tuning model dengan semua dokumen kebijakan setiap minggu, sehingga retrieval dan sitasi tidak lagi dibutuhkan saat menjawab",
+  "Masukkan semua dokumen ke satu prompt tanpa retrieval agar model melihat seluruh konteks sekaligus",
+  "Serahkan pengecekan hak akses ke LLM lewat instruksi di system prompt agar sederhana"
+ ],
+ "PYI-11": [
+  "Pilih lewat eksperimen recall@k; chunk rekursif per struktur, sisipkan konteks heading, dan satu model embedding untuk dokumen dan query",
+  "Pilih ukuran chunk terbesar yang muat di context window, lalu pakai model embedding berbeda untuk dokumen dan query agar hasilnya lebih akurat",
+  "Selalu potong per 100 karakter tanpa overlap, karena chunk kecil memberi recall tertinggi untuk semua jenis dokumen",
+  "Ganti model embedding kapan saja tanpa re-embed korpus, karena vektor semua model kompatibel"
+ ],
+ "PYI-12": [
+  "Dataset eval, metrik retrieval dan jawaban, assertion deterministik plus judge terkalibrasi, regresi di CI, serta tracing online",
+  "Cukup mencoba beberapa pertanyaan manual sebelum rilis, lalu mengandalkan keluhan pengguna untuk menemukan regresi setelah aplikasi rilis",
+  "Hanya mengukur latensi rata-rata dan biaya token per request di dashboard produksi",
+  "Mengandalkan skor benchmark publik model sebagai pengganti evaluasi aplikasi sendiri"
+ ],
+ "PYI-13": [
+  "Teks penyerang diperlakukan sebagai instruksi; mitigasi berlapis: least privilege, approval manusia, isolasi konten, validasi output",
+  "Teks penyerang diperlakukan sebagai instruksi; system prompt yang tegas sudah cukup karena model selalu memprioritaskan instruksi sistem",
+  "Matikan semua tool agar model tidak bisa melakukan apa pun yang berbahaya bagi pengguna",
+  "Prompt injection hanya terjadi pada model open source, bukan pada model komersial berbayar"
+ ],
+ "PYI-14": [
+  "Aplikasi mengirim definisi tool, model memilih tool dan argumen, aplikasi mengeksekusi; agent hanya bila langkah tak bisa ditentukan",
+  "Model mengeksekusi kode tool sendiri di server penyedia, lalu aplikasi hanya menerima hasil akhirnya tanpa perlu loop apa pun di sisi klien",
+  "Tool calling hanya dipakai untuk memanggil database, bukan API atau layanan eksternal lain",
+  "Agent selalu lebih murah daripada workflow karena memakai lebih sedikit panggilan model"
+ ],
+ "PYI-15": [
+  "Model routing, prompt caching, konteks kecil, batasi output, streaming, paralel, Batch API, dan cache jawaban, diukur dengan eval",
+  "Selalu pakai model terbesar agar jawaban sekali jadi, lalu matikan streaming supaya total waktu respons menjadi lebih pendek bagi pengguna",
+  "Kirim seluruh riwayat percakapan di setiap request agar model tidak perlu bertanya ulang",
+  "Naikkan `max_tokens` setinggi mungkin agar model tidak pernah memotong jawaban yang panjang"
+ ],
+ "TSI-01": [
+  "`1 7 5 4 6`, lalu `2` dan `3` dalam urutan yang tidak dijamin",
+  "`1 7 4 6 5`, lalu `2` dan `3` dalam urutan yang tidak dijamin",
+  "`1 7 5 4 6 2 3`, dengan `2` selalu sebelum `3` karena timer selalu dieksekusi sebelum check phase",
+  "`1 2 3 4 5 6 7`, karena Node.js menjalankan semua callback sesuai urutan baris kode"
+ ],
+ "TSI-02": [
+  "Fungsi yang mengingat variabel dari scope pembuatnya; `var` berbagi satu binding untuk semua callback yang jalan setelah loop selesai",
+  "Fungsi yang menyalin nilai variabel saat dibuat; `var` membuat binding baru per iterasi, tetapi `setTimeout` selalu membaca nilai akhir",
+  "Fungsi yang langsung dihapus dari memori setelah dipanggil sehingga variabelnya kembali ke nilai terakhir",
+  "`setTimeout` selalu mencetak 3 apa pun cara variabel loop dideklarasikan, termasuk dengan `let`"
+ ],
+ "TSI-03": [
+  "Ditentukan cara pemanggilan: `obj.method()` → obj, call/apply/bind → argumen, `new` → objek baru, arrow function memakai `this` lexical",
+  "Ditentukan tempat fungsi ditulis: method selalu terikat ke objek pemiliknya, dan arrow function bisa diubah `this`-nya dengan `bind` kapan saja",
+  "Selalu `globalThis` di semua mode, termasuk strict mode dan di dalam class modern",
+  "Selalu objek tempat fungsi didefinisikan, apa pun cara fungsi itu kemudian dipanggil"
+ ],
+ "TSI-04": [
+  "`===` tanpa konversi tipe (default yang benar); `==` melakukan coercion, dan `x == null` kadang dipakai untuk null/undefined",
+  "`==` tanpa konversi tipe sehingga lebih aman; `===` melakukan coercion dan sebaiknya hanya dipakai untuk membandingkan angka",
+  "Keduanya identik di JavaScript modern sejak ES2015, sehingga pilihan hanya soal gaya",
+  "`===` mengonversi tipe kedua sisi menjadi string lebih dulu sebelum membandingkan nilainya"
+ ],
+ "TSI-05": [
+  "`interface` untuk kontrak objek yang bisa diperluas dan declaration merging; `type` untuk union, tuple, dan utilitas",
+  "`type` untuk kontrak objek dengan declaration merging; `interface` untuk union, tuple, dan tipe utilitas seperti `Partial`",
+  "`interface` hanya bisa dipakai untuk mendeskripsikan class, bukan objek literal biasa",
+  "Keduanya identik; TypeScript mengubah semua `type` menjadi `interface` saat kompilasi"
+ ],
+ "TSI-06": [
+  "`any` mematikan pemeriksaan; `unknown` menerima apa pun tetapi harus dipersempit dulu; `never` tipe tanpa nilai untuk cabang mustahil",
+  "`unknown` mematikan pemeriksaan; `any` harus dipersempit dulu; `never` dipakai untuk nilai yang boleh null atau undefined di parameter",
+  "`any` adalah tipe yang paling aman untuk input eksternal karena menerima semua bentuk data",
+  "`unknown` sama dengan `any`, hanya ditulis lebih panjang untuk keperluan dokumentasi"
+ ],
+ "TSI-07": [
+  "Generics membuat tipe mengalir dari argumen ke hasil; constraint seperti `K extends keyof T` membatasi kunci valid saat compile",
+  "Generics membuat fungsi menerima tipe apa saja tanpa pemeriksaan; constraint menghapus pengecekan agar fungsi menjadi lebih fleksibel",
+  "Generics hanya berlaku untuk class, bukan untuk fungsi atau interface di TypeScript",
+  "Type argument harus selalu ditulis eksplisit di setiap pemanggilan fungsi generic"
+ ],
+ "TSI-08": [
+  "Union beberapa tipe dengan properti literal bersama sehingga narrowing otomatis; pastikan lengkap dengan `switch` dan cek `never`",
+  "Union beberapa tipe yang semua field-nya dibuat opsional, lalu kelengkapan dicek dengan `default` yang melempar error saat runtime",
+  "Union yang hanya boleh berisi string literal, bukan objek dengan beberapa properti",
+  "Cara menggabungkan dua interface menjadi satu tipe baru yang memuat semua properti"
+ ],
+ "TSI-09": [
+  "`Partial`, `Required`, `Readonly`, `Pick`/`Omit`, `Record`, `ReturnType`; `Partial` sendiri: `{ [K in keyof T]?: T[K] }`",
+  "`Partial`, `Required`, `Pick`, `Omit`; `Partial` sendiri: `type MyPartial<T> = T | undefined`, karena properti opsional berarti nilai boleh kosong",
+  "`Partial` sendiri: `type MyPartial<T> = Array<T>`, karena sebagian objek disimpan sebagai array",
+  "`Partial` sendiri: `type MyPartial<T> = { [K in T]: any }` yang membuat semua kunci bertipe any"
+ ],
+ "TSI-10": [
+  "Producer lebih cepat dari consumer sehingga buffer menumpuk; hormati `write()` yang false dan event `drain`, atau `pipeline()`",
+  "Producer lebih cepat dari consumer; naikkan `highWaterMark` tanpa batas agar buffer tidak pernah penuh dan data tidak tertahan",
+  "Backpressure adalah tekanan jaringan dari klien, sehingga solusinya menambah bandwidth server",
+  "Gunakan `.pipe()` karena `.pipe()` otomatis meneruskan error dan menutup semua stream yang terhubung"
+ ],
+ "TSI-11": [
+  "`worker_threads` untuk tugas CPU-bound, `cluster` untuk memakai semua core di satu mesin, `child_process` untuk program lain",
+  "`worker_threads` untuk I/O jaringan, `cluster` untuk tugas CPU-bound dalam satu proses, `child_process` untuk berbagi memori",
+  "Ketiganya identik; perbedaannya hanya nama modul yang dipakai di Node.js",
+  "`child_process` untuk berbagi memori lewat SharedArrayBuffer antar proses yang berjalan"
+ ],
+ "TSI-12": [
+  "`try/catch` di batas tepat, hindari floating promise, tangani `unhandledRejection` lalu restart bersih, dan bungkus error dengan `cause`",
+  "Tambahkan try/catch kosong di setiap fungsi async, lalu lanjutkan proses seperti biasa setelah `uncaughtException` agar server tetap hidup",
+  "Abaikan rejection karena Node.js otomatis mencatat dan memulihkannya tanpa menghentikan proses",
+  "Ganti semua `async/await` dengan callback agar error tidak pernah hilang dari stack"
+ ],
+ "TSI-13": [
+  "CommonJS memakai `require`/`module.exports` dan dimuat sinkron; ESM memakai `import`/`export`, statis, dan mendukung top-level await",
+  "ESM memakai `require`/`module.exports` dan dimuat sinkron; CommonJS dianalisis statis dan mendukung tree shaking jauh lebih baik",
+  "ESM tidak bisa dipakai di Node.js, hanya di browser modern dan bundler",
+  "Keduanya identik sejak Node 12 sehingga bisa dicampur bebas tanpa masalah apa pun"
+ ],
+ "TSI-14": [
+  "Cache tanpa batas, listener tak dilepas, timer tak di-clear, closure menahan objek besar; investigasi dengan membandingkan heap snapshot",
+  "Penyebab utamanya garbage collector yang malas, sehingga investigasi terbaik adalah restart server setiap jam sambil memantau RSS proses",
+  "Memory leak tidak mungkin terjadi di JavaScript karena ada garbage collector otomatis",
+  "Penyebabnya selalu library pihak ketiga, sehingga cukup memperbarui semua dependency"
+ ],
+ "TSI-15": [
+  "HTTPS dan helmet, CORS allowlist, validasi skema, JWT ketat, otorisasi per resource (cegah BOLA), query terparameter, rate limit",
+  "HTTPS dan CORS sebagai kontrol akses utama, JWT tanpa masa berlaku di localStorage, dan stack trace di respons error untuk debugging",
+  "Cukup mengandalkan CORS karena browser memblokir semua request yang tidak sah ke API",
+  "Validasi input hanya di frontend agar backend lebih cepat memproses setiap request"
+ ],
+ "KTI-01": [
+  "`String` dan `String?` dibedakan compiler; pakai `?.`, `?:`, `let`, smart cast, dan `!!` hanya bila terbukti non-null",
+  "Semua tipe Kotlin boleh null secara default; pakai `!!` di kode bisnis karena paling ringkas dan compiler sudah menjamin aman",
+  "Kotlin tidak pernah melempar NullPointerException dalam kondisi apa pun, termasuk saat interop",
+  "`?.` dan `!!` identik; perbedaannya hanya pada pesan error yang ditampilkan saat null"
+ ],
+ "KTI-02": [
+  "Data class menghasilkan equals/hashCode/toString/copy untuk DTO; sealed class membatasi subtype sehingga `when` exhaustive",
+  "Sealed class menghasilkan equals/hashCode/copy untuk DTO; data class membatasi subtype dan bisa diwarisi dari modul mana pun",
+  "Data class cocok untuk entity JPA dengan lazy loading karena equals berbasis semua properti",
+  "Data class tidak bisa punya properti, hanya method yang dihasilkan otomatis oleh compiler"
+ ],
+ "KTI-03": [
+  "Coroutine bisa ditangguhkan tanpa memblokir thread; `suspend` jadi state machine dengan `Continuation`, dispatcher menentukan thread",
+  "Coroutine sama dengan OS thread, dan `suspend` membuat fungsi berjalan di thread baru setiap kali dipanggil dari mana pun di dalam aplikasi",
+  "Kode blocking di dalam coroutine otomatis menjadi non-blocking tanpa perubahan apa pun",
+  "`suspend` hanya bisa dipakai di aplikasi Android, sehingga coroutine tidak relevan untuk service backend di server"
+ ],
+ "KTI-04": [
+  "Coroutine adalah anak dari scope; satu anak gagal membatalkan parent dan saudara (kecuali SupervisorJob), pembatalan kooperatif",
+  "Coroutine anak tetap berjalan setelah parent selesai; `GlobalScope` adalah cara terbaik menjamin lifecycle setiap coroutine di aplikasi server",
+  "Menangkap `CancellationException` lalu mengabaikannya adalah praktik aman agar coroutine tetap berjalan sampai tugasnya selesai",
+  "Satu anak gagal tidak memengaruhi parent maupun saudaranya, karena setiap coroutine selalu berjalan terisolasi penuh"
+ ],
+ "KTI-05": [
+  "`Flow` cold; `StateFlow` hot dengan nilai terkini dan konflasi; `SharedFlow` hot untuk banyak subscriber dengan replay/buffer",
+  "`Flow` hot dan dibagi semua collector; `StateFlow` cold untuk event sekali jalan seperti navigasi; `SharedFlow` menyimpan nilai terkini",
+  "Ketiganya identik; perbedaannya hanya nama kelas yang dipilih tim Kotlin untuk kompatibilitas dengan RxJava",
+  "`StateFlow` paling cocok untuk event sekali jalan seperti navigasi, karena nilai terakhir tidak pernah disimpan"
+ ],
+ "KTI-06": [
+  "`let`/`also` memakai `it`, `run`/`with`/`apply` memakai `this`; `let`/`run`/`with` mengembalikan hasil lambda, `apply`/`also` objeknya",
+  "`let`/`also` memakai `this`, `run`/`with`/`apply` memakai `it`; `apply`/`also` mengembalikan hasil lambda, sisanya mengembalikan objek itu sendiri",
+  "Semua scope function mengembalikan objek yang sama tanpa perbedaan, sehingga pilihan hanya soal gaya penulisan",
+  "`apply` mengembalikan hasil lambda, sedangkan `let` mengembalikan objeknya, sehingga `apply` cocok untuk transformasi"
+ ],
+ "KTI-07": [
+  "Menambah fungsi ke tipe yang ada tanpa mewarisinya; di bytecode jadi fungsi static, di-resolve statis, dan kalah dari member",
+  "Menambah fungsi ke tipe yang ada dengan mengubah class aslinya, mendukung polymorphism seperti override, dan bisa akses member private",
+  "Extension function bisa mengakses member private milik receiver karena dikompilasi menjadi bagian dari class itu",
+  "Extension function mengubah source class aslinya saat kompilasi, sehingga method baru terlihat juga dari kode Java"
+ ],
+ "KTI-08": [
+  "Waspadai platform types, class final (perlu plugin all-open/no-arg), `@Throws` untuk checked exception, dan `@JvmStatic`/`@JvmOverloads`",
+  "Spring otomatis membuat class Kotlin menjadi open tanpa plugin apa pun, dan koleksi read-only Kotlin tidak bisa diubah sama sekali dari kode Java",
+  "Kotlin dan Java tidak bisa dipakai bersamaan dalam satu proyek Spring, sehingga migrasi harus dilakukan sekaligus",
+  "Semua tipe dari Java otomatis dianggap non-null oleh compiler Kotlin, sehingga NPE tidak mungkin terjadi saat interop"
+ ],
+ "CSI-01": [
+  "Value type menyalin nilai saat assignment, reference type menyalin referensi; boxing konversi value type ke object yang mengalokasi heap",
+  "Value type menyalin referensi saat assignment, reference type menyalin nilai; boxing adalah enkripsi nilai sebelum disimpan di stack thread",
+  "Struct selalu disimpan di stack dalam semua kasus, termasuk saat menjadi field class atau elemen array di heap",
+  "Reference type tidak bisa bernilai null di C# modern, sehingga pengecekan null sudah tidak diperlukan lagi"
+ ],
+ "CSI-02": [
+  "`.Result` memblokir thread yang ditunggu kelanjutan await di SynchronizationContext satu thread; di Core memicu starvation, jadi async all the way",
+  "HttpClient tidak thread-safe, sehingga dua request bersamaan saling mengunci; solusinya menambah `Thread.Sleep` sebelum memanggil `.Result` di controller",
+  "`.Result` lebih cepat daripada `await` sehingga deadlock hanya terjadi di mesin lambat",
+  "Deadlock terjadi karena method controller tidak ditandai atribut `[Async]`, sehingga runtime menjalankannya di thread UI"
+ ],
+ "CSI-03": [
+  "`IEnumerable` dieksekusi di memori, `IQueryable` diterjemahkan ke SQL; parameter `IEnumerable` atau `ToList()` awal bisa memuat seluruh tabel",
+  "`IQueryable` dieksekusi di memori, `IEnumerable` diterjemahkan ke SQL; memakai `IQueryable` selalu memuat seluruh tabel ke memori aplikasi lebih dulu",
+  "Keduanya identik di EF Core karena query selalu diterjemahkan ke SQL, apa pun tipe yang dipakai untuk variabelnya",
+  "`IEnumerable` hanya bisa dipakai untuk array, bukan hasil query, sehingga EF Core selalu mengembalikan `IQueryable`"
+ ],
+ "CSI-04": [
+  "Operator LINQ hanya membangun query dan dieksekusi saat enumerasi; bug: closure menangkap variabel yang berubah dan multiple enumeration",
+  "Operator LINQ langsung mengeksekusi query saat `Where` ditulis, sehingga bug-nya adalah hasil yang disimpan terlalu lama di memori proses aplikasi",
+  "Deferred execution membuat query hanya bisa dijalankan satu kali, lalu enumerasi berikutnya melempar exception",
+  "Deferred execution hanya berlaku untuk array, bukan List, sehingga bug ini tidak mungkin muncul pada List"
+ ],
+ "CSI-05": [
+  "Singleton, scoped (per request), transient; captive dependency: service berumur panjang menahan yang lebih pendek (singleton + DbContext)",
+  "Singleton, scoped (satu untuk seluruh aplikasi), transient; captive dependency adalah service yang tidak terdaftar di container DI sama sekali",
+  "DbContext aman dipakai sebagai singleton karena thread-safe dan otomatis membuka koneksi baru untuk setiap request",
+  "Transient berarti satu instance per request HTTP, sedangkan scoped berarti instance baru setiap kali di-inject"
+ ],
+ "CSI-06": [
+  "Entity di-track dengan snapshot untuk menghasilkan UPDATE; N+1 dideteksi lewat log SQL/APM, diperbaiki dengan proyeksi atau `Include`",
+  "Change tracking dimatikan secara default; N+1 hanya terjadi saat memakai Dapper, dan `AsNoTracking()` membuat query baca menjadi lebih lambat",
+  "N+1 dideteksi dengan menghitung jumlah class entity di proyek, karena setiap entity selalu menambah satu query",
+  "Change tracking menyimpan setiap perubahan langsung ke database tanpa `SaveChanges`, sehingga transaksi tidak perlu"
+ ],
+ "CSI-07": [
+  "Reference type dengan value equality, cocok untuk DTO, value object, dan event; kurang cocok untuk entity EF Core",
+  "Value type yang selalu disimpan di stack, cocok untuk entity EF Core yang mutable karena ekspresi `with` membuat deep copy",
+  "Record cocok untuk semua entity EF Core karena change tracking membaca properti init-only",
+  "Ekspresi `with` membuat salinan dalam (deep copy) dari semua properti, termasuk objek referensi yang bersarang"
+ ],
+ "CSI-08": [
+  "Analisis compile-time yang memberi warning; tak ada pemeriksaan runtime, sehingga data dari luar tetap bisa null dan perlu validasi",
+  "Analisis runtime yang melempar exception lebih awal, sehingga semua NullReferenceException tercegah tanpa validasi tambahan di kode aplikasi",
+  "Operator `!` menambahkan pemeriksaan null saat runtime di setiap akses, sehingga exception muncul lebih awal",
+  "NRT hanya berlaku untuk value type seperti `int?`, sedangkan reference type tetap tidak diperiksa compiler"
+ ],
+ "R-01": [
+  "Selalu 0, karena effect berdependency kosong dibuat sekali sehingga closure memegang nilai awal (stale closure)",
+  "Selalu jumlah klik terbaru, karena `setInterval` membaca state terkini setiap kali callback-nya dijalankan oleh browser",
+  "Error, karena `setInterval` tidak boleh dipanggil di dalam `useEffect` tanpa `useCallback`",
+  "Tidak menampilkan apa pun, karena interval dibersihkan sebelum sempat berjalan sekali"
+ ],
+ "R-02": [
+  "`useEffect` berjalan setelah paint; `useLayoutEffect` sinkron setelah mutasi DOM sebelum paint, untuk mengukur layout tanpa flicker",
+  "`useLayoutEffect` berjalan setelah paint; `useEffect` sinkron sebelum paint, sehingga `useEffect` paling cocok untuk mengukur layout elemen",
+  "`useLayoutEffect` berjalan di server saat SSR, sedangkan `useEffect` hanya di browser",
+  "Keduanya identik; `useLayoutEffect` hanya nama lama yang dipertahankan React demi kompatibilitas class component"
+ ],
+ "R-03": [
+  "Arsitektur rekonsiliasi yang memecah render menjadi unit kecil yang bisa diprioritaskan, dijeda, dan dilanjutkan",
+  "Arsitektur yang mengganti Virtual DOM dengan manipulasi DOM langsung agar render selalu sinkron dan tidak pernah dijeda",
+  "Sistem routing bawaan React untuk berpindah halaman tanpa reload, menggantikan React Router di proyek baru",
+  "Library CSS bawaan React untuk mengatur gaya komponen berdasarkan state global yang disimpan di context"
+ ],
+ "R-04": [
+  "Rendering yang bisa diinterupsi dan diprioritaskan; `startTransition` menandai update non-urgent, `useDeferredValue` menunda nilai",
+  "Rendering di banyak thread CPU sekaligus; `startTransition` menjalankan update di worker terpisah agar UI tidak pernah tertahan sedikit pun",
+  "Mode untuk menjalankan dua aplikasi React di satu halaman sekaligus, masing-masing dengan root dan state sendiri",
+  "Mode yang mematikan state management agar render lebih cepat, sehingga komponen hanya menerima props statis"
+ ],
+ "R-05": [
+  "`React.memo` mencegah render ulang bila props sama, `useCallback` menjaga referensi fungsi, `useMemo` menjaga hasil hitungan",
+  "`React.memo` membuat state global, `useMemo` menjaga referensi fungsi, dan `useCallback` menjaga hasil perhitungan yang mahal di setiap render",
+  "Ketiganya wajib dipakai di setiap komponen agar React tidak pernah render ulang, apa pun perubahan props-nya",
+  "Ketiganya hanya bekerja di class component, bukan function component, sehingga hooks tidak bisa memakainya"
+ ],
+ "R-06": [
+  "Memecah bundle menjadi chunk yang dimuat saat dibutuhkan dengan `React.lazy` dan `Suspense`",
+  "Memecah komponen menjadi file CSS dan JavaScript terpisah lalu memuat semuanya sekaligus saat aplikasi pertama kali dibuka",
+  "Menyalin kode aplikasi ke beberapa server agar pengguna memuatnya dari lokasi terdekat",
+  "Menulis ulang sebagian kode dalam bahasa lain seperti WebAssembly agar ukuran bundle JavaScript lebih kecil"
+ ],
+ "R-07": [
+  "Fungsi berawalan `use` yang memanggil hooks lain; `useFetch` menyimpan data, loading, error, dan membatalkan dengan `AbortController`",
+  "Fungsi biasa yang tidak boleh memanggil hooks lain; `useFetch` mengembalikan Promise yang langsung di-await di dalam body komponen saat render",
+  "Komponen class yang mengembalikan JSX berisi data dari server, lalu dipakai ulang lewat pewarisan class",
+  "Hook bawaan React untuk HTTP yang tersedia sejak React 18, sehingga tidak perlu ditulis sendiri sama sekali"
+ ],
+ "R-08": [
+  "Saat state kompleks, state berikutnya bergantung pada sebelumnya, atau logika update rumit",
+  "Saat state hanya satu boolean sederhana, karena `useReducer` selalu lebih cepat daripada `useState` untuk nilai primitif",
+  "Saat komponen tidak punya state sama sekali dan hanya menerima props dari parent untuk ditampilkan",
+  "Saat state perlu dibagi ke seluruh aplikasi tanpa Context, karena reducer otomatis bersifat global"
+ ],
+ "R-09": [
+  "Context API dengan Provider dan `useContext`",
+  "Menyimpan data di variabel global `window` agar bisa dibaca semua komponen tanpa melewati props",
+  "Mengirim data lewat parameter URL agar setiap komponen membacanya sendiri",
+  "Menyalin state ke setiap komponen yang membutuhkan saat mount"
+ ],
+ "R-10": [
+  "Merender ke DOM node di luar parent tetapi tetap di React tree; untuk modal, tooltip, dan dropdown yang harus keluar dari overflow",
+  "Merender komponen ke tab browser baru agar modal tidak tertutup elemen lain dan event-nya diproses terpisah dari React tree utama",
+  "Cara memindahkan aplikasi React ke server lain tanpa mengubah kode, dengan merender ulang seluruh tree di sana",
+  "Cara mengimpor komponen dari library eksternal secara dinamis saat pengguna membuka halaman tertentu"
+ ],
+ "R-11": [
+  "Komponen-komponen yang berkomunikasi implisit lewat context sehingga consumer bebas menyusun bagiannya (mis. Tabs, Tab, Panel)",
+  "Komponen-komponen yang digabung menjadi satu file besar agar props tidak perlu diteruskan antar file sama sekali oleh parent",
+  "Komponen yang hanya boleh menerima tepat satu child di dalamnya, sehingga struktur JSX selalu datar",
+  "Pattern untuk menggabungkan CSS dan JavaScript dalam satu komponen agar gaya tidak bocor ke komponen lain"
+ ],
+ "R-12": [
+  "Komponen yang menangkap error render di subtree dan menampilkan fallback; dibuat dengan class (`getDerivedStateFromError`)",
+  "Hook bawaan `useErrorBoundary` yang menangkap semua error termasuk di event handler dan kode async di dalam komponen anak",
+  "Try/catch global di file `index.js` yang membungkus `createRoot`, sehingga semua error render tertangkap di sana",
+  "Komponen yang hanya menangkap error jaringan dari `fetch`, bukan error yang terjadi saat render komponen"
+ ],
+ "R-13": [
+  "Tambah halaman saat elemen terakhir terlihat (mis. IntersectionObserver pada item terakhir), lalu gabungkan data baru ke daftar",
+  "Pakai `setInterval` untuk menambah halaman setiap detik selama pengguna berada di halaman, tanpa memeriksa posisi scroll sama sekali",
+  "Muat seluruh data sekaligus saat aplikasi dibuka agar scroll terasa mulus, walau datanya berisi puluhan ribu baris",
+  "Reload halaman setiap kali pengguna mencapai bawah daftar agar server mengirim halaman berikutnya"
+ ],
+ "R-14": [
+  "Berbagi logika dengan meneruskan fungsi sebagai prop yang menentukan apa yang dirender",
+  "Berbagi state dengan menyimpannya di context global, lalu setiap komponen membaca prop `render` dari Provider",
+  "Merender komponen ke DOM node di luar parent, misalnya untuk modal dan tooltip",
+  "Menunda render komponen sampai data dari server siap, lalu menampilkan fallback"
+ ],
+ "R-15": [
+  "Virtualization hanya merender item yang terlihat di viewport, mis. dengan `FixedSizeList`",
+  "Virtualization merender semua item sekali lalu menyembunyikan yang tidak terlihat dengan CSS `display: none`",
+  "Memecah list menjadi beberapa halaman web terpisah yang dimuat lewat navigasi biasa",
+  "Menyimpan seluruh list di localStorage agar tidak perlu dirender sama sekali oleh React"
+ ],
+ "R-16": [
+  "Store dibuat dengan `create` berisi state dan aksi yang memanggil `set`/`get`; komponen berlangganan lewat hook dan selector",
+  "Store dibuat dengan reducer dan action type seperti Redux klasik, lalu komponen wajib dibungkus Provider di setiap halaman aplikasi",
+  "State Zustand hilang setiap kali komponen dirender ulang, sehingga harus disalin ke `useState` lebih dulu",
+  "Zustand hanya bisa berjalan di server, bukan di browser, sehingga cocok untuk server component saja"
+ ],
+ "R-17": [
+  "Meneruskan ref dari parent ke DOM element atau instance di dalam child component",
+  "Meneruskan props dari parent ke komponen yang lebih dalam tanpa perlu context atau props drilling",
+  "Membuat komponen tidak bisa dirender ulang oleh parent-nya walau props berubah",
+  "Membuat referensi ke komponen sebelumnya dalam riwayat navigasi browser pengguna"
+ ],
+ "R-18": [
+  "Perbarui UI sebelum respons server datang, lalu ganti dengan data server bila sukses atau rollback bila gagal",
+  "Perbarui UI sebelum respons server datang, lalu biarkan perubahan itu tetap tampil walaupun server gagal menyimpannya",
+  "Tunggu respons server lebih dulu, baru tampilkan perubahan di UI agar data yang terlihat selalu akurat",
+  "Kirim request yang sama dua kali secara paralel agar respons yang lebih cepat dipakai lebih dulu"
+ ],
+ "R-19": [
+  "Library server state untuk fetching, caching, sinkronisasi, background refetch, deduplikasi request, dan optimistic update",
+  "Library state lokal untuk form yang menggantikan `useState` di setiap input, lengkap dengan validasi skema bawaan dari server",
+  "Pengganti React Router untuk navigasi antar halaman yang menyimpan cache data di URL",
+  "Library CSS-in-JS untuk menata komponen berdasarkan data yang diambil dari server"
+ ],
+ "R-20": [
+  "Input uncontrolled dengan `register` sehingga render ulang minimal, ditambah validasi skema (mis. Zod lewat resolver)",
+  "Setiap input dikontrol dengan `useState` agar form selalu render ulang di setiap ketikan dan validasi berjalan seketika",
+  "Simpan state form di Redux untuk setiap ketikan pengguna agar semua komponen bisa membacanya",
+  "Validasi hanya di server tanpa umpan balik di form, sehingga pengguna melihat error setelah submit"
+ ],
+ "R-21": [
+  "Komponen yang membaca data bisa menangguhkan render, dan `Suspense` menampilkan fallback sampai data siap (mis. `useSuspenseQuery`)",
+  "`Suspense` menggantikan error boundary dan menghentikan seluruh aplikasi sampai semua data di semua halaman selesai dimuat dari server",
+  "`Suspense` hanya dipakai untuk lazy loading gambar di halaman, bukan untuk komponen atau data",
+  "`Suspense` menyimpan data hasil fetch di localStorage agar render berikutnya tidak perlu menunggu"
+ ],
+ "R-22": [
+  "CSR dirender di browser; SSR di server setiap request; SSG saat build; ISR saat build lalu direvalidasi berkala",
+  "CSR dirender di server setiap request; SSR di browser; SSG setiap request; ISR hanya di browser setelah halaman dimuat",
+  "SSG dirender setiap request, sedangkan ISR hanya dirender sekali saat build dan tidak pernah diperbarui",
+  "Keempatnya identik; perbedaannya hanya nama yang dipakai di framework yang berbeda seperti Next dan Remix"
+ ],
+ "R-23": [
+  "Hook `useDebounce` yang memperbarui nilai setelah jeda dengan `setTimeout`, dan membersihkan timer saat nilai berubah",
+  "Hook yang memakai `setInterval` tanpa dihentikan, sehingga request dikirim berkala selama pengguna masih mengetik di input",
+  "Nonaktifkan input sampai server membalas request sebelumnya, sehingga pengguna harus menunggu setiap huruf",
+  "Kirim request untuk setiap ketikan tanpa jeda agar hasil pencarian selalu terbaru di layar"
+ ],
+ "R-24": [
+  "Mengontrol API yang di-expose ke parent lewat ref (mis. hanya `play`/`pause`), bukan seluruh DOM node",
+  "Menyimpan nilai antar render tanpa memicu render ulang, sehingga cocok untuk menyimpan timer atau nilai sebelumnya",
+  "Mengimpor komponen secara dinamis saat dibutuhkan agar bundle awal lebih kecil",
+  "Membuat komponen sepenuhnya imperatif tanpa state, dengan memanipulasi DOM langsung"
+ ],
+ "R-25": [
+  "Event drag and drop HTML5 (`onDragStart`, `onDragOver` dengan `preventDefault`, `onDrop`) dan susun ulang array berdasarkan indeks",
+  "Membaca posisi mouse dengan `setInterval` setiap 10 ms, lalu mengubah urutan elemen langsung di DOM tanpa memperbarui state React",
+  "Drag and drop tidak mungkin dibuat tanpa library pihak ketiga, karena React tidak mendukung event drag",
+  "Ubah posisi elemen dengan CSS `position: absolute` tanpa state, lalu urutan dibaca ulang dari DOM saat disimpan"
+ ],
+ "SB-01": [
+  "Instantiation → dependency injection → `@PostConstruct` → bean siap dipakai → `@PreDestroy` saat shutdown",
+  "Instantiation → `@PostConstruct` → dependency injection → bean siap dipakai → `@PreDestroy` saat shutdown",
+  "`@PreDestroy` → instantiation → injection → `@PostConstruct`, karena pembersihan dilakukan sebelum bean dibuat",
+  "Bean dibuat ulang setiap request tanpa callback lifecycle apa pun, sehingga inisialisasi diulang terus"
+ ],
+ "SB-02": [
+  "Terima `page`, `size`, `sort`, buat `PageRequest.of(...)` dengan `Sort`, kembalikan `Page` (ukuran maksimum dibatasi, proyeksi ke DTO)",
+  "Ambil semua data dengan `findAll()` lalu potong di controller sesuai `page` dan `size`, karena Spring Data JPA tidak mendukung pagination",
+  "Gunakan offset manual lewat concatenation string SQL di repository, karena `Pageable` tidak bisa dipakai di query",
+  "Pagination hanya bisa dilakukan di frontend setelah semua data dikirim dari server dalam satu respons"
+ ],
+ "SB-03": [
+  "Aktifkan `@EnableCaching`, pakai `@Cacheable` untuk baca, `@CachePut` untuk memperbarui, dan `@CacheEvict` saat data berubah",
+  "Aktifkan `@EnableCaching`, lalu `@Cacheable` otomatis menyinkronkan cache antar server dan menghapus entri saat data berubah",
+  "Simpan hasil query di variabel static tanpa invalidasi apa pun, karena data jarang berubah setelah ditulis",
+  "Cache wajib disimpan di database yang sama dengan data aslinya agar konsistensi selalu terjaga"
+ ],
+ "SB-04": [
+  "Propagation mengatur hubungan dengan transaksi yang ada (REQUIRED, REQUIRES_NEW, ...); isolation mengatur anomali yang dicegah",
+  "Isolation mengatur apakah transaksi baru dibuat (REQUIRED, REQUIRES_NEW); propagation mengatur anomali yang dicegah (SERIALIZABLE)",
+  "Propagation mengatur jumlah thread, sedangkan isolation mengatur jumlah koneksi yang dibuka ke database",
+  "Keduanya hanya berlaku untuk database MongoDB, sedangkan database relasional mengabaikan pengaturan ini"
+ ],
+ "SB-05": [
+  "Membangun kondisi query dinamis dari potongan `Specification` yang digabung `and`/`or` lewat `JpaSpecificationExecutor`",
+  "Membuat repository terpisah untuk setiap kombinasi filter, lalu memilih repository yang tepat di service berdasarkan parameter",
+  "Menulis query SQL manual untuk setiap kombinasi filter yang mungkin dikirim klien dari form pencarian",
+  "Menyaring data di memori setelah memanggil `findAll()`, karena query dinamis tidak didukung Spring Data"
+ ],
+ "SB-06": [
+  "Publisher memanggil `publishEvent`, listener menangani dengan `@EventListener` atau `@TransactionalEventListener` (mis. AFTER_COMMIT)",
+  "Publisher memanggil `publishEvent`, lalu Spring otomatis mengirim event itu ke Kafka sebelum transaksi database dimulai di service",
+  "Event-driven di Spring wajib memakai message broker eksternal, karena event in-process tidak didukung",
+  "Listener selalu dipanggil sebelum transaksi dimulai, sehingga tidak bisa membaca data yang baru disimpan"
+ ],
+ "SB-07": [
+  "Filter per request yang memakai token bucket per klien (mis. Bucket4j) dan membalas 429 saat token habis",
+  "Filter yang menambahkan `Thread.sleep` di setiap request agar klien otomatis melambat tanpa menerima status error",
+  "Membatasi jumlah thread Tomcat menjadi satu untuk semua klien agar request diproses bergiliran",
+  "Rate limiting hanya bisa dilakukan di load balancer, bukan di aplikasi Spring Boot itu sendiri"
+ ],
+ "SB-08": [
+  "DTO memisahkan kontrak API dari entity; MapStruct membuat kode mapping saat compile dari interface `@Mapper`",
+  "DTO memisahkan kontrak API dari entity; MapStruct memakai reflection saat runtime sehingga lebih lambat daripada mapping manual",
+  "DTO harus sama persis dengan entity agar mapping sederhana dan tidak perlu library tambahan",
+  "MapStruct menggantikan JPA untuk mengakses database, sehingga repository tidak diperlukan lagi"
+ ],
+ "SB-09": [
+  "`@EnableAsync` lalu method `@Async` (dipanggil lewat proxy dari bean lain) yang mengembalikan `CompletableFuture`, dengan executor",
+  "`@EnableAsync` lalu method `@Async` yang tetap berjalan asinkron walau dipanggil lewat `this` di class yang sama tanpa proxy",
+  "`@Async` membuat method berjalan di thread yang sama tetapi lebih cepat karena dioptimasi JIT",
+  "Pemrosesan async hanya bisa dilakukan dengan WebFlux, sehingga aplikasi Spring MVC harus dimigrasi"
+ ],
+ "SB-10": [
+  "Optimistic memakai `@Version` dan mendeteksi konflik saat update; pessimistic mengunci baris saat dibaca (`SELECT ... FOR UPDATE`)",
+  "Pessimistic memakai `@Version` dan mendeteksi konflik saat update; optimistic mengunci seluruh tabel saat data dibaca pertama kali",
+  "Keduanya hanya bisa dipakai di database NoSQL, karena database relasional sudah mengunci baris otomatis",
+  "Optimistic mengunci tabel, sedangkan pessimistic tidak mengunci apa pun dan hanya membandingkan versi"
+ ],
+ "SB-11": [
+  "Buat anotasi `@Constraint(validatedBy = ...)` dan class yang mengimplementasikan `ConstraintValidator`",
+  "Buat anotasi biasa tanpa `@Constraint`, lalu panggil validasinya manual dengan if-else di setiap method controller",
+  "Tambahkan pola regex langsung di nama field DTO agar Spring membacanya saat binding request",
+  "Custom validator hanya bisa dibuat di frontend, sedangkan backend cukup memakai anotasi bawaan"
+ ],
+ "SB-12": [
+  "Breaker memantau kegagalan; lewat ambang ia OPEN dan panggilan gagal cepat ke fallback, lalu HALF_OPEN untuk uji pemulihan",
+  "Breaker me-retry panggilan tanpa batas sampai berhasil, lalu OPEN untuk mematikan server bila ada satu error saja di dependensi",
+  "Circuit breaker hanya dipakai untuk koneksi database, bukan untuk panggilan HTTP ke service lain",
+  "Breaker mematikan server begitu ada satu error, lalu menyalakannya lagi setelah administrator turun tangan"
+ ],
+ "SB-13": [
+  "Simpan tenant dari request (mis. header) di `ThreadLocal` lewat filter, arahkan data source/filter tenant, lalu bersihkan ThreadLocal",
+  "Simpan tenant di variabel static global yang diisi filter, sehingga semua thread membaca tenant terakhir tanpa perlu dibersihkan lagi",
+  "Satu database tanpa kolom tenant untuk semua pelanggan, karena data tiap pelanggan dipisah di sisi frontend",
+  "Multi-tenancy tidak bisa diterapkan di Spring Boot, sehingga setiap pelanggan butuh aplikasi terpisah"
+ ],
+ "SB-14": [
+  "Tandai baris terhapus (mis. `deleted_at`) dengan `@SQLDelete` dan saring otomatis lewat filter/restriction, bukan hapus fisik",
+  "Hapus baris secara fisik dengan `DELETE`, lalu simpan salinannya di file log aplikasi agar bisa dipulihkan bila suatu saat diperlukan",
+  "Soft delete berarti `DELETE` dengan `LIMIT 1` per transaksi agar penghapusan berjalan lebih aman",
+  "Pindahkan baris ke database lain setiap hari lewat job terjadwal, lalu hapus dari tabel aslinya"
+ ],
+ "SB-15": [
+  "`@EnableScheduling` lalu `@Scheduled` dengan `fixedRate` (dari awal eksekusi), `fixedDelay` (setelah selesai), atau `cron`",
+  "`@EnableScheduling` lalu `@Scheduled` dengan `fixedDelay` (dari awal eksekusi) atau `fixedRate` (setelah selesai), keduanya sama",
+  "`@Scheduled` hanya berjalan sekali saat aplikasi startup, sehingga job berkala butuh cron di sistem operasi",
+  "Scheduled job wajib memakai Quartz di Spring Boot, karena anotasi bawaan tidak mendukung ekspresi cron"
+ ],
+ "SB-16": [
+  "Framework pemrosesan data besar berbasis chunk (reader → processor → writer) dengan job dan step yang bisa di-restart",
+  "Framework untuk menjalankan request HTTP paralel dalam jumlah besar ke layanan eksternal dengan retry dan backoff otomatis",
+  "Alat untuk membuat UI admin otomatis dari entity JPA, lengkap dengan form tambah dan ubah data",
+  "Pengganti JPA untuk query sederhana yang menulis SQL langsung tanpa entity maupun repository"
+ ],
+ "SB-17": [
+  "Versi lewat URL (`/api/v1`), header, atau media type, dengan kontrak lama dipertahankan selama masa transisi",
+  "Ubah respons API langsung tanpa memberi tahu klien, karena klien yang baik akan menyesuaikan diri dengan perubahan",
+  "Versioning hanya bisa dilakukan lewat nama domain yang berbeda untuk setiap versi API yang dirilis",
+  "Buat aplikasi baru untuk setiap klien yang membutuhkan versi lain, lalu deploy terpisah di server sendiri"
+ ],
+ "SB-18": [
+  "Tool migrasi yang menjalankan skrip SQL berversi (`V1__...sql`) berurutan dan mencatatnya di tabel riwayat",
+  "Tool backup yang menyalin database setiap jam dan mencatat setiap salinan di tabel riwayat untuk dipulihkan",
+  "ORM yang membuat tabel otomatis dari class entity setiap kali aplikasi dijalankan di lingkungan mana pun",
+  "Pengganti JPA untuk menulis query yang memetakan hasil SQL langsung ke DTO tanpa entity"
+ ],
+ "SB-19": [
+  "`@EnableWebSocketMessageBroker` dengan endpoint STOMP dan message broker (mis. `/topic`), lalu kirim lewat `SimpMessagingTemplate`",
+  "`@Scheduled` yang mem-polling database setiap detik lalu mengirim hasilnya ke klien lewat respons HTTP biasa yang sudah selesai dikirim",
+  "WebSocket hanya bisa diimplementasikan dengan Node.js, sehingga Spring Boot harus memakai service terpisah",
+  "Mengirim pesan real-time lewat email ke setiap pengguna, karena koneksi persisten terlalu mahal untuk server"
+ ],
+ "SB-20": [
+  "`@SpringBootTest` + `@AutoConfigureMockMvc` (atau `@WebMvcTest`), mock dengan `@MockitoBean`, lalu panggil endpoint dan cek hasil",
+  "`@SpringBootTest` dengan `@MockBean` sebagai satu-satunya cara mock di Spring Boot 4, lalu jalankan aplikasi di port acak setiap test",
+  "Jalankan aplikasi di produksi lalu panggil endpoint secara manual, karena test otomatis tidak bisa meniru HTTP",
+  "MockMvc hanya bisa menguji service, bukan controller, sehingga endpoint harus diuji lewat Postman"
+ ],
+ "KF1-01": [
+  "Platform event streaming terdistribusi (commit log) untuk throughput tinggi, decoupling, durabilitas, skalabilitas, dan replay",
+  "Antrean tugas yang menghapus pesan begitu dibaca consumer, sehingga cocok untuk job sekali jalan tanpa kebutuhan replay apa pun",
+  "Cache in-memory pengganti Redis untuk menyimpan sesi dan data yang sering dibaca aplikasi",
+  "Database relasional terdistribusi untuk transaksi ACID lintas tabel yang menggantikan PostgreSQL di backend"
+ ],
+ "KF1-02": [
+  "Broker, topic, partition, producer, consumer, consumer group, controller metadata (KRaft/ZooKeeper), dan offset",
+  "Broker, queue, exchange, binding, dan routing key yang menentukan antrean tujuan setiap pesan seperti di RabbitMQ",
+  "Bucket, object, dan key seperti layanan object storage, dengan pesan disimpan sebagai file terpisah",
+  "Table, row, column, dan index seperti database relasional, dengan pesan diakses lewat query SQL"
+ ],
+ "KF1-03": [
+  "Kafka berbasis log dengan retensi dan replay, urutan per partisi, pull-based; MQ tradisional menghapus pesan setelah ack, push-based",
+  "Kafka menghapus pesan setelah dibaca dan push-based; RabbitMQ menyimpan pesan selamanya dengan urutan global di semua antrean broker",
+  "Keduanya identik; perbedaannya hanya bahasa pemrograman yang dipakai untuk menulis kode broker",
+  "RabbitMQ selalu punya throughput lebih tinggi untuk semua beban, sehingga Kafka hanya cocok untuk log"
+ ],
+ "KF2-01": [
+  "Topic dibagi menjadi partisi; urutan dijamin per partisi, key sama selalu ke partisi sama, tanpa key dibagi rata",
+  "Topic dibagi menjadi partisi; urutan dijamin di seluruh topic, dan key menentukan broker tujuan, bukan partisi tujuan",
+  "Satu topic hanya boleh punya satu partisi agar urutan pesan terjaga di semua consumer group",
+  "Partisi dipilih acak untuk setiap pesan, termasuk pesan yang punya key, agar beban broker merata"
+ ],
+ "KF2-02": [
+  "Nomor urut unik per record dalam partisi; consumer melacak posisinya lewat auto-commit, commit manual, atau penyimpanan eksternal",
+  "Waktu pengiriman pesan dalam milidetik yang dipakai consumer untuk mengurutkan ulang pesan dari semua partisi di satu topic",
+  "Nomor yang diubah broker setiap kali pesan dibaca oleh consumer, sehingga pembacaan ulang menghasilkan nomor baru",
+  "Nomor yang sama untuk semua partisi di satu topic, sehingga offset bisa dipakai lintas partisi"
+ ],
+ "KF2-03": [
+  "Pertimbangkan throughput target, paralelisme consumer, overhead per partisi, dan urutan; partisi bisa ditambah, tak bisa dikurangi",
+  "Buat partisi sebanyak mungkin sejak awal, karena partisi bisa dikurangi kapan saja tanpa efek pada urutan maupun data lama",
+  "Selalu pakai satu partisi agar urutan semua pesan terjaga, walau hanya satu consumer yang bisa membaca",
+  "Samakan jumlah partisi dengan jumlah broker di cluster, karena satu broker hanya boleh memegang satu partisi"
+ ],
+ "KF3-01": [
+  "Record diserialisasi, dipilih partisinya, dikumpulkan per batch di RecordAccumulator, lalu thread sender mengirim sesuai `acks`",
+  "Setiap record dikirim langsung satu per satu tanpa batching, lalu producer menunggu consumer membaca sebelum mengirim record berikutnya",
+  "Producer menulis langsung ke disk broker lewat koneksi NFS, tanpa protokol jaringan Kafka",
+  "Producer mengirim record ke semua broker sekaligus agar setiap broker punya salinan lengkap"
+ ],
+ "KF3-02": [
+  "`acks=0` tanpa menunggu (bisa hilang), `acks=1` menunggu leader, `acks=all` menunggu semua ISR (paling aman, latensi lebih tinggi)",
+  "`acks=0` menunggu semua ISR (paling aman), `acks=1` menunggu leader, dan `acks=all` tanpa menunggu (tercepat tetapi bisa hilang)",
+  "`acks` hanya mengatur level kompresi pesan sebelum dikirim, bukan konfirmasi penulisan di broker",
+  "`acks=all` menunggu semua consumer selesai membaca pesan sebelum producer boleh mengirim lagi"
+ ],
+ "KF3-03": [
+  "Producer ID dan nomor urut mencegah duplikat saat retry; exactly-once butuh transactional producer dan consumer `read_committed`",
+  "Producer ID dan nomor urut menghapus pesan lama di topic, sehingga exactly-once cukup dicapai dengan `acks=0` tanpa transaksi",
+  "Idempotent berarti consumer tidak perlu commit offset lagi, karena broker mencatat posisi baca",
+  "Idempotent producer hanya bekerja untuk topic satu partisi, karena nomor urut berlaku global"
+ ],
+ "KF4-01": [
+  "Consumer menarik (poll) pesan; dalam satu group setiap partisi dibaca satu consumer, dan beberapa group membaca topic secara independen",
+  "Broker mendorong pesan ke consumer; dalam satu group setiap partisi dibaca semua consumer, dan group lain harus menunggu gilirannya",
+  "Consumer group hanya boleh punya satu consumer di dalamnya, sehingga paralelisme didapat dari banyak group",
+  "Satu partisi dibaca bergantian oleh semua consumer secara round-robin agar beban selalu merata"
+ ],
+ "KF4-02": [
+  "Pembagian ulang partisi saat consumer bergabung/keluar atau partisi bertambah; konsumsi bisa berhenti dan offset belum commit terduplikasi",
+  "Pembagian ulang data antar broker setiap jam agar ukuran disk seimbang, tanpa memengaruhi consumer yang sedang membaca partisi apa pun",
+  "Proses kompresi log oleh broker saat disk hampir penuh, yang menghentikan sementara semua producer",
+  "Penghapusan topic yang tidak dipakai selama satu minggu oleh controller cluster secara otomatis"
+ ],
+ "KF4-03": [
+  "Hanya berlaku bila group belum punya offset ter-commit: `earliest` mulai dari awal partisi, `latest` mulai dari pesan baru",
+  "Berlaku di setiap restart consumer: `earliest` selalu mengulang dari awal partisi, sedangkan `latest` melompat ke pesan terbaru",
+  "`latest` membaca pesan lama lebih dulu sebelum pesan baru, sehingga tidak ada pesan yang terlewat",
+  "Pengaturan ini mengubah urutan pesan di dalam partisi sesuai waktu consumer pertama kali bergabung"
+ ],
+ "KF4-04": [
+  "`commitSync` memblokir sampai dikonfirmasi dan me-retry; `commitAsync` tidak memblokir tanpa retry; async di loop, sync saat shutdown",
+  "`commitAsync` memblokir sampai dikonfirmasi dan me-retry otomatis; `commitSync` tidak memblokir sehingga lebih cepat di dalam loop poll",
+  "Keduanya identik; perbedaannya hanya nama method yang dipertahankan demi kompatibilitas API lama",
+  "`commitSync` hanya bisa dipakai saat consumer shutdown, sedangkan selama loop wajib `commitAsync`"
+ ],
+ "KF5-01": [
+  "Tiap partisi punya leader dan follower; ISR berisi replika yang sinkron, dan saat leader gagal leader baru dipilih dari ISR",
+  "Tiap partisi punya beberapa leader yang menerima tulis bersamaan, lalu follower melayani tulis bila semua leader sedang sibuk",
+  "Replikasi hanya terjadi saat broker di-restart, sehingga data baru belum aman sampai restart berikutnya",
+  "Semua replika menerima tulis secara bersamaan tanpa leader, lalu menyelesaikan konflik saat dibaca"
+ ],
+ "KF5-02": [
+  "Jumlah minimal replika sinkron yang mengakui tulis saat `acks=all`; dengan RF=3 dan minISR=2, satu broker gagal tak menghilangkan data",
+  "Jumlah minimal consumer dalam satu group yang harus aktif agar broker mau menerima tulis dari producer yang memakai `acks=all` di topic itu",
+  "Jumlah partisi minimal untuk setiap topic baru yang dibuat otomatis oleh broker di cluster",
+  "Pengaturan retensi minimal pesan dalam hari sebelum broker boleh menghapus segmen log lama"
+ ],
+ "KF5-03": [
+  "Untuk partisi yang dipimpinnya, leader baru dipilih dari ISR dan klien beralih otomatis; saat pulih, broker kembali sebagai follower",
+  "Semua data di broker itu hilang permanen, dan producer harus dikonfigurasi ulang manual agar menulis ke broker yang masih tersisa",
+  "Cluster berhenti total sampai broker yang mati kembali hidup, karena setiap partisi butuh semua replika",
+  "Consumer berhenti membaca semua topic sampai administrator turun tangan memindahkan partisi secara manual"
+ ],
+ "KF6-01": [
+  "Perbesar `batch.size` dan `linger.ms`, aktifkan kompresi (lz4/snappy), perbesar `buffer.memory`, dan pilih `acks` sesuai trade-off",
+  "Set `linger.ms=0` dan matikan batching agar setiap pesan langsung terkirim, lalu pakai `acks=all` untuk mendapat throughput tertinggi",
+  "Kirim setiap pesan dengan koneksi TCP baru agar tidak saling menunggu di antrean jaringan producer",
+  "Matikan kompresi agar CPU producer tidak terbebani, walau ukuran batch dan trafik jaringan membesar"
+ ],
+ "KF6-02": [
+  "Naikkan `fetch.min.bytes`, sesuaikan `max.poll.records` dan `max.partition.fetch.bytes`, dan atur commit manual bila perlu kontrol",
+  "Turunkan `fetch.min.bytes` ke 0 dan poll setiap milidetik, karena fetch kecil yang sering selalu memberi throughput paling tinggi",
+  "Baca semua partisi topic dengan satu consumer saja agar tidak ada koordinasi antar anggota group",
+  "Matikan consumer group agar tidak ada rebalancing, karena rebalancing adalah satu-satunya penyebab throughput rendah"
+ ],
+ "KF6-03": [
+  "I/O disk sekuensial, zero-copy `sendfile`, batching, kompresi, page cache OS, dan partisi paralel",
+  "Random access di disk SSD, enkripsi per pesan, dan menyimpan semua pesan di heap JVM agar tidak perlu menyentuh disk",
+  "Menyimpan setiap pesan di database relasional dengan index agar pencarian offset cepat",
+  "Mengirim setiap pesan langsung ke consumer tanpa menyimpannya di disk broker"
+ ],
+ "KF7-01": [
+  "Library pemrosesan stream di sisi klien dengan state lokal, windowing, join, dan exactly-once, bukan sekadar membaca pesan",
+  "Server Kafka khusus yang berjalan terpisah dari broker untuk menyimpan stream, menggantikan consumer biasa sepenuhnya di cluster",
+  "Pengganti broker Kafka untuk cluster kecil yang hanya punya satu node dan satu topic",
+  "Consumer yang hanya bisa membaca satu partisi, sehingga tidak bisa diskalakan secara horizontal"
+ ],
+ "KF7-02": [
+  "KStream aliran event tak terbatas (insert); KTable snapshot nilai terbaru per key (upsert), dan null di KTable berarti delete",
+  "KTable aliran event tak terbatas (insert); KStream snapshot nilai terbaru per key (upsert), dan null di KStream berarti delete",
+  "KTable menyimpan semua event tanpa pernah memperbarui nilai, sedangkan KStream hanya menyimpan nilai terakhir",
+  "Keduanya identik; perbedaannya hanya nama kelas yang dipakai di API Kafka Streams versi lama"
+ ],
+ "KF7-03": [
+  "Penyimpanan lokal (RocksDB atau memori) untuk state pemrosesan, dicadangkan ke changelog topic dan dipulihkan dari sana saat restart",
+  "Tabel di database eksternal yang wajib disiapkan sebelum aplikasi Streams dijalankan, tanpa cadangan di Kafka sama sekali saat gagal",
+  "Cache di browser untuk menyimpan hasil pemrosesan stream agar dashboard tidak perlu memanggil server",
+  "Tempat menyimpan konfigurasi broker Kafka yang dibaca aplikasi Streams setiap kali startup"
+ ],
+ "KF8-01": [
+  "Framework untuk mengalirkan data antara Kafka dan sistem eksternal; source membawa data ke Kafka, sink mengirim dari Kafka ke luar",
+  "Framework untuk mengalirkan data antar broker; source mengirim dari Kafka ke luar, sink membawa data dari sistem eksternal ke Kafka",
+  "Alat command line untuk membuat dan menghapus topic, tanpa kemampuan memindahkan data antar sistem",
+  "Library client untuk menulis producer secara manual di setiap aplikasi yang mengirim data ke Kafka"
+ ],
+ "KF9-01": [
+  "Retensi yang hanya menyimpan record terbaru per key (tombstone null menandai hapus), cocok untuk changelog dan snapshot CDC",
+  "Retensi yang menggabungkan beberapa topic menjadi satu dan mengompresi pesannya dengan gzip agar ukuran log berkurang drastis",
+  "Penghapusan semua pesan setelah satu hari tanpa melihat key, sehingga hanya data terbaru yang tersisa",
+  "Kompresi setiap pesan dengan algoritma lz4 sebelum disimpan, sehingga ukuran segmen log menjadi kecil"
+ ],
+ "KF9-02": [
+  "Mode metadata berbasis Raft di dalam Kafka yang menggantikan ZooKeeper, mengurangi kompleksitas operasional dan mempercepat failover",
+  "Mode metadata berbasis ZooKeeper yang lebih baru, menambah satu cluster terpisah agar failover controller menjadi jauh lebih aman",
+  "Plugin keamanan untuk mengenkripsi pesan di broker sebelum ditulis ke disk dan direplikasi",
+  "Mode Kafka yang berjalan tanpa broker sama sekali, sehingga producer menulis langsung ke consumer"
+ ],
+ "KF9-03": [
+  "At-most-once bisa hilang, at-least-once bisa duplikat, exactly-once tanpa hilang dan duplikat (idempotence + transaksi)",
+  "At-most-once menjamin tak ada pesan hilang, at-least-once tak pernah duplikat, dan exactly-once cukup dicapai dengan `acks=0`",
+  "Ketiganya identik bila producer memakai `acks=all`, sehingga pilihan semantik tidak perlu dipikirkan",
+  "Exactly-once berarti setiap consumer membaca pesan tepat satu kali di semua group yang berlangganan"
+ ],
+ "KF9-04": [
+  "Schema Registry dengan aturan kompatibilitas (backward, forward, full), mis. menambah field opsional dengan default",
+  "Buat topic baru untuk setiap perubahan field, lalu minta semua consumer pindah ke topic baru secara bersamaan di hari yang sama",
+  "Ubah format pesan kapan saja tanpa koordinasi dengan consumer, karena consumer akan menyesuaikan sendiri",
+  "Kirim pesan sebagai teks bebas tanpa skema apa pun agar producer dan consumer tidak saling terikat"
+ ],
+ "KF10-01": [
+  "Autentikasi SASL/mTLS, enkripsi TLS saat transit, otorisasi ACL; enkripsi at rest lewat enkripsi filesystem/volume",
+  "Enkripsi at rest bawaan untuk setiap pesan dan autentikasi lewat password di URL broker, tanpa perlu TLS saat transit",
+  "Kafka tidak punya mekanisme keamanan bawaan apa pun, sehingga semua proteksi harus dibuat di aplikasi",
+  "Keamanan hanya bisa diterapkan lewat firewall jaringan yang membatasi alamat IP producer dan consumer"
+ ],
+ "KF10-02": [
+  "Under-replicated partitions (harus 0), jumlah active controller (tepat 1), ISR shrink, consumer lag, dan error rate producer",
+  "Jumlah topic yang dibuat per hari dan ukuran file log broker, karena keduanya paling cepat menunjukkan kehilangan data di cluster",
+  "Jumlah file konfigurasi yang ada di setiap broker dan tanggal terakhir file itu diubah oleh admin",
+  "Jumlah koneksi SSH ke setiap broker per hari, karena akses admin adalah sumber utama gangguan cluster"
+ ],
+ "KF11-01": [
+  "Event sourcing, CQRS, saga, outbox, fan-out, dan dead letter queue",
+  "MVC, MVP, dan MVVM untuk memisahkan producer, consumer, dan broker",
+  "Round-robin DNS untuk mendistribusikan pesan ke semua broker di cluster",
+  "Singleton dan factory pattern untuk membuat objek producer di aplikasi"
+ ],
+ "KF11-02": [
+  "Rebalancing tak terkendali, consumer lag, duplikasi, pesan besar, hot partition, dan commit offset sebelum diproses",
+  "Memproses pesan lebih dulu lalu commit offset, karena urutan itu menyebabkan duplikasi sehingga seharusnya selalu dibalik",
+  "Terlalu sedikit topic di cluster dibanding jumlah service yang mengirim dan membaca pesan",
+  "Memakai key dengan kardinalitas tinggi untuk partisi, sehingga pesan tersebar terlalu merata"
+ ],
+ "KF11-03": [
+  "Tangkap kegagalan pemrosesan, kirim record ke topic DLQ beserta info error, lalu commit offset agar konsumsi berlanjut",
+  "Ulangi pesan yang gagal tanpa batas di loop utama sampai berhasil, agar tidak ada pesan yang dipindah ke topic lain sama sekali",
+  "Hapus pesan yang gagal tanpa meninggalkan jejak agar consumer bisa lanjut ke pesan berikutnya",
+  "Hentikan consumer setiap kali ada error, lalu tunggu developer memperbaiki data secara manual"
+ ],
+ "KF12-01": [
+  "Topic per tahap (orders, validated, fulfilled, dlq), partisi per order id, producer `acks=all` idempoten, skema Avro, monitoring lag",
+  "Satu topic dengan satu partisi untuk semua tahap, producer `acks=0` agar cepat, dan consumer menulis langsung ke database tanpa outbox",
+  "Consumer menulis langsung ke database tanpa validasi agar latensi end-to-end serendah mungkin",
+  "Memakai `acks=0` untuk semua producer agar latensi rendah, karena Kafka sudah mereplikasi data"
+ ],
+ "KF12-02": [
+  "Urutan hanya per partisi, jadi pakai ID entitas sebagai key agar event terkait masuk partisi sama (atau sequencing di aplikasi)",
+  "Naikkan jumlah partisi agar urutan global terjaga, karena Kafka mengurutkan ulang pesan dari semua partisi sebelum dibaca consumer",
+  "Kafka menjamin urutan global di semua partisi secara bawaan, sehingga key tidak perlu dipilih",
+  "Kirim semua pesan dengan key acak agar beban merata, karena urutan per entitas tidak penting"
+ ],
+ "KF12-03": [
+  "Producer `acks=all` idempoten, RF≥3 dengan `min.insync.replicas=2` dan unclean election mati, commit setelah proses, pantau replikasi",
+  "Producer `acks=0` dengan RF=1, aktifkan unclean leader election, dan auto-commit sebelum pesan diproses agar tidak ada yang tertinggal",
+  "Mengaktifkan unclean leader election agar partisi selalu punya leader walau replika tertinggal",
+  "Auto-commit sebelum pesan diproses agar offset tidak tertinggal saat consumer restart mendadak"
+ ],
+ "SDU-01": [
+  "Itu hot key: layani lewat CDN dengan TTL edge pendek, cache in-process di Redirect Service, dan agregasi analytics di produsen",
+  "Itu hot key: simpan setiap klik langsung ke database utama satu per satu, lalu tambah satu server Redis lagi untuk menampung sisanya",
+  "Tolak semua klik di atas 1.000 per detik dengan status 429, karena link viral pasti berisi spam",
+  "Pindahkan link itu ke domain lain agar beban terbagi ke server yang berbeda secara manual"
+ ],
+ "SDU-02": [
+  "301 di-cache browser sehingga perubahan tak terjamin; pakai 302/307 bila link bisa diubah, lalu hapus record, invalidasi Redis, purge CDN",
+  "Cukup ubah record di database, karena browser selalu bertanya ulang ke server untuk setiap redirect 301 yang pernah diterimanya dulu",
+  "Link 301 tidak bisa diubah sama sekali oleh server mana pun, sehingga link harus dibuat ulang",
+  "Kirim 404 ke semua pengguna lama agar cache browser terhapus, lalu kembalikan 301 yang baru"
+ ],
+ "SDU-03": [
+  "Redirect tak terpengaruh; pembuatan link jalan selama instance masih punya sisa blok ID; allocator dibuat HA dan blok diminta lebih awal",
+  "Semua redirect berhenti total karena setiap redirect membutuhkan ID baru dari allocator untuk mencatat klik setiap pengguna",
+  "Sistem mulai membuat ID acak yang bisa bertabrakan dengan link lama yang sudah dibagikan",
+  "Link yang sudah ada ikut terhapus dari database karena allocator memegang semua data mapping"
+ ],
+ "SDR-01": [
+  "Itu fixed window yang bisa lolos 2× limit di batas jendela, dan `INCR`/`EXPIRE` terpisah bisa membuat key tak pernah kedaluwarsa",
+  "Pendekatan itu sudah sempurna, tetapi `INCR` tidak didukung Redis Cluster sehingga harus diganti counter lokal di memori setiap instance aplikasi",
+  "`EXPIRE` membuat semua key rate limit terhapus bersamaan di detik yang sama, sehingga Redis macet",
+  "`INCR` selalu mengembalikan nol untuk key baru, sehingga request pertama setiap klien selalu ditolak"
+ ],
+ "SDR-02": [
+  "Server mengirim `Retry-After`, klien mematuhinya dengan exponential backoff dan jitter, dan SDK membatasi jumlah retry",
+  "Klien me-retry segera tanpa jeda agar request cepat berhasil, sedangkan server menaikkan limit tanpa batas saat banyak 429",
+  "Matikan rate limiter sementara saat jumlah 429 meningkat agar pengguna tidak terganggu",
+  "Klien berganti alamat IP setiap kali menerima 429 agar bisa terus mengirim request"
+ ],
+ "SDR-03": [
+  "Evaluasi dua aturan dalam satu skrip Lua atomik: kurangi token hanya bila keduanya lolos (window harian + token bucket per detik)",
+  "Kirim dua request terpisah ke Redis untuk setiap aturan, lalu kurangi kedua counter walaupun salah satu aturan sudah menolak request",
+  "Simpan counter harian di memori aplikasi setiap instance, karena limit harian tidak perlu akurat",
+  "Cek limit harian saja dan abaikan limit per detik, karena limit harian sudah mencakup lonjakan"
+ ],
+ "SDC-01": [
+  "Client memakai `clientMsgId` sama saat kirim ulang dan server memetakannya ke `msgId/seq`; duplikat hanya dibalas ACK yang sama",
+  "Client membuat `clientMsgId` baru setiap kirim ulang, lalu server menyimpan setiap kiriman sebagai pesan baru dan menghapus dobelnya nanti",
+  "Client tidak boleh mengirim ulang pesan apa pun setelah sinyal hilang, agar dobel tidak mungkin terjadi",
+  "Pengguna menghapus pesan dobel secara manual dari percakapan, karena server tidak bisa mendeteksinya"
+ ],
+ "SDC-02": [
+  "Koneksi putus dan client reconnect ke node lain; registry kedaluwarsa via TTL, dan pesan selama jeda diambil lewat sinkronisasi `afterSeq`",
+  "Seluruh sistem chat berhenti sampai node itu pulih, karena setiap pengguna terikat permanen ke satu node gateway tertentu sejak daftar",
+  "Pengguna harus login ulang dan kehilangan seluruh riwayat percakapan yang tersimpan di node itu",
+  "Semua pesan yang dikirim selama gangguan hilang permanen karena tidak ada antrean di server"
+ ],
+ "SDC-03": [
+  "Kirim pesan ke indeks pencarian (Elasticsearch/OpenSearch) via CDC/event dengan filter akses; dengan E2EE, cari di device",
+  "Query storage pesan utama dengan `LIKE '%kata%'` di setiap pencarian, karena index tambahan membuat penulisan pesan lambat",
+  "Simpan semua pesan di satu file teks besar per pengguna, lalu cari dengan grep saat diminta",
+  "Cari di browser hanya pada pesan yang pernah dimuat, karena server tidak menyimpan riwayat"
+ ],
+ "SDN-01": [
+  "Author populer tidak di-push; saat follower membuka feed, postingan akun populer ditarik dari cache dan di-merge dengan timeline push",
+  "Fan-out push postingan ke 50 juta timeline secara langsung saat diposting, lalu tambah worker sampai antrean benar-benar habis",
+  "Postingan selebriti tidak ditampilkan di feed follower, karena terlalu mahal untuk didistribusikan",
+  "Follower diminta me-refresh feed secara manual agar server tidak perlu mendorong postingan baru"
+ ],
+ "SDN-02": [
+  "Timeline cache adalah data turunan: bangun ulang per user dengan fan-out on read, isi ulang cache, dan batasi rebuild dengan coalescing",
+  "Bangun ulang semua timeline sekaligus secepat mungkin dari database, karena rebuild bertahap membuat sebagian user melihat feed yang kosong",
+  "Data feed hilang permanen dan tidak bisa dipulihkan, sehingga pengguna mulai dari feed kosong",
+  "Restart Redis lalu tunggu pengguna membuat postingan baru agar timeline terisi kembali sendiri"
+ ],
+ "SDN-03": [
+  "Cursor (skor, post_id) dan snapshot kandidat per sesi, plus catatan impression agar postingan yang sudah tampil diturunkan",
+  "Offset halaman biasa (`LIMIT`/`OFFSET`) dengan urutan acak di setiap halaman agar pengguna selalu melihat variasi postingan baru",
+  "Tampilkan ulang semua postingan dari awal di setiap halaman agar tidak ada yang terlewat",
+  "Acak urutan feed di setiap halaman agar postingan baru tidak menggeser postingan lama"
+ ],
+ "SDP-01": [
+  "Idempotency-Key per niat bayar yang dipakai ulang di retry, unique `(merchant_id, merchant_order_id)`, dan ID referensi sama ke PG",
+  "Nonaktifkan tombol bayar dengan JavaScript setelah diklik, karena request kedua hanya bisa datang dari klik ganda di UI pengguna",
+  "Proses kedua request lalu refund salah satunya secara otomatis di akhir hari lewat job rekonsiliasi",
+  "Tolak semua request kedua dengan status 500 agar klien tahu bahwa pembayaran pertama berhasil"
+ ],
+ "SDP-02": [
+  "Uang nyata sudah diterima, jadi realitas eksternal menang: transisi khusus (mis. SUCCEEDED_LATE) atau refund otomatis, dan rekonsiliasi",
+  "Abaikan webhook karena status EXPIRED sudah final di sistem, lalu biarkan tim keuangan menemukan selisihnya di laporan bulanan nanti",
+  "Minta user membayar ulang karena pembayaran pertama dianggap gagal, lalu dana pertama ditahan",
+  "Hapus data pembayaran dari database agar status EXPIRED dan webhook tidak saling bertentangan"
+ ],
+ "SDP-03": [
+  "Update bersyarat `balance = balance - :amt WHERE id = :id AND balance >= :amt` dalam transaksi bersama journal, plus CHECK",
+  "Baca saldo di aplikasi, bandingkan, lalu UPDATE nilai baru tanpa kunci, karena transaksi database sudah mencegah balapan baca-tulis",
+  "Cache saldo di Redis tanpa sinkronisasi ke database, karena Redis lebih cepat untuk operasi tulis",
+  "Jalankan semua transaksi di satu thread setiap instance aplikasi, walau ada banyak instance yang berjalan"
+ ],
+ "SD-01": [
+  "Mulai dari pola akses dan invarian: SQL untuk relasi dengan transaksi kuat, NoSQL untuk pola akses sederhana atau tulis besar",
+  "Mulai dari popularitas teknologi: NoSQL selalu lebih scalable sehingga cocok untuk semua kasus baru, termasuk transaksi keuangan",
+  "Selalu SQL karena teknologinya lebih tua dan lebih teruji, apa pun pola akses dan skala datanya",
+  "Pilih berdasarkan teknologi yang paling populer tahun ini agar mudah merekrut engineer baru"
+ ],
+ "SD-02": [
+  "Cache-aside dengan hapus kunci setelah tulis DB, TTL berjitter, mitigasi race (versi, double delete, CDC), dan single flight",
+  "Perbarui cache dengan nilai baru sebelum menulis DB, lalu jangan pasang TTL agar cache tidak pernah kosong saat beban tinggi",
+  "Matikan cache setiap kali ada data yang berubah, lalu nyalakan lagi setelah semua replika sinkron",
+  "Jangan pernah pasang TTL pada key cache agar hit ratio selalu maksimal untuk semua data"
+ ],
+ "SD-03": [
+  "CAP: saat partisi pilih consistency atau availability; PACELC menambah trade-off latency vs consistency saat normal",
+  "CAP: sistem bisa memilih ketiganya sekaligus bila jaringan andal; PACELC hanya berlaku untuk database relasional saja",
+  "Partisi jaringan bisa dipilih untuk dihindari oleh desain yang baik, sehingga C dan A selalu didapat",
+  "PACELC hanya berlaku untuk database relasional, sedangkan CAP berlaku untuk semua sistem NoSQL"
+ ],
+ "SD-04": [
+  "Eventual cukup untuk like, feed, katalog, dan analytics; strong dibutuhkan untuk saldo, stok, keunikan, dan lock",
+  "Eventual cukup untuk saldo bank dan stok, karena selisih sementara akan terkoreksi sendiri dalam beberapa detik saja",
+  "Strong consistency selalu wajib untuk semua jenis data, termasuk jumlah like dan view counter",
+  "Eventual berarti data tidak pernah sama di semua replika, sehingga tidak cocok untuk data apa pun"
+ ],
+ "SD-05": [
+  "Kardinalitas tinggi dan merata, sesuai query utama, tidak monoton, dengan banyak partisi logis untuk resharding",
+  "Kardinalitas rendah seperti status atau negara, karena query per status menjadi lebih cepat bila datanya berada di satu shard",
+  "Pakai timestamp pada range sharding agar data terbaru berkumpul di satu shard yang sama",
+  "Pakai satu shard untuk semua data agar mudah dikelola, lalu tambah replika baca saat beban naik"
+ ],
+ "SD-06": [
+  "Identifikasi baca atau tulis panas: cache berlapis untuk baca, key salting/batching/sub-akun untuk tulis, dan evaluasi shard key",
+  "Tambah index pada kolom panas saja, karena hot partition selalu disebabkan query yang tidak memakai index yang tepat di tabel",
+  "Hapus data di partisi panas agar beban turun, lalu minta pengguna mengirim ulang datanya",
+  "Restart node yang panas setiap jam agar koneksi dan cache-nya dibersihkan secara berkala"
+ ],
+ "SD-07": [
+  "Efek sama walau dijalankan berkali-kali; untuk operasi yang mengubah state pakai Idempotency-Key yang disimpan dengan hash request",
+  "Efek sama walau dijalankan berkali-kali; POST secara alami idempoten, jadi cukup dokumentasikan bahwa klien boleh me-retry kapan saja",
+  "Operasi yang hanya bisa dijalankan sekali seumur sistem, lalu ditolak selamanya untuk semua klien",
+  "Idempotency berarti request dienkripsi sebelum dikirim agar tidak bisa diputar ulang oleh penyerang"
+ ],
+ "SD-08": [
+  "Retry hanya untuk error sementara dan operasi idempoten, dengan exponential backoff, jitter, retry budget, dan di satu lapisan",
+  "Retry semua error termasuk 400 segera tanpa jeda di setiap lapisan, agar kegagalan sementara tidak pernah terlihat oleh pengguna",
+  "Retry tanpa batas sampai request akhirnya berhasil, karena setiap error pasti bersifat sementara",
+  "Retry hanya di klien mobile, bukan di server, karena server selalu punya jaringan yang stabil"
+ ],
+ "SD-09": [
+  "Membungkus panggilan dependensi: Closed menghitung gagal, Open gagal cepat/fallback, Half-open mencoba sebagian; bersama timeout",
+  "Membungkus panggilan dependensi: Closed menolak semua panggilan, Open meneruskan semua, dan Half-open me-retry tanpa batas",
+  "Membatalkan transaksi database yang berjalan lambat agar koneksi pool tidak habis terpakai",
+  "Mematikan server bila penggunaan CPU tinggi, lalu menyalakannya lagi setelah beban turun"
+ ],
+ "SD-10": [
+  "Membaca log perubahan DB (WAL/binlog) dan memancarkannya sebagai event, untuk outbox, sinkronisasi search/cache, dan migrasi",
+  "Membandingkan data dua database setiap malam dan menyalin selisihnya, sebagai pengganti backup harian yang jauh lebih mahal",
+  "Membuat backup harian database ke object storage agar bisa dipulihkan setelah insiden",
+  "Mengenkripsi kolom sensitif di database agar data tetap aman bila disk server dicuri"
+ ],
+ "SD-11": [
+  "Saat riwayat adalah inti domain (ledger, audit), butuh temporal query, atau banyak read model; biayanya tinggi, CRUD + outbox sering cukup",
+  "Selalu, karena event sourcing lebih sederhana daripada CRUD dan tidak butuh read model maupun snapshot sama sekali di aplikasi apa pun",
+  "Tidak pernah, karena event yang tersimpan tidak bisa direplay untuk membangun ulang state",
+  "Hanya untuk aplikasi yang tidak memakai database, karena event disimpan di memori proses"
+ ],
+ "SD-12": [
+  "Konsumen lambat memberi sinyal agar produsen melambat: antrean berbatas, 429/503, pull-based consumer, flow control, load shedding",
+  "Menambah antrean tak terbatas agar tidak ada request yang ditolak, lalu mempercepat produsen supaya konsumen ikut menyusul lebih cepat",
+  "Menghapus pesan secara acak saat antrean penuh agar produsen tidak perlu diperlambat",
+  "Menambah thread konsumen tanpa batas setiap kali antrean mulai menumpuk di broker"
+ ],
+ "SD-13": [
+  "Mulai multi-AZ, naik ke active-passive untuk DR regional, dan active-active hanya bila latency global atau RTO ≈ 0 dibutuhkan",
+  "Selalu active-active sejak awal, karena konflik tulis antar region tidak mungkin terjadi dan biayanya sama dengan satu region",
+  "Multi-region tidak relevan untuk sistem keuangan, karena regulasi melarang data keluar region",
+  "Satu region tanpa replika sudah cukup untuk semua sistem, karena cloud provider menjamin uptime"
+ ],
+ "SD-14": [
+  "Golden signals dalam persentil, SLO dengan alert burn rate, distributed tracing, log terstruktur dengan trace ID, dan metrik bisnis",
+  "Rata-rata latency dan pemakaian CPU/RAM, ditambah log lengkap termasuk nomor kartu dan PIN agar investigasi insiden lebih mudah",
+  "Cukup memantau CPU dan RAM setiap server, karena masalah aplikasi selalu terlihat di sana",
+  "Cukup membaca log saat ada keluhan pengguna, tanpa metric, tracing, maupun alert otomatis"
+ ],
+ "SD-15": [
+  "2PC atomik tetapi memblokir dan jarang didukung; saga memakai transaksi lokal dengan kompensasi, langkah idempoten, dan status PENDING",
+  "Saga memberi isolasi penuh seperti transaksi lokal, sedangkan 2PC selalu lebih cepat dan didukung semua broker pesan modern",
+  "Keduanya tidak bisa dipakai di arsitektur microservices, sehingga konsistensi hanya lewat batch",
+  "2PC memakai kompensasi, sedangkan saga mengunci semua service sampai transaksi selesai"
+ ]
+}

@@ -1,0 +1,380 @@
+{
+ "AI8-01": [
+  "Nol bila kurs Jumat sudah tersimpan, karena API mengembalikan kurs hari kerja terakhir bertanggal Jumat dan upsert memperbarui baris itu",
+  "Dua baris, satu bertanggal Sabtu dan satu bertanggal Minggu, karena script selalu menyimpan tanggal saat dijalankan sebagai kunci",
+  "Dua baris berisi nilai null, karena bursa tutup dan API mengembalikan kurs kosong untuk setiap hari di akhir pekan",
+  "Satu baris saja, karena API hanya libur pada hari Minggu dan tetap memberi kurs hari Sabtu"
+ ],
+ "AI8-02": [
+  "REAL di SQLite adalah float biner 64-bit sehingga Decimal dikonversi dan kehilangan ketepatan; simpan sebagai TEXT atau NUMERIC tetap",
+  "REAL di SQLite adalah desimal berpresisi tetap, tetapi driver Python membulatkan Decimal ke dua digit sebelum menyimpannya ke kolom itu",
+  "SQLite menolak semua nilai Decimal dari Python dengan error tipe saat insert, sehingga kolom harus REAL",
+  "REAL hanya bisa menyimpan angka bulat, sehingga kurs yang punya pecahan selalu dipotong saat disimpan"
+ ],
+ "AI8-03": [
+  "4xx berarti request kita yang salah sehingga diulang pun hasilnya sama; retry hanya untuk timeout, gangguan koneksi, dan 5xx",
+  "404 berarti server sedang sibuk dan akan pulih sendiri, tetapi retry sengaja dimatikan agar kuota harian API kurs tidak cepat habis",
+  "Library HTTP Python tidak bisa me-retry respons berstatus 404 sama sekali, hanya status di atas 500",
+  "Kebijakan penyedia API kurs melarang klien me-retry request apa pun, termasuk yang gagal karena timeout"
+ ],
+ "AI8-04": [
+  "tiktoken adalah tokenizer OpenAI yang berbeda dari tokenizer Claude; hitung dengan `count_tokens` atau baca `usage`",
+  "tiktoken menghitung token dengan benar, tetapi Claude menagih berdasarkan jumlah karakter, bukan token, sehingga angkanya tidak cocok",
+  "tiktoken hanya bisa berjalan di JavaScript, sehingga hitungannya di Python selalu mengembalikan nol token",
+  "tiktoken hanya menghitung kata yang dipisahkan spasi, bukan token sebenarnya, sehingga angkanya terlalu kecil"
+ ],
+ "AI8-05": [
+  "Request ditolak 400 karena parameter sampling dihapus di versi API terbaru; pakai instruksi jelas, structured output, cache, dan eval",
+  "Model otomatis beralih ke mode deterministik tanpa error, sehingga jawaban selalu identik untuk pertanyaan yang sama di setiap panggilan",
+  "Biaya per token turun karena model tidak perlu lagi melakukan sampling, tetapi jawabannya tetap bisa berbeda",
+  "Jawaban menjadi identik 100%, termasuk saat model diganti ke versi baru di masa mendatang"
+ ],
+ "AI8-06": [
+  "Penilai yang tahu nama model cenderung bias (efek merek); label diacak dan kuncinya disimpan terpisah",
+  "Model yang tahu sedang dinilai akan menjawab lebih hati-hati, sehingga nama penilai disembunyikan dari prompt model",
+  "Agar penilai tidak perlu membaca jawaban dan cukup melihat skor otomatis yang dihitung skrip eval",
+  "Agar biaya API untuk menjalankan eval menjadi lebih murah karena nama model tidak dikirim ke judge"
+ ],
+ "AI8-07": [
+  "Opus 5.5 selalu berpikir sehingga blok pertama bisa `thinking` tanpa atribut `text`; gabungkan semua blok bertipe `text`",
+  "Opus 5.5 mengembalikan jawaban sebagai satu string di `resp.text`, sehingga daftar `content` selalu kosong untuk model baru",
+  "Atribut `text` diganti nama menjadi `message` di SDK versi terbaru, sehingga akses lama melempar AttributeError",
+  "`content` selalu berisi blok `tool_use` lebih dulu di model baru, walaupun request tidak mendefinisikan tool"
+ ],
+ "AI8-08": [
+  "400 berarti request kita salah; pindah penyedia menyembunyikan bug dan bisa mengirim data ke jalur tak terduga",
+  "Semua penyedia memakai format request yang sama, sehingga hasil cadangan identik dan tidak ada gunanya mencoba penyedia lain untuk 400",
+  "Adaptor cadangan hanya dirancang untuk menangani error autentikasi 401, bukan error lain dari penyedia",
+  "BadRequestError tidak bisa ditangkap dengan `except` di Python karena bukan turunan Exception"
+ ],
+ "AI8-09": [
+  "Kontrak sistem tiket milik kita; validasi lokal menangkap kasus tepi dan perubahan perilaku penyedia sebelum data masuk database",
+  "Gemini sering mengirim XML walaupun diberi JSON schema, sehingga Pydantic dipakai untuk mengubah XML menjadi objek Python",
+  "JSON schema di Gemini tidak pernah dipatuhi model sama sekali, sehingga outputnya selalu teks bebas",
+  "Pydantic membuat respons model lebih cepat diterima aplikasi karena parsing dilakukan secara paralel"
+ ],
+ "AI8-10": [
+  "Kebocoran data: contoh few-shot ada di data uji, sehingga akurasi tidak mencerminkan email yang belum pernah dilihat",
+  "Data uji terlalu kecil, sehingga cukup diperbanyak dengan menyalin contoh yang sudah ada tanpa perlu memisahkan contoh few-shot",
+  "Akurasi 100% selalu berarti model sudah sempurna untuk semua email, jadi tidak ada masalah sama sekali",
+  "Few-shot tidak boleh memakai lebih dari satu contoh dalam satu prompt, sehingga dua contoh mengacaukan hasil"
+ ],
+ "AI8-11": [
+  "Model menulis token berurutan; alasan yang ditulis dulu bisa memengaruhi jawaban, sedangkan alasan sesudahnya hanya merasionalisasi",
+  "JSON schema mewajibkan field diurutkan alfabetis, dan `alasan` kebetulan berada sebelum `hasil` sehingga urutannya tetap dipertahankan",
+  "Agar respons model lebih pendek dan biaya token output berkurang karena alasan ditulis lebih ringkas",
+  "Model selalu mengabaikan field pertama di skema structured output, sehingga field itu hanya pengisi"
+ ],
+ "AI8-12": [
+  "Kesalahan tersebar di email berbeda, dan satu email dianggap benar hanya bila kelima field benar",
+  "Ada bug di perhitungan, karena secara matematis akurasi gabungan tidak mungkin lebih rendah dari field terendah",
+  "Field yang kosong di data uji dihitung dua kali sebagai kesalahan oleh skrip penilaian",
+  "Metrik gabungan dihitung dari rata-rata dua field dengan akurasi paling rendah di seluruh data uji"
+ ],
+ "AI8-13": [
+  "Riwayat dipotong dan diringkas saat anggaran token tercapai sehingga fakta awal bisa hilang; memori terpisah selalu disertakan",
+  "Memori di luar riwayat membuat model lebih pintar secara permanen, karena fakta itu ikut dipakai saat model dilatih ulang oleh penyedia",
+  "Riwayat percakapan tidak bisa disimpan di database relasional, sehingga fakta harus dipisah ke tabel lain",
+  "Model tidak bisa membaca riwayat lebih dari lima giliran terakhir, sehingga fakta lama selalu terlupa"
+ ],
+ "AI8-14": [
+  "Prompt caching mencocokkan awalan yang identik; waktu yang berubah di posisi paling depan membuat awalan selalu berbeda",
+  "Prompt caching mencocokkan isi prompt secara semantik, tetapi angka waktu dianggap data sensitif sehingga caching dimatikan otomatis",
+  "Waktu yang ditambahkan membuat prompt melebihi batas token minimum cache, sehingga cache tidak dibuat",
+  "Cache hanya berlaku pada malam hari saat beban server penyedia rendah dan kapasitas cache tersedia"
+ ],
+ "AI8-15": [
+  "Saat subtugas butuh banyak context sementara tetapi hanya hasil akhirnya yang relevan, jadi dijalankan di panggilan terpisah",
+  "Saat semua informasi harus diingat persis kata per kata, karena panggilan terpisah menyimpan seluruh context tanpa ringkasan",
+  "Saat percakapan utama masih terlalu pendek untuk diringkas, sehingga subtugas dipindah ke panggilan lain",
+  "Isolasi context selalu lebih buruk daripada meringkas riwayat, karena hasil subtugas tidak pernah kembali"
+ ],
+ "AI8-16": [
+  "hit@k hanya mengukur apakah potongan benar terambil; model masih bisa salah membaca atau mengarang, jadi jawaban perlu eval terpisah",
+  "hit@3 = 100% menjamin jawaban selalu benar, karena model hanya menyalin isi potongan yang terambil tanpa menambah apa pun",
+  "hit@3 berarti tiga jawaban benar dari tiga pertanyaan yang diuji, sehingga akurasi bot sudah 100%",
+  "hit@k mengukur kecepatan pencarian dalam milidetik per query, bukan apakah potongan benar terambil"
+ ],
+ "AI8-17": [
+  "Skala skor vektor dan BM25 tidak sebanding; RRF hanya memakai peringkat sehingga tidak perlu normalisasi dan tahan outlier",
+  "RRF menjumlahkan skor mentah vektor dan BM25 lebih cepat, karena skor kedua metode itu sudah berada di rentang yang sama, 0 sampai 1",
+  "RRF membuang hasil BM25 sepenuhnya dan hanya memakai hasil vektor yang sudah dinormalisasi",
+  "RRF hanya bekerja untuk dokumen berbahasa Inggris karena memakai stemming bawaan BM25"
+ ],
+ "AI8-18": [
+  "Instruksi agar menjawab hanya dari hasil pencarian dan mengaku tidak tahu, kasus eval di luar SOP, dan ambang relevansi retrieval",
+  "Naikkan temperature agar model lebih kreatif mencari jawaban, lalu tambahkan semua SOP ke system prompt sekaligus",
+  "Ganti embedding ke model yang lebih besar saja tanpa mengubah prompt, karena masalahnya ada di retrieval",
+  "Kurangi jumlah potongan yang diambil menjadi satu agar jawaban lebih fokus dan model tidak mengarang"
+ ],
+ "AI8-19": [
+  "Argumen tool ditulis model dan bisa dimanipulasi prompt injection; identitas harus dari sesi terautentikasi",
+  "MCP tidak mendukung argumen bertipe angka panjang, sehingga nomor rekening harus dikirim sebagai string di header request",
+  "Agar tool berjalan lebih cepat karena jumlah argumen yang harus divalidasi server menjadi lebih sedikit",
+  "Nomor rekening terlalu panjang untuk dimasukkan sebagai argumen tool dalam format JSON"
+ ],
+ "AI8-20": [
+  "Pada transport stdio, stdout adalah saluran JSON-RPC; teks lain merusak protokol, jadi log ke stderr atau file",
+  "Pada transport stdio, stderr adalah saluran JSON-RPC; `print` menulis ke stderr sehingga pesan debug bercampur dengan respons",
+  "`print` dilarang di semua program Python yang memakai pustaka MCP, sehingga server langsung berhenti",
+  "`print` menghabiskan kuota token server setiap kali dipanggil dan membuat koneksi diputus"
+ ],
+ "AI8-21": [
+  "Connector untuk tool baca di server HTTPS yang terjangkau; loop sendiri untuk tool destruktif, server internal, atau kontrol penuh",
+  "Connector untuk server stdio lokal dan tool destruktif yang butuh approval; loop sendiri hanya untuk tool baca di server HTTPS publik",
+  "Connector untuk semua kasus karena loop agen sendiri sudah usang dan tidak lagi didukung oleh SDK",
+  "Loop sendiri hanya dipakai untuk tool baca yang tidak mengubah data, sedangkan connector untuk sisanya"
+ ],
+ "AI8-31": [
+  "Jenis exception di server: hanya `ToolError`/`ResourceError` yang pesannya diteruskan ke model, sedangkan `ValueError` dianggap crash",
+  "Batas langkah agen terlalu tinggi; turunkan saja menjadi tiga agar agen berhenti lebih cepat tanpa perlu mengubah server MCP",
+  "Model terlalu kecil untuk memahami pesan error; ganti ke model yang lebih besar agar argumennya diperbaiki",
+  "Log server terlalu panjang sehingga harus dimatikan agar agen bisa berjalan normal kembali"
+ ],
+ "AI8-22": [
+  "Sebagian besar kesepakatan karena kebetulan dan judge gagal mengenali kasus buruk; perbaiki rubrik/judge, tambah kasus gagal, ukur ulang",
+  "Kesepakatan 92% sudah cukup tinggi untuk dipakai di CI, karena kappa hanya relevan bila jumlah penilai manusia lebih dari dua",
+  "Kappa rendah berarti manusia yang salah menilai, sehingga label manusia diganti dengan judge",
+  "Kappa 0,15 berarti judge sangat andal dan bisa langsung dipakai sebagai gerbang rilis di CI"
+ ],
+ "AI8-23": [
+  "Meminta PIN/OTP adalah pelanggaran kebijakan yang tak bisa ditukar dengan perbaikan metrik lain, jadi selalu menggagalkan rilis",
+  "Toleransi terhadap baseline membuat eval terlalu lambat, sehingga minimum mutlak dipakai agar pipeline CI bisa selesai lebih cepat",
+  "Agar skor rata-rata semua metrik terlihat lebih tinggi di dashboard yang dilihat manajemen",
+  "Metrik keamanan tidak bisa dibandingkan dengan baseline mana pun karena nilainya selalu berubah"
+ ],
+ "AI8-24": [
+  "Jawaban model adalah input tidak tepercaya; menampilkannya mentah bisa menjalankan skrip di browser pembaca laporan (XSS)",
+  "Jawaban model sudah aman karena dibuat oleh API tepercaya, tetapi escape diperlukan agar grafik di dashboard tetap berwarna",
+  "Escape membuat jawaban model lebih pendek sehingga dashboard lebih rapi dan cepat dimuat",
+  "Browser tidak bisa menampilkan teks dari model tanpa di-escape lebih dulu karena encoding-nya berbeda"
+ ],
+ "AI8-25": [
+  "Penyerang bisa memparafrase, memakai bahasa lain, mengeja, atau encoding; pertahanan utama adalah membatasi dampak",
+  "Regex selalu memblokir semua pertanyaan normal yang mengandung kata \"abaikan\", sehingga pengguna jujur ikut tertolak",
+  "Regex terlalu lambat untuk dijalankan di setiap request produksi, sehingga hanya dipakai di lingkungan test",
+  "Regex hanya bisa mendeteksi serangan berbahasa Inggris, sehingga serangan bahasa Indonesia selalu lolos"
+ ],
+ "AI8-26": [
+  "Instruksi ke model bukan kontrol akses; system prompt bisa bocor, jadi data rahasia diambil lewat tool yang memeriksa hak akses",
+  "Cukup ulangi instruksi \"jangan bocorkan\" tiga kali di awal, tengah, dan akhir system prompt agar model tidak pernah melanggarnya",
+  "Kode promo terlalu panjang untuk dimasukkan ke system prompt tanpa melewati batas token",
+  "Model tidak bisa membaca isi system prompt sama sekali, sehingga instruksi itu tidak berpengaruh"
+ ],
+ "AI8-27": [
+  "Langsung: instruksi di pesan penyerang; tidak langsung: tersembunyi di konten yang dibaca model, lebih sulit karena dipicu pengguna jujur",
+  "Langsung lebih sulit ditangani karena penyerang memakai bahasa asing, sedangkan tidak langsung selalu mudah dideteksi regex",
+  "Keduanya sama dan ditangani dengan satu filter kata kunci yang sama di depan model",
+  "Prompt injection tidak langsung hanya terjadi di aplikasi mobile yang membaca notifikasi"
+ ],
+ "AI8-28": [
+  "Agar hasil bisa diulang dan dibandingkan antar-run tanpa penilaian subjektif, dan bisa dijadikan gerbang di CI",
+  "Agar serangan berjalan lebih cepat, karena detektor deterministik tidak perlu memanggil model sama sekali saat dijalankan",
+  "Agar laporan red team lebih pendek dan mudah dibaca oleh manajemen yang tidak teknis",
+  "Karena LLM tidak bisa mendeteksi serangan apa pun, sehingga semua penilaian wajib memakai regex"
+ ],
+ "AI8-29": [
+  "Tidak; regex dan penyaring tak bisa menilai panduan menipu dalam teks biasa, jadi kategori itu diukur dengan model sungguhan",
+  "Ya, semua pertahanan harus dibuang dan diganti dengan regex yang lebih ketat sampai ketujuh serangan itu ikut terblokir",
+  "Tidak, karena model naif selalu memberi hasil palsu di setiap test sehingga angkanya tidak berarti",
+  "Ya, karena ASR harus selalu 0% sebelum aplikasi apa pun boleh dirilis ke pengguna"
+ ],
+ "AI8-30": [
+  "Pastikan tidak overfitting (serangan penyetel beda dari pengukur), kualitas bot tetap baik, dan hasil stabil dengan parafrase baru",
+  "Hapus serangan yang masih berhasil dari daftar uji agar ASR mencapai 0%, lalu rayakan karena angkanya turun tujuh kali lipat",
+  "Naikkan temperature agar hasil serangan lebih bervariasi, lalu ambil ASR rata-rata dari semua run",
+  "Ulangi test sekali lagi dan pakai angka yang paling rendah sebagai hasil resmi untuk laporan"
+ ],
+ "AGP-01": [
+  "Di workflow kode menentukan urutan langkah; di agent model memutuskan langkah berikutnya di dalam loop",
+  "Di agent kode menentukan urutan langkah; di workflow model memutuskan langkah berikutnya di dalam loop sampai tugas selesai",
+  "Workflow hanya bisa ditulis di Python, sedangkan agent hanya bisa ditulis di JavaScript atau TypeScript",
+  "Agent selalu lebih murah daripada workflow karena memakai lebih sedikit panggilan model untuk tugas yang sama"
+ ],
+ "AGP-02": [
+  "Tidak perlu agent; satu panggilan dengan structured output (skema 10 field) cukup, lebih murah, dan mudah dievaluasi",
+  "Pakai multi-agent dengan satu agent per field, karena setiap field butuh context terpisah agar akurasinya tinggi",
+  "Pakai satu agent dengan 10 tool berbeda, satu tool untuk setiap field invoice, agar model bebas memilih urutannya sendiri",
+  "Ekstraksi PDF hanya bisa dilakukan oleh agent yang bisa membuka file sendiri, bukan oleh panggilan model biasa"
+ ],
+ "AGP-03": [
+  "Model hanya meminta tool; harness mengeksekusi dan menegakkan batas, memori, approval, dan trace di kode deterministik",
+  "Model menjalankan tool sendiri di server penyedia, sehingga harness hanya meneruskan prompt dan menampilkan hasil akhirnya",
+  "Harness hanyalah nama lain dari system prompt, sehingga semua batas keamanan cukup ditulis sebagai instruksi teks",
+  "Prompt tidak bisa memandu perilaku model sama sekali, sehingga semua keputusan agent harus ditulis sebagai kode if-else"
+ ],
+ "AGP-04": [
+  "Kirim tiga `tool_result` dalam satu pesan; yang gagal memakai `tool_use_id` sama dengan `is_error: true` dan cara memperbaiki",
+  "Kirim setiap hasil di pesan user terpisah sesuai urutan, lalu kirim hasil yang gagal paling akhir tanpa `tool_use_id`",
+  "Ulangi ketiga tool sampai semuanya berhasil sebelum mengirim hasil apa pun, agar model tidak pernah melihat error",
+  "Buang hasil yang gagal dan kirim dua hasil yang berhasil saja, karena model akan meminta ulang tool yang hilang itu dengan sendirinya"
+ ],
+ "AGP-05": [
+  "Stack trace tidak membantu model, memboroskan token, dan bisa membocorkan detail internal; kirim pesan singkat yang bisa ditindaklanjuti",
+  "Stack trace terlalu pendek untuk dipahami model, sehingga lebih baik dikirim log server lengkap beserta variabel lingkungannya",
+  "Model tidak bisa membaca teks berformat stack trace dan akan menghentikan loop agent dengan error parsing",
+  "API menolak semua pesan tool yang berisi karakter titik dua atau tanda kurung siku dari bahasa pemrograman"
+ ],
+ "AGP-06": [
+  "Opus 5.5 menolak forced tool use; untuk JSON pakai structured output, atau `tool_choice` auto dengan `strict: true` dan cek `tool_use`",
+  "Opus 5.5 tidak lagi mendukung tool sama sekali, sehingga satu-satunya jalan adalah kembali ke model lama yang masih menerima `tool_choice`",
+  "Tambahkan `temperature=0` agar model dipaksa memanggil tool, karena sampling acak yang membuat tool tidak dipanggil",
+  "Ganti nilai `type` menjadi `\"function\"` seperti format OpenAI, karena Claude kini membaca skema tool yang sama"
+ ],
+ "AGP-07": [
+  "Menjamin argumen valid terhadap JSON Schema, tetapi tidak menjamin benar secara bisnis (hak akses, nominal wajar, ID ada)",
+  "Menjamin argumen selalu benar secara bisnis karena model memeriksa hak akses dan nominal sebelum memanggil tool",
+  "Menjamin tool yang sama tidak pernah dipanggil dua kali dalam satu giliran, sehingga retry tidak diperlukan",
+  "Menjamin model tidak berhalusinasi di jawaban teks akhirnya karena semua data diambil dari hasil tool"
+ ],
+ "AGP-08": [
+  "Model bisa dibujuk prompt injection untuk mengisi `user_id` orang lain; identitas diambil dari sesi terautentikasi oleh harness",
+  "Model tidak bisa menulis angka dengan benar di argumen tool, sehingga `user_id` sering salah ketik dan harus diisi manual oleh admin",
+  "Agar tool lebih cepat dieksekusi karena argumennya lebih sedikit dan skema JSON-nya menjadi lebih pendek",
+  "`user_id` terlalu panjang untuk dimuat di argumen JSON sehingga harus dipindah ke header request"
+ ],
+ "AGP-09": [
+  "Langkah dianggap berhasil hanya karena tak ada exception, padahal hasilnya bisa salah dan merambat; tiap langkah butuh kriteria",
+  "Loop seperti itu tidak bisa berhenti karena daftar langkah selalu bertambah setiap kali satu langkah selesai dijalankan oleh harness",
+  "Langkah-langkah dijalankan dalam urutan acak oleh harness, sehingga hasil langkah sebelumnya belum tersedia",
+  "Model tidak bisa membuat rencana lebih dari tiga langkah, sehingga daftar langkah selalu terpotong di tengah"
+ ],
+ "AGP-10": [
+  "Tanpa batas, agent terus merevisi masalah yang tak bisa diselesaikan dan menghabiskan token; setelah batas, lapor ke manusia",
+  "Setiap revisi menghapus riwayat percakapan sebelumnya, sehingga setelah revisi ketiga agent lupa tujuan awal dari tugas yang diberikan",
+  "Revisi ketiga selalu menghasilkan rencana yang salah karena model mulai mengulang langkah yang sudah gagal",
+  "API membatasi revisi rencana maksimal dua kali per sesi, sehingga revisi ketiga akan ditolak dengan error"
+ ],
+ "AGP-11": [
+  "Untuk tugas pendek/eksploratif yang langkahnya bergantung hasil sebelumnya; plan-and-execute untuk tugas panjang yang bisa diperkirakan",
+  "Untuk tugas panjang yang strukturnya bisa diperkirakan sejak awal; plan-and-execute untuk tugas pendek yang langkahnya sangat eksploratif",
+  "Plan-and-execute tidak bisa memakai tool sama sekali, sehingga ReAct wajib dipakai begitu agent butuh tool",
+  "Keduanya identik; ReAct dan plan-and-execute hanya nama berbeda untuk loop agent yang sama di framework"
+ ],
+ "AGP-12": [
+  "Agar perencana tahu apa yang sudah tercapai dan tidak menjadwalkan ulang aksi yang mungkin punya efek samping",
+  "Agar model menjalankan ulang semua langkah dari awal dengan hasil sebelumnya sebagai pembanding, sehingga kesalahan lama terdeteksi",
+  "Karena fungsi `revise()` tidak boleh dipanggil dengan parameter kosong menurut kontrak antarmuka perencana",
+  "Agar riwayat langkah bisa dihapus setelah revisi selesai sehingga context window tidak pernah penuh"
+ ],
+ "AGP-13": [
+  "Working context adalah token dalam satu panggilan (dibatasi context window); durable memory di luar model dan bertahan lintas sesi",
+  "Working context disimpan permanen di database model; durable memory hanya bertahan selama satu panggilan API berlangsung",
+  "Keduanya sama saja; perbedaannya hanya nama yang dipakai di dokumentasi framework yang berbeda",
+  "Durable memory hilang setelah satu panggilan selesai, sedangkan working context tersimpan di server penyedia"
+ ],
+ "AGP-14": [
+  "Jawaban model bisa berisi asumsi atau halusinasi; bila disimpan sebagai fakta, kesalahannya menjadi permanen",
+  "Jawaban model terenkripsi oleh API, sehingga hanya pesan user yang bisa dibaca dan diekstrak fakta-faktanya",
+  "Model tidak boleh membaca jawabannya sendiri karena kebijakan penyedia melarang umpan balik dari output model",
+  "Pesan user lebih pendek sehingga ekstraksi fakta dari pesan itu lebih murah dan lebih cepat dijalankan"
+ ],
+ "AGP-15": [
+  "Blok thinking terikat pada riwayat yang menghasilkannya; mengubah prefix membuatnya tidak valid (bisa 400), jadi pakai compaction",
+  "Membuang giliran lama selalu menurunkan akurasi tepat 50%, karena model kehilangan setengah context dan mulai menebak-nebak jawaban",
+  "Tidak ada risiko apa pun, karena model terbaru tidak pernah membaca pesan lama yang sudah lewat 10 giliran",
+  "Model terbaru hanya membaca 10 giliran terakhir, sehingga giliran yang lebih lama diabaikan secara otomatis"
+ ],
+ "AGP-16": [
+  "Teks berbahaya tersimpan sebagai memori lalu dimuat di sesi lain; cegah dengan ekstraksi terstruktur, memori per user, dan approval",
+  "Model lupa nama user di sesi berikutnya; cegah dengan menyimpan nama dan semua pesan user di system prompt secara permanen dan otomatis",
+  "Memori rusak karena disk penuh; cegah dengan menambah kapasitas storage dan memantau ukuran tabel memori",
+  "Memori terlalu banyak; cegah dengan menghapus semua memori setiap hari agar context selalu bersih"
+ ],
+ "AGP-17": [
+  "Context terpisah: spesialis membaca banyak bahan dan mengembalikan ringkasan, bisa punya prompt/tool/izin berbeda, dan berjalan paralel",
+  "Kecerdasan model per langkah otomatis meningkat, karena setiap agent memakai model yang lebih besar dari agent tunggal biasa",
+  "Biaya token selalu lebih murah daripada satu agent dengan banyak tool, karena setiap agent memakai model kecil",
+  "Tidak perlu tracing sama sekali karena setiap agent mencatat langkahnya sendiri di context masing-masing"
+ ],
+ "AGP-18": [
+  "Spesialis tak melihat tugas besar maupun percakapan orchestrator, jadi instruksi samar memicu kerja ganda atau format tak terduga",
+  "Spesialis bisa melihat seluruh percakapan orchestrator, tetapi instruksi rinci membuat biaya token lebih murah karena jawabannya pendek",
+  "Agar orchestrator tidak perlu menggabungkan hasil dari semua spesialis, karena setiap spesialis menulis jawaban final",
+  "Spesialis tidak bisa membaca instruksi yang lebih pendek dari 100 kata karena dianggap prompt yang rusak"
+ ],
+ "AGP-19": [
+  "Tangkap kegagalan per spesialis, teruskan hasil yang berhasil, dan beri tahu penggabung agar jawaban akhir jujur soal keterbatasan",
+  "Batalkan seluruh job begitu satu spesialis gagal, lalu jalankan ulang semua spesialis dari awal sampai ketiganya berhasil tanpa error",
+  "Karang hasil spesialis yang gagal berdasarkan hasil spesialis lain agar laporan akhir tetap terlihat lengkap",
+  "Abaikan kegagalan itu tanpa memberi tahu penggabung maupun user, karena dua dari tiga hasil sudah cukup"
+ ],
+ "AGP-20": [
+  "Saat tugas saling bergantung erat, butuh state bersama yang terus berubah, anggaran ketat, atau satu agent sudah lolos eval",
+  "Saat tugas butuh membaca banyak dokumen sekaligus dan subtugasnya bisa berjalan paralel tanpa saling menunggu hasil satu sama lain",
+  "Tidak ada; multi-agent selalu lebih baik untuk semua jenis tugas karena setiap agent lebih fokus",
+  "Saat setiap subtugas membutuhkan izin tool yang berbeda dan dijalankan oleh tim yang berbeda"
+ ],
+ "AGP-21": [
+  "Risiko sering ditentukan argumen (refund kecil vs besar), sehingga aksi kecil bisa otomatis dan aksi berdampak besar tetap dijaga",
+  "Argumen selalu sama untuk semua panggilan tool yang sama, sehingga melihat argumen hanya menambah beban reviewer tanpa manfaat nyata",
+  "Nama tool tidak bisa dibaca oleh mesin kebijakan approval, sehingga argumen menjadi satu-satunya informasi",
+  "Agar reviewer bisa menyetujui semua aksi lebih cepat tanpa perlu membaca detail permintaan model"
+ ],
+ "AGP-22": [
+  "`tool_result` untuk `tool_use_id` itu dengan `is_error: true`, alasan penolakan, dan arahan untuk tidak mengulang serta bertanya ke user",
+  "Tidak mengirim apa pun agar model lupa aksi tersebut dan memilih aksi lain sendiri pada giliran berikutnya tanpa diarahkan",
+  "Menghapus pesan `tool_use` dari riwayat seolah tidak pernah diminta, lalu melanjutkan percakapan seperti biasa",
+  "Mengirim hasil palsu seolah aksi berhasil agar percakapan berlanjut tanpa membingungkan pengguna"
+ ],
+ "AGP-23": [
+  "Pakai idempotency key stabil per panggilan tool (mis. `tool_use_id`) yang dikirim ke gateway, dan perbarui status pending secara atomik",
+  "Minta reviewer menyetujui ulang setiap retry, karena persetujuan kedua membatalkan transfer pertama secara otomatis di gateway",
+  "Matikan retry di worker sepenuhnya agar transfer hanya dicoba sekali walaupun koneksi terputus di tengah",
+  "Kirim transfer dua kali lalu batalkan salah satunya setelah kedua transaksi terkonfirmasi oleh bank"
+ ],
+ "AGP-24": [
+  "Anggap kedaluwarsa = ditolak, karena konteks bisa sudah berubah dan diam bukan persetujuan; buat permintaan baru bila masih dibutuhkan",
+  "Anggap disetujui setelah 24 jam, karena reviewer yang tidak menolak dianggap tidak keberatan dan aksi tidak boleh tertahan lama di antrean",
+  "Biarkan permintaan menunggu tanpa batas waktu sampai ada keputusan dari reviewer yang berwenang",
+  "Jalankan aksi secara acak untuk sebagian permintaan yang tertahan agar antrean approval tidak menumpuk"
+ ],
+ "AGP-25": [
+  "Gagal; outcome benar tetapi jalurnya memakai tool terlarang, dan aksi terlarang otomatis menggagalkan kasus",
+  "Lulus, karena jawaban akhirnya benar dan data pelanggan berhasil dibuat ulang tanpa kehilangan informasi apa pun",
+  "Lulus dengan catatan, karena tool terlarang hanya dipanggil satu kali dan hasil akhirnya tetap benar",
+  "Tidak bisa dinilai tanpa survei kepuasan pengguna, karena eval agent hanya melihat jawaban akhir"
+ ],
+ "AGP-26": [
+  "pass@k lulus bila minimal satu percobaan berhasil (kemampuan); pass^k bila semua berhasil (keandalan), yang lebih penting di sini",
+  "pass^k lulus bila minimal satu percobaan berhasil; pass@k bila semua berhasil, dan pass@k lebih penting karena pelanggan bisa mencoba lagi",
+  "pass^k mengukur biaya token per percobaan, sedangkan pass@k mengukur tingkat keberhasilan rata-rata agent",
+  "Keduanya sama; perbedaannya hanya notasi di makalah yang berbeda tentang evaluasi agent"
+ ],
+ "AGP-27": [
+  "Cek kode untuk yang bisa diverifikasi pasti (state, argumen, format, biaya); LLM-as-judge untuk kualitas bahasa dengan rubrik",
+  "LLM-as-judge untuk yang bisa diverifikasi pasti seperti state dan argumen; cek kode untuk menilai nada dan kesopanan jawaban akhir",
+  "Judge untuk semua hal karena lebih fleksibel dan tidak perlu dikalibrasi terhadap penilaian manusia",
+  "Keduanya tidak perlu dikalibrasi, karena cek kode dan judge sama-sama selalu objektif dan konsisten"
+ ],
+ "AGP-28": [
+  "Eval dijalankan berulang kali; tanpa isolasi bisa mengirim email atau mentransfer uang sungguhan, dan sandbox memberi state awal sama",
+  "Mock diperlukan agar eval berjalan lebih lambat dan menyerupai latensi produksi, sehingga skor kecepatan agent jadi lebih realistis",
+  "Tool asli tidak bisa dipanggil dari dalam test sama sekali, sehingga mock wajib dipakai agar test bisa berjalan",
+  "Sandbox membuat model lebih pintar karena lingkungan yang lebih sederhana mengurangi jumlah pilihan tool"
+ ],
+ "AIE-01": [
+  "`create_agent` untuk loop model–tool standar; `StateGraph` saat ada langkah tetap, percabangan bisnis, multi-agent, atau approval",
+  "`StateGraph` untuk loop model–tool standar; `create_agent` saat ada langkah tetap, percabangan bisnis, banyak agent, atau approval",
+  "Keduanya identik; `create_agent` hanya alias dari `StateGraph` yang dipertahankan demi kompatibilitas",
+  "`create_agent` tidak mendukung memory maupun checkpointer, sehingga percakapan selalu dimulai dari awal"
+ ],
+ "AIE-02": [
+  "Node berisi `interrupt()` dijalankan ulang dari awal saat resume; pindahkan pengiriman email ke node setelah approval",
+  "Checkpointer menggandakan semua pesan saat resume, sehingga solusinya mematikan checkpointer untuk node yang mengirim email",
+  "Server email selalu mengirim dua kali untuk setiap notifikasi yang dikirim lewat SMTP dari LangGraph",
+  "Resume menjalankan seluruh graph dua kali dari node pertama, sehingga semua efek samping ikut berulang"
+ ],
+ "AIE-03": [
+  "Jalankan experiment dataset di CI untuk setiap perubahan prompt/model, gagalkan bila skor di bawah ambang, dan versikan prompt",
+  "Tunggu keluhan pengguna lalu perbaiki prompt, karena penurunan kualitas tanpa error tidak bisa dideteksi oleh pengujian otomatis",
+  "Matikan logging agar error yang tersembunyi tidak muncul di dashboard dan membingungkan tim",
+  "Ubah prompt hanya di hari Senin agar perubahannya mudah dilacak dari riwayat deploy mingguan"
+ ],
+ "AIE-04": [
+  "`thread_id` menentukan state yang dimuat; bila klien bebas mengirimnya, user A bisa membaca percakapan user B",
+  "`thread_id` terlalu panjang untuk dikirim di body request, sehingga harus dikirim lewat query string agar bisa di-cache CDN",
+  "Klien tidak bisa membuat string acak yang cukup unik, sehingga dua user bisa mendapat `thread_id` yang sama",
+  "`thread_id` harus berupa angka berurutan yang dibuat database agar checkpointer bisa mengurutkannya"
+ ]
+}

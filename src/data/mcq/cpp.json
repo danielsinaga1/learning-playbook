@@ -1,0 +1,206 @@
+{
+ "CPP-01": [
+  "Tahap link: deklarasinya ada tetapi definisinya tidak ditemukan (file `.c` tak ikut di-link, salah ketik, atau `-lm` lupa)",
+  "Tahap kompilasi: deklarasi `hitung_pajak` tidak ditemukan di header, sehingga compiler tidak tahu tipe fungsi yang dipanggil",
+  "Tahap preprocessing: file header yang berisi `hitung_pajak` tidak ditemukan di folder include mana pun",
+  "Saat runtime: fungsi dipanggil dengan jumlah argumen yang salah sehingga loader menolak menjalankannya"
+ ],
+ "CPP-02": [
+  "Sejak C99 pembagian integer dibulatkan ke arah nol, dan sisa bagi memenuhi `(a / b) * b + a % b == a`, jadi tandanya ikut pembilang",
+  "Sejak C99 pembagian integer dibulatkan ke bawah (floor), dan sisa bagi selalu bertanda sama dengan pembagi seperti di Python",
+  "`-7` dibaca sebagai `7` saat dibagi, lalu tanda minus ditambahkan kembali ke hasil bagi dan sisa bagi",
+  "Hasilnya bisa berbeda tiap compiler karena pembagian bilangan negatif adalah undefined behavior di C"
+ ],
+ "CPP-03": [
+  "`fgets` menerima ukuran buffer sehingga tak menulis melebihinya dan membaca satu baris utuh termasuk spasi; `scanf(\"%s\")` bisa overflow",
+  "`scanf(\"%s\")` menerima ukuran buffer otomatis dari array, tetapi berhenti di spasi; `fgets` dipilih karena membaca langsung dari disk tanpa buffer",
+  "`fgets` otomatis membuang karakter non-ASCII sehingga teks yang dibaca selalu aman ditampilkan",
+  "`scanf` tidak bisa membaca huruf sama sekali, hanya angka yang dipisahkan spasi"
+ ],
+ "CPP-04": [
+  "Yang pertama membuat array milik variabel sehingga bisa diubah; yang kedua menunjuk string literal yang biasanya read-only (UB)",
+  "Yang pertama menunjuk string literal yang read-only; yang kedua membuat salinan di stack sehingga aman diubah lewat pointer `p`",
+  "Keduanya sama-sama aman diubah, karena C tidak punya konsep memori read-only untuk data program",
+  "Keduanya gagal dikompilasi, karena isi string tidak boleh diubah setelah dideklarasikan di C"
+ ],
+ "CPP-05": [
+  "C selalu pass-by-value, jadi yang di-nol-kan hanya salinan; kirim alamat `&skor` dan tulis `*x = 0`",
+  "C mengirim `int` by reference, tetapi compiler membuang `x = 0` karena nilainya tidak pernah dibaca lagi di fungsi",
+  "`skor` harus dideklarasikan sebagai variabel global agar fungsi lain bisa mengubah nilainya",
+  "Fungsi bertipe `void` tidak boleh mengubah nilai apa pun di luar dirinya sendiri"
+ ],
+ "CPP-06": [
+  "1012, karena pointer arithmetic bekerja dalam satuan elemen: 1000 + 3 × 4",
+  "1003, karena pointer selalu bertambah per byte tanpa memperhatikan tipe datanya",
+  "1004, karena pointer hanya bisa bertambah satu elemen per operasi penjumlahan",
+  "3000, karena alamat pointer dikalikan dengan angka yang ditambahkan"
+ ],
+ "CPP-07": [
+  "Pengurangan bisa overflow (signed overflow adalah UB) dan menghasilkan tanda salah; pakai `(x > y) - (x < y)`",
+  "Pengurangan selalu aman untuk `int`, tetapi `qsort` hanya menerima comparator yang mengembalikan -1, 0, atau 1 secara persis",
+  "`x - y` mengurutkan dari besar ke kecil, sehingga hasil `qsort` selalu terbalik dari yang diharapkan",
+  "Pengurangan lebih lambat daripada perbandingan, sehingga `qsort` menjadi O(n²) untuk data besar"
+ ],
+ "CPP-08": [
+  "Saat fungsi perlu mengubah pointer milik pemanggil itu sendiri, misalnya menyisipkan di depan atau menghapus node pertama",
+  "Saat fungsi perlu mengubah isi data di dalam node, karena `Node *head` hanya memberi akses baca ke field-field node yang ditunjuk",
+  "Saat linked list berisi lebih dari 1.000 node, karena pointer tunggal tidak bisa menjangkau node yang jauh",
+  "Saat node menyimpan data bertipe string yang dialokasikan dengan `malloc`"
+ ],
+ "CPP-09": [
+  "Bila `realloc` gagal ia mengembalikan `NULL` sementara blok lama masih ada; menimpa langsung membuat alamat blok lama hilang",
+  "Bila `realloc` berhasil, blok lama selalu dibebaskan lebih dulu sehingga isi data harus disalin manual sebelum memanggilnya",
+  "`realloc` tidak boleh dipakai pada field struct karena alamat struct ikut berpindah ke blok baru",
+  "Pola itu benar; `realloc` tidak pernah gagal di sistem operasi modern dengan memori virtual"
+ ],
+ "CPP-10": [
+  "`malloc` mengembalikan memori berisi sampah; `calloc` mengisinya dengan nol dan biasanya memeriksa overflow perkalian",
+  "`malloc` mengisi memori dengan nol; `calloc` berisi sampah tetapi memeriksa overflow perkalian `n * ukuran`",
+  "`calloc` lebih cepat karena tidak pernah menyentuh memori yang dialokasikan untuk pemanggil",
+  "`calloc` hanya boleh dipakai untuk array karakter dan string, bukan untuk struct"
+ ],
+ "CPP-11": [
+  "Setelah `free(n)`, membaca `n->next` adalah use-after-free (undefined behavior) karena memorinya bisa dipakai ulang",
+  "Setelah `free(n)`, `n->next` otomatis di-set `NULL` oleh allocator, sehingga loop akan berhenti di node pertama saja",
+  "Menyimpan `n->next` hanya untuk mempercepat loop, karena akses field setelah `free` lebih lambat",
+  "`free` otomatis memindahkan pointer `n` ke node berikutnya di dalam list"
+ ],
+ "CPP-12": [
+  "Pemakai tidak bisa bergantung pada field internal, sehingga implementasi bisa diubah tanpa merusak kode pemakai (mirip `private`)",
+  "Pemakai bisa membaca field secara langsung tanpa fungsi akses, sehingga kode pemakai lebih cepat dan lebih ringkas",
+  "Struct menjadi lebih kecil di memori karena field internal tidak dialokasikan sama sekali",
+  "`typedef` membuat struct bisa dipakai tanpa `malloc` di sisi kode pemakai"
+ ],
+ "CPP-13": [
+  "Object file hanya bergantung pada `.c`, jadi make tak mengompilasi ulang dan program memakai layout struct lama; `-MMD -MP` menambah dependensi header",
+  "make otomatis menghapus semua object file setiap kali ada header yang berubah, sehingga `-MMD -MP` hanya mempercepat build berikutnya",
+  "Tidak ada efek, karena header tidak pernah memengaruhi isi object file yang dihasilkan",
+  "make menolak berjalan sampai perubahan header di-commit ke Git, sehingga object file lama tetap dipakai sampai commit berikutnya"
+ ],
+ "CPP-14": [
+  "Stack unwinding memanggil destructor objek lokal (`~FileC()` memanggil `fclose`) saat exception keluar dari scope; itulah RAII",
+  "Blok `try/catch` di `main` otomatis menutup semua file yang masih terbuka sebelum exception diteruskan ke pemanggil berikutnya",
+  "Garbage collector C++ menutup file di latar belakang begitu objeknya tidak lagi direferensikan",
+  "Sistem operasi menutup file setiap kali ada exception yang dilempar program"
+ ],
+ "CPP-15": [
+  "Member diinisialisasi sebelum badan constructor; initializer list langsung mengonstruksi nilai akhir dan wajib untuk member `const`/reference",
+  "Member diinisialisasi setelah badan constructor; initializer list hanya gaya penulisan yang membuat urutan inisialisasi mengikuti daftar tulisan",
+  "Assignment di badan constructor tidak didukung sejak C++11 untuk tipe apa pun, sehingga kode lama harus ditulis ulang",
+  "Initializer list membuat class otomatis bisa disalin dan dipindah tanpa kode tambahan"
+ ],
+ "CPP-16": [
+  "Copy bawaan menyalin pointer `FILE*` sehingga dua objek memanggil `fclose` pada file yang sama; `= delete` mencegah penyalinan itu",
+  "Copy bawaan membuka file baru di disk untuk setiap salinan, sehingga `= delete` mencegah file duplikat menumpuk di folder kerja aplikasi",
+  "`= delete` membuat destructor tidak pernah dipanggil, sehingga file tetap terbuka sampai program selesai",
+  "`= delete` diperlukan agar objek `FileC` bisa disimpan di dalam `std::vector`"
+ ],
+ "CPP-17": [
+  "`reserve` hanya menyiapkan kapasitas tanpa mengubah `size()`; `resize` benar-benar mengubah jumlah elemen menjadi 100",
+  "`reserve` mengisi 100 elemen bernilai nol dan mengubah `size()`, sedangkan `resize` hanya menyiapkan kapasitas tanpa elemen",
+  "`reserve` menghapus elemen yang sudah ada sebelum menyiapkan kapasitas baru",
+  "Keduanya identik; `resize` hanya nama lama dari `reserve` di standar C++98"
+ ],
+ "CPP-18": [
+  "Saat butuh kunci terurut (iterasi berurutan, `lower_bound` untuk rentang, min/max) atau jaminan O(log n) kasus terburuk",
+  "Saat kunci berupa angka, karena fungsi hash bawaan tidak bisa memproses tipe integer dengan benar dan sering bertabrakan",
+  "Saat data kurang dari 10 elemen, karena `map` otomatis berubah menjadi array kecil",
+  "`map` selalu lebih tepat, karena lebih cepat per operasi untuk semua ukuran data"
+ ],
+ "CPP-19": [
+  "`std::sort` butuh random-access iterator, sedangkan iterator `list` hanya bidirectional; pakai `lst.sort()`",
+  "`std::sort` butuh bidirectional iterator, sedangkan iterator `list` hanya forward; pakai `std::stable_sort` sebagai gantinya",
+  "`begin()` pada `list` mengembalikan pointer null, sehingga `std::sort` tidak bisa memulai iterasi",
+  "`std::list` tidak boleh diurutkan sama sekali karena urutan penyisipannya harus dijaga"
+ ],
+ "CPP-20": [
+  "Tanpa `noexcept`, `vector` memakai `move_if_noexcept` dan menyalin elemen saat realokasi demi strong exception guarantee",
+  "Tanpa `noexcept`, `vector` tidak pernah melakukan realokasi, sehingga kapasitas harus selalu disiapkan manual dengan `reserve`",
+  "`noexcept` mematikan exception di seluruh program, sehingga semua operasi vector lebih cepat",
+  "`noexcept` hanya memengaruhi ukuran binary, bukan performa saat program berjalan"
+ ],
+ "CPP-21": [
+  "Masing-masing menahan reference count objek lain sehingga count tidak pernah 0; putus siklus dengan `weak_ptr`",
+  "Masing-masing menurunkan reference count objek lain dua kali, sehingga memori dibebaskan dua kali dan program crash",
+  "`shared_ptr` hanya bocor bila dipakai di thread berbeda tanpa mutex yang melindunginya",
+  "`shared_ptr` tidak pernah membebaskan memori apa pun sampai program selesai"
+ ],
+ "CPP-22": [
+  "Rule of zero: biarkan member pengelola resource yang bekerja dan jangan tulis special member; rule of five saat class mengelola resource mentah",
+  "Rule of zero: class tidak boleh punya member data apa pun; rule of five: class wajib punya lima constructor overload yang berbeda tipe parameternya",
+  "Keduanya hanya berlaku untuk class template, bukan untuk class biasa yang tidak memakai parameter tipe sama sekali",
+  "Rule of five berarti class tidak boleh punya lebih dari lima method publik"
+ ],
+ "CPP-23": [
+  "Syarat tipe jadi bagian antarmuka: tipe salah gagal di titik pemanggilan dengan pesan jelas, dan concept bisa dipakai untuk overload",
+  "Syarat tipe diperiksa saat runtime, sehingga pemanggilan dengan tipe salah melempar exception yang bisa ditangkap dan ditangani oleh pemanggil",
+  "`typename` tidak bisa menerima tipe angka seperti `int` dan `double`, sehingga fungsi `rata` hanya bisa menerima class",
+  "Template dengan concept dieksekusi lebih cepat saat runtime karena tipenya sudah diketahui"
+ ],
+ "CPP-24": [
+  "Dua kali, karena views lazy dan `take(2)` berhenti setelah dua elemen lolos",
+  "Empat kali, karena `transform` dijalankan untuk setiap item katalog sebelum `take(2)` memotong hasilnya",
+  "Satu kali, karena `transform` hanya dijalankan pada elemen pertama yang lolos filter",
+  "Nol kali, karena views tidak pernah menjalankan lambda kecuali dikonversi ke vector"
+ ],
+ "CPP-25": [
+  "Thread bisa bangun tanpa notifikasi (spurious wakeup) atau datanya sudah diambil thread lain; predikat dicek ulang sambil memegang lock",
+  "`wait` tanpa predikat tidak melepas lock selama menunggu, sehingga thread lain tidak pernah bisa mengirim notifikasi dan terjadi deadlock",
+  "Predikat membuat thread bangun lebih cepat karena tidak perlu menunggu `notify_one` dari thread lain",
+  "`wait(kunci)` tanpa predikat hanya didukung di Windows, sedangkan di Linux condition variable selalu membutuhkan predikat"
+ ],
+ "CPP-26": [
+  "Tidak; `volatile` tidak membuat baca-ubah-tulis atomik dan tak memberi jaminan urutan, jadi tetap data race; pakai `std::atomic`",
+  "Ya; `volatile` memaksa setiap baca dan tulis langsung ke memori, sehingga `++` menjadi atomik di semua arsitektur prosesor modern",
+  "Ya, asalkan variabelnya bertipe `long long` yang selaras 8 byte di memori",
+  "Tidak, karena `volatile` hanya berlaku untuk bilangan pecahan seperti `double`"
+ ],
+ "CPP-27": [
+  "Destructor `jthread` meminta berhenti lalu `join` otomatis, dan fungsi thread menerima `std::stop_token` untuk pembatalan kooperatif",
+  "Destructor `jthread` memanggil `detach` otomatis, sehingga program tidak pernah menunggu thread selesai saat objek keluar dari scope",
+  "`jthread` tidak butuh mutex untuk data bersama karena aksesnya diserialisasi otomatis",
+  "`jthread` otomatis menangkap semua exception di thread lalu meneruskannya ke `main`"
+ ],
+ "CPP-28": [
+  "`PRIVATE` hanya untuk target itu; `PUBLIC` juga menular ke target yang me-link-nya; `INTERFACE` hanya untuk pemakai",
+  "`PUBLIC` hanya untuk target itu; `PRIVATE` juga menular ke target yang me-link-nya; `INTERFACE` berlaku untuk keduanya",
+  "`PRIVATE` menyembunyikan file header dari Git, sedangkan `PUBLIC` menyertakannya saat push",
+  "`PUBLIC` hanya berlaku saat build release, sedangkan `PRIVATE` saat build debug"
+ ],
+ "CPP-29": [
+  "Flag sanitizer mengubah cara semua object dikompilasi dan di-link; mencampur build bisa error atau laporan palsu, dan ASan/TSan tak bisa digabung",
+  "Flag sanitizer hanya memengaruhi tahap link, tetapi CMake menolak lebih dari satu konfigurasi dalam satu folder build yang sama",
+  "Folder terpisah membuat sanitizer tidak membutuhkan compiler khusus seperti Clang",
+  "Sanitizer otomatis menghapus folder build lain saat dijalankan pertama kali, sehingga build biasa harus dibuat ulang"
+ ],
+ "CPP-30": [
+  "Tipe hasil ditentukan operan: `int × int` dihitung dalam `int` dan overflow sebelum dikonversi; pakai `1LL * n * n`",
+  "Tipe hasil ditentukan variabel tujuan: `n * n` dihitung dalam `long long`, tetapi `n` overflow karena belum diinisialisasi",
+  "Perkalian sebuah bilangan dengan dirinya sendiri selalu overflow di C++ untuk tipe apa pun",
+  "`long long` hanya menyimpan 32 bit di Windows, sehingga hasilnya selalu terpotong"
+ ],
+ "CPP-31": [
+  "`upper_bound(all(v), x) - lower_bound(all(v), x)`",
+  "`count(all(v), x)`, karena selalu O(log n)",
+  "`find(all(v), x) - v.begin()`",
+  "`binary_search(all(v), x)`, karena mengembalikan jumlah kemunculan"
+ ],
+ "CPP-32": [
+  "Agar `dp[c - w[i]]` masih nilai sebelum barang i dipertimbangkan; loop maju membuat barang dipakai berkali-kali (unbounded)",
+  "Agar `dp[c - w[i]]` sudah memuat barang i, sehingga setiap barang dipakai tepat satu kali; loop maju membuat barang terlewat",
+  "Loop maju menyebabkan index out of bounds karena `c - w[i]` bisa bernilai negatif",
+  "Loop mundur lebih cepat karena memanfaatkan cache CPU secara lebih baik"
+ ],
+ "CPP-33": [
+  "Belum tentu; panjangnya benar, tetapi isinya nilai akhir terkecil per panjang dari subsequence berbeda; rekonstruksi butuh `parent`",
+  "Ya, `ekor` selalu berisi LIS yang valid, karena setiap elemen hanya diganti oleh nilai yang lebih kecil di posisi yang sama",
+  "Ya, asalkan input tidak berisi angka duplikat sama sekali, karena duplikat membuat elemen `ekor` tertimpa nilai yang sama",
+  "Tidak, karena `ekor` bahkan tidak punya panjang yang sama dengan LIS"
+ ],
+ "CPP-34": [
+  "Sel yang sama bisa masuk antrean berkali-kali sebelum diproses; jarak tetap benar, tetapi waktu dan memori membengkak (TLE/MLE)",
+  "Sel yang sama bisa masuk antrean berkali-kali, dan jarak yang dihasilkan menjadi salah karena sel diproses dengan jarak terbesarnya",
+  "BFS berubah menjadi DFS karena antrean diperlakukan seperti stack",
+  "Tidak ada efek apa pun pada waktu eksekusi maupun hasil, karena antrean BFS otomatis menolak sel yang sudah ada di dalamnya"
+ ]
+}

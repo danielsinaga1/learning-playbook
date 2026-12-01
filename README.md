@@ -339,12 +339,31 @@ Paham/Ulangi, hasil kuis) yang membuka halaman latihan `#latihan.<kurikulum>[.<m
 
 - **Flashcard** untuk semua 1.538 soal: balik kartu (`Spasi`), pindah (`←`/`→`), nilai **Ulangi** (`1`) atau **Paham** (`2`),
   filter Semua/Belum dinilai/Ulangi/Paham, dan urutan acak.
-- **Kuis pilihan ganda berskor** untuk 182 soal Tes HackerRank DANA: pilih sumber soal (semua, belum dijawab, salah terakhir),
+- **Kuis pilihan ganda berskor** untuk semua 1.538 soal (lihat bagian berikut): pilih sumber soal (semua, belum dijawab, salah terakhir),
   jumlah (10/20/semua), dan urutan. Jawaban langsung dinilai dengan pembahasan, ada timer, dan hasil akhir menampilkan skor,
   persentase, waktu rata-rata per soal, serta daftar soal yang salah. Jawaban benar otomatis ditandai Paham, salah ditandai
   Ulangi. Skor terakhir dan terbaik per cakupan tersimpan.
 - Cakupan bisa satu modul, satu track, atau seluruh kurikulum; halaman kurikulum punya tautan latihan per kurikulum dan per track.
 - Hasil pencarian soal dan tautan lama `#kurikulum.modul/q-ID` diarahkan ke kartu soal di halaman latihan.
+
+### Pilihan ganda untuk semua kurikulum (1 Desember 2026)
+
+Soal Q&A terbuka di 20 kurikulum lain kini punya opsi pilihan ganda, jadi kuis berskor tersedia di semua halaman latihan.
+
+- Opsi disimpan per kurikulum di `src/data/mcq/<kurikulum>.json` dengan ID soal sebagai kunci. Bentuk array
+  `[benar, pengecoh…]` diacak saat tampil; bentuk `{ "o": [...], "k": n }` menjaga urutan tetap (soal TOEFL yang sudah
+  memuat huruf A–D sendiri). `withMcq()` di `src/data/mcq/index.ts` memasangnya ke soal, dan pembahasan tetap memakai
+  jawaban asli soal. Soal DANA tetap ditulis di TypeScript lewat `pg()`, dengan `kunci` merujuk urutan opsi seperti ditulis.
+- Pengecoh ditulis dari jawaban asli setiap soal (LLD dari pengetahuan domain) sebagai versi yang hampir benar dengan satu
+  detail kunci yang diganti, bukan opsi yang jelas absurd. Pengecoh soal DANA juga ditulis ulang dengan cara yang sama.
+- Tambah/ubah lewat `node tools/mcq-from-text.mjs <kurikulum> <file.txt>` (format `## ID`, `+ benar`, `- pengecoh`,
+  opsional `= urut`).
+- `npm run audit:mcq` memeriksa ID soal, 3–5 opsi unik yang tidak kosong, panjang maks. 260 karakter, tanpa label huruf,
+  markup seimbang, serta bias panjang: per kurikulum jawaban benar menjadi opsi terpanjang di maks. 40% soal dan rata-rata
+  panjangnya maks. 1,25× pengecoh; per soal jawaban benar tidak boleh lebih dari 1,6× pengecoh terpanjang (bila selisihnya
+  ≥ 20 karakter). `--strict` mewajibkan semua soal punya opsi. Hasil saat ini: 13–37% dan 1,08–1,24× per kurikulum.
+- Pengacakan opsi (`src/data/acak.ts`) memakai hash FNV-1a + mulberry32. Versi sebelumnya memakai bit rendah LCG yang
+  membuat kunci menumpuk di A; sebaran kunci sekarang A 388 · B 385 · C 380 · D 385.
 
 Catatan sumber per modul tidak lagi ditampilkan di bawah materi (sumber kurikulum tetap ada di halaman kurikulum). Di track
 Tes HackerRank DANA, catatan meta (asal PDF, status lowongan, tanggal baca) dan daftar sumber di akhir modul dihapus.

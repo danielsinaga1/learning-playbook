@@ -106,7 +106,7 @@ export const hrDataModule: ModulHR = {
           [paragraph('`EXPLAIN` di H2: A dan B memakai `IDX_USER_CREATED`, C memakai `tableScan`. MySQL 8.0.13+ dan PostgreSQL 18 kadang bisa memakai *skip scan* untuk C, karena itu soalnya berbunyi "paling tidak bisa".'),
             pendalaman(['Index & Optimasi Query', '#sql.index-optimasi-query'])]),
         pg('HRD-DATA-03', 'Dua request transfer sama-sama membaca saldo 100, masing-masing mengurangi 70, lalu menulis hasilnya. Masalah dan solusinya:',
-          ['Dirty read; perpanjang TTL cache', 'Lost update; `SELECT … FOR UPDATE`, optimistic locking, atau update atomik bersyarat', 'Phantom read; tambah index', 'Deadlock; hapus transaksi'], 'B',
+          ['Dirty read; perpanjang TTL cache saldo agar nilainya stabil', 'Lost update; `SELECT … FOR UPDATE`, optimistic locking, atau update atomik bersyarat', 'Phantom read; tambah index pada kolom saldo agar lebih cepat', 'Deadlock; hapus transaksi agar tidak ada lock yang saling tunggu'], 'B',
           'Tanpa lock, tulisan kedua menimpa yang pertama dan transfer kedua lolos padahal saldo tidak cukup.',
           [paragraph('`TransaksiIsolasiTest` memperagakan keempatnya dengan dua koneksi: versi naif berakhir saldo 30 setelah dua kali tarik 70; update bersyarat mengembalikan 0 baris untuk penarikan kedua; versi optimistic mendeteksi konflik; `FOR UPDATE` membuat transaksi kedua menunggu lalu membaca nilai terbaru.')]),
         pg('HRD-DATA-04', 'Isolation level default MySQL InnoDB adalah:',
@@ -148,7 +148,7 @@ export const hrDataModule: ModulHR = {
           '`MAX` hanya memberi nilainya; kolom lain dari baris yang sama tidak ikut terambil.',
           [paragraph('`LIMIT 1` hanya memberi satu baris untuk seluruh tabel. Di dataset lab, hasil B adalah transaksi id 1 dan 6.')]),
         pg('HRD-DATA-12', 'Kolom `created_at` (DATETIME) punya index. Mana yang benar tentang `WHERE DATE(created_at) = \'2026-11-27\'`?',
-          ['Index dipakai seperti biasa', 'Index tidak bisa dipakai langsung; tulis ulang menjadi rentang `created_at >= \'2026-11-27\' AND created_at < \'2026-11-28\'`', 'Query error', 'Index hanya dipakai di PostgreSQL'], 'B',
+          ['Index dipakai seperti biasa, karena `DATE()` hanya mengubah format tampilan kolom', 'Index tidak bisa dipakai langsung; ubah ke rentang `created_at >= \'2026-11-27\' AND created_at < \'2026-11-28\'`', 'Query error, karena fungsi tidak boleh dipakai pada kolom yang punya index', 'Index hanya dipakai di PostgreSQL, karena MySQL tidak mendukung index pada kolom bertipe DATETIME'], 'B',
           'Fungsi pada kolom membuat optimizer tidak bisa mencari di B-tree berdasarkan nilai asli kolom.',
           [paragraph('Alternatif: expression/functional index (PostgreSQL, MySQL 8.0.13+). Di lab, `WHERE user_id + 0 = 1` juga berubah menjadi `tableScan`.')]),
         pg('HRD-DATA-13', 'Query `SELECT status FROM transactions WHERE user_id = ?` sangat sering dijalankan. Index mana yang membuat database tidak perlu membaca tabel sama sekali?',
@@ -160,14 +160,14 @@ export const hrDataModule: ModulHR = {
           'Itu non-repeatable read: setiap statement melihat data yang sudah commit saat itu.',
           [paragraph('Di Repeatable Read (snapshot), bacaan kedua tetap 100 sampai transaksi selesai. Keduanya dibuktikan di `TransaksiIsolasiTest`.')]),
         pg('HRD-DATA-15', '`UPDATE akun SET saldo = 30, versi = versi + 1 WHERE id = \'ani\' AND versi = 0` mengembalikan 0 baris. Artinya?',
-          ['Saldo tidak cukup', 'Baris sudah diubah transaksi lain sejak dibaca (konflik optimistic): baca ulang lalu coba lagi, atau laporkan', 'Deadlock', 'Baris sedang dikunci'], 'B',
+          ['Saldo tidak cukup, karena update bersyarat selalu memeriksa saldo sebelum mengubah baris', 'Baris sudah diubah transaksi lain sejak dibaca (konflik optimistic): baca ulang lalu coba lagi, atau laporkan', 'Deadlock: dua transaksi saling menunggu, sehingga database membatalkan update ini', 'Baris sedang dikunci transaksi lain, sehingga database melewati update ini tanpa menunggu lock'], 'B',
           'Versi sudah naik, jadi kondisi `versi = 0` tidak lagi cocok.'),
         pg('HRD-DATA-16', 'Tipe kolom yang tepat untuk nominal transaksi rupiah:',
-          ['`FLOAT`', '`DOUBLE`', '`DECIMAL(19,2)` atau `BIGINT` dalam satuan terkecil', '`VARCHAR`'], 'C',
+          ['`FLOAT`, karena hemat ruang untuk nominal besar', '`DOUBLE`, karena presisinya 15 digit desimal', '`DECIMAL(19,2)` atau `BIGINT` dalam satuan terkecil', '`VARCHAR` agar format titik ribuan rupiah tetap terjaga'], 'C',
           'Floating point biner tidak bisa menyimpan 0,1 dengan tepat.',
           [paragraph('Lihat juga soal `BigDecimal` dan `Decimal` di [Section 4](#interview.hr-dana-programming).')]),
         pg('HRD-DATA-17', 'User transfer lalu langsung membuka riwayat yang dibaca dari read replica; transaksi barunya belum muncul. Penyebab dan solusi?',
-          ['Bug index; rebuild index', 'Replication lag; baca dari primary untuk user itu sesaat setelah write (read-your-writes)', 'Deadlock; retry', 'Cache penetration; bloom filter'], 'B',
+          ['Bug index di tabel riwayat; rebuild index agar transaksi baru bisa terbaca', 'Replication lag; baca dari primary untuk user itu sesaat setelah write (read-your-writes)', 'Deadlock antara transaksi transfer dan query riwayat; retry query riwayat beberapa kali lagi', 'Cache penetration; pasang bloom filter di depan query riwayat'], 'B',
           'Replica menyusul primary secara asinkron.'),
         pg('HRD-DATA-18', 'Pada pola cache-aside, langkah yang direkomendasikan saat saldo berubah?',
           ['Update cache dulu, lalu DB', 'Update DB, lalu **hapus** key cache', 'Update DB, lalu update cache', 'Hanya update cache'], 'B',
@@ -185,11 +185,11 @@ export const hrDataModule: ModulHR = {
           ['10 consumer aktif', '6 aktif, 4 menganggur', '5 aktif', 'Error'], 'B',
           'Satu partisi maksimal dibaca satu consumer dalam group, jadi paralelisme ≤ jumlah partisi.'),
         pg('HRD-DATA-22', 'Consumer memproses event `PAYMENT_SUCCESS`, lalu crash sebelum commit offset. Apa yang terjadi dan apa yang harus disiapkan?',
-          ['Event hilang', 'Event dikirim ulang; pemrosesan harus idempotent (simpan ID event yang sudah diproses dalam transaksi yang sama)', 'Kafka menghapus event', 'Offset maju otomatis'], 'B',
+          ['Event hilang, karena consumer sudah membacanya sebelum crash sehingga broker menganggapnya selesai', 'Event dikirim ulang; pemrosesan harus idempotent (simpan ID event yang sudah diproses dalam transaksi yang sama)', 'Kafka menghapus event itu karena consumer tidak mengonfirmasi dalam batas waktu', 'Offset maju otomatis saat consumer restart, sehingga event dilewati tanpa diproses'], 'B',
           'Itu semantik at-least-once.',
           [pendalaman(['Messaging Andal: Idempotent Consumer, Retry & DLT', '#java.jc-spring-messaging-reliability'])]),
         pg('HRD-DATA-23', 'Apa yang terjadi pada `SELECT amount * 2 AS dobel FROM transactions WHERE dobel > 100` di MySQL atau PostgreSQL?',
-          ['Berjalan normal', 'Error: `WHERE` dievaluasi sebelum `SELECT`, jadi alias belum ada', 'Mengembalikan semua baris', 'Hanya error di PostgreSQL'], 'B',
+          ['Berjalan normal karena alias bisa dipakai di semua klausa', 'Error: `WHERE` dievaluasi sebelum `SELECT`, jadi alias belum ada', 'Mengembalikan semua baris karena kondisi alias diabaikan', 'Hanya error di PostgreSQL; MySQL mengizinkan alias dipakai di WHERE'], 'B',
           'Urutan logis: `FROM` → `WHERE` → … → `SELECT`.',
           [paragraph('Ulangi ekspresinya di `WHERE`, atau bungkus dengan subquery/CTE. H2 juga menolaknya (diuji di lab).')]),
       ],
@@ -410,7 +410,7 @@ public class J06 {
     }
 }`)),
         pg('HRD-PRG-17', 'Apa output-nya (tiga baris)?',
-          ['`true true` / `0.1` / `0.1`', '`false true` / `0.1000000000000000055511151231257827021181583404541015625` / `0.1`', '`false false` / `0.1` / `0.1`', '`true true` / angka panjang / angka panjang'], 'B',
+          ['`true true` / `0.1000000000000000055511151231257827021181583404541015625` / `0.1`', '`false true` / `0.1000000000000000055511151231257827021181583404541015625` / `0.1`', '`false false` / `0.1` / `0.1000000000000000055511151231257827021181583404541015625`', '`false true` / `0.1` / `0.1`'], 'B',
           '`BigDecimal.equals` juga membandingkan skala (2.0 ≠ 2.00); `compareTo` hanya nilai. `new BigDecimal(0.1)` menyalin nilai biner double apa adanya.',
           [paragraph('Untuk uang: buat dari String atau `BigDecimal.valueOf(double)`, bandingkan dengan `compareTo`, dan tetapkan pembulatan di satu tempat.')],
           java('J09.java', `import java.math.BigDecimal;
@@ -632,7 +632,7 @@ func main() {
 		defer fmt.Print(i, " ")
 	}
 }`)),
-        pg('HRD-PRG-29', 'Apa output-nya?', ['`2 1 0` di Go 1.22 ke atas, `3 3 3` di Go 1.21 ke bawah', '`0 1 2` di semua versi', '`3 3 3` di semua versi', '`2 1 0` di semua versi'], 'A',
+        pg('HRD-PRG-29', 'Apa output-nya?', ['`2 1 0` di Go 1.22 ke atas, `3 3 3` di Go 1.21 ke bawah', '`0 1 2` di Go 1.22 ke atas, `3 3 3` di Go 1.21 ke bawah', '`3 3 3` di Go 1.22 ke atas, `2 1 0` di Go 1.21 ke bawah', '`2 1 0` di semua versi, karena `defer` menyalin nilai `i`'], 'A',
           'Closure membaca variabel `i`, bukan menyalin nilainya. Sejak Go 1.22 setiap iterasi punya `i` baru; sebelumnya semua closure berbagi satu `i` yang berakhir di 3.',
           [paragraph('Lingkungan HackerRank memakai Go 1.26, jadi jawabannya `2 1 0`. Kedua perilaku dibuktikan di lab (Go 1.21 biasa dan dengan `GOEXPERIMENT=loopvar`).')],
           go('g02_defer_closure.go', `package main
@@ -709,7 +709,7 @@ func main() {
 	b, ok2 := <-ch
 	fmt.Println(a, ok1, b, ok2)
 }`)),
-        pg('HRD-PRG-34', 'Apa yang terjadi?', ['Mencetak `0 0` lalu `tersimpan`', 'Mencetak `0 0` lalu panic `assignment to entry in nil map`', 'Panic di baris pertama', 'Compile error'], 'B',
+        pg('HRD-PRG-34', 'Apa yang terjadi?', ['Mencetak `0 0` lalu `tersimpan`, karena map nil dibuat otomatis', 'Mencetak `0 0` lalu panic `assignment to entry in nil map`', 'Panic `nil map` di baris pertama, saat map nil dibaca', 'Compile error karena map tidak diinisialisasi dengan `make`'], 'B',
           'Membaca dari map nil aman (zero value), menulis ke map nil panic.',
           [paragraph('Inisialisasi dengan `make(map[string]int)` atau literal `map[string]int{}`.')],
           go('g08_nil_map.go', `package main

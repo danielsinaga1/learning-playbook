@@ -1,0 +1,284 @@
+{
+ "SDP-01": [
+  "Ukur dulu lewat slow query log dan `EXPLAIN ANALYZE`; bila Seq Scan atau N+1, perbaiki index/query sebelum memasang cache",
+  "Langsung pasang Redis di depan endpoint, karena cache selalu solusi tercepat dan pengukuran bisa dilakukan setelah lonjakan reda",
+  "Tambah read replica lebih dulu agar beban baca terbagi, lalu baru periksa query mana yang lambat",
+  "Naikkan ukuran server database dua kali lipat, karena query lambat hampir selalu berarti CPU kurang"
+ ],
+ "SDP-02": [
+  "Sharding paling mahal dan sulit dibatalkan (query lintas shard, transaksi terdistribusi, resharding); langkah murah biasanya cukup",
+  "Sharding wajib dilakukan pertama agar sistem siap tumbuh, karena memindahkan data setelah tabel besar jauh lebih sulit dan berisiko",
+  "Sharding hanya bisa dilakukan di database NoSQL, sehingga harus menunggu migrasi dari PostgreSQL selesai",
+  "Sharding selalu memperlambat baca sehingga hanya dipakai sebagai upaya terakhir"
+ ],
+ "SDP-03": [
+  "Menyebut harga setiap solusi dan cara membuktikannya, mis. risiko data basi pada cache beserta mitigasi dan metrik yang dipantau",
+  "Menyebut sebanyak mungkin teknologi populer dan pola terbaru, karena pewawancara menilai luasnya wawasan, bukan trade-off setiap pilihan",
+  "Menghindari angka dan estimasi agar jawaban tidak bisa disalahkan oleh pewawancara",
+  "Selalu memilih microservices untuk setiap kebutuhan karena paling mudah diskalakan"
+ ],
+ "SDP-04": [
+  "B-tree dibaca dari kolom paling kiri; index diawali `status` tidak bisa dipakai untuk mencari `customer_id` saja",
+  "B-tree dibaca dari kolom paling kanan; index itu hanya terpakai bila query menyertakan `status` sebagai kolom terakhir di `WHERE`",
+  "PostgreSQL hanya memakai index untuk kolom bertipe teks, sedangkan `customer_id` bertipe angka",
+  "Index komposit tidak pernah dipakai untuk `WHERE`, hanya untuk `ORDER BY`"
+ ],
+ "SDP-05": [
+  "Dua tulis hampir bersamaan bisa mengisi cache terbalik dari urutan commit, sehingga cache menyimpan nilai lama tanpa batas",
+  "Menghapus key lebih cepat daripada menulis nilai baru, sehingga pembaruan cache selesai sebelum transaksi database di-commit",
+  "Redis tidak mendukung perintah `SET` untuk key yang sudah ada setelah update data",
+  "Mengisi nilai baru membuat TTL otomatis menjadi nol sehingga key langsung hilang"
+ ],
+ "SDP-06": [
+  "Banyak request miss bersamaan saat key populer kedaluwarsa; cegah dengan single flight per key dan jitter pada TTL",
+  "Banyak request menulis key yang sama bersamaan sehingga cache korup; cegah dengan menghapus semua key setiap jam dan menambah RAM",
+  "Request terlalu besar untuk disimpan di cache; cegah dengan kompresi gzip di setiap respons",
+  "Server cache mati karena kehabisan memori; cegah dengan menambah node Redis"
+ ],
+ "SDP-07": [
+  "Bacaan diarahkan ke read replica yang tertinggal; terapkan read-your-writes (baca dari primary setelah menulis)",
+  "Bacaan diarahkan ke primary yang belum commit; terapkan delay 10 detik sebelum halaman profil boleh dibuka kembali oleh user",
+  "Database kehilangan data saat update, sehingga alamat baru harus disimpan ulang",
+  "Browser menyimpan halaman profil secara permanen tanpa memeriksa server"
+ ],
+ "SDP-08": [
+  "Queue meratakan lonjakan sementara; sharding menambah kapasitas tulis permanen saat beban rata-rata melampaui satu primary",
+  "Queue menambah kapasitas tulis permanen saat beban rata-rata tinggi; sharding meratakan lonjakan sementara tanpa mengubah skema",
+  "Keduanya menyelesaikan masalah yang sama, sehingga cukup pilih yang lebih murah",
+  "Queue hanya untuk beban baca, sedangkan sharding hanya untuk backup"
+ ],
+ "SDP-09": [
+  "Pesan yang sama bisa diproses lebih dari sekali, jadi consumer harus idempoten",
+  "Pesan bisa hilang tanpa jejak bila consumer lambat, jadi consumer harus menyimpan backup setiap pesan ke database lebih dulu",
+  "Urutan pesan selalu acak, jadi consumer harus mengurutkan ulang semua pesan",
+  "Consumer tidak perlu mengirim ack karena broker sudah menjamin pengiriman tepat sekali"
+ ],
+ "SDP-10": [
+  "Semua tulis baru jatuh ke shard dengan rentang waktu terbaru sehingga shard itu menjadi hotspot",
+  "Semua tulis baru tersebar merata ke seluruh shard, tetapi query berdasarkan waktu harus membaca semua shard sekaligus",
+  "Nilai tanggal tidak bisa di-hash, sehingga data tidak bisa dibagi ke beberapa shard",
+  "`created_at` selalu bernilai null saat insert sehingga shard tidak bisa ditentukan"
+ ],
+ "SDP-11": [
+  "`hash % N` memindahkan hampir semua key saat N berubah; consistent hashing hanya memindahkan sekitar 1/N key",
+  "Consistent hashing memindahkan hampir semua key saat shard bertambah, tetapi pemindahannya dilakukan bertahap sehingga tidak terasa",
+  "`hash % N` tidak bisa dipakai untuk lebih dari dua shard sekaligus",
+  "Consistent hashing menyimpan salinan setiap key di semua shard"
+ ],
+ "SDP-12": [
+  "Sesi disimpan di memori tiap instance, sehingga instance lain tidak mengenal sesi; simpan sesi di Redis/database atau pakai token",
+  "Jam sistem di instance baru berbeda, sehingga cookie sesi dianggap kedaluwarsa begitu request mendarat di instance lain",
+  "Load balancer menghapus cookie user setiap kali request dipindahkan ke instance lain",
+  "Menambah instance mengubah secret aplikasi sehingga semua password user ikut berubah"
+ ],
+ "SDP-13": [
+  "Mengizinkan burst wajar sambil menjaga laju rata-rata, dan implementasinya ringan (jumlah token dan waktu isi ulang per key)",
+  "Menjamin setiap klien mendapat jumlah request yang persis sama setiap detik tanpa burst, sehingga beban server selalu rata sepanjang hari",
+  "Mengenkripsi setiap request agar tidak bisa diulang oleh penyerang",
+  "Menolak semua request di atas satu per detik untuk setiap klien tanpa pengecualian"
+ ],
+ "SDP-14": [
+  "Hingga sekitar 500/menit karena tiap instance menghitung sendiri; pakai counter bersama di Redis (atomik) atau limit di gateway",
+  "Tepat 100/menit karena instance saling berbagi memori lewat load balancer, sehingga cukup tambahkan sticky session",
+  "20/menit karena limit dibagi rata ke lima instance oleh framework secara otomatis saat start",
+  "Tidak terbatas sama sekali karena limit di memori tidak pernah berfungsi"
+ ],
+ "SDP-15": [
+  "Nama berubah setiap isi berubah, jadi file aman di-cache sangat lama tanpa invalidasi CDN dan user tak menerima campuran versi",
+  "Nama ber-hash memaksa browser mengunduh ulang file di setiap kunjungan, sehingga user selalu mendapat versi terbaru tanpa cache sama sekali",
+  "Hash membuat ukuran file lebih kecil karena isinya dikompresi saat proses build aset",
+  "Hash mengenkripsi isi file sehingga tidak bisa dibaca pihak lain tanpa kunci dari CDN"
+ ],
+ "SDP-16": [
+  "Semua klien me-retry pada jeda yang sama sehingga beban datang serentak tepat saat layanan pulih; jitter menyebarkannya",
+  "Retry tanpa jitter mengirim request yang lebih besar karena payload digabung, sehingga layanan kehabisan memori saat pulih",
+  "Jitter membuat retry berhenti total setelah percobaan pertama gagal",
+  "Layanan yang baru pulih tidak menerima retry sama sekali dari klien"
+ ],
+ "SDP-17": [
+  "Amplifikasi retry hingga 3 × 3 × 3 = 27 request per kegagalan; retry sebaiknya di satu lapisan dengan batas dan circuit breaker",
+  "Hanya lapisan pertama yang benar-benar me-retry, karena lapisan di bawahnya otomatis berhenti begitu gateway mulai mencoba ulang",
+  "Tidak ada risiko karena setiap lapisan bekerja independen dan tidak saling memengaruhi",
+  "Retry berlapis membuat request lebih cepat sampai ke layanan tujuan yang sedang lambat"
+ ],
+ "SDP-18": [
+  "Mengizinkan sedikit panggilan percobaan: sukses kembali CLOSED, gagal kembali OPEN dan menunggu lagi",
+  "Meneruskan semua traffic secara penuh sambil mencatat error, lalu pindah ke OPEN bila error rate melewati ambang",
+  "Mengubah layanan tujuan ke mode read-only sampai dinyatakan pulih",
+  "Menolak semua panggilan secara permanen sampai di-reset manual"
+ ],
+ "SDP-19": [
+  "Server melihat setiap percobaan sebagai operasi baru; key dibuat sekali per operasi bisnis dan dipakai ulang di semua retry",
+  "Tidak masalah selama retry kurang dari tiga kali, karena server membandingkan isi request untuk mendeteksi duplikat secara otomatis",
+  "Key baru membuat request lebih aman dari serangan replay yang memakai key lama",
+  "Server otomatis menggabungkan key yang mirip menjadi satu operasi berdasarkan awalan key"
+ ],
+ "SDP-20": [
+  "Itu tanda bug atau penyalahgunaan; hasil lama tak sesuai request dan mengeksekusinya merusak idempotensi, jadi tolak (mis. 422)",
+  "Eksekusi sebagai operasi baru karena isinya berbeda, lalu simpan kedua hasil di bawah key yang sama agar riwayatnya tetap lengkap",
+  "Kembalikan hasil pertama tanpa memeriksa isi request yang baru agar klien tetap mendapat respons",
+  "Timpa operasi lama dengan isi baru, karena request terakhir paling benar"
+ ],
+ "SDP-21": [
+  "Rata-rata menyembunyikan ekor distribusi; pantau p95/p99 dari histogram",
+  "Rata-rata selalu lebih tinggi daripada p99, sehingga alert berbasis rata-rata terlalu sering berbunyi",
+  "Rata-rata hanya berlaku untuk request GET, bukan POST atau PUT",
+  "Rata-rata tidak bisa dihitung untuk latensi yang diukur dalam milidetik oleh histogram"
+ ],
+ "SDP-22": [
+  "Setiap kombinasi label menjadi deret waktu terpisah, sehingga jutaan user membuat memori dan biaya metrik meledak",
+  "`user_id` bersifat rahasia sehingga tidak boleh dicatat di sistem mana pun, termasuk log dan trace yang dienkripsi",
+  "Sistem metrik seperti Prometheus hanya mendukung maksimal tiga label per metrik",
+  "Label metrik tidak boleh berisi angka, hanya teks, sehingga `user_id` harus diubah ke nama user"
+ ],
+ "SDP-23": [
+  "Metrik menunjukkan kapan dan di mana error naik, trace menunjukkan span yang gagal, lalu log dengan trace id memberi pesan persisnya",
+  "Log semua server dibaca dari awal hari untuk mencari error, lalu metrik dan trace dipakai setelahnya hanya untuk membuat laporan",
+  "Restart semua instance checkout lalu tunggu sampai error rate turun dengan sendirinya",
+  "Matikan tracing sementara agar overhead-nya tidak menambah error, lalu tunggu error rate turun"
+ ],
+ "SDP-24": [
+  "CPU tinggi belum tentu dirasakan user dan banyak masalah nyata tak menaikkan CPU; alert gejala (error, latensi, SLO) mencerminkan dampak",
+  "Alert gejala lebih murah karena tidak membutuhkan metrik apa pun, cukup keluhan pengguna yang masuk lewat tiket support",
+  "Alert berbasis CPU tidak bisa dibuat di Prometheus maupun Grafana tanpa plugin berbayar",
+  "CPU 80% selalu berarti outage sedang terjadi, sehingga alert itu justru berbunyi terlalu terlambat"
+ ],
+ "SDP-40": [
+  "Transaction manager mengambil koneksi sebelum flag readOnly diterapkan; proxy lazy menunda koneksi fisik sampai query pertama",
+  "Replica tidak menerima koneksi langsung dari aplikasi, sehingga proxy diperlukan untuk meneruskan query lewat primary lebih dulu",
+  "Agar setiap query dijalankan di primary dan replica sekaligus untuk perbandingan hasil",
+  "LazyConnectionDataSourceProxy mengenkripsi koneksi ke replica agar query baca aman di jaringan"
+ ],
+ "SDP-41": [
+  "Retry dengan backoff bisa makan beberapa detik; di dalam transaksi koneksi dan lock tertahan sehingga pool habis saat lonjakan",
+  "Transaksi database otomatis membatalkan panggilan HTTP yang berjalan di dalamnya, sehingga pembayaran tidak pernah benar-benar terkirim",
+  "Payment gateway tidak bisa dipanggil dari dalam bean Spring yang bertransaksi",
+  "Agar pembayaran dicatat dua kali sebagai cadangan bila transaksi database pertama gagal"
+ ],
+ "SDP-42": [
+  "Bukan bug, melainkan konsekuensi read replica yang tertinggal; pakai read-your-writes atau UI \"sedang diproses\"",
+  "Bug serius: pesanan yang sudah PAID terhapus dari primary dan harus dipulihkan dari backup terakhir",
+  "Cache Redis menghapus pesanan yang sudah dibayar agar tidak dibaca dua kali",
+  "Pesanan PAID otomatis diarsipkan ke tabel lain oleh database"
+ ],
+ "SDP-43": [
+  "Cek dan pengurangan terjadi dalam satu statement atomik dengan row lock; worker kedua mengevaluasi ulang kondisi pada nilai terbaru",
+  "Kolom `stock` bertipe unsigned sehingga database menolak nilai minus, dan worker yang gagal otomatis mencoba ulang tanpa error ke user",
+  "Database menjalankan semua UPDATE secara berurutan di satu thread global milik server",
+  "Worker dijalankan satu per satu oleh scheduler sehingga tidak pernah bersamaan"
+ ],
+ "SDP-44": [
+  "CPU jenuh membuat request lewat 10 detik; nginx menandai kedua instance mati (`max_fails`), lalu semua request 502 termasuk cache hit",
+  "Cache Redis kosong setelah restart, sehingga semua GET jatuh ke database yang lambat dan 28% request kehabisan waktu di aplikasi",
+  "Jaringan antar-VM terputus sementara sehingga request tidak sampai ke instance",
+  "Ada bug di kode GET yang membuat sebagian request melempar exception setelah cache hit"
+ ],
+ "SDP-45": [
+  "Fallback di CircuitBreaker menangkap exception dan mengembalikan nilai normal, sehingga bagi Retry panggilan itu sukses",
+  "CircuitBreaker berjalan di luar Retry, sehingga Retry tidak pernah melihat panggilan apa pun dan melaporkan sukses sebagai nilai bawaan",
+  "Retry tidak pernah mencatat metrik apa pun di Resilience4j, sehingga angkanya selalu kosong",
+  "Metrik Retry selalu salah karena bug Resilience4j yang belum diperbaiki di versi ini"
+ ],
+ "SDP-46": [
+  "JVM baru start masih menjalankan interpretasi dan JIT, cache kosong, dan pool baru dibuat; run pertama mencampur biaya start",
+  "Tanpa warm-up, alat uji beban tidak bisa membuka koneksi ke aplikasi sampai pool koneksi database dibuat secara manual",
+  "Warm-up membuat hasil terlihat lebih buruk agar angka produksi terasa aman",
+  "Warm-up diperlukan agar disk server mencapai suhu kerja normal sebelum diukur"
+ ],
+ "SDP-47": [
+  "Tidak; sampling adalah keputusan kapasitas, simpan cukup trace (5–10% atau tail sampling) dan ukur biayanya",
+  "Ya, karena trace tidak pernah dipakai untuk debugging di produksi dan hanya menambah latensi tanpa manfaat yang terukur",
+  "Ya, tracing selalu terlalu mahal untuk dipakai di produksi",
+  "Tidak, karena tracing 100% justru wajib di semua sistem produksi"
+ ],
+ "SDP-25": [
+  "Baris 6: query lambat → buat index `(account_id, created_at DESC)` lalu cek ulang `EXPLAIN ANALYZE`",
+  "Baris 1: pasang cache Redis untuk riwayat transaksi, karena hit ratio cache yang sudah ada membuktikan cache selalu membantu",
+  "Baris 5: sharding tabel transaksi per bulan agar setiap shard tetap kecil",
+  "Baris 4: tambah read replica khusus untuk halaman riwayat"
+ ],
+ "SDP-26": [
+  "Baris 2: lonjakan tulis → tampung di queue, balas 202, worker memproses dengan laju yang sanggup ditangani DB",
+  "Naikkan pool koneksi DB menjadi 200 agar semua checkout saat lonjakan bisa ditulis langsung tanpa antre di aplikasi",
+  "Baris 5: sharding database pesanan agar kapasitas tulis permanen bertambah",
+  "Baris 1: cache respons checkout agar database tidak disentuh"
+ ],
+ "SDP-27": [
+  "Baris 10: pasang timeout pendek dan circuit breaker dengan fallback untuk layanan rekomendasi",
+  "Baris 8: tambah retry dengan backoff ke layanan rekomendasi agar widget lebih sering berhasil dimuat di halaman produk",
+  "Tambah jumlah thread Tomcat menjadi 1.000 agar request tidak antre",
+  "Baris 4: tambah read replica untuk data katalog produk"
+ ],
+ "SDP-28": [
+  "Baris 11: klien membuat satu Idempotency-Key saat Bayar ditekan dan memakainya di semua retry; server menyimpan key dan hasilnya",
+  "Baris 9: rate limit pengguna jaringan seluler agar mereka tidak bisa menekan tombol Bayar lebih dari sekali per menit",
+  "Perpanjang timeout klien menjadi 60 detik agar retry tidak pernah terjadi",
+  "Matikan retry di aplikasi mobile sepenuhnya agar setiap tombol Bayar hanya mengirim satu request"
+ ],
+ "SDP-29": [
+  "Baris 4: tambah read replica dan arahkan transaksi read-only (laporan, dashboard) ke sana",
+  "Baris 6: tambah index lagi pada semua kolom yang dipakai laporan, karena index tambahan selalu menurunkan CPU primary",
+  "Baris 1: cache semua hasil laporan dengan kombinasi filter bebas",
+  "Baris 5: sharding database agar beban laporan terbagi"
+ ],
+ "SDP-30": [
+  "Baris 12: tambah histogram p95/p99, tracing OpenTelemetry, dan log JSON terpusat dengan trace id, baru cari penyebabnya",
+  "Tambah server checkout lebih dulu karena keluhan Senin pagi pasti berarti kekurangan kapasitas, lalu pantau rata-rata latensinya",
+  "Matikan dashboard karena menampilkan data yang salah, lalu minta user melaporkan waktu lambatnya",
+  "Baris 1: pasang cache untuk endpoint checkout agar Senin pagi tidak lagi membebani database"
+ ],
+ "SDP-31": [
+  "Baris 9: token bucket per API key di gateway dengan state di Redis, balas 429 + Retry-After",
+  "Rate limit per IP untuk semua mitra, karena scraper yang salah konfigurasi selalu berasal dari satu alamat IP yang sama",
+  "Satu limit global untuk seluruh API agar semua mitra dibatasi bersama",
+  "Tambah server agar traffic scraper tetap dilayani"
+ ],
+ "SDP-32": [
+  "Baris 3: buat aplikasi stateless dan jalankan beberapa instance di belakang load balancer dengan rolling deploy",
+  "Naikkan VM menjadi 32 vCPU agar CPU tidak lagi jenuh, lalu jadwalkan deploy di tengah malam untuk menutupi downtime",
+  "Baris 5: sharding database agar beban CPU aplikasi berkurang",
+  "Baris 1: cache semua respons halaman di aplikasi agar CPU VM tidak lagi jenuh di jam sibuk"
+ ],
+ "SDP-33": [
+  "Baris 7: pindahkan file ke object storage (upload via presigned URL) dan sajikan lewat CDN dengan nama ber-hash",
+  "Simpan gambar di database sebagai BLOB agar semua instance membaca sumber yang sama tanpa perlu layanan penyimpanan tambahan",
+  "Kompres gambar di setiap request agar bandwidth keluar berkurang",
+  "Tambah instance aplikasi lagi di region Indonesia Timur agar gambar lebih dekat ke user"
+ ],
+ "SDP-34": [
+  "Baris 1: cache-aside di Redis dengan TTL + jitter, single flight, dan invalidasi saat harga/stok berubah",
+  "Baris 6: tambah index pada primary key dan kolom harga, karena query 0,4 ms masih bisa dipercepat dengan index tambahan",
+  "Baris 4: tambah read replica untuk produk populer",
+  "Baris 5: sharding tabel produk berdasarkan kategori"
+ ],
+ "SDP-35": [
+  "Baris 8: retry 2–3 kali dengan exponential backoff + jitter, hanya untuk error sementara dan operasi idempoten",
+  "Retry tanpa batas untuk semua error termasuk 400, karena error inventory selalu berhasil bila diulang cukup sering",
+  "Tampilkan error apa adanya ke user karena hanya 0,5% panggilan",
+  "Baris 5: sharding layanan inventory agar beban terbagi dan error 503 tidak muncul lagi"
+ ],
+ "SDP-36": [
+  "Baris 5: sharding berdasarkan hash `device_id`/`tenant_id` (atau penyimpanan time-series) karena semua langkah murah sudah dicoba",
+  "Sharding berdasarkan waktu agar data setiap hari tersimpan di shard terpisah, sehingga tulis baru tersebar merata ke semua shard yang ada",
+  "Tambah read replica untuk menampung beban tulis yang terus naik setiap bulan di platform IoT",
+  "Baris 1: cache semua event IoT sebelum ditulis ke database agar primary tidak menerima beban tulis"
+ ],
+ "SDP-37": [
+  "Retry storm: retry di satu lapisan dengan jitter dan budget, circuit breaker HALF_OPEN, dan load shedding di depan pembayaran",
+  "Tambah lapisan retry keempat di klien mobile agar setiap transaksi pembayaran pasti berhasil walaupun layanan baru saja pulih",
+  "Tambah kapasitas layanan pembayaran 10 kali lipat secara permanen agar lonjakan tertampung",
+  "Matikan circuit breaker agar traffic mengalir lancar ke pembayaran"
+ ],
+ "SDP-38": [
+  "Cache diisi ulang dari replica yang tertinggal; isi dari primary untuk key yang baru ditulis atau lakukan delayed double delete",
+  "Hapus key cache dua kali berturut-turut secara langsung tanpa jeda, karena penghapusan pertama sering gagal saat Redis sedang sibuk",
+  "Naikkan TTL menjadi 1 jam agar harga lebih jarang diambil ulang dari database replica",
+  "Matikan cache sepenuhnya karena cache-aside tidak bisa diperbaiki untuk data harga"
+ ],
+ "SDP-39": [
+  "At-least-once tanpa consumer idempoten; catat id pesan atau unique constraint dalam transaksi yang sama, plus graceful shutdown",
+  "Ack manual membuat broker mengirim ulang pesan; matikan ack manual dan pakai auto-ack agar pesan tidak pernah dikirim dua kali ke consumer",
+  "Aktifkan pengaturan exactly-once di broker saja tanpa mengubah kode consumer yang ada",
+  "Jangan lakukan deploy saat jam kerja agar tidak ada pesan yang diproses"
+ ]
+}

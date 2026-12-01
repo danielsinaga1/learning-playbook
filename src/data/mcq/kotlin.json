@@ -1,0 +1,272 @@
+{
+ "KT-01": [
+  "`val` hanya melarang assign ulang referensi; objek yang dirujuk tetap bisa berubah bila tipenya mutable",
+  "`val` membuat objek dan semua isinya immutable secara mendalam, termasuk elemen list yang dirujuknya, sampai objek dibuang",
+  "`val` hanya boleh dipakai di dalam fungsi, sedangkan `var` hanya boleh dipakai sebagai properti class",
+  "`var` tidak bisa menyimpan referensi objek, sehingga objek apa pun harus disimpan di `val`"
+ ],
+ "KT-02": [
+  "`if` dan `when` adalah ekspresi yang menghasilkan nilai; `?:` di Kotlin dipakai sebagai operator Elvis untuk null",
+  "Kotlin punya ternary `c ? a : b`, tetapi hanya boleh dipakai di dalam lambda, sedangkan `?:` dipakai untuk perbandingan angka",
+  "Kotlin melarang percabangan dalam satu baris demi keterbacaan, sehingga semua `if` harus ditulis dalam blok",
+  "`when` hanya bisa dipakai untuk enum, sehingga ternary tidak dibutuhkan untuk tipe lain"
+ ],
+ "KT-03": [
+  "`1..5` berisi 1 sampai 5; `1..<5` berisi 1 sampai 4; `5 downTo 1` menghitung mundur dari 5 sampai 1",
+  "`1..5` berisi 1 sampai 4; `1..<5` berisi 1 sampai 5; `5 downTo 1` menghitung mundur dari 5 sampai 2 saja",
+  "Ketiganya berisi angka 1 sampai 5 dengan urutan yang sama, hanya gaya penulisannya berbeda",
+  "`5 downTo 1` berisi 5 sampai 2, karena batas akhir di semua range Kotlin bersifat eksklusif"
+ ],
+ "KT-04": [
+  "Properti `var` bisa berubah (thread lain atau getter kustom) di antara pengecekan dan pemakaian; salin ke `val` lokal atau `?.let`",
+  "Properti `var` selalu dianggap platform type oleh compiler, sehingga smart cast hanya berlaku setelah `token` diberi anotasi `@NotNull`",
+  "Smart cast hanya berlaku untuk tipe angka seperti `Int` dan `Long`, bukan untuk `String`",
+  "Operator `!= null` tidak didukung untuk properti class, hanya untuk variabel lokal"
+ ],
+ "KT-05": [
+  "Tipe dari Java tanpa anotasi nullability; Kotlin tak memaksa pengecekan, jadi tentukan sikap di batas interop (mis. `String?`)",
+  "Tipe string khusus dari Java yang dijamin tidak pernah null, sehingga Kotlin boleh langsung memakainya tanpa pengecekan apa pun",
+  "Tanda bahwa string berisi karakter khusus yang perlu di-escape sebelum dipakai di template",
+  "Tipe yang hanya ada di Kotlin/Native dan tidak pernah muncul saat interop dengan Java"
+ ],
+ "KT-06": [
+  "Saat fungsi kecil menerima lambda dan sering dipanggil; inline menghindari alokasi lambda, memungkinkan non-local return, dan wajib untuk `reified`",
+  "Saat fungsi besar menerima banyak lambda, karena inline membuat ukuran bytecode lebih kecil dan stack trace lebih pendek untuk debugging",
+  "Hanya untuk fungsi yang tidak menerima parameter apa pun, karena inline tidak bisa menyalin argumen",
+  "Selalu, karena `inline` membuat semua fungsi lebih kecil dan lebih cepat tanpa efek samping"
+ ],
+ "KT-07": [
+  "Member function selalu menang atas extension dengan signature sama, sehingga extension itu tidak pernah terpanggil",
+  "Extension selalu menang atas member function dengan signature sama, sehingga semua pemanggilan `trim()` di program ikut berubah",
+  "Compiler menggabungkan member dan extension menjadi satu fungsi yang menjalankan keduanya berurutan",
+  "Program gagal dikompilasi karena ada dua fungsi dengan nama yang sama"
+ ],
+ "KT-08": [
+  "Tiap varian sealed bisa membawa data berbeda dan berupa data class atau object, sedangkan enum satu instance per konstanta dengan properti sama",
+  "Tiap konstanta enum bisa membawa data berbeda per pemanggilan, sedangkan varian sealed hanya satu instance dengan properti yang sama",
+  "Sealed interface lebih cepat karena seluruh variannya disimpan di stack, bukan di heap seperti konstanta enum",
+  "Enum tidak bisa dipakai di ekspresi `when`, sehingga hasil operasi tidak bisa dicek lengkap"
+ ],
+ "KT-09": [
+  "Data class memberi `equals`/`copy` untuk objek banyak properti; value class membungkus satu nilai bertipe kuat, tervalidasi di `init`",
+  "Value class memberi `equals`/`copy` untuk objek banyak properti; data class membungkus satu nilai tanpa alokasi tambahan di heap JVM",
+  "Value class otomatis mengenkripsi nilainya, sehingga cocok untuk data sensitif seperti email",
+  "Data class tidak bisa punya lebih dari dua properti, sehingga `Email` harus memakai value class"
+ ],
+ "KT-10": [
+  "Compiler otomatis membuat method penerus ke `asli` untuk method baru, sehingga dekorator tetap terkompilasi",
+  "Compiler gagal mengompilasi dekorator sampai method baru di-override manual, karena delegasi hanya berlaku saat class pertama kali dibuat",
+  "Delegasi `by` otomatis dibatalkan untuk seluruh class begitu interface berubah",
+  "Method baru selalu melempar `NotImplementedError` sampai ditulis ulang di dekorator"
+ ],
+ "KT-11": [
+  "Tidak sepenuhnya; tipe `List` hanya read-only, objek di bawahnya tetap bisa diubah lewat cast atau dari kode Java",
+  "Ya; `listOf` menyalin data ke memori read-only JVM, sehingga cast ke `MutableList` maupun kode Java tidak bisa mengubahnya",
+  "Ya, karena Kotlin sama sekali tidak punya koleksi yang bisa diubah setelah dibuat",
+  "Tidak, karena `listOf` selalu mengembalikan `MutableList` yang bebas diubah"
+ ],
+ "KT-12": [
+  "`apply` untuk konfigurasi lalu mengembalikan objek; `also` untuk log di tengah rantai tanpa mengubah nilai",
+  "`also` untuk konfigurasi lalu mengembalikan objek; `apply` untuk log di tengah rantai karena mengembalikan hasil lambda",
+  "`with` untuk keduanya, karena paling singkat dan selalu mengembalikan objek penerimanya",
+  "`let` untuk konfigurasi dan `run` untuk log, karena keduanya mengembalikan objek asli"
+ ],
+ "KT-13": [
+  "`launch` mengembalikan `Job` untuk kerja tanpa hasil; `async` mengembalikan `Deferred<T>` yang hasilnya diambil dengan `await()`",
+  "`launch` mengembalikan `Deferred<T>` yang hasilnya diambil dengan `join()`; `async` mengembalikan `Job` untuk kerja tanpa hasil apa pun",
+  "`launch` berjalan paralel di thread baru, sedangkan `async` selalu berjalan berurutan di thread pemanggil",
+  "Keduanya identik; `async` hanya alias lama dari `launch` yang masih didukung"
+ ],
+ "KT-14": [
+  "Scope dibatalkan: anak lain ikut batal dan exception dilempar ke pemanggil; pakai `supervisorScope` bila anak lain harus tetap jalan",
+  "Hanya `async` yang gagal dibatalkan; anak lain tetap berjalan normal dan exception disimpan sampai `await()` dipanggil oleh pemanggil",
+  "Anak lain tetap berjalan dan error diabaikan, karena `coroutineScope` tidak meneruskan exception anak",
+  "Aplikasi langsung keluar tanpa exception, karena coroutine yang gagal menghentikan JVM"
+ ],
+ "KT-15": [
+  "Pembatalan bersifat kooperatif; loop CPU harus memeriksa `isActive`, `ensureActive()`, atau memanggil `yield()`",
+  "Pembatalan bersifat preemptif, tetapi baru berlaku setelah 5 detik, sehingga loop CPU tampak tidak berhenti untuk sementara",
+  "Loop `while (true)` tidak boleh ada di coroutine, sehingga compiler mengubahnya menjadi loop biasa di thread lain",
+  "`cancel()` hanya bekerja di Android dan diabaikan di JVM server"
+ ],
+ "KT-16": [
+  "Flow bersifat cold: setiap `collect` menjalankan ulang blok produsen; bagikan dengan `stateIn` atau `shareIn`",
+  "Flow bersifat hot: blok produsen berjalan sekali, tetapi setiap collector menerima salinan yang meminta ulang data ke API",
+  "Flow hanya boleh punya satu collector, sehingga collector kedua memicu ulang produsen sebagai fallback",
+  "Collector kedua membuat ulang koneksi jaringan karena bug di kotlinx.coroutines"
+ ],
+ "KT-17": [
+  "`collectLatest` membatalkan pemrosesan yang berjalan saat nilai baru tiba; `conflate` menyelesaikannya lalu melompat ke nilai terbaru",
+  "`conflate` membatalkan pemrosesan yang berjalan saat nilai baru tiba; `collectLatest` menyelesaikannya lalu memproses semua nilai berikutnya",
+  "Keduanya memproses setiap nilai berurutan tanpa melompati satu pun nilai yang dipancarkan",
+  "`collectLatest` hanya bisa dipakai pada `StateFlow`, sedangkan `conflate` untuk `SharedFlow`"
+ ],
+ "KT-18": [
+  "`Sumber<out T>` hanya mengeluarkan T sehingga aman sebagai `Sumber<Any>`; `MutableList` invariant karena bisa menerima T",
+  "`Sumber<out T>` hanya menerima T sehingga aman sebagai `Sumber<Any>`; `MutableList` kovarian tetapi dibatasi oleh compiler JVM",
+  "`MutableList` tidak bisa menyimpan String, sehingga konversi ke `MutableList<Any>` selalu ditolak",
+  "`out` membuat tipe generik menjadi nullable, sehingga `Sumber<String>` otomatis menjadi `Sumber<Any?>`"
+ ],
+ "KT-19": [
+  "JVM menghapus tipe generik saat runtime; fungsi inline disalin ke pemanggil sehingga T bisa diganti tipe konkret",
+  "JVM menyimpan tipe generik saat runtime, tetapi hanya fungsi inline yang boleh membacanya karena aturan keamanan bytecode",
+  "Fungsi non-inline tidak boleh punya parameter generik sama sekali di Kotlin",
+  "`reified` membuat fungsi berjalan di thread terpisah agar tipe bisa dibaca"
+ ],
+ "KT-20": [
+  "Mencegah pemanggilan member receiver luar secara implisit dari blok yang lebih dalam, sehingga struktur DSL tidak salah",
+  "Mengizinkan pemanggilan member receiver luar dari blok yang lebih dalam tanpa `this@`, sehingga DSL lebih ringkas ditulis",
+  "Menandai fungsi-fungsi DSL sebagai deprecated agar diganti dengan builder biasa",
+  "Membuat DSL berjalan lebih cepat dengan menginline semua lambda builder"
+ ],
+ "KT-21": [
+  "Class Kotlin final secara default, jadi Spring tidak bisa membuat proxy untuk `@Transactional`, `@Configuration`, dan sejenisnya",
+  "Class Kotlin open secara default, tetapi Spring tidak bisa membaca anotasi Kotlin tanpa plugin, sehingga semua anotasi diabaikan",
+  "Aplikasi berjalan normal tetapi lebih lambat karena Spring memakai refleksi tambahan",
+  "Spring tidak bisa memuat file `.kt` tanpa plugin itu, sehingga bean tidak terdaftar"
+ ],
+ "KT-22": [
+  "Tanpa target, anotasi bisa terpasang hanya di parameter constructor, sedangkan Bean Validation memeriksa field atau getter",
+  "Tanpa target, anotasi terpasang di field dan getter sekaligus, sehingga validasi berjalan dua kali dan pesan error-nya ganda",
+  "`@field:` hanya diperlukan untuk properti nullable, sedangkan properti non-null divalidasi otomatis",
+  "`@NotBlank` tidak didukung di Kotlin tanpa prefiks target, sehingga kompilasi gagal"
+ ],
+ "KT-23": [
+  "`runTest` memakai scheduler virtual: `delay` dilewati, waktu bisa dimajukan, dan coroutine bocor dilaporkan; `runBlocking` benar-benar menunggu",
+  "`runBlocking` memakai scheduler virtual sehingga `delay` dilewati; `runTest` benar-benar menunggu agar timing test tetap realistis",
+  "`runTest` menjalankan test di emulator atau perangkat Android, sedangkan `runBlocking` di JVM",
+  "`runBlocking` tidak bisa memanggil fungsi suspend apa pun di dalam test, sehingga semua mock harus sinkron"
+ ],
+ "KT-24": [
+  "`every` untuk stub fungsi biasa; `coEvery` untuk fungsi `suspend`",
+  "`every` untuk stub fungsi `suspend`; `coEvery` untuk fungsi biasa",
+  "`every` untuk class, sedangkan `coEvery` khusus untuk interface",
+  "`coEvery` untuk stub yang dipanggil lebih dari sekali"
+ ],
+ "KT-28": [
+  "Spring Boot mengaktifkan fitur otomatis dari classpath; Ktor baru mengaktifkan fitur setelah plugin dipasang eksplisit dengan `install(...)`",
+  "Ktor mengaktifkan fitur otomatis dari classpath; Spring Boot baru mengaktifkan fitur setelah dipasang eksplisit dengan `install(...)`",
+  "Keduanya sama-sama memakai auto-configuration berbasis classpath tanpa kode tambahan",
+  "Ktor tidak mendukung JSON maupun autentikasi bawaan, sehingga keduanya harus ditulis manual dari nol oleh tim"
+ ],
+ "KT-29": [
+  "StatusPages memilih handler tipe paling spesifik; tanpa handler khusus, JSON rusak ditangkap `Throwable` dan dijawab 500, bukan 400",
+  "StatusPages memilih handler yang ditulis pertama, sehingga `BadRequestException` harus ditulis sebelum `Throwable` agar handlernya menang",
+  "Handler `Throwable` tidak pernah dipanggil di Ktor, sehingga semua exception butuh handler khusus",
+  "`BadRequestException` membuat server mati bila tidak ditangani secara terpisah"
+ ],
+ "KT-30": [
+  "Agar test tidak memuat modul produksi (butuh `JWT_SECRET`, plugin terpasang dua kali) dan memakai secret serta repository palsu",
+  "Agar test memuat modul produksi lengkap dari `application.yaml`, sehingga konfigurasi test selalu sama persis dengan produksi sungguhan",
+  "Karena Ktor tidak bisa membaca file YAML di dalam test, sehingga semua konfigurasi harus ditulis ulang dalam kode",
+  "Supaya test berjalan di port 80 seperti server produksi"
+ ],
+ "KT-31": [
+  "DSL untuk kendali SQL (join, agregasi, `FOR UPDATE`, batch); DAO untuk CRUD sederhana berbasis entity dengan risiko N+1",
+  "DAO untuk kendali SQL (join, agregasi, `FOR UPDATE`, batch); DSL untuk CRUD sederhana berbasis entity tanpa risiko N+1 sama sekali",
+  "DSL hanya bisa dipakai dengan database H2 untuk test, sedangkan DAO untuk database produksi",
+  "Keduanya sama; DAO hanya nama lama dari DSL yang dipertahankan Exposed demi kompatibilitas versi lama"
+ ],
+ "KT-32": [
+  "JDBC memblokir thread; handler Ktor berjalan di dispatcher terbatas, jadi operasi blocking dipindah ke pool `Dispatchers.IO`",
+  "Exposed mewajibkan `withContext(Dispatchers.IO)` untuk semua query, termasuk yang read-only, agar setiap transaksi tercatat di log",
+  "`transaction` hanya bisa berjalan di thread yang namanya diawali \"IO\"",
+  "Supaya transaksi otomatis di-commit dua kali untuk keamanan, sekali di thread handler dan sekali di thread IO"
+ ],
+ "KT-33": [
+  "Tanpa lock dua transfer bisa membaca saldo sama dan saling menimpa (lost update); `FOR UPDATE` mengunci baris sampai commit",
+  "Pengecekan saldo sudah cukup karena database menjalankan transaksi secara serial; `forUpdate()` hanya mempercepat query pembacaan saldo",
+  "`forUpdate()` membuat salinan rekening sementara agar transfer bisa dibatalkan",
+  "`forUpdate()` mengubah isolation level seluruh database menjadi SERIALIZABLE"
+ ],
+ "KT-25": [
+  "`remember` hilang saat Activity dibuat ulang; `rememberSaveable` juga disimpan ke saved instance state sehingga bertahan",
+  "`remember` bertahan saat Activity dibuat ulang; `rememberSaveable` hanya bertahan selama composable itu masih ada di layar",
+  "`rememberSaveable` menyimpan nilai ke database Room sehingga bertahan walau aplikasi dihapus",
+  "Keduanya identik; `rememberSaveable` hanya nama lama dari `remember`"
+ ],
+ "KT-26": [
+  "`collectAsStateWithLifecycle` berhenti mengumpulkan saat app di background dan melanjutkan saat terlihat lagi",
+  "`collectAsState` berhenti mengumpulkan saat app di background, sedangkan `collectAsStateWithLifecycle` terus berjalan",
+  "`collectAsStateWithLifecycle` menyimpan nilai terakhir ke disk agar bertahan saat proses mati",
+  "`collectAsState` tidak bisa dipakai di Compose versi Android"
+ ],
+ "KT-27": [
+  "Composable stateless lebih mudah dipakai ulang, di-preview, dan diuji, sementara sumber kebenaran state tetap satu",
+  "Composable stateful lebih mudah dipakai ulang dan diuji, karena setiap pemakaian membawa state-nya sendiri tanpa diatur pemanggil",
+  "State hoisting membuat ukuran APK lebih kecil karena composable dibagi dua",
+  "Hoisting wajib dilakukan agar Compose bisa berjalan sama sekali"
+ ],
+ "KT-34": [
+  "Route bertipe dicek compiler, tanpa parsing string manual, dan argumen dibaca dengan `toRoute()` di composable maupun ViewModel",
+  "Route string dicek compiler sejak Navigation 2.8, sehingga keuntungan route bertipe hanya pada ukuran APK yang sedikit lebih kecil",
+  "`DetailRoute` otomatis menyimpan data detail ke database saat dinavigasi",
+  "Route bertipe membuat aplikasi bisa dibuka dari browser desktop tanpa konfigurasi deep link tambahan"
+ ],
+ "KT-35": [
+  "SharedFlow tanpa replay membuang event bila tidak ada collector aktif (mis. saat Activity dibuat ulang); state selalu punya nilai terkini",
+  "SharedFlow tanpa replay mengirim event dua kali saat Activity dibuat ulang, sedangkan state dihapus otomatis setelah dibaca sekali",
+  "SharedFlow tidak bisa membawa data apa pun selain `Unit`",
+  "State tidak bisa dipakai untuk navigasi di Compose, sehingga event satu kali wajib dikirim lewat SharedFlow"
+ ],
+ "KT-36": [
+  "Isi memori proses (field ViewModel, `remember`) hilang; yang bertahan `rememberSaveable`, `SavedStateHandle`, dan data persisten",
+  "Isi ViewModel bertahan karena disimpan ke disk otomatis; yang hilang hanya `remember` dan argumen route",
+  "Semua data hilang, termasuk database Room dan `SharedPreferences`, sehingga pengguna harus login ulang",
+  "Tidak ada yang hilang karena Android selalu menyimpan seluruh memori proses"
+ ],
+ "KT-37": [
+  "Room menjadi satu sumber kebenaran: layar tampil offline, perubahan mengalir lewat `Flow`, dan tak ada dua versi data bertentangan",
+  "Room lebih cepat daripada RAM, sehingga membaca dari database selalu lebih cepat daripada memakai respons API di memori",
+  "Membaca API langsung dari UI melanggar kebijakan Play Store",
+  "API tidak bisa dipanggil dari dalam composable sama sekali, sehingga data harus selalu lewat database"
+ ],
+ "KT-38": [
+  "Field baru dari backend membuat aplikasi lama melempar exception saat parsing; opsi ini mengabaikan field tak dikenal",
+  "Field yang hilang dari backend membuat aplikasi lama melempar exception; opsi ini mengisi field wajib dengan nilai default",
+  "Tanpa opsi itu, semua angka di JSON dibaca sebagai string sehingga perhitungan di aplikasi menjadi salah",
+  "JSON tanpa opsi itu tidak bisa dibaca sama sekali oleh kotlinx.serialization"
+ ],
+ "KT-39": [
+  "Item butuh identitas sejak dibuat offline, dan server bisa mengenali UUID yang sama saat dikirim ulang sehingga tidak duplikat",
+  "UUID membuat data lebih kecil daripada ID angka, sehingga antrean offline hemat ruang penyimpanan",
+  "Server tidak bisa membuat ID sendiri untuk data dari perangkat",
+  "ID dari server selalu berubah di setiap request, sehingga perangkat tidak bisa memakainya sebagai kunci lokal"
+ ],
+ "KT-40": [
+  "`@Binds` fungsi abstrak yang memetakan interface ke implementasi ber-`@Inject constructor`; `@Provides` fungsi konkret yang membangun objek",
+  "`@Provides` fungsi abstrak yang memetakan interface ke implementasi ber-`@Inject constructor`; `@Binds` fungsi konkret yang membangun objek",
+  "`@Binds` membuat objek baru setiap kali diminta, sedangkan `@Provides` selalu singleton",
+  "Keduanya identik; perbedaannya hanya gaya penulisan modul Hilt yang dipilih oleh tim"
+ ],
+ "KT-41": [
+  "`TransaksiContent` stateless sehingga setiap state bisa diuji langsung tanpa ViewModel, jaringan, atau DI",
+  "`TransaksiScreen` tidak bisa dirender di test sama sekali, sehingga satu-satunya pilihan adalah menguji `TransaksiContent`",
+  "`TransaksiContent` lebih cepat karena tidak memakai Compose",
+  "Test UI hanya bisa menguji fungsi tanpa parameter"
+ ],
+ "KT-42": [
+  "Rule Hilt harus membuat graph dependency sebelum Activity diluncurkan oleh compose rule",
+  "Rule Hilt harus berjalan setelah Activity diluncurkan agar dependency yang dipalsukan bisa diganti sebelum test selesai",
+  "`order = 0` membuat semua test berjalan paralel tanpa saling menunggu",
+  "`order = 0` mematikan Hilt di test sehingga dependency dibuat manual"
+ ],
+ "KT-43": [
+  "`expect/actual` untuk fungsi/nilai kecil yang tak perlu diganti saat test; interface + implementasi per platform untuk dependency yang perlu di-mock",
+  "`expect/actual` untuk dependency besar yang perlu di-mock saat test; interface hanya untuk fungsi kecil yang tidak perlu diganti",
+  "Interface tidak bisa dipakai di `commonMain`, sehingga `expect/actual` adalah satu-satunya pilihan",
+  "Keduanya tidak bisa dipakai untuk target iOS, sehingga kode platform iOS harus ditulis terpisah di proyek Swift"
+ ],
+ "KT-44": [
+  "Hanya `CancellationException` yang otomatis diterjemahkan; exception lain tanpa `@Throws` membuat aplikasi crash",
+  "Semua exception otomatis diterjemahkan menjadi `NSError` di Swift, sehingga `@Throws` hanya memperjelas dokumentasi",
+  "`IOException` otomatis diubah menjadi nilai `nil` sebagai hasil fungsi",
+  "Fungsi suspend tidak bisa dipanggil dari Swift sama sekali"
+ ],
+ "KT-45": [
+  "KMP dengan shared logic (model, networking, aturan bisnis), sementara tim iOS tetap menulis UI dengan SwiftUI",
+  "Pindahkan seluruh UI ke Compose Multiplatform sekaligus, karena tim iOS kecil tidak perlu lagi mempertahankan kode SwiftUI mereka",
+  "Buat dua aplikasi terpisah tanpa kode bersama, karena KMP tidak mendukung iOS",
+  "Tulis ulang semua aplikasi Android ke Swift agar satu bahasa"
+ ]
+}

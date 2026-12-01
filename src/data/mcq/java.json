@@ -1,0 +1,1760 @@
+{
+ "JC-01": [
+  "`HashSet` memilih bucket dari `hashCode` dulu; tanpa override, hash berbasis identitas sehingga `equals` bahkan tidak dipanggil",
+  "`HashSet` memilih bucket dari `equals` dulu, lalu memakai `hashCode` hanya untuk memutus seri, sehingga hasil `contains` tidak menentu",
+  "`contains` membandingkan referensi dengan `==` lebih dulu, sehingga objek baru hasil `new` tidak pernah dianggap sama",
+  "Override `equals` menonaktifkan cache hash di `HashSet`, sehingga elemen lama harus di-rehash manual"
+ ],
+ "JC-02": [
+  "Kompilasi gagal karena ambigu; class wajib meng-override `move()` dan boleh memanggil `Flyer.super.move()` di dalamnya",
+  "Kompilasi berhasil, dan Java otomatis memilih default method dari interface yang ditulis paling pertama di klausa `implements`",
+  "Kompilasi berhasil, lalu kedua default method dijalankan berurutan sesuai urutan interface di `implements`",
+  "Kompilasi gagal, dan satu-satunya solusi adalah menghapus default method dari salah satu interface"
+ ],
+ "JC-03": [
+  "`addAll` warisan memanggil `add` yang sudah di-override, jadi terhitung dua kali; komposisi tidak bergantung pada detail internal parent",
+  "`HashSet.addAll` menyimpan setiap elemen dua kali secara internal, dan komposisi menyembunyikan duplikat itu dari counter",
+  "Counter dihitung ganda karena `super.addAll` berjalan di thread terpisah; komposisi membuatnya berjalan di thread yang sama",
+  "Angka 6 berasal dari elemen null yang ikut dihitung; komposisi menolak null sebelum diteruskan ke set"
+ ],
+ "JC-04": [
+  "`new String` selalu membuat objek baru di heap, sedangkan `\"ha\" + \"lo\"` konstanta compile-time yang memakai literal `\"halo\"` dari pool",
+  "`new String` memakai literal dari pool, sedangkan `\"ha\" + \"lo\"` digabung saat runtime menjadi objek baru yang kebetulan isinya sama",
+  "`==` membandingkan isi string, tetapi `new String` menambahkan karakter tersembunyi sehingga isinya berbeda",
+  "Keduanya dari pool, tetapi `==` gagal karena hash kedua objek dihitung pada waktu yang berbeda"
+ ],
+ "JC-05": [
+  "Exception dari body yang dilempar; exception dari `close()` dilampirkan sebagai suppressed dan bisa dibaca lewat `getSuppressed()`",
+  "Exception dari `close()` yang dilempar karena terjadi paling akhir, sedangkan exception dari body dilampirkan sebagai cause-nya",
+  "Keduanya digabung menjadi satu exception baru yang membawa kedua exception sebagai cause berantai",
+  "Exception dari body dilempar, dan exception dari `close()` dibuang diam-diam tanpa jejak apa pun"
+ ],
+ "JC-06": [
+  "Checked untuk kegagalan eksternal yang bisa dipulihkan di API tingkat rendah; unchecked untuk bug, precondition, dan aturan bisnis",
+  "Checked untuk bug pemrograman dan precondition agar pemanggil dipaksa menanganinya; unchecked untuk kegagalan I/O yang bisa dipulihkan",
+  "Selalu checked untuk semua error, supaya compiler memaksa setiap pemanggil menangani kegagalan apa pun",
+  "Selalu unchecked, dan cause asli tidak perlu disimpan saat menerjemahkan exception di batas layer"
+ ],
+ "JC-07": [
+  "Generics invariant karena method bisa menambah elemen non-Integer; karena hanya membaca, ubah parameter menjadi `List<? extends Number>`",
+  "Generics invariant; karena method hanya membaca, ubah parameter menjadi `List<? super Integer>` agar setiap elemennya terbaca sebagai Number",
+  "`Integer` bukan turunan `Number` di Java, sehingga satu-satunya cara adalah mengonversi list secara manual",
+  "Ganti parameter menjadi `List<Object>`, karena `List<Integer>` merupakan subtipe dari `List<Object>`"
+ ],
+ "JC-08": [
+  "`unmodifiableList` adalah view read-only atas list asli (perubahan sumber terlihat); `List.copyOf` salinan immutable yang menolak null",
+  "`List.copyOf` adalah view read-only atas list asli (perubahan sumber terlihat); `unmodifiableList` salinan immutable yang menolak null",
+  "Keduanya membuat salinan immutable; bedanya hanya `unmodifiableList` menerima null sedangkan `copyOf` tidak",
+  "Keduanya view atas list asli, tetapi `List.copyOf` masih mengizinkan `add` dan hanya menolak `remove`"
+ ],
+ "JC-09": [
+  "Pengurangan dua `int` bisa overflow sehingga tanda hasilnya terbalik dan urutan salah tanpa error; pakai `Integer.compare`",
+  "Pengurangan lebih lambat daripada perbandingan, sehingga pengurutan list besar menjadi O(n²)",
+  "`compareTo` wajib mengembalikan tepat -1, 0, atau 1, sehingga nilai selisih lain melempar exception",
+  "Pengurangan membuat `compareTo` tidak konsisten dengan `hashCode`, sehingga `TreeSet` menolak elemen"
+ ],
+ "JC-10": [
+  "`@BeforeEach` jalan sebelum setiap test, `@BeforeAll` sekali per kelas; static karena JUnit membuat instance baru per test (kecuali `PER_CLASS`)",
+  "`@BeforeAll` jalan sebelum setiap test, `@BeforeEach` sekali per kelas; static karena method static dieksekusi JUnit lebih cepat",
+  "Keduanya jalan sekali per kelas; `@BeforeAll` dibuat static hanya agar bisa dipanggil dari method `main`",
+  "`@BeforeAll` jalan sekali per suite; static karena JUnit memakai satu instance untuk seluruh suite"
+ ],
+ "JC-11": [
+  "Kode utama bisa tak sengaja mengimpor kelas spesifik driver sehingga terikat vendor; scope runtime membuat compiler menolak impor itu",
+  "Driver tidak ikut dikemas ke JAR akhir, sehingga aplikasi gagal start dengan `ClassNotFoundException` saat pertama kali dijalankan di produksi",
+  "Driver dimuat dua kali oleh classloader, sehingga koneksi database dibuat ganda di setiap request",
+  "Scope `compile` membuat driver hanya tersedia saat test, sehingga aplikasi gagal di luar test"
+ ],
+ "JC-12": [
+  "Strict stubs: ada `when(...)` yang tidak pernah dipakai kode yang diuji, tanda skenario salah; hapus stub itu atau pakai `lenient()` bila disengaja",
+  "Strict stubs: ada mock yang dipanggil lebih dari sekali dengan argumen yang sama, sehingga stub kedua dianggap tidak perlu dan ditolak",
+  "Mockito tidak bisa membuat mock untuk interface, sehingga stub pada interface dianggap tidak diperlukan",
+  "Test berjalan melebihi batas waktu Mockito, sehingga stub yang belum sempat dipakai ikut dilaporkan"
+ ],
+ "JC-13": [
+  "`Files.lines` mengembalikan stream lazy yang memegang file handle sampai ditutup; `readString` membaca semua lalu langsung menutup file",
+  "`Files.lines` membaca seluruh file ke memori sekaligus, sehingga try-with-resources diperlukan untuk membebaskan memori itu",
+  "`readString` juga memegang file handle, tetapi JVM menutupnya otomatis karena ukurannya dibatasi 2 GB",
+  "try-with-resources membuat stream `Files.lines` berjalan paralel sehingga file dibaca lebih cepat"
+ ],
+ "JC-14": [
+  "Koneksi kembali ke pool dengan transaksi masih terbuka dan bisa memegang lock; jangan bergantung pada pool, selalu rollback eksplisit",
+  "Driver JDBC otomatis melakukan rollback begitu exception dilempar, sehingga tidak ada efek apa pun bagi request berikutnya yang memakai pool",
+  "UPDATE pertama dibatalkan oleh JVM saat exception keluar dari method, karena koneksi JDBC terikat ke stack frame",
+  "Database langsung memutus koneksi dan membatalkan semua transaksi lain yang sedang berjalan di server"
+ ],
+ "JC-15": [
+  "Teks SQL dan nilai parameter dikirim terpisah, sehingga nilai selalu diperlakukan sebagai data, bukan bagian dari perintah SQL",
+  "`PreparedStatement` menghapus semua tanda kutip dan titik koma dari input sebelum digabungkan ke teks SQL",
+  "`PreparedStatement` mengenkripsi seluruh query sehingga database tidak bisa membaca perintah yang disisipkan",
+  "Database menolak parameter yang berisi spasi atau kata kunci SQL, sehingga injeksi otomatis gagal"
+ ],
+ "JC-16": [
+  "Tidak; `volatile` menjamin visibilitas, tetapi `count++` tetap baca-tambah-tulis yang bisa saling menimpa; pakai `AtomicInteger` atau `LongAdder`",
+  "Ya; `volatile` membuat setiap operasi pada field itu atomik, termasuk `count++` dan `count += n`, sehingga update tidak pernah hilang",
+  "Ya, asalkan field dibaca lewat getter `synchronized`, karena visibilitas sudah dijamin oleh `volatile`",
+  "Tidak, karena `volatile` hanya berlaku untuk field `boolean` dan referensi objek, bukan `int`"
+ ],
+ "JC-17": [
+  "Tanpa happens-before, referensi bisa terlihat sebelum field selesai diinisialisasi sehingga thread lain memakai objek setengah jadi",
+  "Tanpa `volatile`, `synchronized` tidak berlaku di dalam method static, sehingga dua thread bisa masuk blok inisialisasi secara bersamaan",
+  "Tanpa `volatile`, singleton dibuat ulang di setiap pemanggilan karena cache CPU selalu dikosongkan",
+  "Double-checked locking selalu membuat dua instance; `volatile` hanya menyembunyikan instance kedua"
+ ],
+ "JC-18": [
+  "Deadlock: masing-masing memegang satu lock dan menunggu yang lain; cegah dengan urutan penguncian global (mis. ID) atau `tryLock` dengan timeout",
+  "Deadlock: JVM mendeteksinya lalu membatalkan transfer kedua otomatis, sehingga cukup tangkap exception deadlock dan ulangi transfernya",
+  "Race condition yang membuat saldo negatif; cegah dengan menandai field saldo `volatile` di kedua akun",
+  "Livelock karena kedua thread terus mencoba ulang; cegah dengan menaikkan prioritas thread pertama"
+ ],
+ "CHM-01": [
+  "Map thread-safe berkontensi rendah: baca tanpa lock, tulis mengunci per bin, dengan operasi atomik per key seperti `compute` dan `merge`",
+  "Map thread-safe yang mengunci seluruh objek di setiap method, sehingga semua operasi baca dan tulis berjalan bergiliran satu per satu tanpa CAS",
+  "Map yang menyimpan salinan data per thread, lalu menggabungkan semua salinan secara berkala",
+  "Map khusus satu thread yang lebih cepat dari HashMap karena tidak memeriksa kapasitas"
+ ],
+ "CHM-02": [
+  "Field node `volatile`, insert ke bin kosong memakai CAS, perubahan bin terisi di bawah `synchronized` node pertama, resize lewat ForwardingNode",
+  "Semua method publik diberi `synchronized` pada objek map, dan resize dilakukan di bawah lock global yang sama agar konsisten",
+  "Setiap thread mendapat salinan tabel sendiri, lalu perubahannya digabung saat thread selesai",
+  "Setiap bin memakai `ReentrantReadWriteLock`, dan seluruh map dikunci global hanya saat resize"
+ ],
+ "CHM-03": [
+  "HashMap tak aman untuk penulis bersamaan, menerima null, iteratornya fail-fast; CHM menolak null dan iteratornya weakly consistent",
+  "HashMap aman untuk penulis bersamaan asalkan tidak resize; CHM menerima null dan iteratornya fail-fast seperti HashMap",
+  "Keduanya identik untuk banyak thread; CHM hanya menambah method `compute` dan `merge`",
+  "HashMap menolak null key, sedangkan CHM menerima null key dan value demi kompatibilitas"
+ ],
+ "CHM-04": [
+  "Hashtable mengunci seluruh objek di setiap method; CHM membaca tanpa lock dan mengunci per bin saat menulis sehingga lebih skalabel",
+  "Hashtable membaca tanpa lock dan mengunci per bin saat menulis; CHM mengunci seluruh objek di setiap method sehingga lebih konsisten",
+  "Keduanya mengunci per bin; bedanya hanya Hashtable lebih lama dan menerima null key",
+  "Hashtable lebih cepat untuk banyak thread karena memakai CAS di setiap method"
+ ],
+ "CHM-05": [
+  "Agar `get(k) == null` selalu berarti tidak ada; membedakan \"tidak ada\" dan \"bernilai null\" tidak bisa atomik saat thread lain mengubah map",
+  "Karena null membuat `hashCode` bernilai nol, sehingga semua null key menumpuk di bin pertama dan memperlambat seluruh operasi map secara drastis",
+  "Karena Java tidak mengizinkan null di koleksi thread-safe mana pun, termasuk `CopyOnWriteArrayList`",
+  "Karena node CHM disimpan di array primitif yang tidak bisa menampung referensi null"
+ ],
+ "CHM-06": [
+  "Compare-and-swap: instruksi atomik CPU yang mengganti nilai hanya bila masih sama dengan yang diharapkan, tanpa memblokir thread",
+  "Compare-and-sync: instruksi yang mengunci cache line lalu menyalin nilai ke semua core sebelum thread lain boleh membaca nilainya",
+  "Cara mengunci seluruh map dengan `synchronized` selama satu operasi tulis, lalu melepasnya setelah selesai",
+  "Teknik garbage collection yang menukar objek lama dengan objek baru tanpa menghentikan aplikasi"
+ ],
+ "CHM-07": [
+  "Desain Java 7 yang membagi map menjadi beberapa Segment dengan lock masing-masing; Java 8 menggantinya dengan lock per bin dan CAS",
+  "Desain Java 8 yang membagi map menjadi 16 Segment dengan lock masing-masing, menggantikan lock per bin dan CAS yang dipakai di Java 7",
+  "Teknik menyimpan map di beberapa server dengan satu lock per server untuk menjaga konsistensi",
+  "Lock global yang dipakai CHM khusus saat resize, agar tidak ada thread yang menulis selama tabel dipindah"
+ ],
+ "CHM-08": [
+  "Tidak melempar ConcurrentModificationException, mengunjungi elemen paling banyak sekali, dan mungkin melihat perubahan setelah dibuat",
+  "Membuat salinan penuh map saat iterator dibuat, sehingga perubahan apa pun setelahnya tidak pernah terlihat selama iterasi berlangsung",
+  "Melempar ConcurrentModificationException hanya bila perubahan berasal dari thread lain, bukan thread yang sama",
+  "Mengunci seluruh map selama iterasi, sehingga penulis lain menunggu sampai iterator selesai"
+ ],
+ "CHM-09": [
+  "Ya; `get` tidak mengambil lock sehingga banyak thread bisa membaca bersamaan, termasuk saat ada penulis dan resize",
+  "Ya, tetapi hanya saat tidak ada penulis; begitu ada penulis, semua pembaca harus menunggu sampai lock bin itu dilepas lagi",
+  "Tidak; setiap `get` mengunci bin yang dibaca, sehingga dua pembaca di bin yang sama saling menunggu",
+  "Tidak; `get` mengunci seluruh map sebentar agar nilai yang dibaca selalu konsisten"
+ ],
+ "CHM-10": [
+  "Bisa bila key jatuh di bin berbeda; bila di bin yang sama, salah satu menunggu lock bin itu dilepas",
+  "Bisa selalu tanpa menunggu, bahkan di bin yang sama, karena semua perubahan di CHM memakai CAS tanpa lock",
+  "Tidak; hanya satu penulis untuk seluruh map, sedangkan jumlah pembaca bisa banyak secara bersamaan",
+  "Bisa hanya bila kedua key berada di Segment yang sama, karena lock Segment dipakai bersama"
+ ],
+ "CHM-11": [
+  "`put` selalu menimpa dan mengembalikan nilai lama; `putIfAbsent` memasang secara atomik hanya bila key belum ada",
+  "`putIfAbsent` selalu menimpa dan mengembalikan nilai lama; `put` memasang secara atomik hanya bila key belum ada",
+  "Keduanya memasang hanya bila key belum ada; bedanya `put` tidak atomik sedangkan `putIfAbsent` atomik",
+  "`putIfAbsent` sama dengan `containsKey` lalu `put`, yang dijalankan sebagai dua operasi terpisah"
+ ],
+ "CHM-12": [
+  "`computeIfAbsent` memanggil fungsi hanya bila key belum ada (inisialisasi malas); `compute` selalu dipanggil, dan hasil null berarti hapus",
+  "`compute` memanggil fungsi hanya bila key belum ada (inisialisasi malas); `computeIfAbsent` selalu dipanggil dengan nilai saat ini, bahkan null",
+  "Keduanya selalu memanggil fungsi, tetapi `computeIfAbsent` tidak mengunci bin sehingga lebih cepat",
+  "`computeIfAbsent` menjalankan fungsi tanpa lock lalu memasang hasilnya dengan `put` biasa"
+ ],
+ "CHM-13": [
+  "Tidak; iterator dan stream CHM weakly consistent, sehingga map boleh diubah selama iterasi tanpa exception",
+  "Ya, bila map diubah oleh thread yang sama yang sedang melakukan iterasi, persis seperti pada HashMap biasa",
+  "Ya, setiap kali thread lain mengubah map selama iterasi berlangsung, untuk mencegah data basi",
+  "Hanya saat resize berlangsung, karena iterator kehilangan posisinya di tabel lama"
+ ],
+ "CHM-14": [
+  "Dengan `put` nilai terakhir menang (satu update bisa tertimpa); `compute`/`merge` berjalan bergiliran di bawah lock bin, tak ada yang hilang",
+  "Dengan `compute` nilai terakhir menang (satu update bisa tertimpa); `put` berjalan bergiliran di bawah lock bin sehingga tak ada yang hilang",
+  "Dengan `put` kedua nilai disimpan sebagai list; dengan `compute` hanya nilai pertama yang dipertahankan",
+  "Thread kedua selalu ditolak dengan exception, sehingga pemanggil wajib menangkap dan mengulang"
+ ],
+ "JC-19": [
+  "Titik terendah setelah GC yang terus naik berarti objek reachable menumpuk (memory leak); ambil class histogram dan analisis heap dump",
+  "Titik terendah yang naik adalah tanda GC bekerja normal saat beban bertambah; cukup naikkan `-Xmx` agar grafiknya kembali stabil seperti semula",
+  "Titik terendah naik berarti GC terlalu sering berjalan; ganti ke Serial GC agar frekuensinya turun",
+  "Pola itu menandakan CPU kurang sehingga GC tidak sempat membersihkan; tambah core agar titiknya turun"
+ ],
+ "JC-20": [
+  "Kernel membunuh proses karena total memori melewati limit container; penyebabnya memori non-heap atau `-Xmx` terlalu dekat limit",
+  "Exit code 137 berarti `OutOfMemoryError` di heap, tetapi Kubernetes menyembunyikan log error itu secara default dari `kubectl logs`",
+  "Exit code 137 berarti JVM keluar normal setelah selesai memproses request, lalu Kubernetes menyalakannya lagi",
+  "Exit code 137 berarti kode Java memanggil `System.exit(137)` saat terjadi error yang tidak tertangani"
+ ],
+ "JC-21": [
+  "Bila latensi ekor sangat penting dan pause G1 tak bisa diterima, terutama di heap besar; putuskan dari GC log atau JFR",
+  "Bila throughput total paling penting dan heap kecil, karena ZGC punya overhead CPU paling rendah dibanding semua GC lain",
+  "Selalu, karena ZGC tidak punya biaya tambahan dibanding G1 untuk ukuran heap berapa pun",
+  "Hanya untuk heap di bawah 100 MB, karena ZGC tidak mampu mengelola heap besar"
+ ],
+ "JM-01": [
+  "Compiler tahu semua implementasi, jadi switch tanpa default dicek kelengkapannya dan varian baru memaksa semua switch diperbarui",
+  "Compiler tahu semua implementasi, jadi switch wajib diberi cabang default agar varian baru otomatis tertangani tanpa perubahan kode",
+  "Sealed interface membuat switch dieksekusi lebih cepat saat runtime karena memakai tabel lompatan",
+  "Interface biasa juga dicek kelengkapannya; sealed hanya mencegah implementasi dari package lain"
+ ],
+ "JM-02": [
+  "Lebih banyak request berjalan bersamaan dan semuanya meminta koneksi database; batasi konkurensi pada resource seperti pool atau semaphore",
+  "Virtual thread tidak bisa memakai JDBC, sehingga setiap query dialihkan ke platform thread yang jumlahnya terbatas dan antreannya menjadi panjang",
+  "Virtual thread selalu lebih lambat dari platform thread untuk kerja I/O karena overhead penjadwalan",
+  "Database menolak koneksi dari virtual thread, sehingga pool terus membuat koneksi baru sampai habis"
+ ],
+ "API5-01": [
+  "Tugas berjalan di `ForkJoinPool.commonPool()` yang kecil dan dipakai bersama, sehingga panggilan blocking menahan semua tugas async lain",
+  "Tugas berjalan di thread baru untuk setiap panggilan tanpa batas, sehingga aplikasi kehabisan thread saat trafik tinggi dan JVM akhirnya crash",
+  "Tugas berjalan sinkron di thread pemanggil, sehingga request HTTP pengguna menunggu panggilan selesai",
+  "Panggilan HTTP di dalam `supplyAsync` diblokir JVM karena dianggap I/O di thread daemon"
+ ],
+ "API5-02": [
+  "`submit` menyimpan exception di `Future` dan baru muncul sebagai `ExecutionException` saat `get()`; bila hasil tak diambil, error hilang",
+  "`execute` menyimpan exception di `Future`, sedangkan `submit` mencetaknya ke stderr; log tetap bersih karena stderr tidak ikut ditangkap appender",
+  "ExecutorService mematikan logging di thread worker agar tidak mengganggu performa tugas",
+  "`submit` membatalkan tugas yang melempar exception sebelum dijalankan, sehingga tidak ada yang tercatat"
+ ],
+ "API5-03": [
+  "`.toList()` mengembalikan list tak bisa diubah (menerima null); `Collectors.toList()` list yang bisa diubah, tipenya tak dijamin",
+  "`.toList()` mengembalikan `ArrayList` yang bisa diubah; `Collectors.toList()` mengembalikan list tak bisa diubah yang menolak null",
+  "Keduanya identik; `.toList()` hanya singkatan dari Java 16 supaya kode lebih pendek",
+  "`.toList()` hanya tersedia untuk stream angka, sedangkan `Collectors.toList()` untuk stream objek"
+ ],
+ "API5-04": [
+  "Tanpa timeout request bisa menunggu respons tanpa batas; `connectTimeout` di client hanya membatasi pembukaan koneksi",
+  "`connectTimeout` sudah membatasi seluruh request termasuk menunggu respons, jadi `.timeout(...)` hanya diperlukan untuk request POST",
+  "`HttpClient` otomatis memberi timeout 30 detik per request, tetapi `.timeout(...)` diperlukan agar retry aktif",
+  "Timeout membuat request lebih cepat karena server memprioritaskan request yang punya batas waktu"
+ ],
+ "API5-05": [
+  "`toString()` dari `HttpResponse` seperti `(GET http://host/path) 200`, bukan body; pakai `.thenApply(HttpResponse::body)` dulu",
+  "Body respons dalam bentuk string, karena handler `ofString()` membuat `HttpResponse.toString()` mengembalikan isi body sebagai teks",
+  "Status code saja, karena `toString()` pada `HttpResponse` hanya mengembalikan angka status",
+  "Header respons lengkap, karena `println` mencetak semua header sebelum body dibaca"
+ ],
+ "DSA-01": [
+  "O(n), karena loop dalam berjalan 1 + 2 + 4 + … < 2n kali secara total",
+  "O(n log n), karena loop luar berjalan log n kali dan loop dalam sampai n kali",
+  "O(log n), karena variabel i berlipat dua di setiap iterasi loop luar",
+  "O(n²), karena ada dua loop bersarang yang sama-sama bergantung pada n"
+ ],
+ "DSA-02": [
+  "Kapasitas tumbuh geometris (sekitar 1,5×), sehingga total penyalinan untuk n add adalah O(n), atau O(1) per add bila dirata-rata",
+  "Kapasitas tumbuh 10 slot setiap penuh, sehingga penyalinan jarang terjadi dan rata-rata biayanya dianggap O(1) per add",
+  "ArrayList tidak pernah menyalin elemen; array baru hanya dirangkai ke array lama seperti linked list",
+  "Penyalinan dilakukan di thread latar belakang, sehingga biaya O(n) tidak dihitung ke pemanggil"
+ ],
+ "DSA-03": [
+  "Waktu eksponensial (sekitar O(1,618ⁿ)) dan ruang O(n) untuk call stack; memoization atau loop membuatnya O(n) waktu",
+  "Waktu O(n²) dan ruang O(n); memoization tidak membantu karena setiap panggilan rekursif tetap dihitung ulang dari awal oleh JVM",
+  "Waktu O(n) dan ruang O(1), karena setiap `fib(k)` hanya dihitung sekali oleh rekursi",
+  "Waktu O(n log n) dan ruang O(log n), karena rekursi membagi masalah menjadi dua"
+ ],
+ "DSA-04": [
+  "Sebagian besar node ada di level bawah dan hanya turun sedikit, sehingga n/4·1 + n/8·2 + … konvergen ke O(n)",
+  "Hanya node di level paling atas yang perlu di-siftDown, sehingga total kerjanya O(log n) dan dibulatkan menjadi O(n)",
+  "Klaim itu keliru; n/2 pemanggilan siftDown yang masing-masing O(log n) memberi O(n log n) total",
+  "siftDown selalu O(1) pada heap bottom-up karena anak-anaknya sudah terurut"
+ ],
+ "DSA-05": [
+  "Max-heap berukuran k dengan kunci jarak kuadrat `long`; offer setiap titik dan poll bila ukuran melebihi k, O(n log k)",
+  "Min-heap berukuran k dengan kunci jarak kuadrat `long`; offer setiap titik dan poll bila ukuran melebihi k, O(n log k)",
+  "Urutkan semua titik berdasarkan `Math.sqrt(x² + y²)` lalu ambil k pertama, dengan total O(k)",
+  "Binary search pada koordinat x setelah diurutkan, lalu ambil k titik di sekitar x = 0"
+ ],
+ "DSA-06": [
+  "`remove(Object)` pada PriorityQueue O(n) sehingga algoritma melambat; cukup offer pasangan baru dan lewati entri basi saat poll",
+  "`offer` pada PriorityQueue mengurutkan ulang seluruh antrean dalam O(n log n), jadi node lama memang harus dihapus lebih dulu agar cepat",
+  "PriorityQueue tidak mendukung `remove(Object)`, sehingga kode itu gagal kompilasi",
+  "`remove` lalu `offer` membuat node diproses dua kali dengan jarak lama, sehingga hasilnya salah"
+ ],
+ "DSA-07": [
+  "Masukkan root ke trie, lalu ganti setiap kata dengan prefix pertama yang `end == true`; hasilnya \"the cat was rat by the bat\"",
+  "Masukkan setiap kata kalimat ke trie, lalu cari root di trie itu; hasilnya \"the cattle was rattled by the battery\"",
+  "Hapus setiap kata yang tidak ada di kamus, sehingga hasilnya \"cat rat bat\" karena hanya root yang dipertahankan",
+  "Urutkan kamus lalu binary search setiap kata utuh, dan ganti hanya kata yang sama persis dengan root"
+ ],
+ "DSA-08": [
+  "Rekursif: set `end = false` di node terakhir, lalu saat kembali naik hapus anak hanya bila bukan `end` dan tidak punya anak",
+  "Rekursif: hapus semua node di jalur kata itu dari bawah ke atas, karena node prefix akan dibuat ulang saat insert berikutnya",
+  "Set `end = false` di node terakhir lalu hapus seluruh subtree di bawahnya, termasuk anak-anaknya",
+  "Hapus root trie lalu bangun ulang dari kata yang tersisa, karena penghapusan per node tidak aman"
+ ],
+ "DSA-09": [
+  "Satu DFS dari setiap sel mencari semua kata sekaligus, berbagi prefix bersama, dan berhenti begitu jalur bukan prefix kata apa pun",
+  "Trie mengurutkan kata secara alfabet, sehingga DFS cukup dijalankan dari sel huruf pertama setiap kata satu kali saja",
+  "Trie memperkecil grid dengan menghapus sel yang hurufnya tidak ada di kamus, lalu Word Search I dijalankan",
+  "Word Search I per kata sebenarnya lebih cepat; trie hanya menghemat memori untuk menyimpan hasil"
+ ],
+ "DSA-10": [
+  "`union(i, j)` untuk setiap pasangan terhubung, lalu jawabannya jumlah komponen (root berbeda), O(n² · α(n))",
+  "`union(i, j)` untuk setiap pasangan terhubung, lalu jawabannya jumlah union yang berhasil dilakukan, O(n² · α(n))",
+  "Hitung jumlah angka 1 di matriks lalu bagi dua, karena setiap koneksi tercatat dua kali",
+  "Urutkan baris matriks lalu hitung baris unik, karena kota satu provinsi punya baris yang sama"
+ ],
+ "DSA-11": [
+  "False berarti keduanya sudah satu himpunan, sehingga edge itu membentuk cycle; Kruskal menolak edge seperti itu",
+  "True berarti keduanya sudah berada di satu himpunan, sehingga edge itu membentuk cycle; Kruskal menolak edge seperti itu",
+  "Boolean hanya untuk logging; Kruskal mendeteksi cycle dengan DFS terpisah setelah setiap edge ditambahkan",
+  "False berarti salah satu node belum dibuat, sehingga Kruskal harus memanggil `makeSet` lebih dulu"
+ ],
+ "DSA-12": [
+  "Tanpa union by rank bisa terbentuk rantai sepanjang n, dan `find` rekursif sedalam 10⁶ memicu StackOverflowError",
+  "Path compression membuat `find` rekursif mengembalikan root yang salah bila dipanggil pada rantai yang sangat panjang",
+  "Union-Find berbasis array tidak bisa menyimpan lebih dari 10⁵ elemen karena batas ukuran array Java",
+  "Tanpa union by rank, `union` menjadi O(n²), sehingga program lambat tetapi tetap aman dari error"
+ ],
+ "DSA-13": [
+  "Dijkstra memfinalkan node yang di-poll dengan jarak terkecil, padahal edge negatif bisa memberi jalur lebih pendek sesudahnya (A→C→B = 1 < 2)",
+  "Dijkstra memfinalkan node yang di-poll dengan jarak terbesar, sehingga edge negatif membuat sebagian node tidak pernah di-poll sama sekali dari antrean",
+  "Priority queue Java melempar exception saat menerima jarak negatif, sehingga algoritma berhenti di tengah",
+  "Edge negatif selalu membentuk cycle negatif, sehingga jarak terpendek tidak terdefinisi untuk semua node"
+ ],
+ "DSA-14": [
+  "Critical path (longest path di DAG) dengan Kahn: `finish[v] = max(finish[v], finish[u] + duration[v])`, O(V + E)",
+  "Shortest path di DAG dengan Kahn: `finish[v] = min(finish[v], finish[u] + duration[v])`, O(V + E)",
+  "Jumlahkan semua durasi task, karena task harus diselesaikan satu per satu sesuai urutan topologis",
+  "Ambil durasi task terlama saja, karena semua task lain bisa berjalan paralel di sampingnya"
+ ],
+ "DSA-15": [
+  "Setiap edge muncul dua arah, sehingga parent terlihat GRAY; kirim parent ke DFS dan abaikan, atau pakai Union-Find",
+  "Setiap edge muncul dua arah, sehingga parent terlihat BLACK; cukup tandai node BLACK sebelum mengunjungi tetangganya",
+  "Tiga warna langsung bekerja tanpa perubahan, karena graph tak berarah adalah kasus khusus graph berarah",
+  "Graph tak berarah tidak bisa punya cycle, sehingga deteksi cycle hanya relevan untuk graph berarah"
+ ],
+ "DSA-16": [
+  "Binary search predikat monoton (cari true pertama) dengan `mid = lo + (hi - lo) / 2`, O(log n) panggilan API",
+  "Binary search predikat monoton dengan `mid = (lo + hi) / 2`; overflow tidak mungkin terjadi karena nomor versi selalu positif",
+  "Linear scan dari versi 1 sampai versi rusak pertama, karena API mahal tidak boleh dipanggil acak",
+  "Panggil `isBadVersion` untuk setiap versi secara paralel, lalu ambil versi terkecil yang rusak"
+ ],
+ "DSA-17": [
+  "Saat hi = lo + 1, mid dibulatkan ke bawah menjadi lo sehingga `lo = mid` tidak menyempitkan rentang; pakai mid pembulatan ke atas",
+  "Saat hi = lo + 1, mid dibulatkan ke atas menjadi hi sehingga `hi = mid - 1` melompati jawaban; pakai mid dengan pembulatan ke bawah",
+  "Loop tidak pernah berhenti bila `ok(mid)` selalu false, karena `hi = mid - 1` tidak mengubah nilai hi",
+  "Binary search tidak bisa mencari nilai maksimum yang memenuhi predikat, hanya nilai minimum"
+ ],
+ "DSA-18": [
+  "Binary search jawaban di [max, sum] dengan predikat greedy \"jumlah potongan ≤ k\" yang monoton, O(n log sum)",
+  "Binary search jawaban di [min, max] dengan predikat greedy \"jumlah potongan ≥ k\" yang monoton, O(n log max)",
+  "Urutkan array lalu bagi rata menjadi k bagian, karena jumlah terbesar paling kecil saat ukurannya sama",
+  "DP O(n³) adalah satu-satunya cara, karena predikat jumlah potongan tidak monoton terhadap jawaban"
+ ],
+ "DSA-19": [
+  "`ans[i] = ans[i >> 1] + (i & 1)`, O(n)",
+  "`ans[i] = i % 2`",
+  "Hitung bit setiap angka dengan loop 32 kali, O(32n) tidak mungkin dipercepat",
+  "`ans[i] = ans[i - 1] + 1`"
+ ],
+ "DSA-20": [
+  "`Integer.bitCount(x ^ y)`; untuk total, per posisi bit tambahkan `ones * (n - ones)`, sehingga O(n) untuk 32 bit",
+  "`Integer.bitCount(x & y)`; untuk total, per posisi bit tambahkan `ones * ones`, sehingga hasilnya juga O(n) untuk 32 bit",
+  "`Math.abs(x - y)` lalu hitung digit desimalnya; untuk total, kalikan dengan jumlah pasangan",
+  "`Integer.bitCount(x | y)`; untuk total, jumlahkan bitCount setiap pasangan dengan dua loop"
+ ],
+ "DSA-21": [
+  "Jumlah dua bilangan non-negatif selalu muat sebagai unsigned 32 bit, dan `>>>` mengisi 0 sehingga hasilnya pembagian unsigned yang benar",
+  "`>>>` mengubah int menjadi long sebelum menggeser, sehingga penjumlahan `lo + hi` tidak pernah overflow walaupun keduanya mendekati batas int",
+  "`>>>` lebih cepat daripada `/ 2`, sehingga CPU tidak sempat mengalami overflow saat menghitung",
+  "`/ 2` selalu membulatkan ke atas, sedangkan `>>>` membulatkan ke bawah sehingga tidak melewati batas"
+ ],
+ "ARR-01": [
+  "Simpan nilai → indeks di HashMap; untuk setiap elemen, cek dulu apakah `target - nums[i]` sudah tersimpan",
+  "Simpan semua nilai → indeks di HashMap lebih dulu, lalu cek `target - nums[i]` tanpa memastikan indeks pasangannya berbeda",
+  "Urutkan array lalu pakai dua pointer, kemudian kembalikan indeks dari array yang sudah diurutkan",
+  "Ambil dua angka terbesar, karena jumlah terbesar paling mungkin mencapai target"
+ ],
+ "ARR-02": [
+  "Mulai dengan `max = nums[0]`, lalu scan sekali dan perbarui bila menemukan elemen yang lebih besar",
+  "Mulai dengan `max = 0`, lalu scan sekali dan perbarui bila menemukan elemen yang lebih besar dari max saat ini",
+  "Urutkan array secara menaik, lalu ambil elemen pertama sebagai nilai maksimum",
+  "Bandingkan setiap pasangan elemen dengan dua loop, karena satu kali scan bisa melewatkan maksimum"
+ ],
+ "ARR-03": [
+  "Dua pointer dari ujung kiri dan kanan: tukar elemennya, lalu geser keduanya ke tengah sampai bertemu",
+  "Dua pointer dari ujung kiri dan kanan: tukar elemennya, lalu geser keduanya sampai pointer kiri mencapai akhir array",
+  "Rotasi array satu langkah ke kanan sebanyak n kali, sehingga urutannya terbalik",
+  "Urutkan array secara menurun, karena hasilnya sama dengan membalik urutan"
+ ],
+ "ARR-04": [
+  "Pointer slow menandai posisi unik terakhir, fast memindai; salin `nums[fast]` ke `++slow` bila berbeda dari `nums[slow]`",
+  "Pointer slow menandai posisi unik terakhir, fast memindai; salin `nums[fast]` ke `++slow` bila sama dengan `nums[slow]`",
+  "Masukkan semua elemen ke HashSet lalu kembalikan ukurannya tanpa mengubah isi array",
+  "Hapus duplikat dengan `ArrayList.remove` di dalam loop, karena array tidak bisa diubah in-place"
+ ],
+ "ARR-05": [
+  "Tulis elemen non-zero ke `insertPos` secara berurutan, lalu isi sisa posisi dengan 0",
+  "Tukar setiap nol dengan elemen terakhir array, sehingga semua nol cepat berpindah ke bagian belakang",
+  "Hapus semua nol dari array, lalu tambahkan nol sebanyak yang dihapus di bagian depan",
+  "Urutkan array secara menurun, sehingga semua nol otomatis berada di akhir"
+ ],
+ "LL-01": [
+  "Iterasi dengan `prev`, `curr`, `next`: simpan `next`, arahkan `curr.next` ke `prev`, lalu geser ketiganya",
+  "Iterasi dengan `prev` dan `curr` saja: arahkan `curr.next` ke `prev` lebih dulu, lalu geser curr ke `curr.next`",
+  "Rekursif: balik sisa list, lalu kembalikan head lama sebagai head dari list yang sudah dibalik",
+  "Salin semua nilai ke array, urutkan menurun, lalu buat list baru dari array itu"
+ ],
+ "LL-02": [
+  "Slow maju 1 langkah, fast maju 2 langkah; bila bertemu ada cycle, bila fast mencapai null tidak ada cycle",
+  "Slow maju 1 langkah, fast maju 2 langkah; bila fast mencapai null ada cycle, bila keduanya bertemu tidak ada cycle",
+  "Hitung panjang list sambil berjalan; bila lebih dari 1.000 node, anggap list punya cycle",
+  "Hapus setiap node yang sudah dikunjungi; bila bertemu node terhapus, list punya cycle"
+ ],
+ "LL-03": [
+  "Dummy node dan pointer `curr`: sambungkan node yang lebih kecil dari kedua list, lalu tempelkan sisa list yang belum habis",
+  "Dummy node dan pointer `curr`: sambungkan node yang lebih besar dari kedua list, lalu tempelkan sisa list yang belum habis",
+  "Sambungkan list kedua di akhir list pertama, lalu urutkan ulang hasilnya dengan bubble sort",
+  "Bandingkan head kedua list dan sambungkan yang lebih kecil, lalu berhenti begitu salah satu list habis"
+ ],
+ "LL-04": [
+  "Dari dummy, majukan fast n+1 langkah, lalu geser fast dan slow bersama sampai fast null; hapus `slow.next`",
+  "Dari dummy, majukan fast n langkah saja, lalu geser fast dan slow bersama sampai fast null; hapus `slow.next`",
+  "Hapus node ke-n dari depan, karena posisi dari depan dan dari belakang selalu sama",
+  "Balik list, hapus node ke-n dari depan, lalu kembalikan list tanpa membaliknya lagi"
+ ],
+ "LL-05": [
+  "Slow maju 1 langkah dan fast 2 langkah; saat fast habis, slow ada di tengah (tengah kedua untuk panjang genap)",
+  "Slow maju 1 langkah dan fast 2 langkah; saat fast habis, slow ada di tengah (tengah pertama untuk panjang genap)",
+  "Ambil node ke-n/2 dengan indeks langsung, karena linked list mendukung akses acak seperti array",
+  "Balik list lalu ambil head, karena head baru selalu node tengah"
+ ],
+ "STK-01": [
+  "Push bracket buka; saat bracket tutup, pop dan cocokkan pasangannya; valid bila stack kosong di akhir",
+  "Push bracket buka; saat bracket tutup, pop tanpa memeriksa jenis bracket-nya; valid bila stack kosong di akhir",
+  "Hitung jumlah bracket buka dan tutup; valid bila keduanya sama banyak di akhir string",
+  "Masukkan bracket buka ke queue, lalu cocokkan bracket tutup dengan elemen terdepan antrean"
+ ],
+ "STK-02": [
+  "Stack kedua menyimpan minimum saat ini di setiap level, sehingga push, pop, top, dan getMin semuanya O(1)",
+  "Satu variabel `min` yang diperbarui saat push saja, sehingga getMin tetap O(1) dan tetap benar setelah elemen di-pop",
+  "Scan seluruh stack setiap getMin dipanggil; karena stack biasanya kecil, dianggap O(1)",
+  "Urutkan isi stack setiap push sehingga elemen terkecil selalu berada di puncak"
+ ],
+ "STK-03": [
+  "Push semua karakter, lalu pop satu per satu ke StringBuilder",
+  "Push semua karakter, lalu baca dari dasar stack ke puncak ke StringBuilder",
+  "Masukkan semua karakter ke queue, lalu ambil satu per satu dari depan",
+  "Tukar karakter pertama dan terakhir, lalu kembalikan string itu"
+ ],
+ "STK-04": [
+  "Stack berisi indeks yang belum punya jawaban; saat elemen lebih besar datang, pop dan isi jawabannya; O(n)",
+  "Stack berisi indeks yang belum punya jawaban; saat elemen lebih kecil datang, pop dan isi jawabannya; O(n)",
+  "Untuk setiap elemen, scan ke kanan sampai menemukan yang lebih besar; totalnya tetap O(n)",
+  "Urutkan array lalu ambil elemen berikutnya di array terurut sebagai jawaban"
+ ],
+ "BT-01": [
+  "Rekursi left → root → right sambil menambahkan nilai ke list",
+  "Rekursi root → left → right sambil menambahkan nilai ke list",
+  "Rekursi left → right → root sambil menambahkan nilai ke list",
+  "Kunjungi level demi level dengan queue, dari kiri ke kanan"
+ ],
+ "BT-02": [
+  "`depth(node) = 1 + max(depth(left), depth(right))`, dengan node null bernilai 0",
+  "`depth(node) = 1 + min(depth(left), depth(right))`, dengan node null bernilai 0",
+  "`depth(node) = depth(left) + depth(right)`, dengan node daun bernilai 1",
+  "Hitung jumlah semua node, karena kedalaman sama dengan jumlah node"
+ ],
+ "BT-03": [
+  "Keduanya null → true; salah satu null → false; selain itu nilai sama dan subtree kiri serta kanan sama secara rekursif",
+  "Keduanya null → true; selain itu cukup bandingkan nilai root dan nilai anak langsungnya tanpa rekursi lebih dalam lagi",
+  "Bandingkan hasil traversal inorder kedua tree; tree identik bila kedua daftar nilainya sama",
+  "Bandingkan jumlah node dan tinggi kedua tree; tree identik bila keduanya sama"
+ ],
+ "BT-04": [
+  "Rekursif: tukar `left` dan `right` di setiap node, lalu lanjutkan ke kedua subtree",
+  "Rekursif: tukar `left` dan `right` hanya di root, karena kedua subtree otomatis ikut tercermin",
+  "Balik urutan nilai hasil inorder, lalu bangun ulang tree dari daftar nilai itu",
+  "Urutkan nilai tree secara menurun, lalu isi ulang node dengan level order"
+ ],
+ "BT-05": [
+  "DFS dengan rentang (min, max) bertipe long yang menyempit di setiap level; setiap node harus berada di dalam rentangnya",
+  "DFS yang cukup memeriksa `left.val < node.val < right.val` untuk anak langsung di setiap node, tanpa rentang dari leluhur",
+  "DFS dengan rentang inklusif bertipe int dari `Integer.MIN_VALUE` sampai `Integer.MAX_VALUE`, sehingga nilai sama diperbolehkan",
+  "Bandingkan tinggi subtree kiri dan kanan; BST valid bila selisihnya paling banyak satu"
+ ],
+ "BT-06": [
+  "BFS dengan queue: catat ukuran queue di awal setiap level, proses sebanyak itu, lalu kumpulkan per level",
+  "BFS dengan queue tanpa mencatat ukuran per level, lalu bagi hasilnya menjadi level berukuran 1, 2, 4, dan seterusnya",
+  "DFS rekursif dengan stack yang memproses node level terbawah lebih dulu",
+  "Urutkan semua nilai lalu bagi rata ke setiap level sesuai tinggi tree"
+ ],
+ "HM-01": [
+  "Simpan elemen yang sudah dilihat di HashSet; bila elemen sudah ada, kembalikan true",
+  "Simpan semua elemen di HashSet, lalu kembalikan true bila ukuran set sama dengan panjang array",
+  "Bandingkan setiap elemen dengan elemen di sebelahnya tanpa mengurutkan array lebih dulu",
+  "Jumlahkan semua elemen lalu bandingkan dengan jumlah deret 1 sampai n"
+ ],
+ "HM-02": [
+  "Hitung frekuensi karakter s lalu kurangi dengan t; anagram bila panjang sama dan semua frekuensi kembali nol",
+  "Cek setiap karakter s ada di t dengan `indexOf`, tanpa menghitung berapa kali karakter itu muncul di kedua string",
+  "Bandingkan karakter pada posisi yang sama di s dan t setelah keduanya diubah ke huruf kecil",
+  "Bandingkan panjang string dan huruf pertamanya; anagram bila keduanya sama"
+ ],
+ "HM-03": [
+  "Urutkan karakter setiap kata sebagai kunci HashMap, lalu kelompokkan kata dengan kunci yang sama",
+  "Jumlahkan kode karakter setiap kata sebagai kunci HashMap, lalu kelompokkan kata dengan kunci yang sama",
+  "Kelompokkan kata berdasarkan panjang dan huruf pertamanya sebagai kunci HashMap",
+  "Bandingkan setiap pasangan kata dengan `equals` setelah keduanya dibalik"
+ ],
+ "HM-04": [
+  "Dua pass: hitung frekuensi tiap karakter, lalu cari indeks karakter pertama yang frekuensinya 1",
+  "Dua pass: hitung frekuensi tiap karakter, lalu cari indeks karakter terakhir yang frekuensinya tepat 1",
+  "Satu pass dengan HashSet yang menghapus karakter saat muncul lagi, lalu kembalikan elemen pertama set",
+  "Urutkan string lalu cari karakter pertama yang berbeda dari tetangganya"
+ ],
+ "SRT-01": [
+  "Bandingkan pasangan bersebelahan dan tukar, sehingga elemen terbesar naik ke akhir; early exit bila satu putaran tanpa swap",
+  "Bandingkan pasangan bersebelahan dan tukar, tetapi selalu jalankan n putaran penuh karena early exit bisa membuat hasilnya salah",
+  "Pilih elemen terkecil dari sisa array lalu taruh di depan setiap putaran, dengan early exit bila sudah terurut",
+  "Pilih pivot lalu partisi elemen yang lebih kecil ke kiri dan lebih besar ke kanan secara rekursif"
+ ],
+ "SRT-02": [
+  "Setiap iterasi cari elemen terkecil dari sisa array dan taruh di posisi i; selalu O(n²) karena tanpa early exit",
+  "Setiap iterasi cari elemen terkecil dari sisa array dan taruh di posisi i; O(n) bila array sudah terurut sejak awal",
+  "Sisipkan setiap elemen ke posisi yang tepat di bagian kiri yang sudah terurut; selalu O(n²)",
+  "Tukar pasangan bersebelahan sampai tidak ada lagi pertukaran dalam satu putaran"
+ ],
+ "SRT-03": [
+  "Sisipkan setiap elemen ke posisi tepat di bagian kiri yang terurut; stabil dan O(n) untuk data hampir terurut",
+  "Sisipkan setiap elemen ke posisi tepat di bagian kiri yang terurut; tidak stabil dan selalu O(n²) untuk semua input",
+  "Bagi array menjadi dua, urutkan keduanya, lalu gabungkan; stabil dan selalu O(n log n)",
+  "Pilih elemen terkecil lalu tukar ke depan; stabil dan O(n) untuk data hampir terurut"
+ ],
+ "SRT-04": [
+  "Pilih pivot, partisi yang lebih kecil ke kiri dan lebih besar ke kanan, lalu rekursi; worst case O(n²) bila pivot selalu min/max",
+  "Pilih pivot, partisi yang lebih kecil ke kiri dan lebih besar ke kanan, lalu rekursi; selalu O(n log n) untuk input apa pun, termasuk terurut",
+  "Bagi array menjadi dua sama besar, urutkan masing-masing, lalu gabungkan; worst case O(n²) bila sudah terurut",
+  "Pilih pivot terakhir lalu tukar pasangan bersebelahan sampai terurut; worst case O(n log n)"
+ ],
+ "SRT-05": [
+  "Insertion sort dengan jarak gap yang dikurangi setengah setiap putaran sampai menjadi 1",
+  "Insertion sort dengan jarak gap yang dilipatgandakan setiap putaran sampai melebihi panjang array",
+  "Merge sort yang menggabungkan elemen berjarak gap tetap di setiap putaran",
+  "Bubble sort yang dimulai dari akhir array dengan gap selalu 1"
+ ],
+ "SRT-06": [
+  "Hitung kemunculan setiap nilai dalam rentang, lalu tulis ulang berurutan; O(n + k), boros bila rentang k sangat besar",
+  "Hitung kemunculan setiap nilai dalam rentang, lalu tulis ulang berurutan; O(n log n), cocok untuk rentang nilai yang tak terbatas",
+  "Bandingkan setiap pasangan elemen lalu hitung berapa yang lebih kecil; O(n + k) untuk semua tipe data",
+  "Pilih pivot lalu partisi berdasarkan jumlah kemunculan; O(k) dan tidak bergantung pada n"
+ ],
+ "SRT-07": [
+  "Urutkan digit per digit dari yang paling tidak signifikan (LSD), memakai counting sort stabil di setiap pass",
+  "Urutkan digit per digit dari yang paling tidak signifikan (LSD), memakai sorting apa pun karena stabilitas tidak berpengaruh",
+  "Urutkan digit per digit dari yang paling signifikan tanpa rekursi, memakai counting sort di setiap pass",
+  "Bandingkan angka utuh secara langsung, lalu kelompokkan berdasarkan jumlah digitnya"
+ ],
+ "SRT-08": [
+  "Partisi seperti quicksort, tetapi hanya rekursi ke sisi yang berisi posisi ke-k; rata-rata O(n)",
+  "Partisi seperti quicksort lalu rekursi ke kedua sisi, kemudian ambil indeks k; rata-rata tetap O(n)",
+  "Ambil elemen ke-k dari array asli tanpa pengurutan, karena posisi elemen tidak berubah",
+  "Binary search nilai ke-k pada array yang belum terurut; O(log n)"
+ ],
+ "SRT-09": [
+  "Tiga pointer low, mid, high: 0 ditukar ke low, 2 ditukar ke high, 1 dilewati; satu pass in-place",
+  "Tiga pointer low, mid, high: 0 ditukar ke high, 2 ditukar ke low, 1 dilewati; satu pass in-place",
+  "Dua pointer saja: 0 ditukar ke depan dan 2 dibiarkan, sehingga 1 dan 2 otomatis berurutan",
+  "Urutkan dengan bubble sort dua kali, karena hanya ada tiga nilai berbeda"
+ ],
+ "SRT-10": [
+  "Dua pointer di kedua array, ambil elemen yang lebih kecil ke hasil, lalu salin sisa array yang belum habis",
+  "Dua pointer di kedua array, ambil elemen yang lebih kecil ke hasil, lalu berhenti begitu salah satu array habis",
+  "Salin semua elemen array pertama lalu array kedua, karena keduanya sudah terurut",
+  "Gabungkan kedua array lalu urutkan ulang dengan quicksort; tetap O(m + n)"
+ ],
+ "SRT-11": [
+  "Modifikasi merge sort: saat elemen kanan dipilih sebelum elemen kiri, tambahkan jumlah elemen kiri yang tersisa",
+  "Modifikasi merge sort: saat elemen kiri dipilih sebelum elemen kanan, tambahkan jumlah elemen kanan yang masih tersisa",
+  "Bandingkan semua pasangan dengan dua loop bersarang; kompleksitasnya O(n log n)",
+  "Urutkan array lalu hitung elemen yang posisinya berubah dibanding array asli"
+ ],
+ "SRC-01": [
+  "Bandingkan target dengan elemen tengah, lalu rekursi ke separuh kiri atau kanan sampai `left > right`",
+  "Bandingkan target dengan elemen tengah, lalu rekursi ke kedua separuh sekaligus sampai `left > right`",
+  "Bandingkan target dengan elemen pertama, lalu rekursi ke sisa array mulai indeks berikutnya",
+  "Urutkan array di setiap panggilan rekursif, lalu bandingkan target dengan elemen tengah"
+ ],
+ "SRC-02": [
+  "Binary search; bila target tidak ditemukan, nilai `left` saat loop berhenti adalah posisi insert",
+  "Binary search; bila target tidak ditemukan, nilai `right` saat loop berhenti adalah posisi insert",
+  "Binary search; bila target tidak ditemukan kembalikan -1, karena posisi insert tidak terdefinisi",
+  "Sisipkan target ke akhir array lalu urutkan ulang, kemudian kembalikan indeks barunya"
+ ],
+ "SRC-03": [
+  "Binary search: bila `nums[mid] < nums[mid+1]` puncak ada di kanan, selain itu di kiri termasuk mid",
+  "Binary search: bila `nums[mid] < nums[mid+1]` puncak ada di kiri, selain itu di kanan setelah mid",
+  "Puncak selalu di indeks 0 atau n−1, sehingga cukup bandingkan kedua ujung array",
+  "Urutkan array lalu kembalikan indeks elemen terbesar di array terurut"
+ ],
+ "SRC-04": [
+  "Saat target ditemukan, simpan hasil lalu tetap cari ke kiri (`right = mid - 1`)",
+  "Saat target ditemukan, simpan hasil lalu tetap cari ke kanan (`left = mid + 1`)",
+  "Saat target ditemukan, langsung kembalikan mid karena binary search selalu menemukan yang pertama",
+  "Saat target ditemukan, scan linear ke kanan sampai nilainya berubah"
+ ],
+ "SRC-05": [
+  "Saat target ditemukan, simpan hasil lalu tetap cari ke kanan (`left = mid + 1`)",
+  "Saat target ditemukan, simpan hasil lalu tetap cari ke kiri (`right = mid - 1`)",
+  "Saat target ditemukan, langsung kembalikan mid karena binary search selalu menemukan yang terakhir",
+  "Saat target ditemukan, kembalikan panjang array dikurangi satu"
+ ],
+ "SRC-06": [
+  "`lastOccurrence - firstOccurrence + 1`, atau 0 bila target tidak ada",
+  "Jumlahkan semua elemen yang sama dengan target secara linear sebagai satu-satunya cara",
+  "`firstOccurrence + lastOccurrence`",
+  "Kembalikan 1 bila target ditemukan"
+ ],
+ "SRC-07": [
+  "Di setiap langkah salah satu separuh pasti terurut; cek apakah target ada di rentang separuh itu, bila tidak cari di separuh lain",
+  "Di setiap langkah kedua separuh pasti terurut, sehingga cukup binary search biasa tanpa pengecekan rentang tambahan apa pun",
+  "Cari titik rotasi, urutkan ulang array, lalu binary search; seluruh proses tetap O(log n)",
+  "Bila target lebih kecil dari elemen pertama, kembalikan -1 karena target pasti tidak ada"
+ ],
+ "SRC-08": [
+  "Bila `nums[mid] > nums[right]` minimum ada di kanan (`left = mid + 1`), selain itu `right = mid`",
+  "Bila `nums[mid] > nums[right]` minimum ada di kiri (`right = mid`), selain itu `left = mid + 1`",
+  "Bila `nums[mid] > nums[left]` minimum ada di kiri (`right = mid`), selain itu `left = mid + 1`",
+  "Minimum selalu di indeks 0, karena rotasi tidak mengubah posisi elemen pertama"
+ ],
+ "SRC-09": [
+  "Gandakan indeks (1, 2, 4, 8, …) sampai melewati target, lalu binary search di rentang terakhir",
+  "Gandakan indeks (1, 2, 4, 8, …) sampai melewati target, lalu scan linear di seluruh array dari awal",
+  "Tambah indeks dengan langkah tetap 10 sampai melewati target, lalu binary search di rentang itu",
+  "Bagi array menjadi tiga bagian sama besar di setiap langkah, lalu pilih bagian yang berisi target"
+ ],
+ "SRC-10": [
+  "Binary search jawaban di [1, x/2] dengan `long mid`, cek `mid * mid <= x`, dan kembalikan nilai terbesar yang memenuhi",
+  "Binary search jawaban di [1, x/2] dengan `int mid`, cek `mid * mid <= x`; overflow tidak mungkin terjadi untuk x bertipe int",
+  "Bagi x dengan 2 berulang kali sampai hasilnya kurang dari 2, lalu kembalikan jumlah pembagian",
+  "`Math.sqrt(x)` dibulatkan ke atas, karena soal meminta pembulatan ke atas"
+ ],
+ "SRC-11": [
+  "Binary search huruf pertama yang lebih besar dari target; bila tidak ada, kembali ke indeks 0 (melingkar)",
+  "Binary search huruf pertama yang lebih besar atau sama dengan target; bila tidak ada, kembalikan huruf terakhir",
+  "Binary search huruf pertama yang lebih besar dari target; bila tidak ada, kembalikan target itu sendiri",
+  "Scan dari kanan dan ambil huruf pertama yang lebih kecil dari target"
+ ],
+ "SRC-12": [
+  "Binary search di [1, n] memakai hasil `guess`: -1 berarti terlalu besar (geser kiri), 1 terlalu kecil (geser kanan)",
+  "Binary search di [1, n] memakai hasil `guess`: -1 berarti terlalu kecil (geser kanan), 1 berarti terlalu besar (geser kiri)",
+  "Tebak angka berurutan dari 1 sampai n, karena `guess` hanya memberi tahu benar atau salah",
+  "Tebak n/2 sekali lalu berhenti, karena hasil `guess` langsung menunjukkan angkanya"
+ ],
+ "STR-01": [
+  "Bersihkan karakter non-alfanumerik, seragamkan huruf kecil, lalu dua pointer dari kedua ujung bergerak ke tengah",
+  "Seragamkan huruf kecil tanpa membuang tanda baca dan spasi, lalu dua pointer dari kedua ujung bergerak ke tengah",
+  "Bersihkan karakter non-alfanumerik, lalu bandingkan paruh pertama dengan paruh kedua tanpa dibalik",
+  "Hitung frekuensi huruf; palindrom bila setiap huruf muncul dalam jumlah genap"
+ ],
+ "STR-02": [
+  "Sliding window dengan Set: perluas ke kanan; saat karakter berulang geser kiri sambil menghapus sampai unik, catat panjang maksimum",
+  "Sliding window dengan Set: perluas ke kanan; saat karakter berulang kosongkan Set dan mulai ulang tepat dari karakter itu",
+  "Hitung jumlah karakter unik di seluruh string; untuk \"pwwkew\" jawabannya 4",
+  "Urutkan string lalu cari run karakter berbeda yang terpanjang"
+ ],
+ "STR-03": [
+  "Expand around center: dari setiap posisi, perluas dua kasus (ganjil dan genap) selama karakter kiri dan kanan sama",
+  "Expand around center: dari setiap posisi, perluas kasus ganjil saja, karena palindrom genap selalu memuat palindrom ganjil",
+  "Balik string lalu cari substring bersama terpanjang tanpa memeriksa posisinya",
+  "Ambil setengah string pertama lalu cerminkan untuk membentuk palindrom"
+ ],
+ "STR-04": [
+  "Lewati spasi awal, baca tanda, akumulasi digit sambil mengecek overflow sebelum mengalikan, berhenti di karakter non-digit",
+  "Lewati spasi awal, baca tanda, akumulasi digit lalu cek overflow setelah loop selesai, berhenti di karakter non-digit pertama",
+  "`Integer.parseInt` setelah `trim()`, karena method itu sudah menangani tanda dan karakter non-digit",
+  "Hapus semua karakter non-digit di seluruh string, lalu parse sisanya sebagai angka"
+ ],
+ "STR-05": [
+  "Setiap iterasi, baca kelompok digit sama yang berurutan dan tulis \"jumlah + digit\" ke StringBuilder",
+  "Setiap iterasi, hitung total kemunculan setiap digit lalu tulis \"jumlah + digit\" tanpa memperhatikan urutannya",
+  "Setiap iterasi, kalikan angka sebelumnya dengan 11 lalu ubah hasilnya menjadi string",
+  "Setiap iterasi, balik string sebelumnya lalu tambahkan digit 1 di akhirnya"
+ ],
+ "STR-06": [
+  "`trim()` lalu `split(\"\\\\s+\")`, kemudian gabungkan kata dari belakang dengan satu spasi",
+  "`split(\" \")` tanpa `trim()`, kemudian gabungkan kata dari belakang sehingga spasi ganda tetap dipertahankan",
+  "Balik seluruh karakter string, karena urutan kata otomatis ikut terbalik",
+  "`trim()` lalu `split(\"\\\\s+\")`, kemudian urutkan kata secara alfabet"
+ ],
+ "STR-07": [
+  "Mulai dengan string pertama sebagai prefix, lalu pendekkan selama string berikutnya tidak diawali prefix itu",
+  "Mulai dengan string terpendek sebagai jawaban akhir, karena prefix bersama tidak mungkin lebih panjang dari string itu",
+  "Urutkan semua string lalu kembalikan string pertama sebagai prefix bersama",
+  "Gabungkan semua string lalu cari huruf yang paling sering muncul di awal"
+ ],
+ "STR-08": [
+  "Hitung karakter berurutan yang sama, tulis \"karakter + jumlah\", lalu kembalikan string asli bila hasilnya tidak lebih pendek",
+  "Hitung frekuensi total setiap karakter, tulis \"karakter + jumlah\", lalu kembalikan hasilnya walaupun lebih panjang dari aslinya",
+  "Hapus karakter yang muncul lebih dari sekali, lalu tulis jumlah karakter yang dihapus di akhir",
+  "Urutkan karakter lebih dulu, lalu tulis \"karakter + jumlah\" untuk setiap kelompok"
+ ],
+ "STR-09": [
+  "Peta kebutuhan karakter t: perluas kanan sampai semua terpenuhi, lalu persempit kiri sambil mencatat window terpendek",
+  "Peta kebutuhan karakter t: perluas kanan sampai semua terpenuhi, lalu langsung kembalikan window pertama tanpa mempersempit",
+  "Cari window terpendek yang memuat karakter t dengan urutan yang sama seperti di t",
+  "Ambil substring sepanjang t mulai dari kemunculan pertama huruf pertama t"
+ ],
+ "STR-10": [
+  "Jumlahkan nilai simbol, tetapi kurangi bila nilai simbol saat ini lebih kecil dari simbol berikutnya (IV = 4)",
+  "Jumlahkan nilai simbol, tetapi kurangi bila nilai simbol saat ini lebih besar dari simbol berikutnya (VI = 4)",
+  "Jumlahkan semua nilai simbol tanpa pengecualian, sehingga IV bernilai 6",
+  "Kalikan nilai simbol yang berurutan, lalu jumlahkan hasil per pasangan"
+ ],
+ "STR-11": [
+  "Array StringBuilder per baris; tulis karakter sambil berbalik arah di baris pertama dan terakhir, lalu gabungkan semua baris",
+  "Array StringBuilder per baris; tulis karakter dari baris pertama ke terakhir, lalu lompat kembali ke baris pertama tanpa berbalik arah",
+  "Ambil setiap karakter ke-numRows saja, lalu gabungkan hasilnya baris demi baris",
+  "Balik string lalu potong menjadi numRows bagian yang sama panjang"
+ ],
+ "PB-01": [
+  "Baris ke-i mencetak i bintang",
+  "Baris ke-i mencetak (n - i) bintang",
+  "Baris ke-i mencetak 2i bintang",
+  "Semua baris mencetak n bintang"
+ ],
+ "PB-02": [
+  "Baris ke-i mencetak (n - i + 1) bintang",
+  "Baris ke-i mencetak (n - i - 1) bintang",
+  "Baris ke-i mencetak (i + 1) bintang",
+  "Baris ke-i mencetak (2i - 1) bintang"
+ ],
+ "PB-03": [
+  "Baris ke-i mencetak (n - i) spasi lalu i bintang",
+  "Baris ke-i mencetak i spasi lalu (n - i) bintang",
+  "Baris ke-i mencetak i bintang tanpa spasi",
+  "Baris ke-i mencetak (2i - 1) bintang"
+ ],
+ "PB-04": [
+  "Baris ke-i mencetak (n - i) spasi lalu (2i - 1) bintang",
+  "Baris ke-i mencetak (i - 1) spasi lalu (2i - 1) bintang",
+  "Baris ke-i mencetak (n - i) spasi lalu (2i + 1) bintang",
+  "Baris ke-i mencetak (n - i) spasi lalu i bintang saja"
+ ],
+ "PB-05": [
+  "Baris ke-i mencetak (i - 1) spasi lalu 2(n - i) + 1 bintang",
+  "Baris ke-i mencetak (n - i) spasi lalu 2(n - i) + 1 bintang",
+  "Baris ke-i mencetak (i - 1) spasi lalu 2(n - i) - 1 bintang",
+  "Baris ke-i mencetak (i - 1) spasi lalu (2i - 1) bintang"
+ ],
+ "PB-06": [
+  "Pyramid n baris, lalu inverted pyramid n − 1 baris tanpa mengulang baris terlebar",
+  "Pyramid n baris, lalu inverted pyramid n baris sehingga baris terlebar tercetak dua kali",
+  "Inverted pyramid n baris, lalu pyramid n − 1 baris di bawahnya",
+  "Dua pyramid n baris yang dicetak berurutan dari atas ke bawah"
+ ],
+ "PB-07": [
+  "Cetak bintang bila baris pertama/terakhir atau kolom pertama/terakhir, selain itu spasi",
+  "Cetak bintang bila baris pertama/terakhir dan sekaligus kolom pertama/terakhir, selain itu spasi",
+  "Cetak bintang hanya di baris pertama dan terakhir, sedangkan baris lain kosong",
+  "Cetak bintang di kedua diagonal persegi panjang, selain itu spasi"
+ ],
+ "PB-08": [
+  "Bintang di tepi kiri dan kanan setiap baris dengan spasi di tengah, kecuali baris terakhir yang penuh",
+  "Bintang di tepi kiri dan kanan setiap baris dengan spasi di tengah, termasuk baris terakhir yang juga berlubang",
+  "Semua baris penuh bintang, kecuali baris pertama yang hanya berisi satu bintang",
+  "Bintang hanya di tengah setiap baris, dengan baris terakhir penuh bintang"
+ ],
+ "PB-09": [
+  "Baris ke-i mencetak angka 1 sampai i",
+  "Baris ke-i mencetak angka i sebanyak i kali",
+  "Baris ke-i mencetak angka n sampai i",
+  "Baris ke-i mencetak angka berurutan yang terus bertambah antar baris"
+ ],
+ "PB-10": [
+  "Satu penghitung yang terus bertambah antar baris; baris ke-i berisi i angka",
+  "Penghitung dimulai lagi dari 1 di setiap baris; baris ke-i berisi i angka",
+  "Satu penghitung yang terus bertambah; setiap baris berisi n angka",
+  "Baris ke-i berisi angka i yang diulang sebanyak i kali"
+ ],
+ "PB-11": [
+  "`nilai[i][j] = nilai[i-1][j-1] + nilai[i-1][j]` dengan tepi bernilai 1",
+  "`nilai[i][j] = nilai[i-1][j-1] * nilai[i-1][j]` dengan tepi bernilai 1",
+  "`nilai[i][j] = nilai[i-1][j] + 1` dengan tepi bernilai 1",
+  "`nilai[i][j] = i + j` dengan tepi bernilai 1"
+ ],
+ "PB-12": [
+  "Kiri i bintang, tengah 2(n - i) spasi, kanan i bintang, lalu dicerminkan untuk bagian bawah",
+  "Kiri i bintang, tengah 2i spasi, kanan i bintang, lalu dicerminkan untuk bagian bawah",
+  "Kiri i bintang, tengah (n - i) spasi, kanan i bintang, tanpa bagian bawah",
+  "Pyramid n baris lalu inverted pyramid n baris tanpa spasi di tengah"
+ ],
+ "PB-13": [
+  "Cetak bintang bila posisi berada di baris tengah atau kolom tengah",
+  "Cetak bintang bila posisi berada di baris tengah dan kolom tengah",
+  "Cetak bintang bila posisi berada di diagonal utama atau diagonal kedua",
+  "Cetak bintang di semua posisi kecuali baris dan kolom tengah"
+ ],
+ "PB-14": [
+  "Isi lapisan terluar dengan bintang, lalu lapisan dalam secara berselang (rekursif), sehingga terbentuk cincin bersarang",
+  "Isi semua lapisan dengan bintang tanpa berselang, sehingga seluruh matriks penuh bintang dari tepi sampai pusat",
+  "Isi hanya lapisan terluar, lalu biarkan seluruh bagian dalam kosong",
+  "Isi diagonal utama dan diagonal kedua, lalu lapisan terluar"
+ ],
+ "PB-15": [
+  "`n - min(i, j)` untuk posisi (i, j) dengan indeks mulai 0",
+  "`n - max(i, j)` untuk posisi (i, j) dengan indeks mulai 0",
+  "`n * min(i, j)` untuk posisi (i, j) dengan indeks mulai 0",
+  "`min(i, j) + 1` untuk posisi (i, j) dengan indeks mulai 0"
+ ],
+ "REK-01": [
+  "`ways(n) = ways(n-1) + ways(n-2)` seperti Fibonacci; dengan dua variabel cukup O(1) ruang",
+  "`ways(n) = ways(n-1) + ways(n-2) + 1`, karena ada satu cara tambahan untuk melompat dua anak tangga",
+  "`ways(n) = 2 * ways(n-1)`, karena setiap anak tangga punya dua pilihan langkah",
+  "`ways(n) = ways(n-1) * ways(n-2)`, dengan dua variabel cukup O(1) ruang"
+ ],
+ "REK-02": [
+  "Pindahkan n−1 disk ke tiang bantu, disk terbesar ke tujuan, lalu n−1 disk dari bantu ke tujuan; total 2ⁿ − 1 langkah",
+  "Pindahkan n−1 disk ke tujuan, disk terbesar ke tiang bantu, lalu n−1 disk ke tiang bantu; total 2n − 1 langkah saja",
+  "Pindahkan disk satu per satu dari atas langsung ke tujuan; total n langkah karena setiap disk dipindah sekali",
+  "Pindahkan semua disk ke tiang bantu lalu ke tujuan sekaligus; total 2n langkah"
+ ],
+ "REK-03": [
+  "Backtracking: tukar elemen ke posisi saat ini, rekursi ke posisi berikutnya, lalu tukar kembali",
+  "Backtracking: tukar elemen ke posisi saat ini lalu rekursi ke posisi berikutnya, tanpa menukar kembali setelahnya",
+  "Dua loop bersarang yang menukar setiap pasangan elemen dan mencatat hasilnya",
+  "Urutkan array lalu ambil semua rotasinya sebagai permutasi"
+ ],
+ "REK-04": [
+  "Setiap elemen punya dua pilihan (ambil atau tidak), sehingga ada 2ⁿ subset lewat rekursi atau bitmask",
+  "Setiap elemen punya dua pilihan (ambil atau tidak), sehingga ada n² subset yang dibuat lewat dua loop bersarang",
+  "Ambil semua permutasi elemen lalu buang yang urutannya berbeda, sehingga ada n! subset",
+  "Ambil hanya subset berukuran n/2, karena subset lain merupakan komplemennya"
+ ],
+ "REK-05": [
+  "Per baris, tempatkan ratu di kolom yang tidak bentrok kolom maupun diagonal, rekursi ke baris berikutnya, lalu batalkan",
+  "Per baris, tempatkan ratu di kolom yang tidak bentrok kolom saja, rekursi ke baris berikutnya, lalu batalkan bila buntu",
+  "Per baris, tempatkan ratu di kolom kosong pertama tanpa backtracking, karena solusi selalu ada",
+  "Tempatkan semua ratu di diagonal utama, karena tidak ada dua ratu di baris atau kolom yang sama"
+ ],
+ "REK-06": [
+  "`dp[i]` true bila ada j < i dengan `dp[j]` true dan `s[j..i)` ada di kamus; `dp[0] = true`",
+  "`dp[i]` true bila ada j < i dengan `s[j..i)` ada di kamus, tanpa memeriksa nilai `dp[j]`; `dp[0] = true`",
+  "Greedy: ambil kata kamus terpanjang yang cocok di awal string, lalu ulangi pada sisanya",
+  "Cek apakah setiap huruf s ada di salah satu kata kamus"
+ ],
+ "REK-07": [
+  "Backtracking dengan start index yang tidak mundur (elemen boleh dipakai ulang tanpa kombinasi ganda); berhenti bila sisa negatif",
+  "Backtracking yang selalu mulai dari indeks 0 di setiap level, sehingga kombinasi seperti [2,2,3] dan [3,2,2] sama-sama dicatat",
+  "Backtracking dengan start index i + 1, sehingga setiap kandidat dipakai paling banyak sekali",
+  "Greedy: ambil kandidat terbesar sebanyak mungkin, lalu isi sisanya dengan kandidat yang lebih kecil"
+ ],
+ "REK-08": [
+  "Greedy: lacak `maxReach`; bila indeks saat ini melebihi `maxReach`, indeks terakhir tidak bisa dicapai",
+  "Greedy: selalu lompat sejauh `nums[i]` dari setiap posisi, dan gagal bila mendarat di angka 0 sebelum indeks terakhir",
+  "Kembalikan true bila array tidak berisi angka 0, karena hanya 0 yang menghentikan lompatan",
+  "Rekursi mencoba semua lompatan tanpa memo; tetap O(n) karena setiap indeks dikunjungi sekali"
+ ],
+ "DPK-01": [
+  "Untuk setiap elemen: `cur = max(x, cur + x)` dan `best = max(best, cur)`",
+  "Untuk setiap elemen: `cur = max(0, cur + x)` dan `best = max(best, x)`",
+  "Untuk setiap elemen: `cur = cur + x` dan `best = max(best, cur)`, tanpa reset",
+  "Jumlahkan semua elemen positif, karena subarray terbaik berisi semua angka positif"
+ ],
+ "DPK-02": [
+  "`dp[i] = max(dp[i-1], dp[i-2] + nums[i])`: lewati rumah ini, atau rampok ditambah hasil dua rumah sebelumnya",
+  "`dp[i] = max(dp[i-1], dp[i-1] + nums[i])`: lewati rumah ini, atau rampok ditambah hasil rumah tepat sebelumnya",
+  "`dp[i] = dp[i-2] + nums[i]`: selalu rampok rumah ini ditambah hasil dua rumah sebelumnya",
+  "Rampok semua rumah berindeks genap atau semua berindeks ganjil, lalu ambil yang lebih besar"
+ ],
+ "DPK-03": [
+  "Minimum koin: `dp[a] = min(dp[a], dp[a - koin] + 1)`, dengan `dp[0] = 0` dan sisanya tak hingga",
+  "Minimum koin: `dp[a] = min(dp[a], dp[a - koin] + 1)`, dengan semua `dp` termasuk `dp[0]` diinisialisasi 0",
+  "Minimum koin: greedy selalu mengambil koin terbesar yang muat, dan itu optimal untuk semua sistem koin",
+  "Minimum koin: `dp[a] = dp[a - 1] + 1`, karena setiap jumlah bisa dibentuk dari jumlah sebelumnya"
+ ],
+ "DPK-04": [
+  "0/1 knapsack: dp atas kapasitas dengan loop kapasitas mundur, agar setiap barang dipakai paling banyak sekali",
+  "0/1 knapsack: dp atas kapasitas dengan loop kapasitas maju, agar setiap barang dipakai paling banyak sekali saja",
+  "0/1 knapsack: urutkan berdasarkan rasio nilai/berat lalu ambil barang utuh selama masih muat",
+  "0/1 knapsack: ambil barang bernilai terbesar lebih dulu sampai kapasitas penuh"
+ ],
+ "DPK-05": [
+  "Pertahankan `tails` (nilai akhir terkecil per panjang) dan perbarui dengan binary search, O(n log n)",
+  "Pertahankan `tails` (nilai akhir terbesar per panjang) dan perbarui dengan binary search, O(n log n)",
+  "Ambil subarray menaik terpanjang yang bersebelahan, karena subsequence harus berurutan tanpa celah",
+  "Urutkan array lalu hitung jumlah nilai unik sebagai panjang LIS"
+ ],
+ "DPK-06": [
+  "Bila karakter sama `dp[i][j] = dp[i-1][j-1]`, selain itu `1 + min(insert, delete, replace)`",
+  "Bila karakter sama `dp[i][j] = 1 + dp[i-1][j-1]`, selain itu `min(insert, delete, replace)` tanpa tambahan",
+  "Selisih panjang kedua string ditambah jumlah karakter berbeda pada posisi yang sama",
+  "Bila karakter sama `dp[i][j] = dp[i-1][j-1]`, selain itu `1 + min(insert, delete)` tanpa replace"
+ ],
+ "PC-001": [
+  "Reversal: balik n−k elemen pertama, balik k elemen terakhir, lalu balik seluruh array (k = k % n); O(n) waktu, O(1) ruang",
+  "Reversal: balik seluruh array, lalu balik k elemen pertama saja; sisa n−k elemen di belakangnya sudah berada di urutan yang benar",
+  "Geser seluruh array satu posisi ke kanan sebanyak k kali; tetap O(n) waktu karena setiap geseran hanya O(1)",
+  "Salin ke array baru dengan `hasil[(i − k) % n] = nums[i]`, lalu salin balik ke nums; O(n) waktu dan O(n) ruang"
+ ],
+ "PC-002": [
+  "Stack: push angka; saat operator, pop dua kali (pop pertama = operand kanan), hitung `kiri op kanan`, lalu push hasilnya",
+  "Stack: push angka; saat operator, pop dua kali lalu hitung `pop pertama op pop kedua`; urutan operand tidak berpengaruh untuk `-` dan `/`",
+  "Queue: masukkan semua token, lalu setiap bertemu operator ambil dua angka terdepan dan masukkan hasilnya ke belakang antrean",
+  "Baca dari kiri dengan prioritas seperti infix: kerjakan `*` dan `/` lebih dulu, lalu `+` dan `-`, tanpa struktur data tambahan"
+ ],
+ "PC-003": [
+  "Petakan karakter s→t sekaligus pastikan tidak ada dua karakter s yang dipetakan ke karakter t yang sama (cek dua arah)",
+  "Petakan karakter s→t satu arah saja; bila karakter s sudah pernah dipetakan, cukup pastikan pemetaannya konsisten dengan t",
+  "Bandingkan jumlah karakter unik di s dan t; bila sama dan panjang kedua string sama, keduanya pasti isomorfik",
+  "Urutkan karakter kedua string, lalu bandingkan pola frekuensinya dari karakter yang paling sering muncul"
+ ],
+ "PC-004": [
+  "BFS dari kata awal: setiap langkah ganti satu huruf dan kunjungi hanya kata kamus yang belum dikunjungi; BFS menjamin jarak terpendek",
+  "DFS dari kata awal: ganti satu huruf per langkah dan kembalikan panjang jalur pertama yang berhasil mencapai kata akhir",
+  "Hitung jumlah posisi huruf yang berbeda antara kata awal dan kata akhir, lalu tambah satu; kamus hanya dipakai untuk validasi kata",
+  "Urutkan kamus secara alfabet lalu telusuri berurutan dari kata awal; panjangnya adalah jumlah kata yang dilewati"
+ ],
+ "PC-005": [
+  "BFS per level dengan pointer ke node sebelumnya; kata dihapus dari kamus hanya saat level berganti agar semua jalur terpendek tercatat",
+  "BFS per level dengan pointer ke node sebelumnya; kata langsung dihapus dari kamus begitu pertama kali dikunjungi agar tidak ada siklus",
+  "DFS tanpa batas kedalaman yang mengumpulkan semua jalur menuju kata akhir, lalu kembalikan semuanya tanpa disaring",
+  "Jalankan Word Ladder untuk mendapat satu jalur terpendek, lalu kembalikan jalur itu sebagai satu-satunya anggota hasil"
+ ],
+ "PC-006": [
+  "Ubah menjadi mencari elemen ke-k dari dua array terurut dan buang sekitar k/2 kandidat setiap langkah, sehingga O(log(m+n))",
+  "Gabungkan kedua array dengan merge dua pointer lalu ambil elemen tengah; cara ini sudah memenuhi syarat O(log(m+n))",
+  "Hitung median masing-masing array lalu ambil rata-ratanya; hasilnya sama dengan median gabungan untuk semua ukuran array",
+  "Binary search hanya pada array yang lebih panjang, karena median gabungan selalu berada di dalam array yang lebih panjang itu"
+ ],
+ "PC-007": [
+  "Min-heap berukuran k: tambahkan setiap angka dan buang puncak saat ukurannya melebihi k; puncak akhir adalah jawaban, O(n log k)",
+  "Max-heap berukuran k: tambahkan setiap angka dan buang puncak saat ukurannya melebihi k; puncak akhir adalah jawaban, O(n log k)",
+  "Urutkan menaik lalu kembalikan `nums[k - 1]`; untuk [3,2,1,5,6,4] dan k = 2 hasilnya 5",
+  "Masukkan ke TreeSet lalu ambil elemen ke-k dari belakang; duplikat tidak berpengaruh karena yang dicari peringkat nilai"
+ ],
+ "PC-008": [
+  "Dua pointer: catat posisi `*` terakhir; saat karakter tidak cocok, kembali ke `*` itu dan biarkan ia menelan satu karakter lagi",
+  "Dua pointer: `?` boleh cocok dengan nol atau lebih karakter, sedangkan `*` cocok dengan tepat satu karakter apa pun",
+  "Dua pointer tanpa backtracking: saat bertemu `*`, langsung lompat ke karakter string pertama yang sama dengan karakter pola berikutnya",
+  "Hapus semua `*` dari pola, lalu cocokkan sisa pola dengan string memakai `?` sebagai karakter apa pun"
+ ],
+ "PC-009": [
+  "Rekursi/DP: bila karakter pola berikutnya `*`, coba lewati `x*` atau konsumsi satu karakter yang cocok; selain itu cocokkan satu karakter",
+  "Rekursi/DP: `*` cocok dengan nol atau lebih karakter apa pun seperti wildcard, tidak bergantung pada karakter sebelumnya",
+  "Cocokkan karakter demi karakter dari kiri; begitu pola habis kembalikan true walaupun string masih tersisa",
+  "Rekursi/DP: `.` cocok dengan nol atau lebih karakter, sedangkan `*` mengulang karakter sebelumnya tepat satu kali lagi"
+ ],
+ "PC-010": [
+  "Urutkan berdasarkan start, lalu gabungkan bila start interval berikutnya ≤ end terakhir di hasil, dengan end = max keduanya",
+  "Urutkan berdasarkan start, lalu gabungkan bila start berikutnya ≤ end terakhir, dengan end = end interval berikutnya",
+  "Tanpa pengurutan: bandingkan setiap interval hanya dengan interval tepat sebelumnya dalam urutan input, lalu gabungkan keduanya",
+  "Urutkan berdasarkan end, lalu buang interval yang tumpang tindih sehingga yang tersisa tidak saling beririsan"
+ ],
+ "PC-011": [
+  "Satu pass: salin interval yang berakhir sebelum interval baru, gabungkan yang beririsan (min start, max end), lalu salin sisanya",
+  "Satu pass: salin interval sebelum interval baru, ganti interval pertama yang beririsan dengan interval baru, lalu salin semua sisanya",
+  "Tambahkan interval baru di akhir list tanpa menggabungkan, karena interval tetap terurut menurut start",
+  "Hapus semua interval yang beririsan dengan interval baru, lalu sisipkan interval baru tanpa memperluas start dan end-nya"
+ ],
+ "PC-012": [
+  "HashMap nilai → indeks: untuk setiap elemen, cek apakah `target − nums[i]` sudah tersimpan sebelum menyimpan elemen itu; O(n)",
+  "Urutkan array lalu pakai dua pointer, kemudian kembalikan indeks dari array yang sudah diurutkan sebagai jawaban",
+  "HashMap diisi penuh lebih dulu, lalu untuk setiap i cek `target − nums[i]` tanpa memastikan indeks pasangannya berbeda dari i",
+  "Dua loop bersarang yang memeriksa setiap pasangan; HashMap tidak bisa lebih cepat karena lookup-nya O(n)"
+ ],
+ "PC-013": [
+  "Dua pointer dari kedua ujung: jumlah terlalu kecil → majukan pointer kiri; terlalu besar → mundurkan pointer kanan",
+  "Dua pointer dari kedua ujung: jumlah terlalu kecil → mundurkan pointer kanan; terlalu besar → majukan pointer kiri",
+  "Dua pointer yang sama-sama mulai dari kiri dan bergerak ke kanan, karena array terurut menaik",
+  "Ambil elemen pertama lalu binary search pasangannya; bila tidak ditemukan, pasangan yang dicari tidak ada"
+ ],
+ "PC-014": [
+  "HashMap angka → jumlah kemunculan; `find` cek `value − kunci` untuk tiap kunci (bila sama dengan kunci, jumlahnya harus ≥ 2)",
+  "HashSet angka unik tanpa hitungan; `find` cek `value − x` untuk tiap x, sehingga `find(2)` setelah satu kali `add(1)` bernilai true",
+  "Simpan semua jumlah pasangan di HashSet saat `add` agar `find` O(1); memorinya tetap O(n) berapa pun banyak angka",
+  "List tanpa urutan; `add` menambah di akhir, lalu `find` memakai dua pointer seolah list sudah terurut"
+ ],
+ "PC-015": [
+  "Urutkan, lalu untuk setiap i jalankan dua pointer pada sisa array sambil melewati nilai yang sama agar triplet tidak ganda; O(n²)",
+  "Urutkan, lalu untuk setiap i jalankan dua pointer pada sisa array; triplet ganda otomatis hilang karena seluruh array sudah terurut",
+  "Tiga loop bersarang lalu masukkan setiap triplet ke hasil; triplet ganda tidak mungkin muncul karena indeksnya berbeda",
+  "HashSet semua angka, lalu untuk setiap pasangan cari `−(a + b)`; triplet sama dengan urutan berbeda dihitung terpisah"
+ ],
+ "PC-016": [
+  "Urutkan, dua loop untuk dua elemen pertama, lalu dua pointer untuk dua sisanya sambil menyaring kuadruplet ganda; sekitar O(n³)",
+  "Urutkan, satu loop untuk elemen pertama, lalu dua pointer untuk tiga elemen sisanya; sekitar O(n²)",
+  "Tanpa pengurutan: dua loop untuk dua elemen pertama, lalu dua pointer dari kedua ujung untuk dua elemen sisanya; sekitar O(n³)",
+  "Urutkan lalu ambil empat elemen terkecil; bila jumlahnya bukan target, tidak ada kuadruplet yang memenuhi"
+ ],
+ "PC-017": [
+  "Urutkan, lalu untuk setiap i dua pointer sambil menyimpan jumlah yang selisih absolutnya terhadap target paling kecil; O(n²)",
+  "Urutkan, lalu untuk setiap i jalankan dua pointer yang hanya mencatat jumlah tepat sama dengan target; bila tidak ada, kembalikan 0",
+  "Ambil tiga angka yang masing-masing paling dekat dengan target/3, lalu kembalikan jumlah ketiganya",
+  "Urutkan, lalu geser jendela tiga elemen bersebelahan dan ambil jumlah jendela yang paling dekat dengan target"
+ ],
+ "PC-018": [
+  "Tangani null/kosong, spasi awal, tanda +/−, ambil digit sampai karakter non-digit, dan batasi ke `Integer.MAX_VALUE`/`MIN_VALUE`",
+  "Tangani null/kosong dan spasi awal, lalu `Integer.parseInt` untuk sisanya; input seperti \"42abc\" otomatis menghasilkan 42",
+  "Tangani spasi, tanda, dan digit, lalu biarkan overflow terjadi sehingga nilai di luar rentang `int` otomatis berputar ke negatif",
+  "Hapus semua karakter non-digit di mana pun posisinya lalu parse, sehingga \"4 2a\" menjadi 42"
+ ],
+ "PC-019": [
+  "Isi dari belakang: bandingkan `A[m−1]` dan `B[n−1]`, taruh yang lebih besar di `A[m+n−1]`, lalu salin sisa B bila masih ada",
+  "Isi dari depan: bandingkan `A[i]` dan `B[j]`, taruh yang lebih kecil di `A[i]`, lalu lanjutkan tanpa perlu menggeser elemen A",
+  "Isi dari belakang, lalu setelah B habis pindahkan juga sisa A ke akhir array karena sisa itu belum berada di tempatnya",
+  "Tempel B di belakang elemen A tanpa pengurutan, karena kedua array sudah terurut masing-masing"
+ ],
+ "PC-020": [
+  "Stack: push bracket buka; saat bracket tutup, stack tidak boleh kosong dan puncaknya harus pasangannya; valid bila akhirnya kosong",
+  "Hitung jumlah setiap jenis bracket buka dan tutup; string valid bila jumlah buka dan tutup untuk setiap jenis sama",
+  "Stack: push bracket buka; saat bracket tutup cukup pop tanpa memeriksa jenisnya; valid bila stack kosong di akhir",
+  "Bandingkan karakter ke-i dengan karakter ke-(n−1−i); string valid bila setiap pasangan cerminnya merupakan bracket yang saling cocok"
+ ],
+ "PC-021": [
+  "Stack berisi indeks: pop saat `)` menutup `(`; panjang valid = indeks sekarang − indeks di puncak stack (atau i + 1 bila kosong)",
+  "Stack berisi indeks: setiap pasangan `()` yang berhasil di-pop menambah 2 ke total, lalu kembalikan total itu sebagai panjang terpanjang",
+  "Hitung jumlah `(` dan `)` di seluruh string, lalu kembalikan 2 × jumlah yang lebih kecil sebagai panjang terpanjang",
+  "Cari pasangan `()` pertama, lalu perluas ke kiri dan kanan selama karakter di kedua sisi juga membentuk pasangan"
+ ],
+ "PC-022": [
+  "Coba setiap posisi awal di haystack dan bandingkan needle (naif O(n·m)), atau KMP dengan tabel prefix agar O(n + m)",
+  "Coba setiap posisi awal dan bandingkan needle; KMP pun tetap O(n·m) karena pointer haystack mundur setiap kali karakter gagal cocok",
+  "Bandingkan hanya karakter pertama needle di setiap posisi haystack, lalu kembalikan posisi pertama yang cocok",
+  "Telusuri haystack mundur dari belakang dan kembalikan posisi pertama yang cocok dengan needle"
+ ],
+ "PC-023": [
+  "Sliding window: perluas ke kanan sambil menjumlah; selama jumlah ≥ s, catat panjang lalu geser kiri; kembalikan 0 bila tidak ada",
+  "Urutkan menurun lalu ambil elemen terbesar sampai jumlahnya ≥ s; banyaknya elemen yang diambil adalah jawabannya",
+  "Sliding window: begitu jumlah ≥ s, catat panjangnya lalu mulai window baru dari indeks kanan; kembalikan 0 bila tidak ada subarray",
+  "Kadane: cari subarray berjumlah maksimum, lalu kembalikan panjangnya bila jumlah itu ≥ s"
+ ],
+ "PC-024": [
+  "Binary search; bila target tidak ditemukan, nilai `left` saat loop berhenti adalah posisi sisip, O(log n)",
+  "Binary search; bila target tidak ditemukan, nilai `right` saat loop berhenti adalah posisi sisip, O(log n)",
+  "Kembalikan indeks elemen terakhir yang lebih kecil dari target; untuk [1,3,5,6] dan 2 hasilnya 0",
+  "Binary search; bila target tidak ditemukan kembalikan −1, karena posisi sisip hanya bisa dicari linear"
+ ],
+ "PC-025": [
+  "HashSet semua angka; dari setiap angka perluas ke atas dan ke bawah sambil menghapus angka yang sudah diperiksa, O(n)",
+  "Urutkan array lalu hitung run berurutan terpanjang; cara ini memenuhi syarat O(n) karena sorting integer linear",
+  "Hitung selisih nilai maksimum dan minimum lalu tambah satu, karena barisan terpanjang selalu membentang dari min sampai max",
+  "Cari subarray bersebelahan terpanjang yang setiap elemennya tepat satu lebih besar dari elemen sebelumnya"
+ ],
+ "PC-026": [
+  "Dua pointer dari kedua ujung yang melewati karakter non-alfanumerik dan membandingkan dalam huruf kecil; string kosong valid",
+  "Dua pointer dari kedua ujung yang membandingkan semua karakter apa adanya, termasuk spasi, tanda baca, dan huruf besar",
+  "Hitung frekuensi huruf; string palindrom bila paling banyak satu huruf muncul ganjil kali, dan string kosong dianggap tidak valid",
+  "Bersihkan karakter non-alfanumerik, lalu bandingkan paruh pertama dengan paruh kedua tanpa dibalik"
+ ],
+ "PC-027": [
+  "Baca per baris dengan langkah `2·(numRows − 1)`; baris tengah juga mengambil karakter diagonal; kembalikan s bila numRows = 1",
+  "Baca per baris dengan langkah `numRows`; setiap baris mengambil karakter di `i`, `i + numRows`, dan seterusnya",
+  "Baca per baris dengan langkah `2·(numRows − 1)` tanpa karakter diagonal, karena karakter diagonal hanya muncul di baris pertama",
+  "Balik string, potong menjadi numRows bagian sama panjang, lalu gabungkan mulai dari bagian terakhir"
+ ],
+ "PC-028": [
+  "Jumlahkan dari digit paling kanan kedua string dengan carry, tambahkan carry terakhir bila 1, lalu balik hasilnya",
+  "`Integer.parseInt(a, 2) + Integer.parseInt(b, 2)` lalu `Integer.toBinaryString`, aman untuk string sepanjang apa pun",
+  "Jumlahkan dari digit paling kiri dengan carry, karena digit paling kiri adalah digit yang paling signifikan",
+  "Jumlahkan digit per posisi tanpa carry (1 + 1 = 0), lalu tambahkan \"1\" di depan bila ada posisi yang meluap"
+ ],
+ "PC-029": [
+  "Scan dari belakang: lewati spasi di akhir string, lalu hitung huruf sampai bertemu spasi atau awal string",
+  "Scan dari belakang dan hitung karakter sampai spasi pertama; spasi di akhir string ikut dihitung sebagai bagian kata",
+  "`s.split(\" \")` lalu ambil panjang elemen pertama, karena hasil split diurutkan mulai dari kata terakhir",
+  "Kurangi panjang string dengan indeks spasi pertama, lalu kembalikan 0 bila string tidak berisi spasi"
+ ],
+ "PC-030": [
+  "DP bottom-up: mulai dari baris terbawah, `total[j] = nilai[i][j] + min(total[j], total[j+1])`; jawaban di `total[0]`",
+  "Greedy dari puncak: di setiap baris pilih angka bersebelahan yang paling kecil, lalu jumlahkan semua angka sepanjang jalur itu",
+  "Jumlahkan angka terkecil di setiap baris tanpa syarat bersebelahan, karena jalur boleh pindah kolom dengan bebas",
+  "DP top-down dengan satu array yang di-update dari kiri ke kanan pada baris yang sama tanpa salinan nilai lama"
+ ],
+ "PC-031": [
+  "HashSet: bila `add` mengembalikan false karena elemen sudah ada, langsung kembalikan true; O(n)",
+  "HashSet: masukkan semua elemen, lalu kembalikan true bila ukuran set sama dengan panjang array",
+  "Bandingkan setiap elemen dengan elemen tepat di sebelahnya tanpa mengurutkan array lebih dulu",
+  "Kembalikan true bila nilai maksimum array lebih kecil dari panjang array, karena ada nilai yang terulang"
+ ],
+ "PC-032": [
+  "HashMap nilai → indeks terakhir: bila nilai muncul lagi dan selisih indeks ≤ k, kembalikan true, lalu perbarui indeksnya",
+  "HashMap nilai → indeks pertama yang tidak pernah diperbarui; bila nilai itu muncul lagi dan selisihnya ≤ k, kembalikan true",
+  "HashSet semua nilai yang sudah dilihat tanpa pernah menghapus; kembalikan true bila nilai sudah ada di set",
+  "Bandingkan setiap elemen hanya dengan elemen k posisi sesudahnya, karena selisih indeks harus tepat k"
+ ],
+ "PC-033": [
+  "TreeSet berisi k nilai terakhir; untuk setiap x cari `ceiling(x − t)` dan cek ≤ x + t (pakai long), O(n log k)",
+  "HashSet berisi k nilai terakhir; untuk setiap x cukup cek keberadaan `x − t` dan `x + t`, O(n)",
+  "TreeSet berisi semua nilai sebelumnya tanpa batas k; untuk setiap x cari `ceiling(x − t)` dan cek ≤ x + t, O(n log n)",
+  "Urutkan array, lalu cek elemen bersebelahan yang selisihnya ≤ t tanpa memeriksa jarak indeks aslinya"
+ ],
+ "PC-034": [
+  "Dua indeks in-place: `j` menandai akhir bagian unik; bila `A[i] != A[j]`, majukan j dan salin `A[i]`; panjang baru j + 1",
+  "Dua indeks in-place: bila `A[i] == A[j]`, majukan j dan salin `A[i]`; panjang baru adalah j",
+  "HashSet untuk menghitung nilai unik lalu kembalikan ukurannya; isi array tidak perlu diubah sama sekali",
+  "Setiap menemukan duplikat, geser seluruh sisa array satu posisi ke kiri; totalnya tetap O(n) karena array sudah terurut"
+ ],
+ "PC-035": [
+  "Pointer tulis `prev`: lewati `A[curr]` bila sama dengan `A[prev]` dan `A[prev − 1]`; selain itu salin; panjang prev + 1",
+  "Pointer tulis `prev`: lewati `A[curr]` bila sama dengan `A[prev]` saja; selain itu salin ke `A[++prev]`; panjang baru prev + 1",
+  "Hitung panjang baru dengan membatasi setiap nilai paling banyak dua kali, tanpa mengubah isi array",
+  "Pindahkan semua duplikat ketiga ke akhir array dengan swap, lalu kembalikan panjang awal array"
+ ],
+ "PC-036": [
+  "Sliding window dengan indeks kemunculan terakhir tiap karakter; saat berulang, majukan awal window melewati kemunculan itu, O(n)",
+  "Sliding window: saat karakter berulang, mulai window baru tepat di karakter itu, sehingga awal window selalu sama dengan indeks sekarang",
+  "Hitung jumlah karakter unik di seluruh string; untuk \"pwwkew\" jawabannya 4",
+  "Dari setiap posisi awal, perluas sampai ada karakter berulang lalu mulai lagi; totalnya tetap O(n)"
+ ],
+ "PC-037": [
+  "Sliding window dengan HashMap karakter → jumlah; bila karakter unik lebih dari 2 (atau k), geser kiri sampai kembali 2, O(n)",
+  "Sliding window dengan HashSet karakter; bila karakter ketiga muncul, kosongkan seluruh set dan mulai window baru dari karakter itu",
+  "Ambil dua karakter berfrekuensi tertinggi di seluruh string, lalu kembalikan jumlah kemunculan keduanya",
+  "Sliding window dengan HashMap karakter → jumlah; bila karakter ketiga muncul, geser kiri satu posisi saja"
+ ],
+ "PC-038": [
+  "Anggap setiap kata (panjang sama) satu \"karakter\": sliding window per offset 0..len−1 dengan HashMap jumlah kata yang dibutuhkan",
+  "Cari posisi setiap kata secara terpisah dengan `indexOf`, lalu kembalikan semua posisi awal yang ditemukan",
+  "Sliding window yang mencocokkan kata sesuai urutan di daftar words, misalnya \"foo\" harus muncul sebelum \"bar\"",
+  "Urutkan karakter setiap window sepanjang total kata, lalu bandingkan dengan gabungan seluruh karakter words yang juga diurutkan"
+ ],
+ "PC-039": [
+  "Hitung kebutuhan karakter T; perluas kanan sampai semua terpenuhi, lalu persempit kiri sambil mencatat window terpendek, O(n)",
+  "Perluas kanan sampai semua karakter T terpenuhi, lalu langsung kembalikan window pertama itu tanpa mempersempitnya dari kiri",
+  "Hitung kebutuhan karakter T sebagai himpunan, sehingga T = \"AAB\" cukup dipenuhi oleh satu A dan satu B",
+  "Cari window terpendek yang memuat karakter T dengan urutan yang sama seperti di T"
+ ],
+ "PC-040": [
+  "Pecah menjadi kata dengan mengabaikan spasi berlebih, lalu susun dari kata terakhir dengan StringBuilder dipisah satu spasi",
+  "Balik seluruh karakter string sekali saja, karena \"the sky is blue\" otomatis menjadi \"blue is sky the\"",
+  "Pecah dengan `split(\" \")` lalu susun terbalik; spasi ganda dan spasi di tepi dipertahankan sesuai input",
+  "Pecah menjadi kata lalu susun terbalik dengan `+=` pada String, yang lebih hemat memori daripada StringBuilder untuk string panjang"
+ ],
+ "PC-041": [
+  "Binary search: bila `nums[left] < nums[right]` array tidak terotasi; selain itu pilih separuh yang memuat titik rotasi, O(log n)",
+  "Binary search: bila `nums[mid] > nums[right]`, minimum ada di separuh kiri termasuk mid",
+  "Kembalikan elemen tengah, karena rotasi selalu memindahkan elemen terkecil ke tengah array",
+  "Kembalikan `nums[0]`, karena elemen pertama array terotasi tetap elemen terkecil"
+ ],
+ "PC-042": [
+  "Seperti versi tanpa duplikat, tetapi bila ujung kiri sama dengan ujung kanan buang salah satunya; kasus terburuk menjadi O(n)",
+  "Seperti versi tanpa duplikat; duplikat tidak memengaruhi apa pun sehingga kasus terburuk tetap O(log n)",
+  "Bila ujung kiri sama dengan ujung kanan, kembalikan nilai itu karena minimum pasti sama dengan kedua ujung",
+  "Hapus duplikat dengan HashSet lalu binary search pada isi set, karena urutan elemennya tetap terjaga"
+ ],
+ "PC-043": [
+  "Binary search: tentukan separuh yang terurut (bandingkan `nums[left]` dengan `nums[mid]`), lalu cek apakah target di rentangnya",
+  "Binary search biasa tanpa modifikasi, karena setiap separuh array terotasi tetap terurut menaik",
+  "Cari titik rotasi, urutkan ulang array, lalu binary search; seluruh proses tetap O(log n)",
+  "Bila target lebih kecil dari `nums[0]`, langsung kembalikan −1 karena target tidak mungkin ada di array"
+ ],
+ "PC-044": [
+  "Seperti versi tanpa duplikat, tetapi bila `nums[left] == nums[mid]` separuh terurut tak bisa ditentukan, jadi `left++`; terburuk O(n)",
+  "Seperti versi tanpa duplikat; bila `nums[left] == nums[mid]`, target pasti di separuh kanan sehingga tetap O(log n)",
+  "Hapus duplikat dengan HashSet lalu binary search pada isi set, karena urutan elemennya tetap terjaga",
+  "Seperti versi tanpa duplikat; bila `nums[left] == nums[mid]`, kembalikan false karena target tidak bisa ditemukan"
+ ],
+ "PC-045": [
+  "Setiap node menyimpan nilai dan minimum sampai node itu (atau stack minimum terpisah), sehingga `getMin` O(1) setelah `pop` juga",
+  "Satu variabel `min` global yang diperbarui saat `push` saja; setelah `pop` nilai `min` tetap benar",
+  "Scan seluruh stack setiap `getMin`; karena stack biasanya kecil, kompleksitasnya dianggap O(1)",
+  "Urutkan isi stack setiap `push` sehingga elemen terkecil selalu berada di puncak stack"
+ ],
+ "PC-046": [
+  "Boyer-Moore voting: count 0 → kandidat baru; sama → count++, beda → count−−; O(n) waktu, O(1) ruang",
+  "Boyer-Moore voting dengan HashMap frekuensi untuk setiap kandidat yang muncul, sehingga kebutuhan ruangnya O(n)",
+  "Urutkan array lalu kembalikan elemen pertama, karena elemen mayoritas berkumpul di awal",
+  "Kembalikan elemen yang paling sering muncul di paruh pertama array saja"
+ ],
+ "PC-047": [
+  "Boyer-Moore dengan dua kandidat dan dua counter, lalu pass kedua memverifikasi tiap kandidat muncul > n/3 kali; O(1) ruang",
+  "Boyer-Moore dengan tiga kandidat, karena paling banyak tiga elemen bisa muncul lebih dari n/3 kali",
+  "Boyer-Moore dengan dua kandidat; kandidat dari pass pertama langsung dikembalikan tanpa verifikasi",
+  "Urutkan lalu kembalikan elemen di indeks n/3 dan 2n/3 tanpa memeriksa frekuensinya"
+ ],
+ "PC-048": [
+  "Dua indeks: `j` memindai, `i` menulis; bila `A[j] != elem`, salin ke `A[i]` lalu i++; panjang baru adalah i",
+  "Dua indeks: `j` memindai, `i` menulis; bila `A[j] == elem`, salin ke `A[i]` lalu i++; panjang baru adalah i",
+  "Ganti setiap `elem` dengan 0, lalu kembalikan panjang awal array karena ukuran array tidak berubah",
+  "Buat array baru tanpa `elem`, lalu kembalikan panjang array asli sebagai panjang baru"
+ ],
+ "PC-049": [
+  "Stack indeks bar yang tingginya menaik; saat bar lebih pendek datang, pop dan hitung luas dengan lebar sampai indeks sekarang, O(n)",
+  "Dua pointer dari kedua ujung seperti Container With Most Water, lalu geser pointer pada bar yang lebih pendek",
+  "Luas terbesar = tinggi bar tertinggi × 1, karena persegi panjang tidak boleh melewati bar yang lebih pendek",
+  "Stack indeks bar yang tingginya menurun; saat bar lebih tinggi datang, pop dan hitung luas bar yang di-pop"
+ ],
+ "PC-050": [
+  "Bandingkan karakter per posisi di semua string sampai panjang string terpendek; berhenti di posisi pertama yang berbeda",
+  "Ambil string terpendek di array sebagai jawaban, karena prefix bersama tidak mungkin lebih panjang dari string terpendek itu",
+  "Cari substring bersama terpanjang dari semua string, di mana pun posisinya di dalam string",
+  "Bandingkan string pertama dan terakhir dalam urutan input saja, tanpa mengurutkan array lebih dulu"
+ ],
+ "PC-051": [
+  "Ubah ke string, urutkan dengan comparator `(b + a).compareTo(a + b)`, lalu kembalikan \"0\" bila hasilnya diawali 0",
+  "Urutkan angka secara numerik menurun lalu gabungkan; [3, 30, 34, 5, 9] menghasilkan 9534330",
+  "Ubah ke string lalu urutkan leksikografis menurun tanpa comparator khusus, karena \"3\" > \"30\"",
+  "Urutkan berdasarkan digit pertama saja; angka yang digit pertamanya sama dibiarkan sesuai urutan input aslinya"
+ ],
+ "PC-052": [
+  "Split dengan `/`, abaikan bagian kosong dan `.`, pop stack untuk `..` bila tidak kosong, push nama lain, lalu gabungkan dengan `/`",
+  "Split dengan `/`, abaikan bagian kosong, lalu buang `..` dan `.` tanpa mengubah direktori lain di path",
+  "Split dengan `/`, pop stack untuk `..`; bila stack kosong lempar error karena tidak bisa naik dari root",
+  "Ganti setiap `//` dengan `/` saja, karena `.` dan `..` sudah ditangani oleh sistem file"
+ ],
+ "PC-053": [
+  "Split dengan `\\\\.`, bandingkan tiap bagian sebagai integer, dan anggap bagian yang tidak ada bernilai 0 (1.0 sama dengan 1)",
+  "Bandingkan string versi secara leksikografis, karena \"1.10\" > \"1.9\" sesuai aturan versi",
+  "Parse sebagai `double` lalu bandingkan, karena titik pada versi sama dengan titik desimal",
+  "Split dengan `\\\\.` dan bandingkan tiap bagian; versi dengan lebih banyak bagian dianggap lebih baru"
+ ],
+ "PC-054": [
+  "Bila total gas ≥ total cost pasti ada jawaban; scan sekali, dan saat sisa bensin negatif mulai lagi dari stasiun berikutnya",
+  "Mulai dari stasiun dengan gas terbanyak, karena stasiun itu memberi cadangan bensin terbesar untuk sisa perjalanan memutar",
+  "Bila total gas ≥ total cost, jawabannya stasiun 0, karena semua stasiun bisa menyelesaikan putaran",
+  "Simulasikan dari setiap stasiun; karena rutenya melingkar, total waktunya tetap O(n)"
+ ],
+ "PC-055": [
+  "Setiap baris diawali dan diakhiri 1; elemen tengah = jumlah dua elemen bersebelahan di baris sebelumnya",
+  "Setiap baris diawali dan diakhiri 1; elemen tengah = elemen tepat di atasnya dikali 2",
+  "Setiap baris diawali 1; elemen ke-j = nomor baris × j, sehingga baris ke-4 segitiga adalah [1, 4, 8, 12]",
+  "Setiap baris diawali dan diakhiri 1; elemen tengah = elemen di atasnya ditambah nomor baris"
+ ],
+ "PC-056": [
+  "Satu list: untuk tiap baris perbarui dari belakang `row[j] = row[j] + row[j−1]`, lalu tambahkan 1 di akhir; O(k) ruang",
+  "Satu list: untuk tiap baris perbarui dari depan ke belakang `row[j] = row[j] + row[j−1]`, lalu tambahkan 1 di akhir; O(k) ruang",
+  "Bangun seluruh segitiga sampai baris k lalu kembalikan baris terakhir; cara ini hanya butuh O(1) ruang",
+  "Baris ke-k berisi `k + 1` angka yang semuanya 1, kecuali elemen tengah yang bernilai k"
+ ],
+ "PC-057": [
+  "Dua pointer dari kedua ujung: hitung `min(tinggi) × jarak`, lalu geser pointer pada garis yang lebih pendek, O(n)",
+  "Dua pointer dari kedua ujung: hitung `min(tinggi) × jarak`, lalu geser pointer yang berada pada garis yang lebih tinggi",
+  "Ambil dua garis tertinggi, karena luas wadah ditentukan oleh garis yang paling tinggi",
+  "Stack monotonic seperti histogram, karena wadah hanya dibentuk oleh garis yang bersebelahan"
+ ],
+ "PC-058": [
+  "Dua pass: kiri→kanan beri +1 dari tetangga kiri bila rating lebih tinggi, lalu kanan→kiri ambil max dengan tetangga kanan + 1",
+  "Satu pass kiri→kanan: beri +1 dari tetangga kiri bila rating lebih tinggi, selain itu beri 1 permen",
+  "Urutkan anak berdasarkan rating, lalu beri permen sesuai peringkatnya dari 1 sampai N",
+  "Dua pass: kiri→kanan lalu kanan→kiri, tetapi pass kedua menimpa nilai dengan tetangga kanan + 1 tanpa max"
+ ],
+ "PC-059": [
+  "Hitung tinggi maksimum dari kiri dan dari kanan untuk setiap posisi; air di i = `min(maxKiri, maxKanan) − tinggi[i]`",
+  "Hitung tinggi maksimum dari kiri dan dari kanan untuk setiap posisi; air di i = `max(maxKiri, maxKanan) − tinggi[i]`",
+  "Air = tinggi maksimum × lebar − jumlah semua tinggi, karena semua cekungan terisi sampai bar tertinggi",
+  "Hanya posisi bertinggi 0 yang bisa menampung air, masing-masing setinggi bar terpendek di sebelahnya"
+ ],
+ "PC-060": [
+  "Mulai dari \"1\"; untuk setiap suku, baca run digit sama yang berurutan dan tulis jumlah lalu digitnya: 1, 11, 21, 1211, 111221",
+  "Mulai dari \"1\"; setiap suku menuliskan total kemunculan setiap digit di suku sebelumnya, tanpa memperhatikan run yang berurutan",
+  "Mulai dari \"1\"; setiap suku adalah suku sebelumnya dibalik, lalu ditambah digit 1 di akhir",
+  "Mulai dari \"1\"; setiap suku adalah suku sebelumnya dikali 11, sehingga 1, 11, 121, 1331"
+ ],
+ "PC-061": [
+  "Binary search untuk batas kiri (kemunculan pertama) dan batas kanan (kemunculan terakhir); `[-1, -1]` bila target tidak ada",
+  "Binary search biasa sekali, lalu kembalikan indeks yang ditemukan sebagai batas kiri dan kanan sekaligus",
+  "Binary search untuk batas kiri saja, lalu batas kanan = batas kiri + 1 karena nilai yang sama di array selalu muncul berpasangan",
+  "Binary search untuk kedua batas; bila target tidak ada kembalikan `[0, n − 1]` sebagai rentang kosong"
+ ],
+ "PC-062": [
+  "Stack: push token; saat bertemu `)`, pop dan hitung ekspresi sampai `(` pertama, push hasilnya, lalu hitung sisa ekspresi",
+  "Hitung dari kiri ke kanan sambil mengabaikan kurung, karena operasinya hanya + dan − yang setara",
+  "Hitung dari kanan ke kiri tanpa stack, karena tanda minus berlaku untuk angka di sebelah kanannya",
+  "Stack: push token; saat bertemu `(`, pop dan hitung ekspresi sebelumnya, lalu lanjutkan sampai akhir tanpa memproses `)` sama sekali"
+ ],
+ "PC-063": [
+  "Kunci HashMap = karakter kata yang diurutkan; kata dengan kunci sama masuk satu grup, O(n · m log m)",
+  "Kunci HashMap = jumlah kode karakter dalam kata, karena dua kata anagram selalu punya jumlah kode yang sama",
+  "Kunci HashMap = panjang kata dan huruf pertamanya, karena anagram punya panjang yang sama",
+  "Bandingkan setiap pasangan kata dengan `equals` setelah keduanya dibalik"
+ ],
+ "PC-064": [
+  "Cari palindrom terpanjang yang dimulai di indeks 0, lalu tempelkan kebalikan sisa karakter sesudahnya di depan string",
+  "Tempelkan kebalikan seluruh string di depannya; untuk \"abcd\" hasilnya \"dcbabcd\"",
+  "Cari palindrom terpanjang yang berakhir di karakter terakhir, lalu tempelkan kebalikan bagian sebelumnya di depan string",
+  "Tambahkan karakter di belakang string sampai menjadi palindrom, karena panjang hasilnya sama saja"
+ ],
+ "PC-065": [
+  "Jumlahkan luas kedua persegi panjang lalu kurangi luas irisannya; irisan dari tumpang tindih rentang x dan y (0 bila tak beririsan)",
+  "Jumlahkan luas kedua persegi panjang; irisan tidak perlu dikurangi karena wilayahnya hanya dihitung sekali",
+  "Jumlahkan luas keduanya lalu kurangi luas irisan dua kali, karena irisan masuk ke kedua persegi panjang",
+  "Ambil luas persegi panjang terkecil yang memuat keduanya, dari min koordinat kiri bawah sampai max kanan atas"
+ ],
+ "PC-066": [
+  "Scan sekali: perpanjang rentang selama angka berikutnya = angka sebelumnya + 1; tulis \"a->b\", atau \"a\" bila tunggal",
+  "Scan sekali: perpanjang rentang selama angka berikutnya lebih besar dari angka sebelumnya; tulis \"a->b\" untuk setiap rentang",
+  "Scan sekali dan tulis setiap rentang sebagai \"a->b\", termasuk rentang satu angka seperti \"7->7\"",
+  "Satukan semua angka menjadi satu rentang \"min->max\", karena array sudah terurut tanpa duplikat"
+ ],
+ "PC-067": [
+  "Lacak dua nilai terkecil x < y sejauh ini; bila ada angka lebih besar dari y, triplet ada; O(n) waktu, O(1) ruang",
+  "Lacak nilai terkecil dan terbesar sejauh ini; bila muncul angka di antara keduanya, triplet ada",
+  "Cari tiga elemen bersebelahan yang menaik, karena subsequence harus berurutan tanpa celah",
+  "Urutkan array lalu cek apakah ada tiga nilai berbeda, karena urutan asli tidak berpengaruh"
+ ],
+ "PC-068": [
+  "DFS/partisi: bagi list menjadi kiri dan kanan, hitung semua nilai tiap bagian secara rekursif, gabungkan dengan + − × ÷, cek target",
+  "Coba operator di setiap celah dan hitung dari kiri ke kanan tanpa pengelompokan, karena letak kurung tidak memengaruhi hasil akhirnya",
+  "Jumlahkan semua angka, lalu cek apakah target bisa dicapai dengan mengalikan jumlah itu dengan salah satu angka",
+  "DFS yang mencoba operator di setiap celah, lalu menghitung dengan prioritas × dan ÷ lebih dulu tanpa kurung"
+ ],
+ "PC-069": [
+  "Dua pointer dari kedua ujung: majukan sampai keduanya menunjuk vokal (huruf besar atau kecil), tukar, lalu lanjut",
+  "Dua pointer dari kedua ujung: tukar karakter di kedua pointer pada setiap langkah, lalu lewati konsonan yang ada sesudahnya",
+  "Kumpulkan semua vokal, urutkan secara alfabetis, lalu tulis ulang ke posisi vokal semula",
+  "Dua pointer dari kedua ujung yang hanya mengenali vokal huruf kecil, sehingga \"A\" dan \"E\" tidak ikut ditukar"
+ ],
+ "PC-070": [
+  "Untuk setiap i dengan `s[i]` dan `s[i+1]` sama-sama `+`, buat string baru dengan keduanya diganti `-` dan tambahkan ke hasil",
+  "Ganti hanya pasangan `++` pertama dari kiri menjadi `--`, karena satu langkah valid hanya menghasilkan satu kemungkinan state",
+  "Ganti semua pasangan `++` sekaligus menjadi `--`, lalu kembalikan string itu sebagai satu-satunya state",
+  "Untuk setiap `+`, buat string baru dengan satu `+` itu diganti `-`, lalu tambahkan ke hasil"
+ ],
+ "PC-071": [
+  "Backtracking: pemain pertama menang bila ada langkah yang membuat lawan tidak bisa menjamin menang (`!canWin(stateBaru)`)",
+  "Backtracking: pemain pertama menang hanya bila setiap langkah yang mungkin membuat `canWin(stateBaru)` milik lawan bernilai true",
+  "Pemain pertama menang bila jumlah `+` di string genap, karena setiap langkah mengurangi dua `+`",
+  "Pemain pertama menang bila ada setidaknya satu `++`, karena ia selalu mendapat giliran lebih dulu"
+ ],
+ "PC-072": [
+  "Pointer tulis: salin elemen bukan nol ke depan sesuai urutannya, lalu isi sisa posisi dengan 0; in-place O(n)",
+  "Tukar setiap 0 dengan elemen terakhir array, lalu mundurkan batas akhir; in-place O(n)",
+  "Urutkan array secara menurun sehingga semua 0 berpindah ke bagian akhir array",
+  "Hapus semua 0, lalu tambahkan 0 sebanyak yang dihapus di bagian depan array"
+ ],
+ "PC-073": [
+  "Panjang harus sama; hitung frekuensi dengan `int[26]` (huruf kecil) atau HashMap (Unicode); semua hitungan harus kembali nol",
+  "Panjang harus sama; cukup cek setiap karakter s ada di t dengan `indexOf`, tanpa menghitung frekuensi",
+  "Hitung frekuensi dengan `int[26]`, yang juga aman untuk input berisi karakter Unicode apa pun",
+  "Panjang harus sama; cek huruf pertama dan terakhir kedua string sama, lalu bandingkan jumlah vokalnya"
+ ],
+ "PC-074": [
+  "Kunci = selisih tiap huruf terhadap huruf pertama (mod 26), sehingga \"abc\", \"bcd\", \"xyz\" berbagi kunci; kelompokkan dengan HashMap",
+  "Kunci = selisih tiap huruf terhadap huruf pertama tanpa mod 26, sehingga \"az\" dan \"ba\" berbagi kunci",
+  "Kunci = huruf kata yang diurutkan, sama seperti cara mengelompokkan anagram",
+  "Kunci = panjang string dan huruf pertamanya, karena string yang bisa digeser punya panjang sama"
+ ],
+ "PC-075": [
+  "Hitung frekuensi dengan HashMap, lalu ambil k elemen berfrekuensi tertinggi (min-heap berukuran k atau bucket sort)",
+  "Hitung frekuensi dengan HashMap, lalu ambil k elemen dengan nilai terbesar di antara kunci-kuncinya",
+  "Urutkan array lalu ambil k elemen pertama, karena elemen yang sering muncul berkumpul di depan",
+  "Hitung frekuensi, lalu max-heap berukuran k yang membuang elemen berfrekuensi tertinggi saat penuh"
+ ],
+ "PC-076": [
+  "Scan mencari elemen yang lebih besar dari kedua tetangganya (O(n)), atau binary search ke arah tetangga yang lebih besar (O(log n))",
+  "Binary search ke arah tetangga yang lebih kecil, karena puncak selalu berada di sisi yang menurun",
+  "Urutkan array lalu kembalikan indeks elemen maksimum, karena puncak adalah nilai terbesar",
+  "Bila ada beberapa puncak, wajib mengembalikan puncak tertinggi, sehingga perlu scan penuh dan pengurutan"
+ ],
+ "PC-077": [
+  "Pecah str menjadi kata; jumlah kata harus sama dengan panjang pattern, dan pemetaan huruf ↔ kata harus bijektif (cek dua arah)",
+  "Pecah str menjadi kata; cukup pastikan pemetaan huruf → kata konsisten, tanpa memeriksa arah sebaliknya",
+  "Pecah str menjadi kata; cocok bila huruf pertama setiap kata sama dengan huruf pattern pada posisi itu",
+  "Pecah str menjadi kata; cocok bila jumlah huruf unik pattern sama dengan jumlah kata unik di str"
+ ],
+ "PC-078": [
+  "Pakai baris dan kolom pertama sebagai penanda (plus dua flag untuk baris/kolom pertama itu), lalu nolkan; O(1) ruang tambahan",
+  "Saat menemukan 0, langsung nolkan seluruh baris dan kolomnya dalam satu pass yang sama",
+  "Pakai baris dan kolom pertama sebagai penanda tanpa flag tambahan, karena isinya tidak ikut berubah",
+  "Salin seluruh matriks ke matriks baru, karena solusi in-place tanpa ruang tambahan tidak mungkin"
+ ],
+ "PC-079": [
+  "Simulasikan per lapisan dengan batas atas, bawah, kiri, kanan: kanan → bawah → kiri → atas; tangani sisa satu baris/kolom",
+  "Simulasikan per lapisan: kanan → bawah → kiri → atas, tanpa penanganan khusus saat yang tersisa hanya satu baris atau satu kolom",
+  "Baca baris demi baris, dengan baris ganjil dibaca dari kanan ke kiri seperti pola zigzag",
+  "Baca kolom demi kolom dari kiri, lalu balik urutan setiap kolom genap"
+ ],
+ "PC-080": [
+  "Isi angka 1 sampai n² mengikuti urutan spiral (kanan, bawah, kiri, atas) sambil mempersempit batas setiap lapisan",
+  "Isi angka 1 sampai n² baris demi baris, lalu putar matriks 90° searah jarum jam",
+  "Isi angka 1 sampai n² mengikuti urutan spiral, tetapi tanpa mempersempit batas sehingga lapisan luar terus ditimpa ulang",
+  "Isi diagonal utama lebih dulu, lalu isi sisanya baris demi baris dari kiri ke kanan"
+ ],
+ "PC-081": [
+  "Perlakukan matriks sebagai satu array terurut sepanjang m·n dan binary search dengan `baris = mid / n`, `kolom = mid % n`",
+  "Perlakukan matriks sebagai satu array terurut lalu binary search dengan `baris = mid / m`, `kolom = mid % m` untuk setiap indeks tengah",
+  "Mulai dari pojok kiri bawah lalu geser ke atas atau ke kanan; ini satu-satunya cara O(log(m·n)) untuk matriks jenis ini",
+  "Binary search setiap baris satu per satu dari atas sampai target ditemukan, sehingga totalnya O(log(m·n))"
+ ],
+ "PC-082": [
+  "Mulai dari pojok kanan atas: bila target lebih kecil geser ke kiri, bila lebih besar geser ke bawah; O(m + n)",
+  "Mulai dari pojok kiri atas: bila target lebih besar geser ke kanan atau ke bawah, lalu lanjutkan sampai target ditemukan; O(m + n)",
+  "Perlakukan matriks sebagai satu array terurut sepanjang m·n, lalu binary search dengan `mid / n` dan `mid % n`",
+  "Binary search kolom pertama untuk memilih satu baris, lalu binary search hanya di baris itu"
+ ],
+ "PC-083": [
+  "In-place: putar empat sel sekaligus per lapisan dengan `matrix[i][j] = matrix[n−1−j][i]`, atau transpose lalu balik tiap baris",
+  "Buat array baru berisi hasil rotasi lalu assign `matrix = hasil` di dalam method; pemanggil langsung melihat matriks yang sudah diputar",
+  "In-place: transpose matriks, lalu balik urutan baris dari atas ke bawah; hasilnya rotasi 90° searah jarum jam",
+  "In-place: tukar `matrix[i][j]` dengan `matrix[j][i]` untuk seluruh sel; itu sudah rotasi 90° searah jarum jam"
+ ],
+ "PC-084": [
+  "Cek setiap baris, kolom, dan kotak 3×3 dengan penanda angka yang sudah terlihat; sel '.' dilewati, tanpa memecahkan sudoku",
+  "Cek setiap baris dan kolom dengan penanda angka yang sudah terlihat; kotak 3×3 otomatis valid bila semua baris dan kolom valid",
+  "Coba selesaikan sudoku dengan backtracking; papan dianggap valid hanya bila sudoku itu punya solusi lengkap",
+  "Jumlahkan angka di setiap baris, kolom, dan kotak 3×3; papan valid bila setiap jumlahnya tidak lebih dari 45"
+ ],
+ "PC-085": [
+  "DP: `dp[i][j] = grid[i][j] + min(dp[i−1][j], dp[i][j−1])`, dengan baris dan kolom pertama berupa jumlah kumulatif",
+  "DP: `dp[i][j] = grid[i][j] + min(dp[i−1][j], dp[i][j−1], dp[i−1][j−1])`, karena langkah diagonal juga diperbolehkan",
+  "Greedy: dari kiri atas selalu pilih tetangga kanan atau bawah yang lebih kecil sampai mencapai pojok kanan bawah",
+  "DFS ke kanan dan ke bawah tanpa memo; cukup cepat karena setiap sel hanya dikunjungi satu kali"
+ ],
+ "PC-086": [
+  "DP: `dp[i][j] = dp[i−1][j] + dp[i][j−1]`, dengan baris dan kolom pertama bernilai 1; hasilnya ada di `dp[m−1][n−1]`",
+  "DP: `dp[i][j] = dp[i−1][j] × dp[i][j−1]`, dengan baris dan kolom pertama bernilai 1; hasilnya ada di `dp[m−1][n−1]`",
+  "Jumlah jalur = m × n, karena robot bisa melewati setiap sel tepat satu kali dalam perjalanannya",
+  "DFS tanpa memo ke kanan dan ke bawah; lolos online judge karena jumlah jalur unik selalu kecil"
+ ],
+ "PC-087": [
+  "DP seperti Unique Paths, tetapi sel rintangan bernilai 0, dan baris/kolom pertama menjadi 0 setelah rintangan pertama",
+  "DP seperti Unique Paths, tetapi sel rintangan diisi nilai yang disalin dari sel di atasnya agar jalur tidak terputus",
+  "DP seperti Unique Paths dengan baris dan kolom pertama tetap bernilai 1, walaupun ada rintangan di baris atau kolom itu",
+  "Hitung jumlah jalur tanpa rintangan, lalu kurangi satu untuk setiap rintangan yang ada di grid"
+ ],
+ "PC-088": [
+  "Untuk setiap '1' yang belum dikunjungi, tambah hitungan lalu DFS/BFS ke empat arah untuk menandai seluruh pulau itu",
+  "Untuk setiap '1', tambah hitungan bila sel di atas dan di kirinya air, tanpa menelusuri sel lain yang ada di pulau itu",
+  "Untuk setiap '1' yang belum dikunjungi, tambah hitungan lalu DFS ke delapan arah termasuk tetangga diagonal",
+  "Hitung jumlah semua sel '1', lalu bagi dengan ukuran pulau terbesar yang ditemukan di grid"
+ ],
+ "PC-089": [
+  "Union-Find: setiap addLand menambah satu pulau, lalu union dengan tetangga darat; setiap union yang berhasil mengurangi satu",
+  "Union-Find: setiap addLand menambah satu pulau, lalu union dengan tetangga darat tanpa mengurangi hitungan saat union berhasil",
+  "Jalankan ulang DFS ke seluruh grid setelah setiap addLand; total waktunya hanya O(k) untuk k operasi",
+  "Tambah satu pulau untuk setiap addLand tanpa memeriksa tetangga, karena daratan baru selalu terpisah"
+ ],
+ "PC-090": [
+  "Tandai 'O' yang terhubung ke tepi papan (BFS dari tepi) sebagai aman, ubah sisa 'O' menjadi 'X', lalu kembalikan tanda aman ke 'O'",
+  "Ubah setiap 'O' yang dikelilingi 'X' di keempat sisinya menjadi 'X', tanpa menelusuri region yang terhubung dengannya",
+  "Tandai 'O' yang terhubung ke tepi dengan DFS rekursif; aman untuk papan sebesar apa pun karena kedalaman rekursinya kecil",
+  "Ubah semua 'O' yang tidak berada di baris atau kolom tepi menjadi 'X', tanpa memeriksa keterhubungan ke tepi"
+ ],
+ "PC-091": [
+  "Untuk setiap baris, bangun histogram tinggi kolom '1' berturut-turut ke atas, lalu hitung Largest Rectangle in Histogram",
+  "Untuk setiap baris, bangun histogram jumlah total '1' di setiap kolom (bukan yang berturut-turut), lalu hitung Largest Rectangle",
+  "DP persegi `min(atas, kiri, diagonal) + 1` lalu kuadratkan, karena persegi panjang terbesar selalu berbentuk persegi",
+  "Hitung jumlah '1' terbanyak dalam satu baris, lalu kalikan dengan jumlah baris yang mengandung '1'"
+ ],
+ "PC-092": [
+  "DP: `t[i][j] = min(t[i][j−1], t[i−1][j], t[i−1][j−1]) + 1` untuk sel '1'; luas = sisi terbesar dikuadratkan",
+  "DP: `t[i][j] = max(t[i][j−1], t[i−1][j], t[i−1][j−1]) + 1` untuk sel '1'; luas = sisi terbesar dikuadratkan",
+  "DP: `t[i][j] = min(t[i][j−1], t[i−1][j]) + 1` untuk sel '1' tanpa melihat diagonal; luas = sisi terbesar dikuadratkan",
+  "Hitung run '1' terpanjang di setiap baris; sisi persegi terbesar sama dengan run terpanjang itu"
+ ],
+ "PC-093": [
+  "DFS dari setiap sel yang cocok dengan huruf pertama, ke empat arah; tandai sel yang sedang dipakai lalu kembalikan saat backtrack",
+  "DFS dari setiap sel yang cocok, ke empat arah, tanpa menandai sel yang sedang dipakai sehingga satu sel boleh dipakai berulang kali",
+  "BFS dari sel huruf pertama ke semua arah, termasuk diagonal, sampai seluruh huruf kata ditemukan",
+  "Hitung frekuensi huruf papan; kata ada bila setiap hurufnya tersedia cukup banyak di papan"
+ ],
+ "PC-094": [
+  "Bangun Trie dari semua kata, lalu DFS dari setiap sel sambil menelusuri Trie; hentikan cabang begitu prefix tidak ada di Trie",
+  "Bangun Trie dari semua kata, lalu DFS dari setiap sel tanpa menghentikan cabang walaupun prefix yang sedang dibentuk sudah tidak ada di Trie",
+  "Jalankan Word Search terpisah untuk setiap kata; cara ini sudah optimal karena Trie tidak mengurangi jumlah DFS",
+  "Bangun Trie dari semua huruf papan, lalu cek setiap kata di Trie itu tanpa memperhatikan ketetanggaan sel"
+ ],
+ "PC-095": [
+  "Perbanyak faktor 3 (sisa 4 dibiarkan 2 × 2), atau DP `dp[i+j] = max(dp[i+j], max(dp[i], i) × max(dp[j], j))`",
+  "Perbanyak faktor 2, karena perkalian 2 × 2 × … selalu memberi hasil terbesar untuk setiap n > 4",
+  "Bagi n menjadi dua bagian sama besar lalu kalikan keduanya; untuk n = 10 hasilnya 5 × 5 = 25 yang merupakan maksimum",
+  "Perbanyak faktor 3 dan biarkan sisa 1 sebagai faktor terpisah, misalnya 10 = 3 + 3 + 3 + 1"
+ ],
+ "PC-096": [
+  "Prefix sum 2D dari (0,0); jawab dengan `sum[r2][c2] − sum[r1−1][c2] − sum[r2][c1−1] + sum[r1−1][c1−1]` dalam O(1)",
+  "Prefix sum 2D dari (0,0); jawab dengan `sum[r2][c2] − sum[r1−1][c2] − sum[r2][c1−1]` tanpa menambah kembali pojok kiri atas",
+  "Jumlahkan sel di dalam persegi panjang setiap kali `sumRegion` dipanggil; cepat karena tidak butuh ruang tambahan",
+  "Prefix sum per baris saja, lalu `sumRegion` menjumlahkan seluruh area persegi panjang dalam O(1)"
+ ],
+ "PC-097": [
+  "DFS dari setiap sel ke empat arah yang nilainya lebih besar, dengan memo panjang jalur per sel sehingga setiap sel dihitung sekali",
+  "DFS dari setiap sel ke empat arah yang nilainya lebih besar tanpa memo; tetap cukup cepat karena jalur menaik tidak mungkin berputar balik",
+  "DFS dari setiap sel ke delapan arah termasuk diagonal, dengan memo panjang jalur per sel",
+  "Urutkan semua nilai matriks, lalu kembalikan jumlah nilai unik sebagai panjang jalur terpanjang"
+ ],
+ "PC-098": [
+  "Array generik dengan indeks `top`: push mengisi `arr[++top]`, pop mengambil `arr[top]` lalu mengosongkan slotnya agar tidak memory leak",
+  "Array generik dengan indeks `top`: push mengisi `arr[++top]`, pop cukup `return arr[top--]` karena slot lama tidak menahan objek apa pun",
+  "Array bertipe `int[]` dengan indeks `top`, karena stack generik tidak bisa memakai array di Java",
+  "Array generik di mana push menggeser semua elemen ke kanan dan menaruh elemen baru di indeks 0"
+ ],
+ "PC-099": [
+  "Telusuri kedua list dari head (digit satuan), jumlahkan digit + carry, buat node `sum % 10`, dan tambah node carry di akhir",
+  "Telusuri kedua list dari head, jumlahkan digit tanpa carry, lalu buat node `sum % 10` di setiap posisi dan abaikan sisa puluhannya",
+  "Ubah kedua list menjadi `long`, jumlahkan, lalu bangun list baru; aman untuk list sepanjang apa pun",
+  "Balik kedua list lebih dulu karena digitnya tersimpan terbalik, lalu jumlahkan mulai dari head"
+ ],
+ "PC-100": [
+  "Pecah di tengah dengan slow/fast pointer, balik paruh kedua, lalu gabungkan kedua paruh secara selang-seling",
+  "Pecah di tengah dengan slow/fast pointer, lalu gabungkan kedua paruh secara selang-seling tanpa membalik paruh kedua lebih dulu",
+  "Salin nilai ke array, susun ulang, lalu tulis kembali nilainya ke node; cara ini memenuhi syarat soal",
+  "Balik seluruh list, lalu gabungkan list asli dan list terbalik secara selang-seling sampai panjang n"
+ ],
+ "PC-101": [
+  "Dua pointer: slow maju 1 langkah, fast maju 2 langkah; bila ada siklus keduanya pasti bertemu, bila fast mencapai null tidak ada",
+  "Dua pointer: slow dan fast sama-sama maju 1 langkah dari head; bila keduanya bertemu di suatu node selain head, list memiliki siklus",
+  "Hitung panjang list dengan berjalan sampai null; bila panjangnya melebihi 10.000 node, anggap list punya siklus",
+  "Tandai node yang dikunjungi dengan mengubah nilainya menjadi 0; aman karena isi list tidak dipakai lagi"
+ ],
+ "PC-102": [
+  "Sisipkan salinan tiap node tepat setelah aslinya, set `copy.random = asli.random.next`, lalu pisahkan kedua list (atau pakai HashMap)",
+  "Sisipkan salinan tiap node tepat setelah aslinya, set `copy.random = asli.random`, lalu pisahkan kedua list seperti biasa",
+  "Salin `next` saja dalam satu pass; `random` di salinan boleh menunjuk node asli karena nilainya sama",
+  "Panggil `clone()` pada node head, karena `clone()` menyalin seluruh list beserta `random` secara mendalam"
+ ],
+ "PC-103": [
+  "Dummy head; bandingkan head kedua list dan sambungkan node yang lebih kecil, lalu tempelkan sisa list yang belum habis",
+  "Dummy head; bandingkan head kedua list dan sambungkan node yang lebih besar, lalu tempelkan sisa list yang belum habis",
+  "Salin semua nilai ke array, urutkan, lalu buat node baru; cara ini memenuhi syarat menyambung node asli",
+  "Sambungkan seluruh list kedua di akhir list pertama, karena kedua list sudah terurut masing-masing"
+ ],
+ "PC-104": [
+  "Pointer odd dan even yang masing-masing melompati satu node, simpan head even, lalu sambungkan ekor odd ke head even; O(1) ruang",
+  "Pointer odd dan even berdasarkan nilai node: nilai ganjil ke list pertama dan nilai genap ke list kedua, lalu sambungkan; O(1) ruang",
+  "Salin node ganjil dan genap ke dua ArrayList, lalu susun ulang; cara ini tetap memenuhi syarat O(1) ruang",
+  "Pointer odd dan even, lalu sambungkan ekor even ke head odd sehingga node genap tampil lebih dulu"
+ ],
+ "PC-105": [
+  "Telusuri list; bila `p.val == p.next.val` lewati node berikutnya (`p.next = p.next.next`), selain itu maju satu node",
+  "Telusuri list; bila `p.val == p.next.val` lewati node berikutnya lalu tetap maju satu node, walaupun ada tiga duplikat berturut-turut",
+  "Telusuri list dan hapus semua node yang nilainya muncul lebih dari sekali, sehingga 1->1->2 menjadi 2",
+  "Salin nilai ke HashSet, lalu bangun list baru dari isi set yang urutannya dianggap tetap terjaga"
+ ],
+ "PC-106": [
+  "Dummy node sebelum head; bila nilai berikutnya berulang, lewati seluruh run nilai itu sehingga hanya nilai unik yang tersisa",
+  "Dummy node sebelum head; bila nilai berikutnya berulang, lewati semua kemunculan kecuali satu, sehingga 1->1->1->2->3 menjadi 1->2->3",
+  "Tanpa dummy node; head selalu dipertahankan karena node pertama tidak mungkin ikut terhapus",
+  "Telusuri list dan hapus hanya kemunculan kedua dari setiap nilai, sehingga sisanya muncul paling banyak sekali"
+ ],
+ "PC-107": [
+  "Dua list bantu (kurang dari x dan ≥ x) dengan dummy head, sambungkan node sesuai urutan asal, lalu gabungkan list pertama ke list kedua",
+  "Dua list bantu (kurang dari x dan ≥ x) dengan dummy head, lalu gabungkan list ≥ x di depan list yang kurang dari x",
+  "Urutkan list dengan merge sort, karena hasil partisi selalu sama dengan list yang sudah terurut",
+  "Tukar nilai node yang lebih kecil dari x ke depan seperti partisi quicksort, sehingga urutan relatif tetap terjaga"
+ ],
+ "PC-108": [
+  "HashMap key → node di doubly linked list; get dan set memindahkan node ke depan, dan saat penuh hapus node di ekor; semua O(1)",
+  "HashMap key → node di singly linked list; get dan set memindahkan node ke depan, dan saat penuh node di ekor dihapus dalam O(1)",
+  "HashMap key → nilai ditambah antrean FIFO berisi key; get tidak mengubah urutan sehingga yang tertua selalu dihapus lebih dulu",
+  "TreeMap yang diurutkan berdasarkan key; saat penuh hapus key terkecil karena key itu yang paling lama dipakai"
+ ],
+ "PC-109": [
+  "Hitung panjang kedua list, majukan list yang lebih panjang sebanyak selisihnya, lalu jalan bersama sampai bertemu node yang sama",
+  "Hitung panjang kedua list, majukan list yang lebih pendek sebanyak selisihnya, lalu jalan bersama sampai bertemu node yang sama persis",
+  "Jalan bersama dari kedua head tanpa menyamakan panjang, lalu kembalikan node pertama yang nilainya sama",
+  "Balik kedua list lalu cari node terakhir yang sama; struktur kedua list asli tidak berubah setelahnya"
+ ],
+ "PC-110": [
+  "Node bantu sebelum head; bila `p.next.val == val` lewati node itu, selain itu maju; kembalikan `helper.next`",
+  "Node bantu sebelum head; bila `p.next.val == val` lewati node itu lalu tetap maju, sehingga dua node val berturut-turut ikut terhapus",
+  "Tanpa node bantu; mulai memeriksa dari `head.next`, karena head tidak mungkin bernilai val",
+  "Ganti nilai setiap node yang sama dengan val menjadi 0, lalu kembalikan head tanpa mengubah sambungan"
+ ],
+ "PC-111": [
+  "Dummy node; untuk setiap pasangan ubah pointer menjadi `prev → kedua → pertama → pasangan berikutnya`, lalu majukan prev dua node",
+  "Dummy node; untuk setiap pasangan ubah `pertama.next = kedua` dan `kedua.next = pertama` tanpa menyambungkan ke pasangan berikutnya",
+  "Tukar nilai `val` setiap pasangan node, karena hasilnya sama dan hanya butuh ruang konstan",
+  "Balik seluruh list, lalu balik setiap pasangan, karena dua kali pembalikan menghasilkan pasangan yang tertukar"
+ ],
+ "PC-112": [
+  "Iteratif dengan prev, curr, dan next: simpan `curr.next`, arahkan `curr.next = prev`, lalu majukan prev dan curr",
+  "Iteratif dengan prev dan curr saja: arahkan `curr.next = prev` lebih dulu, lalu majukan curr ke `curr.next` yang baru diubah itu",
+  "Rekursif: balik sisa list, lalu kembalikan head lama sebagai head baru dari list yang sudah dibalik",
+  "Salin nilai ke stack lalu tulis balik ke node; cara ini membalik sambungan node seperti yang diminta"
+ ],
+ "PC-113": [
+  "Jalan ke node sebelum posisi m, balik node m sampai n di tempat, lalu sambungkan kembali kedua ujung segmen; satu pass",
+  "Jalan ke node sebelum posisi m, balik node m sampai n di tempat, tetapi tanpa menyambungkan ekor segmen yang dibalik ke node n+1",
+  "Jalan ke node posisi m, balik node m sampai akhir list, lalu kembalikan head; tetap satu pass",
+  "Balik seluruh list, lalu balik ulang node 1 sampai m−1 dan n+1 sampai akhir list"
+ ],
+ "PC-114": [
+  "Fast pointer maju n langkah lebih dulu, lalu fast dan slow maju bersama sampai fast di node terakhir; hapus `slow.next`",
+  "Fast pointer maju n langkah, lalu fast dan slow maju bersama sampai fast bernilai null; hapus node yang sedang ditunjuk oleh slow",
+  "Balik list, hapus node ke-n dari depan, lalu kembalikan head list terbalik itu tanpa membalik ulang",
+  "Hapus node ke-n dari depan, karena urutan dari belakang dan dari depan sama untuk singly linked list"
+ ],
+ "PC-115": [
+  "Dua queue: push ke queue utama; untuk pop/top pindahkan n−1 elemen ke queue lain, ambil elemen terakhir, lalu tukar peran queue",
+  "Dua queue: push ke queue utama; pop cukup mengambil elemen terdepan dengan `poll()` karena elemen terdepan adalah elemen yang terakhir masuk",
+  "Satu queue: push menaruh elemen di depan dengan `offerFirst`, karena operasi deque termasuk operasi queue standar",
+  "Dua queue: push ke kedua queue sekaligus, lalu pop mengambil dari queue kedua yang urutannya terbalik"
+ ],
+ "PC-116": [
+  "Dua stack: saat push pindahkan isi ke stack bantu, taruh x, lalu kembalikan isinya, sehingga elemen terdepan selalu di puncak",
+  "Dua stack: push ke stack input dan pop dari puncak stack input; stack kedua hanya dipakai untuk menyimpan hasil `peek` terakhir agar cepat",
+  "Satu stack: pop mengambil elemen di puncak, karena elemen yang pertama masuk berada di puncak stack",
+  "Dua stack: push ke kedua stack sekaligus, lalu pop mengambil dari stack kedua yang urutannya sudah terbalik"
+ ],
+ "PC-117": [
+  "Cari tengah dengan slow/fast pointer, balik paruh kedua, lalu bandingkan kedua paruh node demi node; O(n) waktu, O(1) ruang",
+  "Cari tengah dengan slow/fast pointer, lalu bandingkan paruh pertama dan paruh kedua node demi node tanpa membalik paruh kedua",
+  "Balik seluruh list di tempat, lalu bandingkan list terbalik dengan list asli yang masih utuh; O(1) ruang",
+  "Jumlahkan nilai paruh pertama dan paruh kedua; list palindrom bila kedua jumlahnya sama"
+ ],
+ "PC-118": [
+  "Array generik dari `Array.newInstance` dengan indeks melingkar (modulo kapasitas) dan penghitung size; push/pop O(1) tanpa menggeser",
+  "Array generik dengan head yang selalu di indeks 0; setiap dequeue menggeser seluruh elemen ke kiri, tetapi biayanya tetap dihitung O(1) per operasi",
+  "`new E[size]` langsung di konstruktor, karena Java mengizinkan pembuatan array generik secara langsung",
+  "Array dengan indeks tail yang terus bertambah tanpa modulo; slot kosong di depan dipakai ulang secara otomatis"
+ ],
+ "PC-119": [
+  "Salin nilai node berikutnya ke node ini, lalu lewati node berikutnya dengan `node.next = node.next.next`",
+  "Set `node = null` di dalam method, sehingga node itu otomatis terlepas dari list dan dibersihkan garbage collector",
+  "Telusuri dari head untuk menemukan node sebelumnya, lalu sambungkan node itu ke `node.next`",
+  "Salin nilai node sebelumnya ke node ini, lalu lewati node sebelumnya dengan mengubah sambungannya"
+ ],
+ "PC-120": [
+  "Queue berukuran window plus jumlah berjalan: tambah nilai baru, lalu bila melebihi size keluarkan nilai terlama dan kurangi dari jumlah",
+  "Queue tanpa batas ukuran; setiap `next` menjumlahkan ulang semua nilai sejak awal lalu membaginya dengan ukuran window",
+  "Simpan hanya rata-rata terakhir, lalu rata-rata baru = (rata-rata lama + nilai baru) / 2",
+  "Queue berukuran window; setiap `next` menjumlahkan ulang seluruh isi queue, dan itu tetap O(1) per panggilan"
+ ],
+ "SPT-01": [
+  "Persentase adalah konfigurasi milik strategi tertentu; masukkan lewat konstruktor, dan kontrak hanya berisi data yang dibutuhkan semua strategi",
+  "Persentase sebaiknya diterima di method interface agar klien bebas menentukan aturannya di setiap panggilan tanpa perlu membuat objek strategi baru",
+  "Parameter `double` di interface membuat strategi lambat, jadi persentase sebaiknya disimpan sebagai konstanta global",
+  "Strategi yang tidak memakai persen cukup melempar `UnsupportedOperationException`, jadi parameter itu aman ada di kontrak"
+ ],
+ "SPT-02": [
+  "Pemotongan diam-diam melakukan hal yang tak diminta tanpa jejak; menolak dengan pesan jelas membuat aturan eksplisit, bisa diaudit dan diuji",
+  "Pemotongan ke 50% lebih ramah pengguna karena transaksi tetap berjalan, dan log aplikasi biasa sudah cukup menjadi jejak audit pelanggarannya",
+  "Menolak lebih tepat karena `BigDecimal` tidak bisa memotong nilai persen secara presisi di atas 50%",
+  "Keduanya setara; pilih pemotongan karena kode penanganan error di sisi klien menjadi lebih sedikit"
+ ],
+ "SPT-03": [
+  "Saat daftar strategi tertutup dan jarang berubah: semua varian di satu file, bisa dipilih dari konfigurasi dengan `valueOf`, aman di `switch`",
+  "Saat daftar strategi terus bertambah dan setiap strategi butuh dependensi yang disuntikkan Spring, karena konstanta enum juga mendukung injeksi",
+  "Saat strategi perlu ditambah saat runtime oleh plugin pihak ketiga tanpa membangun ulang aplikasi",
+  "Enum cocok untuk semua kasus Strategy, karena interface + class butuh refleksi untuk memilih implementasi"
+ ],
+ "SPT-04": [
+  "Nama bean ikut berubah saat class di-rename, padahal kode promo adalah kontrak dengan klien; `kode()` stabil dan duplikasi ketahuan saat start",
+  "Nama bean dibuat acak oleh Spring setiap kali aplikasi start, sehingga key map tidak bisa diprediksi oleh klien",
+  "`Map<String, StrategiDiskon>` hanya bisa disuntikkan bila setiap bean diberi `@Qualifier`, yang merepotkan",
+  "Method `kode()` membuat lookup map lebih cepat daripada key nama bean, karena string kodenya lebih pendek"
+ ],
+ "SBA-01": [
+  "`@MockitoBean` (dan `@MockitoSpyBean` untuk spy) dari Spring Framework; `@MockBean` deprecated sejak Boot 3.4 dan dihapus di Boot 4",
+  "`@MockBean` cukup diganti `@Mock` dari Mockito, karena Spring Boot 4 otomatis mendaftarkan setiap mock itu ke application context test",
+  "`@MockitoBean` dari Spring Boot Test, yang baru ditambahkan di Boot 4.0 khusus untuk menggantikan `@SpyBean`",
+  "`@MockBean` tetap bisa dipakai di Boot 4 asalkan menambah dependency `spring-boot-starter-mockito`"
+ ],
+ "SBA-02": [
+  "Test slice seperti `@WebMvcTest` memakai class utama sebagai konfigurasi, sehingga anotasi itu ikut aktif di slice; taruh di `@Configuration` terpisah",
+  "Spring Boot melarang anotasi `@Enable*` di class `@SpringBootApplication`, sehingga aplikasi gagal start dengan error konfigurasi yang jelas",
+  "`@EnableScheduling` di class utama membuat job terjadwal berjalan dua kali karena class itu dipindai dua kali",
+  "Anotasi di class utama tidak pernah diproses, karena `@SpringBootApplication` hanya membaca `@ComponentScan`"
+ ],
+ "SBA-03": [
+  "`@EnableMethodSecurity` penggantinya: memakai `AuthorizationManager` dan mengaktifkan `@PreAuthorize`/`@PostAuthorize` secara default; yang lama deprecated",
+  "`@EnableMethodSecurity` hanya mendukung `@Secured`, sehingga `@PreAuthorize` tetap membutuhkan `@EnableGlobalMethodSecurity` di Security 7",
+  "`@EnableGlobalMethodSecurity` adalah versi baru yang menggantikan `@EnableMethodSecurity` sejak Security 6",
+  "Keduanya sama persis; `@EnableMethodSecurity` hanya alias pendek supaya lebih mudah diketik"
+ ],
+ "SBA-04": [
+  "`@Retryable` + `@EnableResilientMethods` cukup untuk retry dengan backoff dan batas concurrency; Resilience4j untuk circuit breaker, bulkhead, rate limiter",
+  "`@Retryable` bawaan Spring 7 sudah mencakup circuit breaker, bulkhead, dan rate limiter, sehingga Resilience4j tidak relevan lagi di Spring Boot 4",
+  "Resilience4j hanya untuk aplikasi reaktif, sedangkan `@Retryable` bawaan Spring 7 hanya untuk aplikasi servlet",
+  "`@Retryable` bawaan Spring 7 membutuhkan dependency `spring-retry`, jadi pilih Resilience4j agar dependency lebih sedikit"
+ ],
+ "SBA-05": [
+  "`@EventListener` berjalan di tengah transaksi, jadi notifikasi bisa terkirim untuk transfer yang lalu rollback; AFTER_COMMIT berjalan setelah commit",
+  "`@EventListener` sudah berjalan setelah commit secara default, tetapi `@TransactionalEventListener` dipilih karena selalu asinkron dan jauh lebih cepat",
+  "`@TransactionalEventListener` membuat listener ikut dalam transaksi yang sama, sehingga notifikasi ikut di-rollback",
+  "`@EventListener` tidak bisa menerima event dari method `@Transactional`, sehingga notifikasi tidak pernah terkirim"
+ ],
+ "SBL-01": [
+  "Test `@Transactional` di-rollback di akhir, sehingga tak pernah commit dan listener AFTER_COMMIT tidak dipanggil; notifikasi tak terbukti",
+  "Test `@Transactional` membuat setiap query dijalankan dua kali oleh test context, sehingga assertion jumlah notifikasi yang terkirim menjadi salah",
+  "`@Transactional` tidak didukung di class test JUnit 5, sehingga anotasinya diabaikan tanpa peringatan",
+  "Test tanpa `@Transactional` berjalan lebih cepat, dan itu satu-satunya alasan anotasinya dihilangkan"
+ ],
+ "SBL-02": [
+  "Dua transfer berlawanan arah yang mengunci dengan urutan berbeda bisa saling menunggu (deadlock); urutan tetap membuat yang satu menunggu yang lain",
+  "Tanpa urutan tetap, saldo bisa tertimpa (lost update) walaupun kedua rekening sudah dikunci dengan `SELECT ... FOR UPDATE` di dalam transaksi yang sama",
+  "Mengunci berdasarkan nomor membuat database memakai index, sehingga query lock lebih cepat daripada mengunci acak",
+  "Urutan nomor dibutuhkan agar mutasi tercatat berurutan di laporan, bukan untuk alasan concurrency"
+ ],
+ "SBL-03": [
+  "Keduanya gangguan sementara (5xx, timeout, koneksi); 4xx berarti request kita salah, jadi mengulangnya hanya membuang waktu dan menambah beban",
+  "4xx juga gangguan sementara, tetapi tidak di-retry karena penyedia kurs membatasi jumlah request per menit dan bisa memblokir aplikasi kita sementara",
+  "Kedua exception itu adalah satu-satunya tipe exception yang bisa ditangkap oleh anotasi `@Retryable`",
+  "Retry 4xx berbahaya karena bisa memicu transfer ganda, sedangkan retry 5xx tidak pernah mengubah data apa pun"
+ ],
+ "SBL-04": [
+  "Dari 20 virtual thread yang memanggil bersamaan, paling banyak 3 berjalan sekaligus karena `@ConcurrencyLimit(3)`; sisanya menunggu (BLOCK)",
+  "Dari 20 virtual thread yang memanggil bersamaan, hanya 3 yang berhasil; 17 lainnya langsung ditolak dengan exception karena melebihi batas 3",
+  "`@ConcurrencyLimit(3)` membatasi total pemanggilan method menjadi 3 kali selama aplikasi berjalan",
+  "Test membuktikan virtual thread lebih cepat daripada platform thread untuk method yang dibatasi concurrency"
+ ],
+ "JC-22": [
+  "Fetch join/`@EntityGraph` bila tanpa pagination; bila dipaginasi, pakai `default_batch_fetch_size` atau ambil ID per halaman lalu fetch join",
+  "Fetch join/`@EntityGraph` tepat untuk semua kasus termasuk pagination, karena Hibernate memaginasi koleksi langsung di database dengan LIMIT",
+  "Ubah relasi item menjadi `FetchType.EAGER`, karena eager loading selalu menghasilkan satu query join",
+  "Tambahkan cache level kedua untuk item; N+1 hilang karena query ke-2 sampai ke-101 tidak pernah dikirim"
+ ],
+ "JC-23": [
+  "Pemanggilan `this.generateOne()` tidak melewati proxy Spring, sehingga anotasinya tak dievaluasi; pindahkan ke bean lain atau pakai `TransactionTemplate`",
+  "Transaksi baru sebenarnya dibuat, tetapi langsung digabungkan ke transaksi luar karena keduanya memakai DataSource dan koneksi database yang sama",
+  "`REQUIRES_NEW` hanya bekerja dengan JTA; dengan `DataSourceTransactionManager` anotasi itu diabaikan",
+  "`REQUIRES_NEW` hanya berlaku untuk method yang dideklarasikan di interface, bukan di class"
+ ],
+ "JC-24": [
+  "Tidak, secara default: Spring hanya rollback untuk `RuntimeException` dan `Error`; tambahkan `rollbackFor = Exception.class` bila perlu",
+  "Ya, Spring rollback untuk semua exception yang keluar dari method `@Transactional`, termasuk checked exception seperti `IOException` dan `SQLException`",
+  "Ya, tetapi hanya entity kedua yang di-rollback; entity pertama sudah di-flush sehingga tetap tersimpan",
+  "Tidak, karena JPA langsung commit setiap kali `save()` dipanggil di dalam method itu"
+ ],
+ "JC-25": [
+  "`@CacheEvict` hanya menghapus cache lokal di pod penerima update; pakai Redis bersama, TTL pendek, atau siarkan event invalidasi ke semua pod",
+  "Caffeine menyinkronkan cache antar pod lewat multicast, tetapi sinkronisasinya baru berjalan setelah TTL entri cache produk habis",
+  "`@CacheEvict` perlu diberi `allEntries = true` agar ketiga pod menghapus cache produk secara bersamaan",
+  "Harga lama muncul karena database replica belum sinkron; cache tidak berperan dalam masalah ini"
+ ],
+ "JC-26": [
+  "Setiap instance menjalankan scheduler-nya sendiri; pakai lock terdistribusi seperti ShedLock dan tetap buat job idempotent",
+  "`@Scheduled` hanya berjalan di pod pertama, jadi email ganda berasal dari retry SMTP yang perlu dimatikan di konfigurasi mail",
+  "Ganti `fixedRate` dengan `cron`, karena ekspresi cron hanya dieksekusi oleh satu instance di cluster",
+  "Tambahkan `@Async` agar job berjalan di thread terpisah, sehingga hanya satu pod yang mengeksekusinya"
+ ],
+ "JC-27": [
+  "Producer idempotence hanya mencegah duplikat tulis akibat retry producer; consumer bisa crash sebelum commit offset atau kena rebalance lalu memproses ulang",
+  "Producer idempotence menjamin exactly-once sampai ke database consumer, jadi idempotensi consumer hanya diperlukan untuk alasan performa",
+  "`enable.idempotence=true` hanya berlaku untuk topic dengan satu partisi, jadi consumer perlu idempoten untuk topic lainnya",
+  "Duplikat di consumer hanya terjadi bila producer tidak memakai `acks=all`, jadi cukup aktifkan `acks=all`"
+ ],
+ "JC-28": [
+  "Retry non-blocking memindahkan record gagal ke topic retry sementara record berikutnya untuk key sama tetap diproses, sehingga urutan bisa rusak",
+  "`@RetryableTopic` memblokir partisi sampai record yang gagal berhasil diproses, sehingga throughput turun drastis tetapi urutan event tetap aman",
+  "`@RetryableTopic` tidak mendukung backoff, sehingga record gagal di-retry terus-menerus tanpa jeda",
+  "Risikonya hanya duplikasi; urutan tetap terjaga karena topic retry memakai key dan partisi yang sama"
+ ],
+ "JC-29": [
+  "Pesan yang selalu gagal diproses; batasi retry lalu kirim ke DLT (`ErrorHandlingDeserializer`, `DefaultErrorHandler`), atau dead-letter exchange di RabbitMQ",
+  "Pesan yang gagal sekali karena timeout; ditangani dengan retry tanpa batas sampai berhasil, karena setiap pesan pada akhirnya pasti bisa diproses oleh consumer",
+  "Pesan yang mengandung malware; ditangani dengan memindai payload di broker sebelum dikirim ke consumer",
+  "Pesan yang terlalu besar; ditangani dengan menaikkan `max.poll.records` agar consumer bisa memprosesnya"
+ ],
+ "JC-30": [
+  "JIT mengoptimalkan berdasarkan profil runtime nyata; native image dikompilasi sebelumnya tanpa profil itu, sehingga optimasinya lebih konservatif",
+  "Native image menjalankan bytecode lewat interpreter bawaan GraalVM, sehingga throughput puncaknya selalu lebih rendah daripada JVM dengan JIT aktif",
+  "Native image tidak punya garbage collector, sehingga memori cepat penuh dan throughput turun",
+  "Native image hanya bisa memakai satu core CPU, sehingga throughput puncak dibatasi satu core"
+ ],
+ "JC-31": [
+  "AOT mengevaluasi kondisi dan profil saat build lalu membekukan definisi bean; profil yang berbeda saat runtime tidak bisa menambah bean",
+  "Native image tidak membaca argumen command line apa pun, sehingga `--spring.profiles.active=prod` diabaikan dan aplikasi selalu memakai profil default",
+  "Anotasi `@Profile` dihapus oleh GraalVM saat kompilasi, sehingga bean bersyarat profil tidak pernah ada di native image",
+  "Profil harus diberikan lewat variabel lingkungan; argumen `--spring.profiles.active` hanya berlaku di JVM"
+ ]
+}

@@ -38,6 +38,7 @@ import { csFoundationModules, csFoundationSource, csFoundationTracks } from './c
 import { htmlCssModules, htmlCssSource, htmlCssTracks } from './html-css';
 import { webSecurityCurriculum } from './web-security';
 import { interviewLanguageModules, interviewLanguageSource, interviewLanguageTracks } from './interview-languages';
+import { withMcq } from './mcq';
 import { HR_DANA_CODE, hackerrankDanaModules, hackerrankDanaSource, hackerrankDanaTracks } from './hackerrank-dana';
 import { systemDesignModules, systemDesignSource, systemDesignTracks } from './system-design-interview';
 import { englishFoundationArchives, englishFoundationModules, englishFoundationSources, englishFoundationTracks } from './english-foundations';
@@ -397,7 +398,7 @@ const distributed = numbered({
 });
 
 /** Daftar kurikulum sesuai urutan tampil. */
-export const curricula: Curriculum[] = [
+export const curricula: Curriculum[] = withMcq([
   roadmap,
   numbered(devToolsCurriculum),
   numbered(webSecurityCurriculum),
@@ -420,7 +421,7 @@ export const curricula: Curriculum[] = [
   llm,
   mergeInterview(),
   english,
-];
+]);
 
 /** ID lama (sebelum penggabungan) tetap bisa dibuka. */
 const ALIAS: Record<string, string> = { algo: 'java', aws: 'devops', ai: 'llm' };

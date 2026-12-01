@@ -12,6 +12,7 @@
     "typecheck": "tsc -b",
     "test": "playwright test",
     "audit:links": "node tools/audit-links.mjs",
+    "audit:mcq": "node tools/audit-mcq.mjs",
     "test:standalone": "npm run build:single && node tools/verify-standalone.mjs"
   },
   "dependencies": {

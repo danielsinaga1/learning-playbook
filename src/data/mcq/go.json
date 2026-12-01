@@ -1,0 +1,92 @@
+{
+ "GOX-11": [
+  "Loop indeks berjalan per byte sehingga karakter multi-byte terpecah; `range` mendekode UTF-8 menjadi satu rune per karakter",
+  "Loop indeks berjalan per rune sehingga karakter multi-byte digandakan; `range` berjalan per byte dan menyalin byte apa adanya",
+  "`string(s[i])` selalu mengubah byte menjadi huruf kapital, sehingga aksen dan emoji tampil rusak di terminal",
+  "Loop indeks melewati karakter pertama string, sedangkan `range` selalu dimulai dari indeks nol sehingga tidak ada yang hilang"
+ ],
+ "GOX-12": [
+  "`time.Parse` tanpa zona menganggap input UTC; pakai `time.ParseInLocation` dengan Asia/Jakarta lalu simpan dalam UTC",
+  "`time.Parse` tanpa zona memakai zona waktu komputer pengguna; kirim zona dari browser agar Jakarta terbawa ke server saat parsing",
+  "Database menambahkan 7 jam setiap kali data disimpan karena kolom bertipe `TIMESTAMP` selalu dikonversi ke WIB",
+  "Server memakai format jam 12, sehingga 09:30 pagi tersimpan sebagai jam yang berbeda saat laporan dibuat"
+ ],
+ "GOX-13": [
+  "`gabung` harus segera mengembalikan channel; penutupan menunggu semua pengirim selesai, jadi goroutine terpisah menunggu `wg.Wait()` lalu menutup",
+  "`defer close(out)` menutup channel tepat setelah semua pengirim selesai, tetapi tidak didukung untuk channel bertipe generic sejak rilis Go 1.18",
+  "`close` wajib dipanggil di goroutine yang berbeda dari goroutine pembuat channel, karena aturan itu diperiksa oleh compiler",
+  "Menutup channel di goroutine terpisah membuat data dikirim dua kali lebih cepat karena pengirim tidak perlu menunggu"
+ ],
+ "GOX-14": [
+  "`rate.Limiter` (token bucket) bila butuh burst setelah idle, dipakai banyak goroutine, atau perlu `Allow`/`Wait`; `Ticker` untuk interval tetap",
+  "`Ticker` bila butuh burst setelah idle dan kuota per user untuk HTTP 429; `rate.Limiter` hanya untuk interval tetap di satu loop",
+  "Keduanya identik; `rate.Limiter` hanya pembungkus `time.Ticker` dengan nama berbeda dan tanpa fitur tambahan",
+  "`rate.Limiter` hanya untuk benchmark dan tidak cocok untuk kode produksi karena memakai banyak alokasi memori"
+ ],
+ "GOX-15": [
+  "Context dari `signal.NotifyContext` langsung batal saat SIGTERM; `WithoutCancel` mempertahankan nilainya tanpa ikut batal, lalu diberi timeout sendiri",
+  "`WithoutCancel` membuat job berjalan tanpa batas waktu dan tetap menerima job baru, sehingga antrean habis sebelum proses benar-benar berhenti sendiri",
+  "Supaya trace ID dan nilai lain di context dihapus sebelum proses berhenti, sehingga log shutdown tidak membocorkan data",
+  "Supaya server tetap menerima dan memproses request baru selama masa shutdown sampai semua job lama selesai"
+ ],
+ "GOX-16": [
+  "`ValueOf(tx)` menerima salinan sehingga tidak addressable (`CanSet()` false); kirim pointer lalu panggil `.Elem()`",
+  "`ValueOf(tx)` menerima pointer sehingga field tidak bisa diakses langsung; panggil `.Addr()` lalu `SetString` pada hasilnya",
+  "reflect hanya bisa membaca field struct, tidak pernah bisa mengubahnya, sehingga `SetString` selalu panic untuk struct apa pun",
+  "`SetString` hanya boleh dipanggil pada field bertipe `[]byte`, sehingga field bertipe `string` harus dikonversi lebih dulu"
+ ],
+ "GOX-17": [
+  "Field berhuruf kecil tidak diekspor sehingga `encoding/json` melewatinya; ganti menjadi `Catatan` dan pertahankan tag",
+  "Tag `json` hanya dibaca bila ditulis dengan huruf kapital semua, sehingga `json:\"catatan\"` diabaikan oleh encoder bawaan",
+  "Field string kosong selalu dihilangkan dari output walaupun tanpa `omitempty`, dan field ini kebetulan selalu kosong",
+  "`encoding/json` hanya mengekspor field bertipe angka dan bool, sehingga field string harus dikonversi manual ke `[]byte`"
+ ],
+ "GOX-18": [
+  "Command dan variabel flag global dibuat sekali per proses, jadi nilai tes pertama terbawa; buat lewat `NewRootCmd` di setiap tes",
+  "`go test` menjalankan tes secara paralel secara default, sehingga dua tes menulis ke variabel flag global yang sama secara bersamaan",
+  "Flag cobra hanya bisa di-parse sekali seumur sistem operasi, sehingga tes kedua selalu memakai hasil parse sebelumnya",
+  "cobra menyimpan nilai flag ke file konfigurasi di disk, lalu tes kedua membaca file yang ditinggalkan tes pertama"
+ ],
+ "GOX-19": [
+  "`RunE` mengembalikan error ke `Execute` sehingga pesan konsisten dan `main` menentukan exit code; `Run` memaksa `os.Exit` di command",
+  "`Run` mengembalikan error ke `Execute` sehingga pesan konsisten; `RunE` hanya bisa dipakai untuk subcommand, bukan untuk root command",
+  "`Run` lebih disukai karena error otomatis diabaikan dan tidak pernah menghentikan program di tengah eksekusi",
+  "`Run` berjalan paralel di goroutine terpisah, sedangkan `RunE` berjalan berurutan di goroutine utama"
+ ],
+ "GOX-20": [
+  "Send langsung memblok bila buffer klien penuh, sehingga satu klien lambat menahan siaran ke semua klien; `default` melewati klien itu",
+  "Send langsung memblok selamanya bila channel tak berbuffer, sehingga `default` dipakai untuk mengirim ulang pesan sampai akhirnya berhasil",
+  "`select` dengan `default` membuat channel klien otomatis ditutup begitu buffernya penuh, sehingga klien lambat terputus",
+  "Send langsung tidak bisa dipakai di dalam fungsi yang sedang memegang mutex karena menyebabkan compile error"
+ ],
+ "GOX-21": [
+  "`WriteTimeout` server berlaku untuk seluruh stream, dan proxy/load balancer menutup koneksi idle; matikan deadline per request dan kirim heartbeat",
+  "Browser produksi membatasi SSE maksimal 30 detik per koneksi, sehingga stream harus dibuka ulang setiap 30 detik oleh kode klien",
+  "SSE hanya berjalan di HTTP/3, sehingga load balancer produksi yang masih memakai HTTP/1.1 memutus koneksi setelah 30 detik",
+  "Go membatasi umur setiap goroutine maksimal 30 detik di mode produksi, sehingga handler stream dihentikan paksa"
+ ],
+ "GOX-01": [
+  "Hasil benchmark bervariasi karena noise CPU, GC, dan proses lain; jalankan beberapa kali dan bandingkan dengan `benchstat`",
+  "Hasil benchmark tunggal selalu stabil, tetapi `count=1` hanya mengukur alokasi memori dan tidak mengukur waktu per operasi",
+  "Benchmark tunggal sudah cukup bila dijalankan di laptop yang cepat, karena noise hanya muncul di mesin yang lambat",
+  "Benchmark pertama selalu dibuang otomatis oleh `go test`, sehingga `count=1` sebenarnya tidak menghasilkan angka"
+ ],
+ "GOX-22": [
+  "Dengan `GOGC=100`, target heap sekitar 2× live heap (≈1,2 GB) melebihi limit; set `GOMEMLIMIT` sekitar 900MiB",
+  "Dengan `GOGC=100`, GC hanya berjalan setelah heap mencapai limit container, sehingga solusinya menaikkan `GOGC` menjadi 200",
+  "Go tidak punya garbage collector untuk heap besar, sehingga memori terus naik sampai pod dibunuh oleh kernel",
+  "Live heap selalu sama dengan RSS, sehingga selisih 400 MB itu pasti memory leak di kode aplikasi"
+ ],
+ "GOX-23": [
+  "Sebelum Go 1.25, `GOMAXPROCS` = jumlah core host (32), kuota CFS habis dan container di-throttle; set `GOMAXPROCS=2` atau upgrade",
+  "Sebelum Go 1.25, `GOMAXPROCS` = 1 sehingga hanya satu core yang dipakai; set `GOMAXPROCS=32` agar semua core node ikut terpakai penuh",
+  "Throttling disebabkan GC yang dimatikan otomatis saat aplikasi memakai banyak CPU, sehingga heap membengkak",
+  "Node 32 core selalu lebih lambat daripada node 2 core untuk aplikasi Go karena biaya sinkronisasi antar core"
+ ],
+ "GOX-24": [
+  "Trace untuk melihat urutan kejadian per goroutine (menunggu jadwal, terblok, jeda GC); pprof CPU untuk fungsi paling boros CPU",
+  "pprof CPU untuk melihat urutan kejadian per goroutine dan jeda GC; trace untuk menemukan fungsi yang paling banyak memakai CPU",
+  "Trace hanya untuk mengukur ukuran binary dan waktu kompilasi, bukan perilaku program saat berjalan",
+  "Keduanya identik; trace hanya format tampilan yang berbeda dari data profil CPU yang sama"
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "GIT-01": [
+  "`git diff` membandingkan working tree dengan index; `--staged` membandingkan index dengan HEAD (isi commit berikutnya)",
+  "`git diff` membandingkan working tree dengan HEAD; `--staged` membandingkan index dengan remote branch yang sedang dilacak",
+  "`git diff` hanya menampilkan file baru, sedangkan `--staged` hanya menampilkan file yang sudah dihapus dari index",
+  "Keduanya membandingkan hal yang sama; `--staged` hanya memberi warna berbeda untuk baris yang berubah"
+ ],
+ "GIT-02": [
+  "`.gitignore` hanya berlaku untuk file untracked; jalankan `git rm --cached .env`, commit, dan rotasi rahasianya bila sudah di-push",
+  "`.gitignore` baru berlaku setelah `git gc` dijalankan; jalankan `git gc --prune=now` agar `.env` berhenti dilacak dan rahasianya aman",
+  "`.gitignore` baru dibaca Git setelah repository di-clone ulang, sehingga perubahan di repo lokal belum berpengaruh",
+  "Git selalu melacak file berawalan titik, jadi `.env` memang tidak bisa diabaikan lewat `.gitignore`"
+ ],
+ "GIT-03": [
+  "Repo menyimpan LF dan checkout mengembalikan CRLF, sehingga diff tidak penuh perubahan line ending saat berkolaborasi lintas OS",
+  "Repo menyimpan CRLF untuk semua platform, sehingga pengguna Linux dan macOS ikut memakai line ending Windows",
+  "Supaya setiap commit dari Windows otomatis ditandatangani GPG dan diverifikasi oleh server Git",
+  "Supaya Git di Windows bisa membuka file yang lebih besar dari 4 GB tanpa Git LFS"
+ ],
+ "GIT-04": [
+  "Fast-forward bila branch tujuan leluhur langsung branch fitur; bila keduanya punya commit sendiri, terjadi 3-way merge dan merge commit",
+  "Fast-forward bila branch fitur leluhur langsung branch tujuan; bila tidak ada konflik, Git selalu memilih fast-forward",
+  "Fast-forward selalu terjadi kecuali ada konflik, karena merge commit hanya dibuat untuk mencatat penyelesaian konflik",
+  "Merge commit dibuat bila branch fitur punya lebih dari 10 commit, agar riwayat tetap ringkas"
+ ],
+ "GIT-05": [
+  "Rebase menulis ulang commit dengan hash baru, sehingga rekan yang sudah menarik versi lama mengalami duplikasi commit dan konflik",
+  "Rebase menulis ulang commit di remote secara otomatis, sehingga rekan langsung menerima versi baru tanpa perlu menarik ulang sama sekali",
+  "Rebase mengembalikan semua file ke isi commit pertama repo, sehingga perubahan terbaru hilang dari `main`",
+  "Rebase menghapus semua tag di repository remote, sehingga rilis lama tidak bisa ditemukan lagi"
+ ],
+ "GIT-06": [
+  "`squash` menggabungkan commit sekaligus pesannya (editor terbuka); `fixup` menggabungkan perubahan tetapi membuang pesan commit itu",
+  "`fixup` menggabungkan commit sekaligus pesannya (editor terbuka); `squash` menggabungkan perubahan tetapi membuang pesan commit itu",
+  "`squash` menghapus commit beserta perubahannya, sedangkan `fixup` memperbaiki konflik merge secara otomatis",
+  "Keduanya identik; `fixup` hanya alias lama dari `squash` yang dipertahankan demi kompatibilitas"
+ ],
+ "GIT-07": [
+  "`fetch` hanya mengunduh dan memperbarui remote-tracking branch; `pull` menjalankan fetch lalu merge/rebase ke branch aktif",
+  "`fetch` mengunduh lalu langsung merge ke branch aktif; `pull` hanya memperbarui remote-tracking branch tanpa menyentuh kode lokal",
+  "`fetch` mengunggah commit lokal ke remote, sedangkan `pull` mengunduh commit baru dari remote",
+  "`fetch` mengubah working tree, sedangkan `pull` hanya mengubah index tanpa menyentuh file"
+ ],
+ "GIT-08": [
+  "Hanya menimpa bila branch remote masih di posisi yang terakhir kamu ketahui, sehingga commit baru rekan tidak hilang tanpa sengaja",
+  "Otomatis membuat backup branch remote sebelum ditimpa, sehingga commit rekan yang hilang selalu bisa dipulihkan dari backup tersebut",
+  "Hanya bisa dipakai oleh admin repository, sehingga jarang disalahgunakan oleh anggota tim lain",
+  "Lebih cepat karena hanya mengirim file yang berubah, bukan seluruh riwayat branch"
+ ],
+ "GIT-09": [
+  "2.0.0, karena tanda `!` menandakan breaking change sehingga MAJOR naik dan MINOR serta PATCH kembali ke nol",
+  "1.8.0, karena tipe `feat` selalu menaikkan MINOR, dan tanda `!` hanya menandai prioritas tinggi untuk reviewer",
+  "1.7.4, karena setiap commit yang masuk ke rilis menaikkan angka PATCH sebanyak satu",
+  "1.7.3 tetap, karena perubahan API tidak memengaruhi nomor versi aplikasi"
+ ],
+ "GIT-10": [
+  "`git revert`, karena membuat commit pembalik tanpa menulis ulang riwayat yang sudah dipakai orang lain",
+  "`git reset --hard` lalu force push, karena riwayat menjadi lebih bersih dan rekan otomatis ikut menyesuaikan",
+  "`git checkout` ke commit lama lalu push branch itu, karena paling cepat dan tidak mengubah riwayat",
+  "Hapus repository remote lalu push ulang dari salinan lokal yang belum berisi commit salah"
+ ],
+ "GIT-11": [
+  "Cari entri sebelum reset di `git reflog`, lalu `git reset --hard <hash>` atau buat branch dari hash itu",
+  "Jalankan `git revert HEAD~3`, karena revert mengembalikan ketiga commit yang terhapus ke branch yang sedang aktif",
+  "Tidak bisa; `reset --hard` langsung menghapus commit dari object database secara permanen",
+  "Jalankan `git stash pop`, karena `reset --hard` otomatis menyimpan commit yang dibuang ke stash"
+ ],
+ "GIT-12": [
+  "Rahasia mungkin sudah tersalin ke clone, fork, cache, atau dibaca bot; nilai yang bocor harus dirotasi",
+  "Cukup; setelah riwayat ditulis ulang dan di-force push, rahasia sudah aman dan tidak perlu diganti sama sekali",
+  "Karena `.env` tetap tersimpan di `.gitignore` dan bisa dibaca siapa pun yang meng-clone repository",
+  "Karena Git otomatis membuat ulang file yang dihapus dari riwayat saat `git gc` berjalan"
+ ],
+ "GIT-13": [
+  "Commit tidak bisa diuji (mis. gagal build karena hal lain), sehingga bisect melewatinya (skip)",
+  "Commit ditandai bad dan langsung dianggap penyebab bug, sehingga bisect berhenti di commit itu",
+  "Bisect berhenti total dan membatalkan seluruh pencarian, karena 125 dianggap error fatal",
+  "Commit ditandai good karena sebagian tes berhasil, lalu bisect lanjut ke separuh berikutnya"
+ ],
+ "GIT-14": [
+  "Isi `.git/` tidak ikut di-commit; dengan `core.hooksPath` hook menjadi bagian repo, bisa direview, dan tersebar ke tim",
+  "Git hanya membaca hook dari folder `.githooks/` sejak versi 2.0, sehingga `.git/hooks/` sudah diabaikan sepenuhnya oleh Git",
+  "Hook di `.git/hooks/` hanya berjalan di Linux, sedangkan `.githooks/` berjalan di semua sistem operasi",
+  "`.githooks/` membuat hook berjalan lebih cepat karena isinya di-cache oleh Git"
+ ],
+ "GIT-15": [
+  "`blame` untuk baris yang masih ada; `log -S \"teks\"` untuk menemukan commit yang menambah atau menghapus teks, termasuk kode yang hilang",
+  "`blame` lebih tepat untuk kode yang sudah dihapus karena menyimpan semua baris lama; `log -S` hanya untuk baris yang masih ada",
+  "`log -S` hanya mencari di pesan commit, sedangkan `blame` mencari di isi file",
+  "Keduanya identik; `log -S` hanya versi yang lebih cepat dari `blame` untuk repository besar"
+ ],
+ "SH-01": [
+  "Shell (bash) mengembangkan glob menjadi daftar file sebelum `rm` dijalankan",
+  "Perintah `rm` sendiri yang mencari file berakhiran `.log` setelah menerima pola `*.log` apa adanya",
+  "Kernel Linux yang menerjemahkan `*` menjadi daftar file saat proses `rm` membuka direktori",
+  "Sistem file yang menyimpan indeks pola nama file dan mengembalikan daftar yang cocok"
+ ],
+ "SH-02": [
+  "Tanpa `export`, variabel hanya ada di shell itu; `export` mewariskannya ke proses anak seperti `node` atau `npm`",
+  "Tanpa `export`, variabel diwariskan ke proses anak tetapi langsung hilang setelah perintah berikutnya selesai dijalankan",
+  "`export` menyimpan variabel secara permanen ke disk, sehingga tersedia di semua sesi shell berikutnya",
+  "Keduanya sama; `export` hanya gaya penulisan lama yang masih didukung bash"
+ ],
+ "SH-03": [
+  "Apakah `~/.local/bin` ada di `PATH`; bila belum, tambahkan ke `~/.bashrc`, muat ulang shell, dan pastikan file bisa dieksekusi",
+  "Apakah `~/.local/bin` ada di `LD_LIBRARY_PATH`, karena shell mencari perintah di daftar folder library tersebut",
+  "Apakah komputer sudah di-restart setelah instalasi, karena PATH hanya dibaca saat booting",
+  "Apakah nama tool diawali `./`, karena semua perintah di luar `/usr/bin` wajib dipanggil dengan path relatif"
+ ],
+ "SH-04": [
+  "Redirection diproses kiri ke kanan: yang pertama mengirim stdout dan stderr ke file, yang kedua membuat stderr tetap ke terminal",
+  "Redirection diproses kanan ke kiri: yang kedua mengirim stdout dan stderr ke file, yang pertama membuat stderr tetap ke terminal",
+  "Yang pertama membuang stderr sepenuhnya, sedangkan yang kedua membuang stdout sepenuhnya",
+  "Keduanya sama karena urutan redirection tidak berpengaruh pada hasil"
+ ],
+ "SH-05": [
+  "`uniq` hanya menggabungkan baris identik yang berurutan, jadi data perlu diurutkan dulu",
+  "`uniq` hanya bisa membaca input yang sudah diurutkan terbalik, sehingga `sort` mengubah urutannya lebih dulu",
+  "`uniq -c` menghitung karakter per baris, dan `sort` mengubah hasilnya menjadi jumlah baris",
+  "`sort` dibutuhkan agar `uniq` tidak mengubah huruf kapital menjadi huruf kecil"
+ ],
+ "SH-06": [
+  "xargs memecah input berdasarkan spasi/newline; `-print0` dan `-0` memakai pemisah NUL yang tak mungkin ada di nama file",
+  "Tanpa `-print0`, find tidak masuk ke subfolder, sehingga file di folder bersarang tidak pernah diproses oleh xargs",
+  "`-0` membuat xargs hanya memproses file berukuran nol byte, sehingga file kosong tidak terlewat",
+  "`-print0` membuat find lebih cepat karena melewati folder tersembunyi"
+ ],
+ "SH-07": [
+  "Tidak; exit code pipe adalah milik perintah terakhir (`jq`), jadi perlu `set -o pipefail`",
+  "Ya; `set -e` selalu memeriksa exit code setiap perintah di dalam pipe dan berhenti pada kegagalan pertama",
+  "Tidak; `set -e` tidak pernah berlaku untuk perintah jaringan seperti `curl` atau `wget`",
+  "Ya; curl yang gagal otomatis mematikan seluruh shell beserta perintah berikutnya"
+ ],
+ "SH-08": [
+  "`\"$@\"` meneruskan setiap argumen apa adanya sebagai kata terpisah; `$*` tanpa kutip memecah ulang dan mengembangkan glob",
+  "`\"$@\"` menggabungkan semua argumen menjadi satu string, sedangkan `$*` tanpa kutip meneruskan setiap argumen persis apa adanya",
+  "`$*` hanya berisi argumen pertama, sedangkan `\"$@\"` berisi semua argumen yang diberikan",
+  "Keduanya selalu identik dalam situasi apa pun, dengan atau tanpa tanda kutip"
+ ],
+ "SH-09": [
+  "`[[ ]]` adalah sintaks bawaan bash: tanpa word splitting, mendukung pola, regex `=~`, dan `&&`/`||`",
+  "`[[ ]]` berjalan di semua shell POSIX termasuk `sh` dan `dash`, sedangkan `[ ]` hanya tersedia di bash",
+  "`[[ ]]` lebih cepat karena dijalankan sebagai proses terpisah dari shell utama",
+  "`[ ]` tidak bisa membandingkan string sama sekali, hanya angka"
+ ],
+ "SH-10": [
+  "SIGTERM bisa ditangkap untuk shutdown rapi; SIGKILL menghentikan tanpa cleanup dan bisa meninggalkan lock atau data setengah tertulis",
+  "SIGKILL bisa ditangkap untuk shutdown rapi; SIGTERM menghentikan tanpa cleanup dan bisa meninggalkan lock atau data setengah tertulis",
+  "`kill -9` hanya bisa dipakai root, sehingga lebih sulit dijalankan oleh pengguna biasa",
+  "SIGTERM menghapus file log proses, sedangkan `kill -9` menyimpannya"
+ ],
+ "SH-11": [
+  "Port sudah dipakai proses lain; cari dengan `lsof -i :8080` atau `ss -tlnp`, pastikan prosesnya, lalu hentikan atau ganti port",
+  "Firewall memblokir port 8080 untuk koneksi masuk; matikan firewall sementara agar server bisa bind ke port itu",
+  "Port 8080 khusus untuk root, jadi jalankan server dengan `sudo` agar bisa memakainya",
+  "Disk penuh sehingga server tidak bisa membuat file socket untuk port 8080"
+ ],
+ "SH-12": [
+  "Dengan garis miring, isi `dist` disalin ke `/app/`; tanpa garis miring, folder `dist` ikut disalin menjadi `/app/dist/`",
+  "Tanpa garis miring, isi `dist` disalin ke `/app/`; dengan garis miring, folder `dist` ikut disalin menjadi `/app/dist/`",
+  "Dengan garis miring, rsync menghapus isi `/app/` lebih dulu sebelum menyalin",
+  "Tidak ada bedanya; garis miring di akhir path selalu diabaikan rsync"
+ ],
+ "SH-13": [
+  "Menandai `test` sebagai target yang bukan file, agar resep tetap dijalankan walau ada file atau folder bernama `test`",
+  "Menandai `test` sebagai target yang hanya dijalankan sekali seumur proyek, lalu hasilnya disimpan di file bernama `test`",
+  "Membuat target `test` berjalan paralel dengan target lain tanpa menunggu dependensinya",
+  "Menyembunyikan output target `test` dari terminal agar log build lebih bersih"
+ ],
+ "SH-14": [
+  "Cron memakai lingkungan minimal (PATH pendek, tanpa `.bashrc`), jadi pakai path absolut, muat variabel eksplisit, dan simpan log",
+  "Cron selalu berjalan sebagai root, sehingga izin file berbeda dan skrip gagal membaca file milik pengguna biasa di home",
+  "Cron menjalankan skrip dua kali secara paralel, sehingga terjadi race condition pada file yang sama",
+  "Cron hanya bisa menjalankan skrip Python, bukan skrip bash biasa yang memakai shebang `#!/bin/bash`"
+ ],
+ "SH-15": [
+  "`v1.5.0`: ada `feat` tanpa breaking change, jadi MINOR naik dan PATCH kembali ke nol",
+  "`v1.5.1`: `feat` menaikkan MINOR dan `fix` menaikkan PATCH, sehingga keduanya ikut dijumlahkan",
+  "`v1.4.3`: `fix` dan `feat` sama-sama hanya menaikkan PATCH satu angka",
+  "`v2.0.0`: setiap commit `feat` menaikkan MAJOR"
+ ]
+}

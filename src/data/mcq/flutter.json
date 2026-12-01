@@ -1,0 +1,92 @@
+{
+ "DART-01": [
+  "Tiap state hanya membawa data yang relevan, dan `switch` tanpa default dicek kelengkapannya, jadi kombinasi tak valid tidak terjadi",
+  "Tiap state bisa membawa semua field nullable sekaligus, dan `switch` wajib diberi default sehingga setiap state baru tertangani otomatis",
+  "Sealed class otomatis menyimpan state ke disk saat aplikasi ditutup, sehingga state loading tidak hilang",
+  "Enum tidak bisa dipakai di dalam widget Flutter karena tidak bisa membawa data apa pun ke `build`"
+ ],
+ "DART-02": [
+  "Yang pertama berurutan (total = jumlah keduanya); `(a(), b()).wait` menjalankan keduanya bersamaan (total ≈ yang paling lama)",
+  "Yang pertama berjalan bersamaan (total ≈ yang paling lama); `(a(), b()).wait` menjalankan keduanya berurutan (total = jumlah keduanya)",
+  "`.wait` membatalkan semua Future begitu salah satunya lebih lambat, sehingga hanya hasil tercepat yang dikembalikan",
+  "Keduanya sama-sama berurutan; `.wait` hanya gaya penulisan baru yang diperkenalkan di Dart 3"
+ ],
+ "DART-03": [
+  "Stream dari `async*` adalah single-subscription; pakai `broadcast()`, `asBroadcastStream()`, atau buat stream baru per listener",
+  "Stream dari `async*` adalah broadcast tetapi hanya mengirim ulang event terakhir, sehingga listener kedua harus memakai `await for`",
+  "Stream harus ditutup dulu sebelum didengarkan pertama kali, sehingga listen kedua menemukan stream yang sudah terbuka",
+  "Dart membatasi setiap aplikasi hanya punya satu stream aktif, sehingga listener kedua selalu ditolak runtime"
+ ],
+ "DART-04": [
+  "`jsonDecode` adalah komputasi sinkron yang memblokir event loop main isolate; pindahkan ke `Isolate.run` atau `compute`",
+  "`async` otomatis memindahkan kode ke thread lain, jadi patahnya animasi berasal dari jaringan yang lambat, bukan dari `jsonDecode`",
+  "Animasi Flutter selalu patah bila ada `Future` yang sedang berjalan, berapa pun ukuran data yang diproses",
+  "File JSON di atas 1 MB tidak didukung Dart, sehingga `jsonDecode` mencoba ulang berkali-kali sampai berhasil"
+ ],
+ "DART-05": [
+  "`redirect` hanya dievaluasi saat navigasi; `refreshListenable` memicu evaluasi ulang saat status auth berubah",
+  "`redirect` dievaluasi terus-menerus setiap frame; `refreshListenable` dipakai untuk menghentikan evaluasi itu agar hemat baterai",
+  "`refreshListenable` menyimpan token ke penyimpanan aman perangkat agar guard bisa membacanya tanpa jaringan",
+  "Tanpa `refreshListenable`, go_router tidak bisa membuka halaman login karena rutenya tidak pernah didaftarkan"
+ ],
+ "DART-06": [
+  "`StatefulShellRoute` memberi setiap tab Navigator dan state sendiri yang tetap hidup; `ShellRoute` hanya membungkus layout",
+  "`ShellRoute` memberi setiap tab Navigator dan state sendiri yang tetap hidup; `StatefulShellRoute` menghapus state saat tab berpindah",
+  "Keduanya sama; `indexedStack` hanya mengubah warna tab yang aktif dan animasi perpindahan antar tab",
+  "`ShellRoute` hanya untuk web, sedangkan `StatefulShellRoute` hanya untuk Android dan iOS"
+ ],
+ "DART-07": [
+  "`extra` hanya ada di memori, sehingga deep link, refresh web, atau state restoration menerima null; pakai path `/transaksi/:id`",
+  "`extra` diserialisasi ke URL sebagai query string, sehingga data transaksi ikut bocor ke riwayat browser dan ke log server aplikasi",
+  "`context.push` tidak mendukung parameter apa pun selain path, sehingga `extra` selalu diabaikan diam-diam",
+  "`extra` hanya menerima tipe `String`, sehingga objek transaksi harus diubah ke JSON lebih dulu"
+ ],
+ "DART-08": [
+  "Sesi dipulihkan secara asinkron sehingga `currentUser` bisa masih null; `authStateChanges()` memancarkan status setelah pulih dan tiap perubahan",
+  "`currentUser` dipulihkan secara sinkron sebelum `main()`, tetapi `authStateChanges()` dipilih karena lebih cepat dan tidak memakai jaringan",
+  "Mengecek `currentUser` di `main()` membuat pengguna otomatis logout karena sesinya dianggap kedaluwarsa",
+  "`currentUser` hanya tersedia di platform web, sehingga aplikasi mobile wajib memakai stream"
+ ],
+ "DART-09": [
+  "Belum; klien bisa dimodifikasi atau memanggil Firestore langsung, jadi akses harus ditegakkan security rules di server",
+  "Sudah, karena Firestore hanya menerima request dari aplikasi resmi yang ditandatangani, sehingga klien lain otomatis ditolak",
+  "Belum, tetapi cukup tambahkan dialog konfirmasi sebelum menghapus agar pengguna tidak salah menekan tombol",
+  "Sudah, karena tombol yang disembunyikan tidak bisa dipanggil dan Firestore hanya bisa diakses lewat UI"
+ ],
+ "DART-10": [
+  "Foreground: `onMessage`; diketuk dari background: `onMessageOpenedApp`; dibuka dari keadaan tertutup: `getInitialMessage()`",
+  "Foreground: `getInitialMessage()`; diketuk dari background: `onMessage`; dibuka dari keadaan tertutup: `onMessageOpenedApp`",
+  "Ketiganya cukup ditangani `onMessage`, karena FCM mengantre pesan sampai app kembali aktif di foreground",
+  "FCM tidak bisa mengirim notifikasi saat app tertutup, sehingga hanya foreground dan background yang perlu ditangani"
+ ],
+ "DART-11": [
+  "Aturan plural CLDR bahasa Indonesia hanya punya kategori `other` karena kata benda tidak berubah bentuk; Inggris membedakan tunggal",
+  "Aturan plural CLDR bahasa Indonesia punya kategori `one` dan `other`, tetapi gen-l10n mengabaikan `=1` khusus untuk locale `id`",
+  "`=1` hanya berlaku untuk bahasa yang ditulis dari kanan ke kiri seperti Arab dan Ibrani",
+  "Format ARB tidak mendukung angka tunggal untuk bahasa Indonesia, sehingga `=1` menyebabkan error saat generate"
+ ],
+ "DART-12": [
+  "`int.parse` hanya menerima digit tanpa pemisah ribuan; pakai `NumberFormat.decimalPattern('id_ID').parse(...)`",
+  "Titik dibaca sebagai pemisah desimal sehingga hasilnya 1,25; pakai `double.parse` lalu kalikan satu juta",
+  "`int.parse` tidak menerima angka di atas satu juta, sehingga nilai sebesar itu harus selalu diparse sebagai `BigInt`",
+  "Hapus semua angka nol sebelum memanggil `int.parse`, lalu tambahkan kembali setelah angka berhasil diparse"
+ ],
+ "DART-13": [
+  "Application ID berbeda membuat dev, staging, dan prod menjadi aplikasi terpisah: bisa terpasang bersamaan dan datanya tak tercampur",
+  "URL API tidak bisa diubah setelah aplikasi dikompilasi, sehingga satu-satunya cara memisahkan lingkungan adalah application ID yang berbeda",
+  "`applicationIdSuffix` membuat ukuran aplikasi lebih kecil karena kode untuk lingkungan lain tidak ikut dikompilasi",
+  "Hanya cara itu yang membuat Flutter bisa memanggil API berbeda, karena `--dart-define` tidak bisa memuat URL"
+ ],
+ "DART-14": [
+  "Nilainya dikompilasi ke dalam binary dan bisa diekstrak dari APK/IPA; kunci rahasia harus tinggal di server",
+  "Tidak ada risiko, karena binary Flutter release dienkripsi dan diobfuscate otomatis sehingga konstanta tidak bisa dibaca",
+  "`--dart-define-from-file` hanya berjalan di mode debug, sehingga nilai di file itu tidak pernah sampai ke build release",
+  "File JSON tidak bisa dibaca di mode release, sehingga kunci itu otomatis kosong di aplikasi produksi"
+ ],
+ "DART-15": [
+  "Pemegang keystore dan password-nya bisa menandatangani pembaruan atas nama aplikasi; secret CI terenkripsi dan tak tampil di log",
+  "Keystore terlalu besar untuk disimpan di Git, sehingga harus dipecah menjadi base64 agar muat di variabel lingkungan CI",
+  "CI tidak bisa membaca file biner dari repository, sehingga keystore harus diubah ke base64 agar terbaca",
+  "Git tidak bisa menyimpan file biner apa pun, sehingga keystore akan rusak bila di-commit ke repository"
+ ]
+}

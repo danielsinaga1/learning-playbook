@@ -1,0 +1,812 @@
+{
+ "ENR-01": [
+  "Sekitar B1: pasif sudah baik tetapi aktif tertinggal, jadi latih output (frasa meeting, modal verbs, speaking direkam)",
+  "Sekitar C2, karena sudah lancar membaca dokumentasi; cukup menambah bacaan teknis tanpa latihan bicara",
+  "Sekitar A1, karena belum lancar bicara; sebaiknya mulai lagi dari alfabet dan kosakata dasar sehari-hari",
+  "Sekitar C1, karena pemahaman bacaannya baik; cukup menghafal grammar lanjutan dan idiom formal"
+ ],
+ "ENR-02": [
+  "IELTS sekitar 5.5–6.5; TOEFL iBT sekitar 4–4.5 skala baru (setara mulai sekitar 72 skala lama)",
+  "IELTS sekitar 8.0–9.0; TOEFL iBT sekitar 5.5–6 skala baru (setara 110–120 skala lama)",
+  "IELTS sekitar 3.0–4.0; TOEFL iBT sekitar 1–2 skala baru (setara 30–40 skala lama)",
+  "IELTS sekitar 7.5–8.0; TOEFL iBT sekitar 5–5.5 skala baru (setara mulai sekitar 95 pada skala lama)"
+ ],
+ "ENR-03": [
+  "CEFR menilai apa yang bisa dilakukan dengan bahasa dalam situasi nyata, bukan hafalan aturan",
+  "Karena grammar tidak penting sama sekali dalam komunikasi kerja sehari-hari",
+  "Karena daftar materi grammar terlalu panjang untuk dicetak di dokumen resmi CEFR",
+  "Karena pernyataan \"can do\" lebih mudah dinilai komputer daripada jawaban grammar"
+ ],
+ "ENF-parts-1": [
+  "Intensive pronoun yang menekankan bahwa dia sendiri yang memperbaikinya",
+  "Reflexive pronoun yang menjadi objek kalimat, seperti pada She hurt herself",
+  "Possessive pronoun yang menunjukkan bahwa bug itu miliknya sendiri",
+  "Subject pronoun pengganti \"she\" yang membuat kalimat lebih formal"
+ ],
+ "ENF-parts-2": [
+  "Bukan; \"happy\" adalah adjective pelengkap subjek setelah linking verb \"seems\"",
+  "Ya, \"happy\" adalah objek langsung karena muncul tepat setelah kata kerja \"seems\"",
+  "Ya, \"happy\" adalah noun yang berfungsi sebagai objek dari kalimat",
+  "Bukan; \"happy\" adalah adverb yang menerangkan cara \"she\" melakukan sesuatu"
+ ],
+ "ENF-modifiers-1": [
+  "Adverb of degree yang menerangkan adjective \"happy\"",
+  "Adjective yang menerangkan \"she\" bersama kata \"happy\"",
+  "Noun yang menjadi subjek kedua dalam kalimat itu",
+  "Preposition yang menghubungkan \"is\" dengan \"happy\""
+ ],
+ "ENF-modifiers-2": [
+  "She drives carefully.",
+  "She drives more careful.",
+  "She careful drives.",
+  "She drives carefulness."
+ ],
+ "ENF-function-1": [
+  "on Monday",
+  "in Monday",
+  "at Monday",
+  "by Monday on"
+ ],
+ "ENF-function-2": [
+  "Pada yang pertama \"this\" berdiri sendiri (demonstrative pronoun); pada yang kedua \"this\" adalah determiner bagi \"book\"",
+  "Keduanya determiner; pada kalimat pertama noun setelah \"this\" hanya dihilangkan agar lebih singkat",
+  "Pada kalimat pertama \"mine\" adalah determiner, sedangkan pada kalimat kedua \"mine\" adalah pronoun",
+  "Pada kalimat kedua \"this\" adalah possessive pronoun yang menunjukkan pemilik \"book\""
+ ],
+ "ENS-13": [
+  "Pada \"Who called you?\" who adalah subjek, jadi tanpa \"did\"; pada \"Who did you call?\" who adalah objek, jadi perlu \"did\"",
+  "Keduanya sama artinya; \"did\" hanya ditambahkan agar pertanyaan terdengar lebih sopan dan formal",
+  "\"Who called you?\" salah karena setiap pertanyaan past tense wajib memakai \"did\" setelah who",
+  "\"Who did you call?\" menanyakan siapa yang menelepon Anda, sedangkan yang pertama siapa yang Anda telepon"
+ ],
+ "ENS-14": [
+  "Could you tell me when the deployment starts?",
+  "Could you tell me when does the deployment starts?",
+  "Could you tell me when did the deployment start?",
+  "Could you tell me when deployment does start it?"
+ ],
+ "ENS-15": [
+  "aren't I? · shall we? · did they?",
+  "am not I? · will we? · didn't they?",
+  "isn't it? · don't we? · did he?",
+  "aren't you? · let us? · didn't nobody?"
+ ],
+ "ENS-16": [
+  "\"No, I didn't. I'll finish it by ...\", karena \"Yes\" akan dipahami sebagai sudah selesai",
+  "\"Yes, I didn't. I'll finish it by ...\", karena \"Yes\" menunjukkan sikap sopan dan jelas",
+  "\"Yes\", karena dalam bahasa Inggris \"Yes\" berarti setuju dengan isi pertanyaan manajer",
+  "\"Of course not, it's almost done\", agar terdengar percaya diri di depan manajer"
+ ],
+ "ENF-sentence-1": [
+  "Simple sentence: satu independent clause dengan predikat majemuk",
+  "Compound sentence: dua independent clause yang dihubungkan \"and\"",
+  "Complex sentence: \"write notes\" adalah dependent clause",
+  "Fragment: kalimat ini tidak punya subjek yang lengkap"
+ ],
+ "ENF-sentence-2": [
+  "Compound-complex: satu dependent clause dan dua independent clause",
+  "Simple sentence dengan dua predikat yang dihubungkan \"and\"",
+  "Compound sentence: dua independent clause tanpa dependent clause",
+  "Complex sentence: satu dependent clause dan satu independent clause"
+ ],
+ "ENF-sentence-3": [
+  "I was tired, so I went home.",
+  "I was tired, I went home then.",
+  "I was tired, therefore I went home.",
+  "I was tired, went home."
+ ],
+ "ENF-comparison-1": [
+  "This is the biggest room.",
+  "This is the most big room.",
+  "This is the more biggest room.",
+  "This is most biggest room."
+ ],
+ "ENF-comparison-2": [
+  "12th (twelfth), 21st (twenty-first), 113th (one hundred and thirteenth)",
+  "12nd (twelveth), 21th (twenty-oneth), 113rd (one hundred and thirdteen)",
+  "12th (twelveth), 21th (twenty-first), 113th (one hundred thirteenth)",
+  "12th (twelfth), 21st (twenty-first), 113rd (one hundred and thirteenrd)"
+ ],
+ "ENF-comparison-3": [
+  "Tidak; contohnya happy → happiest dan easy → easiest",
+  "Ya, semua adjective dua suku kata wajib memakai most",
+  "Ya, kecuali adjective berakhiran -ful",
+  "Tidak, semua adjective dua suku kata wajib memakai -est"
+ ],
+ "ENS-01": [
+  "ship /ʃɪp/ memakai vokal pendek /ɪ/, sheep /ʃiːp/ vokal panjang /iː/; panjang vokal tidak membedakan makna di bahasa Indonesia",
+  "Keduanya memang diucapkan sama oleh penutur asli; bedanya hanya terlihat dari ejaan dan konteks kalimat",
+  "ship memakai vokal panjang /iː/ dan sheep memakai vokal pendek /ɪ/, kebalikan dari ejaannya",
+  "Bedanya hanya pada konsonan awal: ship memakai /s/, sedangkan sheep memakai /ʃ/ yang lebih tajam"
+ ],
+ "ENS-02": [
+  "/j/ adalah bunyi huruf \"y\" Indonesia (yes), /dʒ/ adalah bunyi huruf \"j\" Indonesia (JSON)",
+  "/j/ adalah bunyi huruf \"j\" Indonesia (jalan), /dʒ/ adalah bunyi huruf \"y\" Indonesia (yakin)",
+  "Keduanya bunyi yang sama; IPA hanya membedakannya untuk kata serapan",
+  "/j/ selalu diam di bahasa Inggris, sedangkan /dʒ/ dibaca seperti \"z\""
+ ],
+ "ENS-03": [
+  "Suku \"vel\", karena tanda ˈ diletakkan tepat sebelum suku bertekanan utama",
+  "Suku \"de\", karena suku pertama kata Inggris selalu bertekanan",
+  "Suku \"per\", karena suku terakhir paling panjang dan diberi (r)",
+  "Suku \"lə\", karena tanda titik menandai suku yang bertekanan"
+ ],
+ "ENS-04": [
+  "Vokal disisipkan ke cluster /skr/ dan /t/ di akhir /pt/ dihilangkan; yang benar /skrɪpt/, satu suku kata",
+  "Huruf \"c\" seharusnya diucapkan /s/, dan huruf \"i\" seharusnya dibaca panjang /aɪ/ seperti pada \"write\"",
+  "Kata itu harus diucapkan dengan tiga suku kata, dan bunyi /p/ di akhir seharusnya dibaca /b/ yang lebih lembut",
+  "Tidak ada kesalahan; \"sekrip\" adalah ucapan standar bahasa Inggris British di lingkungan kerja"
+ ],
+ "ENS-05": [
+  "Bunyi -s mengikuti bunyi akhir: cache berakhir sibilant /ʃ/ sehingga perlu /ɪz/, queue berakhir vokal sehingga cukup /z/",
+  "Kata yang ejaannya lebih panjang selalu mendapat suku tambahan saat diberi akhiran -s atau -es",
+  "Akhiran -es selalu menambah suku kata, sedangkan akhiran -s tidak pernah menambah suku kata",
+  "queues sebenarnya juga dua suku kata /kjuːɪz/, hanya vokal keduanya sangat lemah saat diucapkan"
+ ],
+ "ENS-06": [
+  "Verb up-DATE /ʌpˈdeɪt/ pada yang pertama, noun UP-date /ˈʌpdeɪt/ pada yang kedua",
+  "Keduanya bertekanan di suku kedua, karena verb dan noun update selalu diucapkan sama",
+  "Keduanya bertekanan di suku pertama, karena verb dan noun update diucapkan sama",
+  "Noun up-DATE /ʌpˈdeɪt/ bertekanan di suku kedua, verb UP-date di suku pertama"
+ ],
+ "ENS-07": [
+  "fixed /fɪkst/, merged /mɜːdʒd/, tested /ˈtestɪd/ (hanya tested dua suku)",
+  "fixed /ˈfɪksɪd/, merged /ˈmɜːdʒɪd/, tested /ˈtestɪd/ (ketiganya dua suku)",
+  "fixed /fɪksd/, merged /mɜːdʒt/, tested /testd/ (ketiganya satu suku)",
+  "fixed /fɪkst/, merged /mɜːdʒt/, tested /ˈtestɪd/ (hanya tested dua suku)"
+ ],
+ "ENS-08": [
+  "Tekanan berpindah: analyze AN-a-lyze, tetapi analysis a-NAL-y-sis",
+  "analysis tetap AN-a-ly-sis, karena tekanannya mengikuti kata dasar analyze",
+  "analysis bertekanan di suku terakhir: a-na-ly-SIS",
+  "Tekanan berpindah ke suku ketiga: a-na-LY-sis, seperti pada analytic"
+ ],
+ "ENS-09": [
+  "Assimilation: /d/ bertemu /j/ menjadi /dʒ/, dan you melemah menjadi /jə/",
+  "Elision: kata you dihapus seluruhnya sehingga hanya bunyi /dʒ/ yang tersisa",
+  "Intrusion: ada bunyi /r/ tambahan yang disisipkan di antara dua kata",
+  "Linking: /d/ disambung ke /j/ tanpa perubahan bunyi apa pun"
+ ],
+ "ENS-10": [
+  "Yang benar \"should have\" (should've); \"of\" muncul karena weak form have /əv/ terdengar sama",
+  "\"should of\" adalah bentuk formal yang benar untuk tulisan resmi dan dokumentasi",
+  "Kedua bentuk sama benarnya dalam tulisan resmi, hanya beda dialek British dan dialek American",
+  "Yang benar \"should had\" karena kalimatnya membicarakan kejadian di masa lalu"
+ ],
+ "ENS-11": [
+  "Dari tekanan dan vokal: can positif biasanya lemah /kən/, can't bertekanan dengan vokal penuh",
+  "Dari panjang kalimat setelahnya: kalimat negatif biasanya diikuti penjelasan",
+  "Tidak bisa dibedakan sama sekali, jadi selalu minta lawan bicara mengulang",
+  "Dari bunyi /t/ yang selalu dilepas dengan jelas oleh penutur asli di akhir can't"
+ ],
+ "ENS-12": [
+  "Audio 1–3 menit yang dipahami sekitar 70–80% tanpa teks; transkrip untuk memeriksa ucapan, tekanan, dan dictation",
+  "Audio panjang sekitar 1 jam yang sama sekali belum dipahami, agar telinga cepat terbiasa dengan kecepatan penutur asli",
+  "Audio tanpa transkrip agar lebih menantang, karena membaca teks membuat telinga menjadi malas",
+  "Lagu dengan lirik yang sudah dihafal, karena ritme musik membantu meniru intonasi percakapan kerja"
+ ],
+ "ENM-01": [
+  "don't have to",
+  "mustn't",
+  "can't",
+  "mustn't have to"
+ ],
+ "ENM-02": [
+  "I will be able to join the call at 3.",
+  "I will can join the call at 3.",
+  "I can will join the call at 3.",
+  "I will be can join the call at 3 o'clock."
+ ],
+ "ENM-03": [
+  "must be",
+  "can't be",
+  "should to be",
+  "might not"
+ ],
+ "ENM-04": [
+  "Could you review my PR when you have a moment?",
+  "Review my PR now, please, because the deadline is today.",
+  "You must review my PR before the end of the day.",
+  "Would you mind to review my PR when you have a moment?"
+ ],
+ "ENM-05": [
+  "Untuk keberhasilan pada satu kejadian spesifik di masa lalu, pakai \"were able to\"/\"managed to\", bukan \"could\"",
+  "\"Yesterday\" tidak boleh dipakai bersama modal verb, jadi kata itu harus dipindah ke akhir kalimat",
+  "\"fix\" harus diganti \"fixed\", karena kalimat ini berada dalam bentuk lampau (past tense)",
+  "Kalimatnya sudah benar sepenuhnya, karena \"could\" adalah bentuk lampau dari \"can\""
+ ],
+ "ENM-06": [
+  "The API keys must be rotated every 90 days.",
+  "The API keys must rotated every 90 days.",
+  "The API keys must be rotate every 90 days.",
+  "The API keys must have rotating every 90 days."
+ ],
+ "ENM-07": [
+  "must have filled up",
+  "should fill up",
+  "can't have filled up",
+  "must fill up"
+ ],
+ "ENM-08": [
+  "We should have added rate limiting.",
+  "We should of add rate limiting.",
+  "We should had added rate limiting.",
+  "We should have add the rate limiting."
+ ],
+ "ENM-09": [
+  "Pada (a) migrasi sudah ditulis tetapi ternyata sia-sia; pada (b) migrasi tidak diperlukan dan biasanya tidak ditulis",
+  "Keduanya berarti migrasi tidak pernah ditulis karena memang tidak dibutuhkan sejak awal sprint dimulai",
+  "Pada (a) migrasi belum ditulis tetapi akan ditulis nanti; pada (b) migrasi sudah ditulis dan ternyata sangat berguna",
+  "Keduanya berarti migrasi wajib ditulis, hanya berbeda tingkat formalitasnya saja"
+ ],
+ "ENM-10": [
+  "We should have had a test covering this path before merge.",
+  "You should have tested it more carefully before merging.",
+  "Your change broke production because you skipped the tests.",
+  "Someone was careless again and forgot to add the test."
+ ],
+ "ENM-11": [
+  "can't have been",
+  "mustn't have been",
+  "must have been",
+  "should have been"
+ ],
+ "ENM-12": [
+  "would have responded",
+  "would respond",
+  "will have responded",
+  "had responded"
+ ],
+ "ENM-13": [
+  "didn't use to like",
+  "wouldn't like",
+  "didn't used to liking",
+  "wasn't use to like"
+ ],
+ "ENM-14": [
+  "I'm still not used to working remotely.",
+  "I'm still not used to work remotely.",
+  "I'm still not use to working remotely.",
+  "I'm still not used working remotely."
+ ],
+ "ENM-15": [
+  "had taken",
+  "took",
+  "have taken",
+  "would take"
+ ],
+ "ENM-16": [
+  "didn't merge",
+  "don't merge",
+  "not merge",
+  "wouldn't merge"
+ ],
+ "ENM-17": [
+  "We had our API tested for security vulnerabilities.",
+  "We had tested our API for security vulnerabilities.",
+  "We had our API test for security vulnerabilities.",
+  "We made our API to test for security vulnerabilities."
+ ],
+ "ENM-18": [
+  "let / got / makes",
+  "make / let / gets",
+  "get / made / lets",
+  "let / made / gets"
+ ],
+ "ENM-19": [
+  "Although the migration succeeded, some rows were skipped.",
+  "Although the migration succeeded, but some rows were skipped.",
+  "Although the migration succeeded, however some rows were skipped.",
+  "Despite the migration succeeded, some rows were skipped."
+ ],
+ "ENM-20": [
+  "Despite",
+  "Although",
+  "However",
+  "Even though"
+ ],
+ "ENM-21": [
+  "The fix is simple; however, it requires a restart.",
+  "The fix is simple, however it requires a restart.",
+  "The fix is simple however, it requires a restart.",
+  "The fix is simple, however, it requires a restart."
+ ],
+ "ENM-22": [
+  "even if / Even though",
+  "even though / Even if",
+  "even if / Even if",
+  "even though / Even though"
+ ],
+ "ENM-23": [
+  "Because the token had expired, the request was rejected.",
+  "Because of the token expired, the request was rejected.",
+  "Because of the token had expired, the request was rejected.",
+  "Because the expired token, the request was rejected."
+ ],
+ "ENM-24": [
+  "We considered Kafka and RabbitMQ and chose the latter because it is easier to operate.",
+  "We considered Kafka and RabbitMQ and chose the former because it is easier to operate.",
+  "We considered Kafka and RabbitMQ and chose it because it is easier.",
+  "We considered Kafka and RabbitMQ and chose the last one easier to operate."
+ ],
+ "ENW-01": [
+  "Satu pesan dengan sapaan, konteks, bukti (link CI), dan pertanyaan spesifik",
+  "Tetap tiga pesan terpisah agar terasa ramah dan lawan bicara bisa membalas satu per satu",
+  "Cukup \"hi\" lalu tunggu balasan sebelum menjelaskan pertanyaan tentang deployment",
+  "Kirim pertanyaan langsung tanpa sapaan dan tanpa konteks agar pesannya paling singkat"
+ ],
+ "ENW-02": [
+  "\"Revert\" berarti mengembalikan ke keadaan semula dan \"back\" mubazir; pakai \"I'll get back to you after the meeting\"",
+  "\"Revert\" kurang formal untuk email kerja; pakai \"I will revert back to you shortly\" agar lebih sopan",
+  "Kalimatnya sudah benar dan paling profesional, karena \"revert\" umum dipakai di email bisnis",
+  "Hanya \"back\" yang mubazir; pakai \"I will return back to you after the meeting\" sebagai gantinya"
+ ],
+ "ENW-03": [
+  "[Action needed by 5 Nov] Renew the production API key for the payment gateway",
+  "URGENT!!! PLEASE READ NOW: production API key problem",
+  "Help needed with something important before tomorrow",
+  "API key production expired tomorrow, please help urgent"
+ ],
+ "ENW-04": [
+  "Klien baru: formal (\"Dear Ms. Tan,\" … \"Kind regards,\"); rekan tim: neutral/casual (\"Hi Sarah,\" … \"Thanks,\")",
+  "Keduanya formal: \"Dear Sir,\" … \"Yours faithfully,\" agar selalu aman di semua konteks kerja",
+  "Keduanya casual: \"Yo,\" … \"Cheers\", karena budaya kerja tech umumnya sangat santai",
+  "Klien baru casual (\"Hey there,\" … \"Cheers,\"); rekan tim formal (\"Dear Sarah,\" … \"Regards,\")"
+ ],
+ "ENW-05": [
+  "The checkout bug is fixed: PR #231 is merged and deployed to staging. Could you verify it when you have a moment? Thanks!",
+  "Sorry for disturbing again. The bug is already done for you. Please check it. Thanks before.",
+  "Sorry sorry, done already for the checkout bug. Please kindly verify it ASAP. Thanks before!",
+  "The checkout bug is already fixed by me and deployed to staging. Please verify. Thanks before."
+ ],
+ "ENW-06": [
+  "fix(auth): keep remember-me sessions for 30 days",
+  "fix: fixed the bug on login page with remember me",
+  "Fixed bug on login page for remember-me users.",
+  "feat(auth): keep remember-me sessions for 30 days"
+ ],
+ "ENW-07": [
+  "The gateway validates the request. If validation fails, the gateway returns a 400 error.",
+  "Simply, the request is validated and if it is failed then error is returned by gateway.",
+  "The request will be validated simply and returned error if failed.",
+  "The gateway will validated the request, and if it is failed then it will return an error."
+ ],
+ "ENW-08": [
+  "Could you give me some feedback on the information in the documentation?",
+  "Please give me some feedbacks about the informations.",
+  "Could you give me some feedbacks on the informations in the documentations?",
+  "Please give me a feedbacks about information in documentations."
+ ],
+ "ENW-09": [
+  "Expected: perilaku seharusnya; actual: yang benar-benar terjadi (status, error); dugaan penyebab di Notes agar tidak bias",
+  "Expected berisi dugaan penyebab bug, sedangkan actual berisi solusi yang diusulkan pelapor",
+  "Keduanya berisi pendapat penulis tentang bug, jadi dugaan penyebab boleh ditaruh di mana saja",
+  "Dugaan penyebab wajib ditaruh di Actual result agar developer bisa langsung memperbaikinya"
+ ],
+ "ENW-10": [
+  "Caching product pages in Redis reduces median latency from 300 ms to 40 ms, at the cost of showing prices up to 60 seconds out of date.",
+  "Redis is the best cache in the world, so we will use it for every product page we have.",
+  "We will use Redis for product pages because it is fast and every big company uses it.",
+  "Caching product pages in Redis reduces median latency from 300 ms to 40 ms with no downsides."
+ ],
+ "ENW-11": [
+  "issue (blocking): If db.Save fails, the error is ignored and the API still returns 200. Could we return the error instead?",
+  "Why you not handle the error here? This is wrong and the API returns 200, please fix it before I approve.",
+  "This code is bad because the error from db.Save is ignored. Please rewrite the whole function properly.",
+  "nit: If db.Save fails here, the error is ignored and the API returns 200. You always forget error handling."
+ ],
+ "ENW-12": [
+  "nit tidak menghalangi merge, issue (blocking) wajib selesai sebelum merge; label membantu tim remote memprioritaskan tanpa bertanya",
+  "nit berarti bug kritis yang wajib diperbaiki, sedangkan issue (blocking) berarti saran opsional dari reviewer",
+  "Keduanya sama dan bisa dipakai bergantian; label hanya membuat komentar terlihat lebih rapi",
+  "Label hanya dipakai untuk komentar di dokumentasi, bukan di review kode tim remote"
+ ],
+ "ENW-13": [
+  "\"Good catch, fixed in 3b8e21f.\"; permintaan maaf panjang untuk hal kecil terdengar berlebihan dan menggeser fokus dari kode",
+  "\"So sorry, my mistake, I will be more careful next time.\" karena paling sopan",
+  "Tidak perlu membalas sama sekali; cukup push perbaikannya karena reviewer akan melihat sendiri",
+  "\"That's not a typo, it's my naming style.\"; nama variabel adalah selera pribadi penulis kode"
+ ],
+ "ENW-14": [
+  "Akui poinnya, jelaskan alasan dan trade-off, lalu tawarkan jalan keluar (revisit atau diskusi singkat)",
+  "\"No, JWT is better.\" lalu langsung resolve komentar agar diskusi tidak berlarut-larut",
+  "Ganti ke Redis tanpa diskusi agar tidak berdebat dengan reviewer yang lebih senior",
+  "Abaikan komentar reviewer dan merge setelah approval dari reviewer lain didapat"
+ ],
+ "ENW-15": [
+  "Sebut apa yang diperiksa (API: validasi dan kode error) dan batas review, lalu minta reviewer kedua untuk frontend",
+  "\"LGTM 👍\" saja, karena reviewer lain pasti memeriksa bagian frontend dengan teliti",
+  "\"Approved, everything is perfect.\" agar penulis PR tidak perlu menunggu lebih lama",
+  "Approve tanpa komentar karena frontend bukan urusan Anda dan API sudah terlihat benar"
+ ],
+ "ENT-01": [
+  "\"When you say the new flow, do you mean the checkout flow or the onboarding flow?\"",
+  "\"What? Can you repeat everything you just said from the beginning?\"",
+  "\"I don't understand anything about the new flow you're talking about.\"",
+  "Diam dan menebak flow mana yang dimaksud agar rapat tidak tertunda"
+ ],
+ "ENT-02": [
+  "Topik akan dibahas terpisah di luar rapat karena terlalu detail untuk semua peserta",
+  "Rapat dipindah menjadi offline tatap muka di kantor untuk semua peserta",
+  "Koneksi internet akan dimatikan sementara agar peserta lebih fokus",
+  "Topik itu dibatalkan selamanya dan tidak perlu dibahas lagi di mana pun"
+ ],
+ "ENT-03": [
+  "\"Yesterday I finished the pagination for the orders API. Today I'm going to add tests for it. Nothing blocking me right now.\"",
+  "\"Yesterday I finished pagination for orders API. Today I going to add test. Nothing block me.\"",
+  "\"I am doing API since yesterday and will doing more tests today. No blocker for now.\"",
+  "\"Yesterday I finish the pagination for the orders API. Today I add tests. No problem.\""
+ ],
+ "ENT-04": [
+  "Jawab, tambahkan detail, lalu tanya balik: \"Pretty good, thanks! I went hiking near Bandung... How about you?\"",
+  "\"Fine.\" lalu diam, karena jawaban singkat menunjukkan Anda fokus pada pekerjaan",
+  "\"Why do you ask?\" agar lawan bicara menjelaskan maksud pertanyaannya",
+  "Menceritakan seluruh akhir pekan secara rinci selama 10 menit agar terlihat ramah"
+ ],
+ "ENT-05": [
+  "\"Sorry, go ahead.\" (atau minta izin singkat bila poin Anda mendesak)",
+  "Terus bicara lebih keras sampai yang lain berhenti",
+  "Diam sampai rapat selesai lalu kirim poin lewat chat",
+  "\"Stop talking, it's my turn to speak now, please.\""
+ ],
+ "ENT-06": [
+  "\"By 2%\" = besarnya penurunan, \"to 2%\" = nilai akhir; untuk persentase, selisih disebut percentage points",
+  "Keduanya sama artinya; \"by\" dan \"to\" bisa dipakai bergantian untuk angka persentase",
+  "\"By 2%\" adalah nilai akhir setelah turun, sedangkan \"to 2%\" adalah besarnya selisih",
+  "\"To 2%\" hanya dipakai untuk angka di atas 10, sedangkan \"by 2%\" untuk angka kecil"
+ ],
+ "ENT-07": [
+  "\"version one point twelve point zero\" dan \"ten dot zero dot zero dot one\"",
+  "\"version one point one two point zero\" dan \"ten dot zero dot zero dot one\"",
+  "\"version eleven twenty\" dan \"ten point zero point zero point one\"",
+  "\"version one twelve zero\" dan \"ten dot zero zero dot one\""
+ ],
+ "ENT-08": [
+  "\"Bear with me a second.\" → jelaskan yang seharusnya terjadi → bila tetap gagal, pakai rekaman dan janjikan versi yang jalan",
+  "Diam lama sambil mencoba ulang tanpa bicara, lalu lanjut setelah demo berhasil berjalan",
+  "Menyalahkan tim infrastruktur di depan audiens agar jelas bahwa error bukan dari kode Anda",
+  "Langsung mengakhiri presentasi dan berjanji mengirim ulang materi lewat email nanti"
+ ],
+ "ENT-09": [
+  "Akui tidak hafal, beri perkiraan bila yakin, lalu janjikan tindak lanjut di channel",
+  "Sebutkan angka karangan dengan yakin agar terlihat menguasai sistem",
+  "\"That's confidential.\" lalu lanjut ke pertanyaan berikutnya",
+  "Mengganti topik pembicaraan ke hal lain yang Anda kuasai"
+ ],
+ "ENT-10": [
+  "Bila diulang terus terdengar hafalan dan kehilangan makna; variasikan atau langsung parafrasekan pertanyaannya",
+  "Frasa itu tidak sopan dalam budaya Inggris karena terdengar seperti menyindir penanya",
+  "Frasa itu hanya pantas dipakai untuk presentasi akademik, bukan di lingkungan kerja",
+  "Frasa itu dilarang di meeting kerja karena dianggap membuang waktu peserta lain"
+ ],
+ "ENT-11": [
+  "\"It looks like this change wasn't covered by tests, and that may be what caused the outage. Could we add a test before the next deploy?\"",
+  "\"You didn't test this change, so production broke. Please add a test before the next deploy.\"",
+  "\"Production broke because of your change. Could you be more careful next time, please?\"",
+  "\"Next time, please don't break production. We need tests for every change before deploy.\""
+ ],
+ "ENT-12": [
+  "Kemungkinan besar ia tidak yakin dan tidak berencana menjalankannya; tanyakan langsung dengan sopan bila idenya penting",
+  "Ia sangat menyukai ide itu dan akan langsung menjalankannya di sprint berikutnya",
+  "Ia meminta Anda mengulang ide itu besok dengan presentasi yang lebih lengkap",
+  "Ia setuju sepenuhnya dan akan memasukkannya ke roadmap tanpa perlu dibahas lagi"
+ ],
+ "ENT-13": [
+  "Akui kepentingannya, nyatakan batasan dengan fakta, tawarkan alternatif, lalu minta keputusan",
+  "Langsung menolak tanpa alasan, lalu menyerahkan keputusan ke manajer",
+  "Menerima semua permintaan lalu lembur tanpa memberi tahu siapa pun",
+  "Menunggu sampai deadline lewat, lalu menjelaskan alasannya setelahnya"
+ ],
+ "ENT-14": [
+  "\"Hi, sorry to bother you — quick question. I've finished the API, but I haven't deployed it yet. Should I deploy it today or wait for the review?\"",
+  "\"Sorry to disturb, can I ask? I already finish the API but not yet deploy. Deploy today or wait review?\"",
+  "\"Hi, quick question. I finish API already but deploy not yet, so how? Today or after the review?\"",
+  "\"Hi, sorry to bother you. API is finished but I haven't deploy it yet. Should I deploy it today?\""
+ ],
+ "ENT-15": [
+  "Situation, Behavior, Impact; \"You are careless\" adalah label sifat, bukan perilaku teramati",
+  "Situation, Blame, Improvement; \"You are careless\" sudah cukup spesifik sebagai feedback kerja",
+  "Strength, Behavior, Idea; feedback harus selalu positif sehingga \"careless\" tidak boleh",
+  "Summary, Background, Introduction; \"careless\" terlalu singkat untuk dijadikan feedback"
+ ],
+ "ENT-16": [
+  "Present → Past → Future, sekitar 60–90 detik",
+  "Mulai dari tempat lahir lalu urutkan seluruh CV, sekitar 10 menit",
+  "Hanya menyebut nama dan jabatan, 5 detik",
+  "Future → Present → Past, sekitar 5 menit"
+ ],
+ "ENT-17": [
+  "Action (sekitar 60%), karena interviewer menilai apa yang Anda lakukan dan cara berpikir Anda",
+  "Situation, karena interviewer perlu konteks lengkap sebelum menilai cerita Anda",
+  "Result, karena interviewer hanya menilai angka hasil akhir dari cerita Anda",
+  "Task, karena tugas yang diberikan menentukan seberapa sulit cerita Anda"
+ ],
+ "ENT-18": [
+  "\"I worked at Gojek from 2020 to 2022\"; yang masih berlangsung: \"I've been working with Go since 2023\"",
+  "\"I have worked at Gojek from 2020 to 2022\"; yang berlangsung: \"I worked with Go since 2023\"",
+  "Keduanya benar untuk periode yang sudah selesai",
+  "\"I work at Gojek from 2020 to 2022\"; yang berlangsung: \"I work with Go since 2023\""
+ ],
+ "ENT-19": [
+  "Jujur belum pernah memakai, lalu tunjukkan cara berpikir dengan membandingkan teknologi serupa yang pernah dipakai",
+  "Mengarang pengalaman dengan yakin, karena interviewer jarang memeriksa detailnya",
+  "Berhenti di \"I don't know\" agar jujur dan tidak membuang waktu interviewer",
+  "Mengalihkan ke topik lain yang Anda kuasai tanpa menjawab pertanyaannya"
+ ],
+ "ENT-20": [
+  "\"Our team built a notification service. I designed the Kafka consumer and added batching, which cut delivery time from about 5 s to under 1 s.\"",
+  "\"We built a notification service using Kafka, and our team made it much faster than before, around five times.\"",
+  "\"Kafka made everything faster for us. The notification service now delivers messages very quickly to all users.\"",
+  "\"Our team built a notification service with Kafka and batching, which reduced the delivery time from 5 seconds to 1.\""
+ ],
+ "TF-01": {
+  "o": [
+   "informations",
+   "are",
+   "more reliable",
+   "those"
+  ],
+  "k": 0
+ },
+ "TF-02": {
+  "o": [
+   "was",
+   "that",
+   "had changed",
+   "last month"
+  ],
+  "k": 0
+ },
+ "TF-03": {
+  "o": [
+   "Had I know",
+   "would have left",
+   "much",
+   "earlier"
+  ],
+  "k": 0
+ },
+ "TF-04": {
+  "o": [
+   "applies",
+   "before",
+   "at the end",
+   "this month"
+  ],
+  "k": 0
+ },
+ "TF-05": {
+  "o": [
+   "as well as",
+   "were",
+   "to attend",
+   "conference"
+  ],
+  "k": 1
+ },
+ "TF-06": {
+  "o": [
+   "While reviewed",
+   "While reviewing",
+   "While he reviewing",
+   "Reviewed"
+  ],
+  "k": 1
+ },
+ "TF-07": {
+  "o": [
+   "Almost",
+   "prefer",
+   "at least",
+   "a week"
+  ],
+  "k": 0
+ },
+ "TF-08": {
+  "o": [
+   "I have seen",
+   "have I seen",
+   "I saw",
+   "did I see it"
+  ],
+  "k": 1
+ },
+ "TF-09": {
+  "o": [
+   "that",
+   "needs",
+   "installed",
+   "certified"
+  ],
+  "k": 0
+ },
+ "TF-10": {
+  "o": [
+   "to learn",
+   "about",
+   "because of",
+   "growing"
+  ],
+  "k": 0
+ },
+ "IL-01": [
+  "government / country",
+  "goverment / country",
+  "government / contry",
+  "govermant / countri"
+ ],
+ "IL-02": [
+  "Nowadays / advertisements",
+  "Nowdays / advertisments",
+  "Nowadays / advertisments",
+  "Now days / advertisement"
+ ],
+ "IL-03": [
+  "teacher / environment",
+  "teatcher / environment",
+  "teacher / enviroment",
+  "techer / envirnment"
+ ],
+ "IL-04": [
+  "benefits / accommodation",
+  "benifits / acomodation",
+  "benefits / acommodation",
+  "benefites / accomodation"
+ ],
+ "IL-05": [
+  "women (jamak tak beraturan)",
+  "womans (jamak dengan -s)",
+  "womens (jamak ganda)",
+  "woman's (bentuk posesif)"
+ ],
+ "IL-06": [
+  "information … was (tak terhitung)",
+  "informations … were (jamak)",
+  "information … were (jamak)",
+  "informations … was (tunggal)"
+ ],
+ "IL-07": [
+  "a piece of advice",
+  "one advices",
+  "an advice",
+  "one very good advices"
+ ],
+ "IL-08": [
+  "so much traffic",
+  "so many traffics",
+  "so much traffics",
+  "so many traffic"
+ ],
+ "IL-09": [
+  "ten million dollars",
+  "ten millions dollar",
+  "ten million dollar",
+  "tens million dollars"
+ ],
+ "IL-10": [
+  "Thousands of people",
+  "A thousands of people",
+  "Thousand of people",
+  "A thousands people"
+ ],
+ "IL-11": [
+  "There is a lovely park near my house.",
+  "It is a lovely park near my house.",
+  "They are a lovely park near my house.",
+  "Its a lovely park near my house."
+ ],
+ "IL-12": [
+  "There are very good restaurants on board the ship.",
+  "There have very good restaurants on board the ship.",
+  "There has very good restaurants on board the ship.",
+  "It has very good restaurants on board the ship."
+ ],
+ "IL-13": [
+  "there are many possible solutions",
+  "there is many possible solutions",
+  "there are much possible solutions",
+  "it is many possible solutions"
+ ],
+ "IL-14": [
+  "The teacher who inspired me most at school was called Miss Gillies.",
+  "The teacher inspired me most at school was called Miss Gillies.",
+  "The teacher whom inspired me most at school called Miss Gillies.",
+  "The teacher which inspired me most was call Miss Gillies."
+ ],
+ "IL-15": [
+  "This is one of the problems that can occur.",
+  "This is one of the problems that what can occur.",
+  "This is one of the problem what can occur.",
+  "This is one of the problems which that can occur."
+ ],
+ "IL-16": [
+  "In the USA this situation is totally different.",
+  "In USA this situation is totally different.",
+  "In a USA this situation is totally different.",
+  "At USA this situation is totally different."
+ ],
+ "IL-17": [
+  "Your hairstyle is not the same as mine.",
+  "Your hairstyle is not same as mine.",
+  "Your hairstyle is not same with mine.",
+  "Your hairstyle is not the same like mine."
+ ],
+ "IL-18": [
+  "The table shows the number of people working in Britain.",
+  "The table shows number of people working in Britain.",
+  "The table shows the amount of people working in Britain.",
+  "The table shows a number people working in Britain."
+ ],
+ "IL-19": [
+  "Nowadays, many people send their children to single-sex schools.",
+  "Nowadays, many people have sent their children to single-sex schools.",
+  "Nowadays, many people are sending their children to single-sex schools since years.",
+  "Nowadays, many people sent their children to single-sex schools."
+ ],
+ "IL-20": [
+  "Most doctors agree that exercise helps.",
+  "Most doctors are agreeing that exercise helps.",
+  "Most doctors agrees that exercise helps.",
+  "Most doctors are agree that exercise helps."
+ ],
+ "IL-21": [
+  "The chart shows the quantity of electricity consumed.",
+  "The chart demonstrates the quantity of electricity consumed.",
+  "The chart proves the quantity of electricity consumed.",
+  "The chart argues the quantity of electricity consumed."
+ ],
+ "IL-22": [
+  "We are spending more and more money on cars each year.",
+  "We are buying more and more money on cars each year.",
+  "We are paying more and more money for cars each year on.",
+  "We are costing more and more money on cars each year."
+ ],
+ "IL-23": [
+  "We need to solve this problem as soon as possible.",
+  "We need to stop this problem as soon as possible.",
+  "We need to finish this problem as soon as possible.",
+  "We need to close this problem as soon as possible."
+ ],
+ "IL-24": [
+  "It is important for teachers to be interested.",
+  "It is importantly for teachers to be interested.",
+  "It is importance for teachers to be interested.",
+  "It is important that teachers to be interested."
+ ],
+ "IL-25": [
+  "It is sometimes argued that public money ought to be spent supporting artistic activity.",
+  "Some people think the government must give a lot of money to the arts, which is good lol.",
+  "It is argued by some people that arts should get money from the government, I guess.",
+  "It is sometimes argued that governments ought to give money to arts stuff like music."
+ ],
+ "IL-26": [
+  "A considerable number of adolescents now devote excessive hours to online networking platforms.",
+  "Lots of kids nowadays are always on social media way too much, which is really bad for them.",
+  "A lot of young people today use social media a lot of times, and it takes too much hours.",
+  "Many young people today spend too much time on social media, which is bad and kind of sad, honestly."
+ ],
+ "IL-27": [
+  "Private vehicles contribute substantially to urban air contamination.",
+  "Cars make lots and lots of pollution in big cities nowadays, basically.",
+  "Big cities have a lot of pollution because of cars, basically.",
+  "Cars are bad for the air in cities."
+ ],
+ "IL-28": [
+  "The authorities ought to invest further in healthcare infrastructure.",
+  "The government should build more and more hospitals for the people.",
+  "Government needs to make lots more hospitals and stuff like that.",
+  "They should build hospitals more and more."
+ ],
+ "IL-29": [
+  "Pursuing higher education overseas imposes a considerable financial burden on learners.",
+  "Studying abroad is very very expensive for students and their families too.",
+  "Going to study in other countries costs a lot of money for students and their parents, honestly.",
+  "Students pay so much money to study abroad."
+ ],
+ "IL-30": [
+  "Excessive television viewing appears to have a detrimental effect on academic performance.",
+  "Children who watch too much TV do badly at school, and that is a big problem.",
+  "Watching a lot of TV makes kids bad at school and they get lower marks too.",
+  "Too much television is not good for children's school."
+ ]
+}
