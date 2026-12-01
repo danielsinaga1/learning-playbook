@@ -1756,5 +1756,431 @@
   "Native image tidak membaca argumen command line apa pun, sehingga `--spring.profiles.active=prod` diabaikan dan aplikasi selalu memakai profil default",
   "Anotasi `@Profile` dihapus oleh GraalVM saat kompilasi, sehingga bean bersyarat profil tidak pernah ada di native image",
   "Profil harus diberikan lewat variabel lingkungan; argumen `--spring.profiles.active` hanya berlaku di JVM"
+ ],
+ "JR-01": [
+  "Perkalian dihitung sebagai `int` dan meluap dulu; jadikan salah satu operand `long` atau pakai `Math.multiplyExact`",
+  "Tipe `long` hanya menampung sampai 2^31, sehingga 5 miliar terpotong; ganti tipenya menjadi `double` agar muat",
+  "JVM membulatkan hasil perkalian besar ke kelipatan 2^32 demi performa; tambahkan flag `-XX:+StrictMath` saat start",
+  "Perkalian dihitung sebagai `long` tetapi disimpan sebagai `int`; cukup ubah deklarasi `total` menjadi `Long` (wrapper)"
+ ],
+ "JR-02": [
+  "`Integer.valueOf` men-cache −128..127, jadi 127 objek yang sama dan 128 objek baru; `==` membandingkan referensi",
+  "Compiler mengubah `==` menjadi `equals` hanya untuk nilai di bawah 128, sehingga di atasnya dibandingkan sebagai alamat",
+  "Nilai 128 melewati batas byte sehingga di-box sebagai `Long`, dan `Long` tidak pernah sama dengan `Integer` saat dibandingkan",
+  "JVM menyimpan `Integer` di stack untuk nilai kecil dan di heap untuk nilai besar, sehingga `==` hanya akurat di stack"
+ ],
+ "JR-03": [
+  "Satu cabang `int` primitif, jadi tipe ternary menjadi `int` dan `limitKhusus` yang null di-unbox; buat kedua cabang `Integer`",
+  "Variabel `premium` bertipe boolean primitif sehingga tidak boleh false bila cabang lainnya bernilai null di runtime",
+  "`Integer` tidak boleh menampung hasil ternary; JVM melempar NPE setiap kali hasil ternary diberikan ke wrapper",
+  "Ternary selalu mengevaluasi kedua cabang sebelum memilih, sehingga `limitKhusus` dibaca walau `premium` bernilai true"
+ ],
+ "JR-04": [
+  "`j` = 12 dan `i` = 7; pasti menurut JLS, tetapi dua efek samping dalam satu ekspresi sulit dibaca dan di-review",
+  "`j` = 11 dan `i` = 7, karena kedua kenaikan dijalankan setelah penjumlahan selesai sesuai aturan operator postfix di JLS",
+  "`j` = 12 dan `i` = 6, karena `++i` dan `i++` pada variabel yang sama digabung compiler menjadi satu kenaikan saja",
+  "Hasilnya tidak terdefinisi seperti di C, sehingga nilai `j` bisa berbeda antara JVM HotSpot dan OpenJ9 di produksi"
+ ],
+ "JR-05": [
+  "Saat sisi kanan kurang memberi tipe: `new ArrayList<>()` jadi `ArrayList<Object>`, `var x = 10` jadi `int`, bukan `long`",
+  "Saat dipakai di loop for-each, karena `var` di sana selalu disimpulkan sebagai `Object` terlepas dari tipe elemennya",
+  "Saat objek dibuat lewat factory method, karena `var` hanya bisa menyimpulkan tipe dari konstruktor yang dipanggil `new`",
+  "Saat variabel diubah nilainya kemudian, karena `var` menyimpulkan ulang tipe setiap kali variabel di-assign nilai baru"
+ ],
+ "JR-06": [
+  "Label panah tidak pernah jatuh ke case berikutnya, dan switch expression pada enum wajib menangani semua konstanta",
+  "Switch expression menambahkan `break` otomatis hanya pada case terakhir, sehingga case di tengah tetap harus diberi `break`",
+  "Compiler menolak switch pada String di Java modern, sehingga kanal harus diubah dulu menjadi enum sebelum di-switch",
+  "Switch expression mengurutkan case secara alfabetis saat kompilasi, sehingga urutan tulisan tidak memengaruhi hasil"
+ ],
+ "JR-07": [
+  "`pilih(long)`: fase 1 hanya mengizinkan widening tanpa boxing dan varargs, dan `int` ke `long` cocok di fase itu",
+  "`pilih(Integer)`: compiler selalu memilih tipe yang paling dekat dengan literal, dan `Integer` adalah pasangan `int`",
+  "`pilih(int...)`: varargs paling spesifik karena tipe elemennya `int` persis sama dengan tipe argumen yang dikirim",
+  "Error kompilasi ambigu, karena ketiga overload sama-sama bisa menerima argumen `int` tanpa cast eksplisit"
+ ],
+ "JR-08": [
+  "Yang dikirim salinan referensi: mengganti referensi lokal tidak terlihat pemanggil, mengubah isi objek terlihat",
+  "Java mengirim objek dengan pass-by-reference, tetapi `new` di dalam method membuat salinan baru milik pemanggil juga",
+  "`StringBuilder` immutable seperti `String`, sehingga `append` mengembalikan objek baru yang otomatis dipakai pemanggil",
+  "Parameter method selalu `final` secara implisit, sehingga assignment `sb = new StringBuilder(...)` diabaikan compiler"
+ ],
+ "JR-09": [
+  "Varargs `T...` tidak bisa berisi primitif, jadi `T = int[]` dan hasilnya list berisi satu elemen, yaitu array itu",
+  "`asList` hanya mengambil elemen pertama array primitif karena `int` tidak bisa di-box secara massal oleh JVM",
+  "Array `int[]` selalu dibungkus menjadi `Integer[]` oleh compiler, tetapi ukuran list dihitung dari dimensi array",
+  "`asList` mengembalikan tampilan berukuran tetap, dan ukuran tampilan selalu 1 sampai elemen pertama diakses"
+ ],
+ "JR-10": [
+  "Tanpa `Locale`, keduanya memakai locale default JVM yang bisa berbeda antara server dan laptop developer",
+  "Tanpa `Locale`, keduanya selalu memakai `Locale.ROOT`, yang tidak mengenal pemisah ribuan untuk mata uang Rupiah",
+  "`Locale` wajib diberikan karena `String.format` melempar exception bila locale default JVM tidak didukung CLDR",
+  "`Locale` eksplisit hanya diperlukan untuk Rupiah, karena mata uang lain selalu memakai format internasional tetap"
+ ],
+ "JR-11": [
+  "`label()` milik subclass berjalan sebelum field initializer subclass; `tier` konstanta waktu kompilasi yang di-inline",
+  "Konstruktor induk menjalankan `label()` milik induk lebih dulu, lalu hasilnya ditimpa versi subclass saat field diisi",
+  "Field `manfaat` bertipe `List` sehingga selalu null sampai method `add` pertama kali dipanggil oleh kode pemakai",
+  "`tier` disimpan di blok static sehingga sudah terisi, sedangkan `manfaat` disimpan di blok instance yang belum jalan"
+ ],
+ "JR-12": [
+  "Field dipilih saat kompilasi dari tipe referensi, sedangkan method yang di-override dipilih saat runtime",
+  "Field `kode` di subclass bersifat private sehingga tidak terlihat, dan JVM membaca field induk sebagai gantinya",
+  "Konstruktor `NotifikasiSms` belum menjalankan field initializer saat `n.kode` dibaca, sehingga nilai induk dipakai",
+  "Method `kanal()` di-cache JIT dari subclass, sedangkan field selalu dibaca langsung dari memori milik class induk"
+ ],
+ "JR-13": [
+  "Dari paket lain, protected hanya boleh diakses lewat referensi bertipe subclass itu sendiri (JLS 6.6.2)",
+  "Protected dari paket lain hanya boleh dibaca di dalam konstruktor subclass, bukan di method biasa seperti ini",
+  "Field protected otomatis menjadi private saat diwarisi lintas paket, sehingga hanya objek `this` yang bisa membacanya",
+  "Akses ditolak hanya karena `saldo` bertipe `long`; field protected bertipe objek tetap boleh dibaca lewat tipe induk"
+ ],
+ "JR-14": [
+  "Static nested sebagai default; inner hanya bila perlu objek luar, karena ia menahan referensi tersembunyi ke objek itu",
+  "Inner sebagai default karena lebih cepat diakses, sedangkan static nested butuh refleksi untuk membaca field luar",
+  "Static nested hanya untuk konstanta, sedangkan inner wajib dipakai bila class bantu punya method atau state sendiri",
+  "Keduanya identik setelah kompilasi; `static` hanya mengubah cara penulisan `new` dan tidak berpengaruh ke memori"
+ ],
+ "JR-15": [
+  "Yang pertama sah (kovarian, akses lebih luas, exception lebih sempit); yang kedua tidak (akses sempit, `Exception`)",
+  "Keduanya sah, karena aturan override hanya memeriksa nama dan parameter, sedangkan return dan exception bebas",
+  "Yang pertama tidak sah karena tipe return harus sama persis, sedangkan yang kedua sah karena `Exception` mencakup semua",
+  "Keduanya tidak sah, karena method protected tidak boleh di-override menjadi public maupun menjadi package-private"
+ ],
+ "JR-16": [
+  "`clone()` menyalin nilai field; field list berisi referensi, sehingga asal dan salinan memakai list yang sama",
+  "`clone()` memanggil konstruktor tanpa argumen lalu menyalin field public saja, sehingga field private ikut dibagi",
+  "List di dalam objek otomatis di-intern oleh JVM, sehingga semua salinan `Nasabah` selalu menunjuk list yang sama",
+  "`Cloneable` membuat salinan dalam untuk koleksi, tetapi salinan dangkal untuk field lain seperti objek alamat"
+ ],
+ "JR-17": [
+  "`final` hanya mengunci referensi; objek mutable yang dikirim atau dikembalikan tanpa disalin tetap bisa diubah",
+  "`final` hanya berlaku saat kompilasi, sehingga refleksi di kode biasa bebas mengganti nilai field private final",
+  "Field private final bisa diubah lewat subclass karena subclass mewarisi akses penuh ke field private induknya",
+  "JVM mengabaikan `final` pada field koleksi demi performa, sehingga isi dan referensinya sama-sama bisa diganti"
+ ],
+ "JR-18": [
+  "Konstruktor `Uang` menormalkan skala ke digit minor mata uang, sehingga keduanya menjadi `1500000.00`",
+  "`Uang` membandingkan nilai dengan `toString()`, dan `toString` BigDecimal membuang angka nol di belakang koma",
+  "`Uang` memakai `double` di dalamnya, dan `double` tidak membedakan 1500000 dengan 1500000.00 saat dibandingkan",
+  "`BigDecimal.equals` memang mengabaikan skala; yang membedakan hanya `hashCode`, dan `Uang` menimpa `hashCode`"
+ ],
+ "JR-19": [
+  "Ordinal adalah posisi deklarasi; menyisipkan atau mengurutkan ulang konstanta diam-diam mengubah arti data lama",
+  "Ordinal dihitung ulang setiap JVM start dari hash nama konstanta, sehingga nilainya berbeda antar deployment",
+  "Ordinal disimpan sebagai byte sehingga enum dengan lebih dari 127 konstanta akan meluap dan bernilai negatif",
+  "Ordinal tidak bisa dibaca kembali menjadi enum tanpa refleksi, sehingga query JPA selalu memuat semua baris"
+ ],
+ "JR-20": [
+  "`return` di `finally` membuang exception yang sedang terjadi dan mengganti hasil, sehingga bug tersembunyi",
+  "`finally` dengan `return` membuat method selalu mengembalikan -1 walaupun try berhasil, tetapi exception tetap dilempar",
+  "Exception dari try dicatat sebagai suppressed pada nilai return, sehingga hanya bisa dibaca lewat debugger JVM",
+  "javac menolak kode ini sejak Java 17, sehingga ia hanya berbahaya di proyek yang masih memakai Java lama"
+ ],
+ "JR-21": [
+  "`Caused by`: exception yang dibungkus, akar masalah biasanya yang terakhir; `... 2 more`: frame sama yang diringkas",
+  "`Caused by` menandai exception yang terjadi bersamaan di thread lain; `... 2 more` berarti dua exception lain dibuang",
+  "`Caused by` adalah exception dari blok finally; `... 2 more` berarti stack trace terpotong karena melebihi batas log",
+  "`Caused by` selalu exception paling awal yang ditulis aplikasi; `... 2 more` adalah jumlah retry yang sudah dilakukan"
+ ],
+ "JR-22": [
+  "Optimasi `OmitStackTraceInFastThrow`: setelah NPE berulang di kode terkompilasi C2, JVM membuang stack trace",
+  "Logger mengompresi exception yang sama berulang kali dan hanya mencetak stack trace pada kemunculan ke-1000",
+  "NPE di virtual thread tidak punya stack trace karena stack-nya disimpan di heap dan sudah dibersihkan GC",
+  "Helpful NPE dimatikan secara default di produksi, sehingga pesan dan stack trace hanya muncul saat debugging"
+ ],
+ "JR-23": [
+  "`FileNotFoundException` adalah subclass `IOException`; alternatif multi-catch tidak boleh saling turunan",
+  "`IOException` adalah checked exception, sedangkan multi-catch hanya boleh berisi unchecked exception saja",
+  "Multi-catch hanya boleh berisi tepat dua tipe dari paket berbeda, sedangkan keduanya berasal dari `java.io`",
+  "`FileNotFoundException` harus ditulis lebih dulu daripada `IOException` karena urutan multi-catch dicek compiler"
+ ],
+ "JR-24": [
+  "For-each memakai iterator yang mendeteksi perubahan list; hapus lewat `Iterator.remove()` atau `removeIf`",
+  "`ArrayList` tidak thread-safe, sehingga `remove` dari thread yang sama pun dianggap akses bersamaan oleh JVM",
+  "`remove(Object)` mencari dari belakang list sehingga indeks kacau; pakai `remove(int)` atau `Collections.sort` dulu",
+  "For-each menyalin list di awal loop, jadi `remove` mengubah salinan; pakai for klasik dengan indeks maju saja"
+ ],
+ "JR-25": [
+  "`floorEntry(nominal)`: entri dengan key terbesar ≤ nominal, O(log n) karena `TreeMap` adalah red-black tree",
+  "`ceilingEntry(nominal)`: entri dengan key terkecil ≥ nominal, O(1) karena `TreeMap` menyimpan indeks hash per key",
+  "`get(nominal)` dengan pembulatan ke ambang terdekat, O(log n) karena `TreeMap` mengurutkan key saat dibaca",
+  "`headMap(nominal).size()`: jumlah jenjang di bawah nominal, O(1) karena `headMap` menyalin data sekali"
+ ],
+ "JR-26": [
+  "`TreeSet` menganggap sama bila `compare` bernilai 0, bukan `equals`; tambahkan pembeda seperti `thenComparing`",
+  "`TreeSet` memanggil `hashCode` untuk mendeteksi duplikat, dan record `Rekening` menghasilkan hash dari saldo saja",
+  "`TreeSet` hanya menyimpan satu elemen per bucket saldo; perbesar kapasitas awal agar elemen kedua punya tempat",
+  "`Comparator.comparingLong` tidak stabil sehingga elemen dengan saldo sama tertimpa; pakai `comparingDouble`"
+ ],
+ "JR-27": [
+  "Koleksi immutable dari `List.of` menolak null bahkan saat `contains`, sedangkan `ArrayList` mengizinkan null",
+  "`List.of` menyimpan elemen di array primitif sehingga null tidak bisa dibandingkan, sedangkan `ArrayList` bisa",
+  "`List.of` mengembalikan tampilan dari `Arrays.asList`, dan `contains` milik `Arrays.asList` selalu menolak null",
+  "`ArrayList` membuang null saat disalin dari `List.of`, sehingga `contains(null)` di sana pasti mengembalikan false"
+ ],
+ "JR-28": [
+  "Byte UTF-8 dibaca dengan charset lain sehingga é tampil dua karakter; sepakati charset dan sebutkan eksplisit",
+  "Database menyimpan kolom nama sebagai ASCII sehingga huruf beraksen dipotong; ubah tipe kolom ke VARCHAR2",
+  "File CSV memakai BOM yang tidak dikenali Java; hapus tiga byte pertama dan nama akan terbaca dengan benar",
+  "Huruf beraksen dinormalisasi Unicode ke bentuk NFD; panggil `Normalizer.normalize` sebelum disimpan ke database"
+ ],
+ "JR-29": [
+  "`Files` memakai decoder yang melaporkan byte rusak sebagai exception; Reader biasa menggantinya dengan U+FFFD",
+  "`Files` membaca dengan charset ISO-8859-1 secara default, sedangkan `InputStreamReader` memakai UTF-8 sejak JDK 18",
+  "`Files` memvalidasi seluruh file sebelum membaca, sedangkan Reader hanya memvalidasi baris pertama file itu",
+  "`InputStreamReader` mengubah file Latin-1 menjadi UTF-8 otomatis karena mendeteksi charset dari isi file"
+ ],
+ "JR-30": [
+  "Data masih di buffer memori; tertulis saat `flush()`, saat buffer penuh, atau saat writer ditutup",
+  "Sistem operasi menahan tulisan sampai file dibuka proses lain, sehingga `Files.size` membaca ukuran lama",
+  "`BufferedWriter` menulis ke file sementara lalu mengganti nama file asli saat program Java selesai berjalan",
+  "Data baru ditulis setelah garbage collector membersihkan objek writer, sehingga harus menunggu GC berikutnya"
+ ],
+ "JR-31": [
+  "`readObject` bisa membangun class apa pun di classpath (gadget chain) tanpa konstruktor; hindari atau filter",
+  "Data serialisasi tidak terenkripsi, sehingga risikonya hanya kebocoran isi; cukup enkripsi stream dengan TLS",
+  "Deserialisasi lambat sehingga penyerang bisa memicu DoS; cukup batasi ukuran stream yang dibaca aplikasi",
+  "`serialVersionUID` bisa ditebak penyerang untuk memalsukan objek; cukup ganti nilainya dengan angka acak besar"
+ ],
+ "JR-32": [
+  "Suntikkan `Clock`, ubah waktu sekarang ke zona Asia/Jakarta, bandingkan jamnya; test memakai `Clock.fixed`",
+  "Setel `-Duser.timezone=Asia/Jakarta` di server agar `LocalDateTime.now()` otomatis mengikuti waktu WIB",
+  "Simpan cut-off sebagai 08.00 UTC di konfigurasi, lalu bandingkan dengan `LocalTime.now()` di server UTC",
+  "Panggil `Instant.now()` lalu tambahkan 7 jam secara manual sebelum dibandingkan dengan jam cut-off 15.00"
+ ],
+ "JR-33": [
+  "`plusMonths` menjepit ke akhir bulan pendek, lalu tanggal 31 tidak kembali; hitung `akad.plusMonths(n)`",
+  "`plusMonths` menambah 30 hari tetap, sehingga jatuh tempo bergeser satu hari setiap bulan bertanggal 31",
+  "`plusMonths` melempar `DateTimeException` untuk tanggal 31 Februari, sehingga cicilan kedua tidak terbentuk",
+  "`plusMonths` mengikuti zona server, sehingga hasilnya bisa mundur satu hari bila server memakai UTC"
+ ],
+ "JR-34": [
+  "Pola memakai `YYYY` (tahun berbasis minggu), bukan `uuuu`; akhir Desember bisa masuk minggu pertama tahun depan",
+  "Pola memakai `DD` (hari dalam tahun), bukan `dd`, sehingga tanggal 28 dianggap hari ke-362 dan bergeser tahun",
+  "Server memakai zona UTC sehingga 28 Desember malam WIB dianggap 29 Desember dan dibulatkan ke tahun berikutnya",
+  "Formatter memakai kalender Buddha untuk locale id-ID, yang tahunnya berbeda dari kalender Gregorian"
+ ],
+ "JR-35": [
+  "`split` menerima regex dan `.` cocok dengan karakter apa saja; tulis `\"\\\\.\"` atau `Pattern.quote(\".\")`",
+  "`split` membuang semua karakter angka nol di antara titik, sehingga hasilnya array kosong setelah dibersihkan",
+  "`split` hanya menerima pemisah berupa koma; untuk titik harus memakai `StringTokenizer` dengan mode regex",
+  "`split` mengembalikan array kosong bila string mengandung lebih dari dua pemisah yang sama berturut-turut"
+ ],
+ "JR-36": [
+  "`run()` method biasa di thread pemanggil; `start()` membuat thread baru yang menjalankan `run()`, hanya sekali",
+  "`run()` membuat thread baru tanpa nama, sedangkan `start()` memakai thread dari pool bawaan JVM yang sudah ada",
+  "`start()` menjalankan `run()` di thread pemanggil lalu menunggu selesai, sedangkan `run()` langsung kembali segera",
+  "Keduanya membuat thread baru; bedanya `start()` menunggu thread selesai sebelum kembali ke pemanggilnya"
+ ],
+ "JR-37": [
+  "Method yang memblok membersihkan flag saat melempar `InterruptedException`; pulihkan dengan `interrupt()` atau lempar ulang",
+  "Flag interrupt hanya berlaku sampai thread berikutnya dijadwalkan, sehingga catch cukup mencatat log saja",
+  "`isInterrupted()` selalu false di dalam catch karena exception sudah menangani interrupt; tidak perlu tindakan apa pun",
+  "JVM menyetel ulang flag secara otomatis setelah blok catch selesai, sehingga pemanggil tetap mengetahuinya"
+ ],
+ "JR-38": [
+  "Setelah bangun, kondisi bisa sudah berubah atau bangunnya palsu (spurious wakeup), jadi harus dicek ulang",
+  "`wait()` di dalam `if` tidak dikompilasi, karena compiler mewajibkan `wait` berada di dalam blok perulangan",
+  "`while` membuat thread memegang monitor lebih lama, sehingga `notify` dari thread lain pasti diterima tepat waktu",
+  "`if` hanya memeriksa kondisi sekali per JVM, sedangkan `while` memeriksanya ulang setiap kali GC selesai berjalan"
+ ],
+ "JR-39": [
+  "Kunci kedua rekening dengan urutan sama di semua transaksi, misalnya nomor terkecil dulu, atau `tryLock` bertimeout",
+  "Ganti `synchronized` dengan `volatile` pada saldo kedua rekening, sehingga tidak ada lagi thread yang perlu menunggu",
+  "Naikkan prioritas thread `transfer-A-ke-B` agar selalu mendapat kunci lebih dulu dibanding thread transfer lainnya",
+  "Tambahkan `Thread.sleep` acak sebelum mengambil kunci kedua, sehingga dua thread tidak bertabrakan pada saat yang sama"
+ ],
+ "JR-40": [
+  "I/O native dilaporkan RUNNABLE; banyak thread RUNNABLE di pembacaan socket berarti menunggu sistem lain, bukan CPU",
+  "RUNNABLE berarti thread sedang memakai CPU, sehingga core banking pasti lambat karena server kita kehabisan core",
+  "Thread yang menunggu socket seharusnya WAITING; status RUNNABLE menandakan bug di driver jaringan JVM itu",
+  "RUNNABLE muncul karena thread dump mengambil sampel sebelum socket terbuka, sehingga statusnya belum diperbarui"
+ ],
+ "JR-41": [
+  "Deadlock: write lock menunggu semua pembaca selesai, termasuk dirinya sendiri; upgrade tidak didukung",
+  "Read lock otomatis di-upgrade menjadi write lock karena dipegang thread yang sama (reentrant)",
+  "`writeLock().lock()` melempar `IllegalMonitorStateException` karena read lock belum dilepas lebih dulu",
+  "Write lock diberikan segera, lalu read lock milik thread lain dibatalkan dan mereka harus membaca ulang"
+ ],
+ "JR-42": [
+  "Baca optimistis tidak mengunci; penulis bisa mengubah field di tengah, jadi nilai baru sah bila `validate` true",
+  "`tryOptimisticRead` hanya berlaku 1 milidetik, dan `validate` memperpanjang masa berlakunya untuk bacaan berikutnya",
+  "`validate` melepas kunci baca yang diambil `tryOptimisticRead`; tanpa itu penulis menunggu selamanya",
+  "`validate` menyalin nilai field ke cache CPU lokal, sehingga pembacaan setelahnya lebih cepat dan konsisten"
+ ],
+ "JR-43": [
+  "Thread saat ini langsung mengerjakan separuh pekerjaan alih-alih menganggur menunggu, dan antrean lebih sedikit",
+  "Mem-fork keduanya melempar exception karena satu task hanya boleh punya satu subtask aktif di antrean pada satu waktu",
+  "`compute()` lebih cepat karena dijalankan di thread baru khusus, sedangkan `fork()` memakai thread lama dari pool",
+  "`join()` hanya bisa dipanggil sekali per pool, sehingga dua `join` berturut-turut membuat task kedua tertunda"
+ ],
+ "JR-44": [
+  "`Semaphore` 3 izin: `tryAcquire` dengan batas waktu sebelum memanggil, `release` di `finally`, gagal cepat bila penuh",
+  "Buat `Executors.newFixedThreadPool(3)` berisi virtual thread, sehingga hanya tiga panggilan bisa berjalan",
+  "Tandai method pemanggil dengan `synchronized` dan jalankan tiga instance aplikasi untuk tiga panggilan serentak",
+  "Atur `jdk.virtualThreadScheduler.parallelism=3` agar JVM hanya menjalankan tiga virtual thread pada satu waktu"
+ ],
+ "JR-45": [
+  "Inisialisasi static gagal sekali sehingga class ditandai rusak; akar masalah ada di cause error pertama di log",
+  "Class di-unload GC setelah error pertama, sehingga request berikutnya tidak menemukan file `.class`-nya lagi",
+  "Dua class loader memuat class yang sama, sehingga error berbeda muncul tergantung loader yang dipakai request",
+  "Error pertama berasal dari JIT yang gagal mengompilasi blok static; matikan JIT dengan `-Xint` agar normal"
+ ],
+ "JR-46": [
+  "Konstanta waktu kompilasi ditempel compiler ke class pemakai, jadi class pemiliknya tak perlu diinisialisasi",
+  "Field `static final` dibaca dari constant pool JVM yang terpisah dari class, jadi blok static tidak pernah dipanggil",
+  "Blok static hanya jalan saat objek pertama dibuat dengan `new`; membaca field static tidak pernah memicunya",
+  "String literal disimpan di string pool, dan JVM melewati inisialisasi semua class yang hanya berisi String"
+ ],
+ "JR-47": [
+  "Dua class bernama sama dimuat dua class loader berbeda dan dianggap dua tipe berbeda oleh JVM",
+  "Class X dikompilasi dengan dua versi Java berbeda, sehingga format bytecode-nya tidak cocok saat di-cast",
+  "Objek X sudah diserialisasi lalu dibaca ulang, sehingga identitas class-nya hilang dan cast ditolak",
+  "Modul unnamed tidak boleh di-cast ke modul lain, sehingga X harus dipindah ke modul bernama yang sama"
+ ],
+ "JR-48": [
+  "`%` = on-stack replacement pada loop yang berjalan; made not entrant = versi itu diganti atau dideoptimasi",
+  "`%` = persentase waktu CPU method itu; made not entrant = method dilarang dipanggil karena terlalu lambat",
+  "`%` = method sinkron (`synchronized`); made not entrant = method masih menunggu kunci untuk dijalankan",
+  "`%` = kompilasi gagal sebagian; made not entrant = method dikembalikan ke interpreter selamanya oleh JVM"
+ ],
+ "JR-49": [
+  "Literal String tetap dirujuk kuat oleh string pool selama class pemakainya dimuat, jadi tak pernah lemah",
+  "`WeakHashMap` membandingkan key dengan `==`, dan literal String selalu dianggap key baru sehingga tak dihapus",
+  "GC tidak pernah memeriksa referensi lemah yang key-nya String karena String disimpan di Metaspace",
+  "`WeakHashMap` hanya membersihkan entri saat ukurannya melebihi kapasitas awal, bukan saat GC berjalan"
+ ],
+ "JR-50": [
+  "`@Override` beretensi SOURCE: dibuang compiler dan tidak ada di file `.class`, jadi tak terlihat refleksi",
+  "`getAnnotation` hanya membaca anotasi buatan sendiri, bukan anotasi dari paket `java.lang` seperti `@Override`",
+  "`@Override` disimpan di class induk, bukan di method subclass, sehingga harus dibaca dari superclass-nya",
+  "Anotasi method hanya terlihat lewat `getDeclaredAnnotations`, sedangkan `getAnnotation` khusus anotasi class"
+ ],
+ "JR-51": [
+  "Handler membiarkan `InvocationTargetException` keluar; tangkap dan lempar `getCause()` agar exception asli sampai",
+  "Interface tidak mendeklarasikan `IOException`, jadi proxy selalu membungkus checked exception apa pun dari target",
+  "Proxy JDK hanya mendukung unchecked exception; ubah `IOException` di target menjadi `RuntimeException`",
+  "Target harus ditandai `@Audit` agar handler mengenali exception-nya dan meneruskannya tanpa membungkus"
+ ],
+ "JR-52": [
+  "Internal JDK dienkapsulasi kuat (JEP 403); pakai API publik, atau `--add-opens java.base/java.lang` secara eksplisit",
+  "`setAccessible` butuh SecurityManager aktif sejak JDK 17; jalankan dengan `-Djava.security.manager=allow`",
+  "Field `value` di String sudah dihapus sejak compact strings, jadi pakai `getDeclaredField(\"coder\")` sebagai gantinya",
+  "Refleksi ke `java.lang` hanya boleh dari thread utama; pindahkan pemanggilan ke `main` agar tidak ditolak"
+ ],
+ "JR-53": [
+  "Processor berjalan di javac saat kompilasi tanpa biaya runtime; refleksi tiap eksekusi dan gagal belakangan",
+  "Processor memakai refleksi juga, tetapi hasilnya di-cache di file `.class` sehingga hanya lambat saat aplikasi start",
+  "Refleksi berjalan saat kompilasi bila class diberi `@Retention(RUNTIME)`, sedangkan processor saat runtime",
+  "Processor hanya bisa membaca anotasi RUNTIME, sedangkan refleksi bisa membaca anotasi SOURCE dan CLASS"
+ ],
+ "JR-54": [
+  "`invokeExact` menuntut tipe pemanggilan sama persis dengan tipe handle, termasuk return `BigDecimal`",
+  "`invokeExact` hanya untuk method static; method instance seperti `keRupiah` harus dipanggil dengan `invoke`",
+  "Hasil `invokeExact` selalu primitif, sehingga menampungnya ke `Object` memicu boxing yang dilarang",
+  "`invokeExact` memeriksa akses private setiap panggilan, dan `Object` tidak punya hak akses ke handle itu"
+ ],
+ "JR-55": [
+  "Paket itu tidak di-export pemiliknya, jadi tipe public di dalamnya tak terlihat dari modul lain",
+  "Modul penyusup lupa `requires transitive`, sehingga paket internal tidak ikut terbaca dari modul API",
+  "Class `Validasi` bersifat final, dan modul lain tidak boleh mengimpor class final dari modul berbeda",
+  "Paket internal harus diberi anotasi `@Exported` agar compiler mengizinkan import dari modul lain"
+ ],
+ "JR-56": [
+  "`exports` untuk memakai tipe public; `opens` untuk refleksi dalam saat runtime, dibutuhkan Jackson/JPA pada field private",
+  "`exports` untuk refleksi dalam ke field private; `opens` untuk tipe public, sehingga Jackson/JPA cukup memakai `opens` saat kompilasi",
+  "Keduanya sama; `opens` hanya nama lama dari `exports` yang dipertahankan sejak Java 9 untuk kompatibilitas",
+  "`opens` untuk subclass dari modul lain, `exports` untuk method static; Jackson/JPA butuh `exports` saja"
+ ],
+ "JR-57": [
+  "`ServiceLoader`: aplikasi menyatakan `uses`, modul QRIS dan VA menyatakan `provides ... with`, ditemukan saat runtime",
+  "`requires transitive` dari modul API ke modul QRIS dan VA, sehingga aplikasi ikut membaca keduanya otomatis",
+  "Refleksi `Class.forName` dengan daftar nama class kanal di file konfigurasi yang dibaca aplikasi saat start pertama",
+  "jlink menggabungkan semua modul menjadi satu, sehingga aplikasi bisa memanggil class QRIS dan VA langsung"
+ ],
+ "JR-58": [
+  "jlink hanya memasukkan modul yang dibutuhkan, lalu membuang info debug, header, man page, dan mengompresi",
+  "jlink mengompilasi aplikasi menjadi native image seperti GraalVM, sehingga JVM tidak lagi diperlukan",
+  "jlink menghapus garbage collector dan JIT dari runtime, sehingga ukuran turun drastis dengan biaya performa",
+  "jlink mengunduh modul JDK saat aplikasi pertama kali berjalan, sehingga image awal hanya berisi kode aplikasi"
+ ],
+ "JR-59": [
+  "Bukan; TCP aliran byte tanpa batas pesan, jadi bingkai pesan dan ulangi read sampai lengkap (`readFully`)",
+  "Ya; MTU jaringan Windows hanya 3 byte untuk koneksi loopback, jadi perbesar MTU di konfigurasi OS",
+  "Ya; Nagle's algorithm memecah pesan, jadi matikan dengan `setTcpNoDelay(true)` agar pesan utuh diterima",
+  "Bukan; ini perilaku `BufferedInputStream`, jadi hapus buffer dan baca langsung dari socket mentah"
+ ],
+ "JR-60": [
+  "Socket tanpa batas waktu baca menunggu selamanya; pasang connect timeout dan `setSoTimeout`, plus deadline total",
+  "Virtual thread tidak punya timeout bawaan; ganti dengan platform thread yang otomatis berhenti setelah 30 detik",
+  "TCP keepalive default 10 detik akan memutus koneksi; cukup aktifkan `SO_KEEPALIVE` di setiap socket klien",
+  "Core banking wajib mengirim heartbeat; cukup tambahkan `Thread.sleep` di loop baca agar tidak memblok selamanya"
+ ],
+ "JR-61": [
+  "Socket hampir selalu bisa ditulisi, jadi `OP_WRITE` permanen membuat `select()` langsung kembali dan CPU 100%",
+  "`OP_WRITE` dan `OP_READ` tidak boleh terdaftar bersamaan karena Selector hanya memantau satu operasi per channel",
+  "Mendaftarkan `OP_WRITE` membuat koneksi menjadi blocking sampai semua data terkirim ke klien di ujung lain",
+  "`OP_WRITE` mengosongkan buffer baca, sehingga data masuk yang belum diproses akan hilang bila terus terdaftar"
+ ],
+ "JR-62": [
+  "Antrean backlog untuk `accept` penuh; setel backlog eksplisit dan panggil `accept` dalam loop sampai null",
+  "Batas file descriptor 100 per proses di Windows tercapai; naikkan ulimit sebelum menjalankan server",
+  "Selector hanya bisa memantau 64 channel di Windows, sehingga koneksi ke-65 dan seterusnya ditolak",
+  "Port ephemeral klien habis karena semua koneksi memakai port yang sama; pakai port acak di setiap klien"
+ ],
+ "JR-63": [
+  "Tanpa mode, provider memakai `AES/ECB/PKCS5Padding`: blok sama menghasilkan ciphertext sama, tanpa integritas",
+  "\"AES\" berarti AES-128 tanpa padding, sehingga data rekening yang panjangnya bukan kelipatan 16 terpotong",
+  "\"AES\" memilih mode GCM dengan IV nol, sehingga setiap enkripsi memakai IV yang sama dan isinya bocor lewat XOR",
+  "\"AES\" memakai kunci bawaan JDK bila kunci tidak diberikan, sehingga siapa pun bisa membuka ciphertext-nya"
+ ],
+ "JR-64": [
+  "Keystream sama: XOR dua ciphertext = XOR dua plaintext, dan kunci autentikasi bisa diturunkan untuk memalsu tag",
+  "Ciphertext keduanya identik sehingga penyerang tahu dua data itu sama, tetapi isi plaintext tetap tidak bisa dibaca",
+  "Dekripsi data kedua gagal dengan `AEADBadTagException` karena tag pertama menimpa tag kedua di memori Cipher",
+  "Tidak ada akibat selama kunci 256 bit, karena GCM menurunkan IV baru dari kunci untuk setiap blok data"
+ ],
+ "JR-65": [
+  "AAD tidak dienkripsi tetapi ikut diautentikasi; dekripsi dengan ID rekening lain gagal, ciphertext tak bisa dipindah",
+  "AAD adalah garam tambahan yang membuat kunci berbeda per rekening, sehingga satu kunci yang bocor tidak membuka semua data",
+  "AAD dienkripsi bersama data dan dipakai sebagai IV kedua agar ciphertext lebih panjang dan sulit ditebak",
+  "AAD menyimpan ID rekening di dalam ciphertext supaya bisa dibaca kembali tanpa kunci saat audit dilakukan"
+ ],
+ "JR-66": [
+  "`Random` deterministik: seed sama menghasilkan deret sama dan bisa ditebak dari keluarannya; pakai `SecureRandom`",
+  "`Random` hanya menghasilkan angka genap untuk rentang di atas 100.000, sehingga OTP enam digit mudah ditebak",
+  "`Random` tidak thread-safe, sehingga dua nasabah yang meminta OTP bersamaan selalu mendapat kode yang sama",
+  "`Random` memakai jam sistem sebagai angka acak langsung, sehingga OTP sama untuk semua request di detik yang sama"
+ ],
+ "JR-67": [
+  "Lambda hanya boleh menangkap variabel lokal effectively final; pakai `mapToInt(...).sum()` atau `reduce`",
+  "Lambda dijalankan di thread lain, jadi `total` harus `volatile` agar penjumlahan terlihat oleh method pemanggil",
+  "`forEach` tidak boleh berisi assignment; pindahkan penjumlahan ke `peek` lalu panggil `count()` di akhir stream",
+  "`int` primitif tidak bisa ditangkap lambda; ganti `total` menjadi `Integer` agar autoboxing mengizinkan perubahan"
+ ],
+ "JR-68": [
+  "Method reference terikat mengevaluasi penerima saat dibuat (NPE seketika); lambda baru saat dipanggil",
+  "Keduanya identik setelah kompilasi, sehingga NPE selalu muncul saat `get()` dipanggil, bukan saat dibuat",
+  "Lambda melempar NPE saat dibuat karena menangkap null, sedangkan method reference baru saat dipanggil",
+  "Method reference mengembalikan null bila penerimanya null, sedangkan lambda melempar NPE saat `get()` dipanggil"
+ ],
+ "JR-69": [
+  "Elemen mengalir satu per satu melewati seluruh pipeline; operasi stateful seperti `sorted` menjadi penghalang",
+  "Stream memproses tiap tahap untuk semua elemen sekaligus; urutan log itu hanya efek optimasi JIT sementara",
+  "`filter` selalu dijalankan sebelum `map` untuk semua elemen; `parallel()` yang membuat urutannya berselang-seling",
+  "Urutan itu acak karena stream tidak menjamin urutan; tambahkan `forEachOrdered` agar tahap berjalan berurutan"
+ ],
+ "JR-70": [
+  "Membantu untuk data besar CPU-bound tanpa state bersama; merugikan untuk data kecil, I/O, dan butuh urutan",
+  "Selalu membantu bila jumlah core lebih dari dua, karena commonPool membagi rata kerja ke semua core yang tersedia",
+  "Membantu untuk operasi I/O karena setiap elemen mendapat thread sendiri dari pool virtual thread JVM",
+  "Merugikan hanya bila elemen berjenis `BigDecimal`, karena `BigDecimal` tidak thread-safe saat dijumlahkan"
+ ],
+ "JR-71": [
+  "`toMap(rekening, nominal, BigDecimal::add, TreeMap::new)`: fungsi gabung untuk key ganda, TreeMap untuk urutan",
+  "`toMap(rekening, nominal)` lalu sort map hasilnya; key ganda otomatis dijumlahkan bila value bertipe `BigDecimal`",
+  "`groupingBy(rekening)` lalu `summingDouble(nominal)`, karena `BigDecimal` tidak bisa dijumlahkan di collector",
+  "`toConcurrentMap(rekening, nominal)` karena versi concurrent mengizinkan key ganda dan mempertahankan urutan"
  ]
 }

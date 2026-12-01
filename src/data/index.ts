@@ -14,6 +14,8 @@ import { javaModernModules, javaModernSource, javaModernTracks } from './java-mo
 import { dsaExtraModules, dsaExtraSource } from './dsa-extra';
 import { javaCoreModules, javaCoreSource, javaCoreTracks } from './java-core';
 import { javaReviewModules, javaReviewSource } from './java-backend-review';
+import { javaRoadmapBahasaModules, javaRoadmapSource } from './java-roadmap-bahasa';
+import { javaRoadmapPlatformModules } from './java-roadmap-platform';
 import { goModernModules, goModernSource } from './go-modern';
 import { goExtraModules, goExtraSource } from './go-extra';
 import { nodeCoreModules, nodeCoreSource, nodeCoreTracks } from './node-core';
@@ -136,7 +138,8 @@ const java = numbered({
     insertTracks(gen(javaGen).tracks, javaModernTracks, 'Java Functional & Lambda', 'after'),
     javaCoreTracks, 'Java Fundamentals', 'after',
   ),
-  sources: [...(gen(javaGen).sources ?? []), javaCoreSource, javaModernSource, dsaExtraSource, javaReviewSource],
+  sources: [...(gen(javaGen).sources ?? []), javaCoreSource, javaModernSource, dsaExtraSource, javaReviewSource, javaRoadmapSource],
+  // Pelengkap roadmap disisipkan setelah modul review (beberapa jangkarnya, mis. jc-concurrenthashmap, berasal dari sana).
   modules: insertModulesAfter([
     ...withTrack(algorithms.modules, 'Strategi Algoritma'),
     ...dsaExtraModules.filter((m) => m.id === BIG_O),
@@ -144,7 +147,7 @@ const java = numbered({
     ...javaModernModules,
     ...javaCoreModules,
     ...dsaExtraModules.filter((m) => m.id !== BIG_O),
-  ], javaReviewModules),
+  ], [...javaReviewModules, ...javaRoadmapBahasaModules, ...javaRoadmapPlatformModules]),
   intro: [...(algorithms.intro ?? []), ...(gen(javaGen).intro ?? [])],
 });
 

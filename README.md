@@ -223,6 +223,55 @@ Materi ada di [`src/data/java-backend-review.ts`](src/data/java-backend-review.t
 
 Klaim bahwa `@Cacheable(sync = true)` mencegah stampede juga diperjelas, karena RedisCache bawaan tidak mengunci per key.
 
+### Pelengkap roadmap Java Backend (1 Desember 2026)
+
+Masukan: carousel "Java Backend Roadmap" (19 topik, 224 butir). Setiap butir dipetakan ke materi yang sudah ada, dan
+butir yang sudah dibahas tidak ditulis ulang. Yang sudah tercakup dan dibiarkan: JDBC & SQL, Design Patterns (SOLID,
+DRY/KISS/YAGNI, GoF, DI), Security & Delivery (OWASP, autentikasi, hashing password, testing, Maven/Gradle, Git, Linux,
+Docker, CI/CD, cloud), DSA & System Design, Generics, internal HashMap, CompletableFuture/ExecutorService, virtual
+thread dan structured concurrency, HTTP/REST/TLS/DNS, serta records, sealed, dan pattern matching.
+
+Enam belas modul baru disisipkan tepat setelah modul yang paling dekat topiknya:
+
+| Modul | Track | Isi |
+|---|---|---|
+| Java Dasar yang Sering Menjebak | Java Fundamentals | Rentang dan overflow, promosi dan casting, scope/final/var, autoboxing, presedensi operator, package & import |
+| switch, Label, Overloading, Varargs, Array & Format | Java Fundamentals | Switch statement vs expression, label, fase pemilihan overload, pass-by-value, `Arrays`, format Rupiah dan Locale |
+| OOP Lanjutan | Java Inti | Urutan inisialisasi, method overridable di konstruktor, static, access modifier, aturan override, nested class |
+| Desain Objek | Java Inti | Shallow vs deep copy, class immutable (`Uang`), record yang immutable dangkal, enum kaya, EnumMap/EnumSet |
+| Exception Lanjutan | Java Inti | Aturan finally, multi-catch, precise rethrow, chaining, membaca stack trace, helpful NPE, OmitStackTraceInFastThrow |
+| Collections Lanjutan | Java Inti | Iterator/ListIterator, NavigableMap untuk tarif berjenjang, jebakan TreeSet, perlakuan null |
+| I/O Lanjutan | Java Inti | Byte vs karakter, charset dan mojibake, flush, ByteBuffer/FileChannel, serialisasi dan ObjectInputFilter |
+| Regex & java.time | Java Inti | Regex, ReDoS, Clock dan cut-off WIB, tiga zona Indonesia, plusMonths, Period vs Duration, pola format |
+| Thread Dasar | Java Inti | start vs run, enam status, protokol interrupt, daemon, wait/notify, producer-consumer, jstack deadlock |
+| Concurrency Lanjutan | Java Inti | ReadWriteLock, StampedLock, Fork/Join, CyclicBarrier, Phaser, Semaphore sebagai bulkhead |
+| JVM Lanjutan | Java Inti | Load-link-init, error inisialisasi, class loader dan isolasi, stack per thread, PrintCompilation, reference types, Cleaner |
+| Anotasi, Refleksi, Proxy & MethodHandle | Java Inti | Retensi, enkapsulasi kuat, Method.invoke, dynamic proxy, MethodHandle/VarHandle, annotation processor |
+| Java Module System | Java Inti | module-info, exports vs opens, ServiceLoader, classpath vs module path, jdeps, jlink (29 MB vs JDK 323 MB) |
+| Jaringan di Java | Java Inti | Framing TCP, kode balasan ISO 8583, timeout, server blocking virtual thread, server NIO Selector, backlog, cache DNS |
+| Enkripsi Data di Java | Java Inti | AES-GCM dengan AAD, IV unik, bukti bahaya ECB/IV ulang/`Random`, perbandingan waktu-konstan, manajemen kunci |
+| Lambda & Stream Lanjutan | Java Functional & Lambda | Effectively final, jenis method reference, aliran elemen, `count()` melewati `peek`, collector, parallel stream |
+
+Kode ada di [`labs/java-backend`](labs/java-backend):
+- `roadmap` punya 160 test di JDK 21.
+- `jpms` dibangun, dijalankan, dan di-jlink oleh `bangun.sh`.
+- 77 blok kode di modul identik dengan file lab, dan output yang dikutip (stack trace, jstack, PrintCompilation,
+  ClassCastException, bangun.sh) berasal dari run nyata.
+- 71 soal baru (JR-01 sampai JR-71) punya pilihan ganda.
+
+Beberapa temuan saat lab ikut menjadi materi:
+- Setelah OmitStackTraceInFastThrow aktif untuk satu method, pesan helpful NPE method itu juga hilang.
+- Filter deserialisasi untuk `ArrayList` harus mengizinkan `java.lang.Object`.
+- Server NIO tanpa backlog eksplisit menolak koneksi saat 100 klien datang serentak.
+- `%.2f` dari 2,675 menghasilkan 2,68 di Java.
+- Deoptimization `unstable_if` terlihat di contoh JIT.
+
+Belum dikerjakan: fitur Java 22–25 (ScopedValue final, Stream Gatherers, unnamed variable, flexible constructor bodies,
+compact source file, module import). Bagian ini menunggu JDK 25 untuk verifikasi.
+
+Materi ada di [`src/data/java-roadmap-bahasa.ts`](src/data/java-roadmap-bahasa.ts) dan
+[`src/data/java-roadmap-platform.ts`](src/data/java-roadmap-platform.ts).
+
 ### Tes HackerRank DANA: SDE Lead (Backend) (27 & 30 November 2026)
 
 Dokumen persiapan tes online (PDF 22 halaman: 20 pilihan ganda dalam 4 section + 2 soal coding bertahap, 120 menit)
@@ -277,6 +326,7 @@ Topik yang belum tercakup dokumen sumber ditulis tangan dan digabung lewat `src/
 | Flutter | Dart 3: Records, Patterns & Sealed · Integrasi Native dengan Pigeon · Aksesibilitas · Async Dart (Future, Stream, Isolate) · go_router lanjutan · Firebase · Lokalisasi · Flavors & CI/CD | `dart-modern.ts` |
 | Java & Spring Boot | Java Inti: OOP, String & Exception, Collections & Generics, Maven/Gradle + JUnit, NIO.2 & JDBC, Concurrency & JMM, JVM & GC · Spring: JPA mendalam, Cache/Scheduling/OpenAPI, messaging andal, GraalVM Native | `java-core.ts` |
 | Java (Struktur Data & Algoritma) | Big-O (pembuka track Struktur Data), Heap & Priority Queue, Trie, Union-Find, algoritma graf & topological sort, binary search sebagai pola, bit manipulation | `dsa-extra.ts` |
+| Java & Spring Boot | Pelengkap roadmap Java Backend: 16 modul dasar bahasa sampai JVM, refleksi, JPMS, jaringan, dan kriptografi (lihat bagian di atas) | `java-roadmap-bahasa.ts`, `java-roadmap-platform.ts` |
 | Go | String/rune & time, pola concurrency, reflection & struct tag, CLI dengan cobra, WebSocket & SSE, runtime & GC tuning | `go-extra.ts` |
 | JavaScript & TypeScript | JavaScript Lanjutan: error & debugging, regex & Intl, iterator/generator/Proxy, DOM & Web API, tooling, proyek vanilla JS · TypeScript Tingkat Mahir: conditional types & infer, mapped & template literal types, declaration files, decorators & API client type-safe | `js-advanced.ts` |
 | JavaScript & TypeScript | TanStack Query mendalam, React Hook Form + Zod, Node realtime, BullMQ & Redis, upload & object storage · Vue & Nuxt: Vue 3 dasar, komponen, Pinia & Router, Nuxt, proyek Pencatat Keuangan | `js-ecosystem.ts` |

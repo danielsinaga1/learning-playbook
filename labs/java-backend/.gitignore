@@ -1,3 +1,6 @@
 target/
 *.log
 cp-*.txt
+jpms/out/
+jpms/out-salah/
+jpms/runtime/
