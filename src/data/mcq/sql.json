@@ -1,0 +1,242 @@
+{
+ "SQP-01": [
+  "Perbandingan dengan NULL menghasilkan UNKNOWN, bukan TRUE; pakai `IS NULL`",
+  "PostgreSQL mengubah `= NULL` menjadi `IS NULL` hanya bila kolomnya punya index",
+  "NULL disimpan sebagai string kosong, jadi perbandingan yang benar adalah `= ''`",
+  "Kolom manager_id harus diberi constraint NOT NULL agar perbandingan itu berlaku"
+ ],
+ "SQP-02": [
+  "Baris seri di batas dipilih tanpa jaminan; tambah kolom unik di ORDER BY atau pakai `WITH TIES`",
+  "LIMIT selalu membuang semua baris yang seri, jadi hasilnya bisa kurang dari 5 baris",
+  "Database menolak query karena ORDER BY dengan nilai seri wajib diberi DISTINCT",
+  "LIMIT mengembalikan baris seri menurut urutan insert, jadi hasilnya selalu stabil"
+ ],
+ "SQP-03": [
+  "WHERE menyaring baris sebelum GROUP BY; HAVING menyaring grup setelah agregasi",
+  "WHERE dan HAVING setara; HAVING hanya alias lama yang dipertahankan untuk kompatibilitas",
+  "HAVING menyaring baris sebelum GROUP BY; WHERE menyaring grup setelah agregasi dihitung",
+  "WHERE boleh memakai fungsi agregat, sedangkan HAVING hanya boleh memakai kolom biasa"
+ ],
+ "SQP-04": [
+  "INNER JOIN membuang karyawan dengan dept_id NULL atau yang tidak ada di department",
+  "`COUNT(*)` tidak menghitung baris yang kolom salary-nya NULL di dalam setiap grup",
+  "INNER JOIN menggabungkan departemen yang namanya sama sehingga hitungannya menyusut",
+  "GROUP BY otomatis membuang grup yang hanya berisi satu karyawan dari hasil akhir"
+ ],
+ "SQP-05": [
+  "Subquery memuat NULL, sehingga `x NOT IN (..., NULL)` bernilai UNKNOWN untuk setiap baris",
+  "NOT IN hanya bekerja pada kolom ber-index; tanpa index hasilnya selalu kosong",
+  "Subquery dijalankan sekali per baris dan berhenti saat menemukan baris pertama",
+  "NOT IN membandingkan tipe data secara ketat, dan dept_id di kedua tabel berbeda tipe"
+ ],
+ "SQP-06": [
+  "Anti-join `dept_id IS NOT NULL AND NOT EXISTS (...)`; dicegah dengan FOREIGN KEY",
+  "INNER JOIN ke department lalu saring `department.dept_id IS NULL`; dicegah dengan index",
+  "RIGHT JOIN employee ke department lalu hitung barisnya; dicegah dengan UNIQUE pada dept_id",
+  "`GROUP BY dept_id HAVING COUNT(*) = 0`; dicegah dengan trigger yang menghapus baris yatim"
+ ],
+ "SQP-07": [
+  "Saat duplikat tidak mungkin ada atau memang dibutuhkan, karena UNION harus menghapus duplikat",
+  "Saat kedua query punya jumlah kolom berbeda, karena UNION ALL tidak memeriksa jumlah kolom hasil",
+  "Saat hasil harus terurut, karena UNION ALL selalu mengurutkan seluruh hasil gabungannya",
+  "Saat tabel besar, karena UNION ALL menghapus duplikat memakai index, bukan dengan sort"
+ ],
+ "SQP-08": [
+  "LEFT bila semua karyawan harus tampil termasuk yang tanpa manajer; INNER bila hanya pasangan",
+  "LEFT bila hanya pasangan karyawan-manajer; INNER bila karyawan tanpa manajer juga harus tampil",
+  "Self join selalu memakai INNER, karena LEFT JOIN pada tabel yang sama menggandakan baris",
+  "Self join selalu memakai FULL OUTER JOIN agar manajer tanpa bawahan juga ikut tampil"
+ ],
+ "SQP-09": [
+  "ROW_NUMBER 1, 2, 3; RANK 1, 1, 3; DENSE_RANK 1, 1, 2",
+  "ROW_NUMBER 1, 1, 2; RANK 1, 1, 3; DENSE_RANK 1, 2, 3",
+  "ROW_NUMBER 1, 2, 3; RANK 1, 1, 2; DENSE_RANK 1, 1, 3",
+  "ROW_NUMBER 1, 1, 3; RANK 1, 2, 3; DENSE_RANK 1, 1, 2"
+ ],
+ "SQP-10": [
+  "Frame bawaan berhenti di baris saat ini, jadi nilai terakhir adalah gaji baris itu sendiri",
+  "LAST_VALUE mengabaikan ORDER BY dan mengambil baris yang terakhir di-insert ke tabel",
+  "LAST_VALUE hanya bisa dipakai tanpa PARTITION BY; dengan partisi hasilnya selalu NULL",
+  "Urutan DESC membalik frame, sehingga LAST_VALUE mengembalikan gaji tertinggi partisi"
+ ],
+ "SQP-11": [
+  "Selisih tanggal dan nomor urut konstan untuk hari berurutan; login ganda per hari di-DISTINCT dulu",
+  "ROW_NUMBER mengurutkan tanggal, lalu baris bernomor genap dianggap sebagai awal rentang baru",
+  "Selisih tanggal dan nomor urut naik satu per hari; datanya wajib punya index pada kolom tanggal",
+  "Trik ini membandingkan tanggal dengan LAG; syaratnya tidak boleh ada satu hari pun tanpa login sama sekali"
+ ],
+ "SQP-12": [
+  "Window dihitung setelah WHERE, GROUP BY, dan HAVING; saring di query luar lewat subquery atau CTE",
+  "Window function hanya boleh di ORDER BY; pindahkan kondisinya ke klausa ORDER BY query",
+  "Window function dihitung sebelum FROM, jadi kolomnya belum dikenal; pindahkan ke HAVING",
+  "WHERE hanya menerima konstanta; simpan hasil window ke tabel sementara terlebih dahulu"
+ ],
+ "SQP-13": [
+  "Versi MAX mengembalikan satu baris NULL, sedangkan versi OFFSET mengembalikan nol baris",
+  "Keduanya mengembalikan nol baris, karena tidak ada gaji yang lebih kecil dari maksimum",
+  "Versi OFFSET mengembalikan satu baris NULL, sedangkan versi MAX mengembalikan nol baris",
+  "Keduanya mengembalikan gaji yang sama itu, karena DISTINCT tidak membuang nilai yang seri"
+ ],
+ "SQP-14": [
+  "Rentang setengah terbuka pada kolom apa adanya: `>= DATE '2024-03-01' AND < DATE '2024-04-01'`",
+  "`DATE_TRUNC('month', order_date) = DATE '2024-03-01'`, karena DATE_TRUNC dipahami index",
+  "`TO_CHAR(order_date, 'YYYY-MM') = '2024-03'`, karena perbandingan teks selalu bisa memakai index",
+  "`order_date BETWEEN '2024-03-01' AND '2024-04-01'`, karena BETWEEN ikut menyertakan 1 April"
+ ],
+ "SQP-15": [
+  "ROW_NUMBER selalu 2 baris per kategori; RANK menyertakan semua yang seri sehingga bisa lebih",
+  "RANK selalu 2 baris per kategori; ROW_NUMBER menyertakan semua yang seri sehingga bisa lebih",
+  "Keduanya identik untuk top-N; perbedaannya hanya muncul bila query memakai PARTITION BY",
+  "ROW_NUMBER melewati nomor setelah nilai seri, sedangkan RANK tidak pernah melewati nomor"
+ ],
+ "SQP-16": [
+  "Duplikat didefinisikan dari txn_id, nominal, dan tanggal; cegah dengan unique constraint atau idempotency key",
+  "txn_id yang sama selalu duplikat; T-1003 terlewat karena GROUP BY mengabaikan kolom nominal transaksi",
+  "Duplikat hanya dihitung bila seluruh kolom sama; cegah dengan job yang menghapus duplikat setiap malam",
+  "`COUNT(*)` mengabaikan baris dengan nominal berbeda; cegah dengan index biasa pada kolom txn_id"
+ ],
+ "SQP-17": [
+  "Seluruh tabel dibaca lalu hampir semua baris dibuang; kolom filter kandidat kuat untuk index",
+  "199.782 baris gagal ditulis karena melanggar constraint, jadi query tersebut perlu diulang",
+  "Index sudah dipakai, tetapi 199.782 baris tersaring karena statistik tabel belum diperbarui ANALYZE",
+  "Planner menghapus baris duplikat sebelum filter, jadi rencana tersebut sudah paling optimal"
+ ],
+ "SQP-18": [
+  "Saat semua kolom ada di index dan visibility map terbaru; Heap Fetches = baris yang tetap dicek ke tabel",
+  "Saat tabel punya primary key; Heap Fetches = jumlah halaman index yang dibaca dari disk",
+  "Saat query memakai LIMIT; Heap Fetches = jumlah baris yang dikembalikan ke klien aplikasi",
+  "Saat index bertipe hash; Heap Fetches = jumlah baris mati yang sudah dibersihkan VACUUM"
+ ],
+ "SQP-19": [
+  "Bisa, lewat skip scan: index ditelusuri sekali per nilai dept_id (\"Index Searches: 51\")",
+  "Tidak bisa; index komposit hanya dipakai bila kolom pertamanya muncul di WHERE",
+  "Bisa, tetapi hanya sebagai Bitmap Heap Scan yang membaca seluruh index satu kali",
+  "Tidak bisa, kecuali index dibuat ulang dengan urutan (salary, dept_id) dan INCLUDE"
+ ],
+ "SQP-20": [
+  "Tidak ada statistik untuk ekspresi itu sehingga dipakai selektivitas bawaan; tulis `amount > 9990`",
+  "Statistik kolom amount kedaluwarsa; jalankan VACUUM FULL agar estimasi planner kembali akurat",
+  "Perkalian membuat planner menggandakan estimasi; ganti kondisinya dengan `amount + amount > 19980`",
+  "Planner selalu menebak sepertiga tabel untuk kolom numerik; tambahkan index B-tree biasa di amount"
+ ],
+ "SQP-21": [
+  "Index menyimpan order_date apa adanya, bukan hasil EXTRACT; tulis kondisi sebagai rentang tanggal",
+  "EXTRACT mengembalikan teks, dan index B-tree tidak bisa membandingkan teks dengan angka tahun",
+  "Index pada kolom date hanya dipakai bila query juga memakai ORDER BY order_date di akhir",
+  "Index hanya dipakai bila tabel sudah di-CLUSTER berdasarkan order_date sebelum query itu dijalankan"
+ ],
+ "SQP-22": [
+  "Rencananya identik (HashAggregate dengan Group Key sama); pilih sesuai maksud query",
+  "DISTINCT selalu lebih cepat karena memakai sort, sedangkan GROUP BY selalu memakai hash",
+  "GROUP BY selalu lebih cepat karena DISTINCT membandingkan seluruh kolom dari tabel",
+  "DISTINCT lebih cepat hanya bila ada index; tanpa index, GROUP BY yang selalu menang"
+ ],
+ "SQP-23": [
+  "LEFT JOIN ke kolom unik yang kolom tabel kanannya tidak dipakai sama sekali",
+  "INNER JOIN ke kolom unik yang kolom tabel kanannya tidak dipakai sama sekali",
+  "Setiap join ke tabel kecil (di bawah 100 baris) yang seluruhnya sudah ada di memori",
+  "Join apa pun yang kondisinya memakai primary key di kedua sisi tabel yang digabung"
+ ],
+ "SQP-24": [
+  "Menyaring sebelum window mengubah nomor rn; hanya filter pada kolom PARTITION BY yang aman didorong",
+  "Planner tidak pernah mendorong filter ke dalam subquery; ini batasan umum di semua versi PostgreSQL",
+  "Filter pada kolom numerik tidak bisa didorong ke subquery; hanya filter pada kolom teks yang bisa",
+  "Filter hanya didorong ke dalam bila ada index pada kolom amount; tanpa index planner tidak bisa"
+ ],
+ "SQP-25": [
+  "Pruning butuh perbandingan langsung kunci partisi dengan nilai; fungsi menyembunyikan rentangnya",
+  "Partisi bulanan hanya bisa di-prune untuk kolom bertipe timestamp, bukan kolom bertipe date",
+  "Pruning hanya terjadi saat INSERT; query SELECT selalu membaca semua partisi yang ada di tabel induk",
+  "EXTRACT mengembalikan angka desimal, sehingga planner tidak yakin nilainya bilangan bulat"
+ ],
+ "SQP-26": [
+  "Database tetap membaca 40.020 baris lalu membuang 40.000; ganti dengan keyset `WHERE id > id_terakhir`",
+  "OFFSET mengunci 40.000 baris yang dilewati; ganti dengan `SELECT ... FOR UPDATE SKIP LOCKED`",
+  "OFFSET selalu memaksa sort di disk untuk semua baris tabel; ganti dengan menaikkan work_mem",
+  "LIMIT menonaktifkan index pada id; ganti dengan `FETCH FIRST 20 ROWS ONLY` dan OFFSET yang sama"
+ ],
+ "SQP-27": [
+  "Kunci baris dalam urutan yang sama (id terkecil dulu), transaksi pendek, dan ulangi bila 40P01",
+  "Pakai isolasi READ UNCOMMITTED agar transaksi tidak pernah saling menunggu kunci baris",
+  "Kunci akun penerima dulu baru pengirim, apa pun id-nya, lalu lakukan commit di akhir hari",
+  "Tambahkan index pada saldo, karena deadlock terjadi saat database memindai seluruh tabel"
+ ],
+ "SQP-28": [
+  "Data baru tidak terlihat sampai REFRESH; `REFRESH ... CONCURRENTLY` butuh unique index",
+  "Materialized view diperbarui otomatis setiap commit, jadi refresh manual tidak diperlukan",
+  "Data baru langsung terlihat; REFRESH hanya diperlukan setelah ALTER TABLE pada tabel sumber",
+  "Data baru tidak terlihat sampai REFRESH; CONCURRENTLY mensyaratkan view tanpa index apa pun"
+ ],
+ "SQP-29": [
+  "Insert, update, dan delete anomaly: departemen tanpa pegawai, nama tidak konsisten, fakta hilang",
+  "Hanya update anomaly; insert dan delete tetap aman selama kolom nama departemen diberi index",
+  "Hanya masalah ukuran penyimpanan; integritas data tetap terjaga oleh primary key di tabel pegawai itu",
+  "Deadlock saat dua pegawai di departemen yang sama diperbarui pada waktu yang bersamaan"
+ ],
+ "SQP-30": [
+  "Tidak; data hanya bisa membantah FD, sedangkan FD berasal dari aturan bisnis",
+  "Bisa, bila tabel punya lebih dari 1.000 baris tanpa satu pun pelanggaran",
+  "Bisa, dengan menjalankan GROUP BY X HAVING COUNT(DISTINCT Y) = 1 satu kali",
+  "Tidak; FD hanya bisa dibuktikan dengan membuat index unik pada sisi kanannya"
+ ],
+ "SQP-31": [
+  "Mulai dari atribut yang tak pernah di sisi kanan FD, hitung closure, tambah atribut sampai lengkap",
+  "Mulai dari atribut di sisi kanan setiap FD, karena atribut itu pasti menjadi bagian dari kunci",
+  "Coba semua subset dari yang terbesar dan berhenti di subset pertama yang closure-nya lengkap",
+  "Ambil gabungan semua sisi kiri FD; gabungan itu selalu merupakan kunci kandidat yang paling minimal"
+ ],
+ "SQP-32": [
+  "FD setara F: sisi kanan tunggal, tanpa atribut kiri berlebih dan FD redundan; dasar sintesis 3NF",
+  "Himpunan FD terkecil yang hanya memuat FD dengan kunci kandidat di sisi kiri; dasar uji BCNF",
+  "Closure dari seluruh atribut relasi, dipakai untuk menentukan superkey terbesar dari relasi",
+  "Daftar FD trivial yang harus dihapus dari F sebelum dekomposisi 2NF bisa mulai dilakukan"
+ ],
+ "SQP-33": [
+  "Tidak; {A}+ = {A, B, C, D}, jadi A sudah kunci dan {A, C} tidak minimal",
+  "Benar; C tidak bisa diturunkan dari A, jadi {A, C} adalah kunci minimal",
+  "Tidak; kunci minimalnya {A, B}, karena B diperlukan untuk menurunkan C",
+  "Benar; AC → D membuat A dan C wajib ada bersama di setiap kunci relasi"
+ ],
+ "SQP-34": [
+  "Partial: non-prime bergantung pada sebagian kunci (2NF); transitive: pada non-kunci lain (3NF)",
+  "Partial: non-prime bergantung pada non-kunci lain (2NF); transitive: pada sebagian kunci (3NF)",
+  "Partial dependency melanggar BCNF, sedangkan transitive dependency hanya melanggar 1NF",
+  "Keduanya sama; istilah partial untuk kunci tunggal dan transitive untuk kunci komposit"
+ ],
+ "SQP-35": [
+  "Tabel terpisah employee_skill(emp_id, skill) dengan satu skill per baris",
+  "Ubah kolom menjadi array `text[]`, karena array selalu dianggap atomik oleh 1NF",
+  "Pecah menjadi kolom skill1, skill2, skill3 di dalam tabel employee yang sama",
+  "Simpan sebagai JSON agar setiap skill punya kunci sendiri di dalam satu kolom"
+ ],
+ "SQP-36": [
+  "3NF tetapi bukan BCNF, karena A → B berlaku sedangkan A bukan superkey",
+  "BCNF, karena semua atributnya prime dan tidak ada dependency parsial sama sekali",
+  "2NF saja, karena A → B adalah partial dependency atas kunci kandidat {A, C, D}",
+  "1NF saja, karena relasi dengan tiga kunci kandidat selalu punya transitive dependency"
+ ],
+ "SQP-37": [
+  "Student, Course → Instructor melibatkan ketiga atribut, sedangkan tiap tabel hasil hanya memuat dua",
+  "Dekomposisinya lossy, sehingga join kedua tabel hasil selalu menghasilkan baris palsu",
+  "Instructor → Course hilang, karena Instructor bukan superkey di tabel hasil mana pun",
+  "BCNF selalu menghapus semua FD yang sisi kirinya terdiri dari lebih dari satu atribut"
+ ],
+ "SQP-38": [
+  "Lossless bila R1 ∩ R2 adalah superkey di R1 atau di R2",
+  "Lossless bila R1 ∪ R2 = R dan kedua bagian punya jumlah atribut yang sama",
+  "Lossless bila setiap FD di F bisa diperiksa di salah satu bagian saja",
+  "Lossless bila R1 ∩ R2 kosong, sehingga tidak ada atribut yang diulang"
+ ],
+ "SQP-39": [
+  "Ada MVD non-trivial X →→ Y dengan X bukan superkey, seperti Student →→ Hobby",
+  "Ada FD X → Y dengan X bukan superkey, seperti Student → Hobby pada relasi itu",
+  "Relasi punya lebih dari satu kunci kandidat yang atributnya saling tumpang tindih",
+  "Relasi punya kolom bernilai NULL pada atribut yang termasuk bagian dari kunci"
+ ],
+ "SQP-40": [
+  "Join dependency siklik yang hanya kembali tepat lewat tiga proyeksi, seperti Supplier-Part-Project",
+  "Multivalued dependency yang sisi kirinya bukan superkey, seperti Student →→ Hobby pada relasi",
+  "FD transitif yang masih tersisa setelah seluruh dekomposisi BCNF selesai dilakukan",
+  "Kolom multi-nilai yang tersimpan sebagai array di dalam satu baris tabel yang sama"
+ ]
+}

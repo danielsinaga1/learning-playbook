@@ -1,0 +1,5366 @@
+{
+ "p01-01": [
+  {
+   "kolom": [
+    "dept_name"
+   ],
+   "baris": [
+    [
+     "Finance"
+    ],
+    [
+     "HR"
+    ],
+    [
+     "IT"
+    ]
+   ]
+  }
+ ],
+ "p01-02": [
+  {
+   "kolom": [
+    "emp_id",
+    "name",
+    "salary"
+   ],
+   "baris": [
+    [
+     1,
+     "Andi",
+     "95000.00"
+    ],
+    [
+     2,
+     "Budi",
+     "80000.00"
+    ],
+    [
+     3,
+     "Citra",
+     "80000.00"
+    ],
+    [
+     9,
+     "Indra",
+     "72000.00"
+    ],
+    [
+     5,
+     "Eko",
+     "70000.00"
+    ],
+    [
+     8,
+     "Hana",
+     "65000.00"
+    ]
+   ]
+  }
+ ],
+ "p01-03": [
+  {
+   "kolom": [
+    "emp_id",
+    "name",
+    "salary"
+   ],
+   "baris": [
+    [
+     1,
+     "Andi",
+     "95000.00"
+    ],
+    [
+     2,
+     "Budi",
+     "80000.00"
+    ],
+    [
+     3,
+     "Citra",
+     "80000.00"
+    ],
+    [
+     9,
+     "Indra",
+     "72000.00"
+    ],
+    [
+     5,
+     "Eko",
+     "70000.00"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "emp_id",
+    "name",
+    "salary"
+   ],
+   "baris": [
+    [
+     1,
+     "Andi",
+     "95000.00"
+    ],
+    [
+     2,
+     "Budi",
+     "80000.00"
+    ],
+    [
+     3,
+     "Citra",
+     "80000.00"
+    ]
+   ]
+  }
+ ],
+ "p01-04": [
+  {
+   "kolom": [
+    "name",
+    "age"
+   ],
+   "baris": [
+    [
+     "Gita",
+     26
+    ],
+    [
+     "Dewi",
+     27
+    ],
+    [
+     "Sari",
+     28
+    ],
+    [
+     "Citra",
+     29
+    ],
+    [
+     "Citra W.",
+     30
+    ],
+    [
+     "Hana",
+     31
+    ],
+    [
+     "Budi",
+     33
+    ]
+   ]
+  }
+ ],
+ "p01-05": [
+  {
+   "kolom": [
+    "name",
+    "dept_name"
+   ],
+   "baris": [
+    [
+     "Eko",
+     "HR"
+    ],
+    [
+     "Fajar",
+     "HR"
+    ],
+    [
+     "Gita",
+     "HR"
+    ],
+    [
+     "Andi",
+     "IT"
+    ],
+    [
+     "Budi",
+     "IT"
+    ],
+    [
+     "Citra",
+     "IT"
+    ],
+    [
+     "Dewi",
+     "IT"
+    ]
+   ]
+  }
+ ],
+ "p01-06": [
+  {
+   "kolom": [
+    "name"
+   ],
+   "baris": [
+    [
+     "Sari"
+    ]
+   ]
+  }
+ ],
+ "p01-07": [
+  {
+   "kolom": [
+    "emp_id",
+    "name"
+   ],
+   "baris": [
+    [
+     1,
+     "Andi"
+    ]
+   ]
+  }
+ ],
+ "p01-08": [
+  {
+   "kolom": [
+    "name",
+    "salary",
+    "salary_band"
+   ],
+   "baris": [
+    [
+     "Andi",
+     "95000.00",
+     "High"
+    ],
+    [
+     "Budi",
+     "80000.00",
+     "High"
+    ],
+    [
+     "Citra",
+     "80000.00",
+     "High"
+    ],
+    [
+     "Indra",
+     "72000.00",
+     "Medium"
+    ],
+    [
+     "Eko",
+     "70000.00",
+     "Medium"
+    ],
+    [
+     "Hana",
+     "65000.00",
+     "Medium"
+    ],
+    [
+     "Dewi",
+     "60000.00",
+     "Medium"
+    ],
+    [
+     "Sari",
+     "58000.00",
+     "Medium"
+    ],
+    [
+     "Citra W.",
+     "55000.00",
+     "Medium"
+    ],
+    [
+     "Fajar",
+     "45000.00",
+     "Low"
+    ],
+    [
+     "Gita",
+     "35000.00",
+     "Low"
+    ],
+    [
+     "Joko",
+     "30000.00",
+     "Low"
+    ]
+   ]
+  }
+ ],
+ "p01-09": [
+  {
+   "kolom": [
+    "name",
+    "salary",
+    "joining_date"
+   ],
+   "baris": [
+    [
+     "Citra",
+     "80000.00",
+     "2023-02-01"
+    ],
+    [
+     "Dewi",
+     "60000.00",
+     "2023-08-20"
+    ]
+   ]
+  }
+ ],
+ "p02-01": [
+  {
+   "kolom": [
+    "total_emp",
+    "avg_salary"
+   ],
+   "baris": [
+    [
+     12,
+     "62083.33"
+    ]
+   ]
+  }
+ ],
+ "p02-02": [
+  {
+   "kolom": [
+    "min_sal",
+    "max_sal"
+   ],
+   "baris": [
+    [
+     "30000.00",
+     "95000.00"
+    ]
+   ]
+  }
+ ],
+ "p02-03": [
+  {
+   "kolom": [
+    "dept",
+    "emp_count"
+   ],
+   "baris": [
+    [
+     "IT",
+     4
+    ],
+    [
+     "Finance",
+     3
+    ],
+    [
+     "HR",
+     3
+    ],
+    [
+     "(tanpa departemen)",
+     2
+    ]
+   ]
+  }
+ ],
+ "p02-04": [
+  {
+   "kolom": [
+    "dept_name",
+    "avg_sal"
+   ],
+   "baris": [
+    [
+     "IT",
+     "78750.00"
+    ],
+    [
+     "Finance",
+     "64000.00"
+    ]
+   ]
+  }
+ ],
+ "p02-05": [
+  {
+   "kolom": [
+    "unique_roles"
+   ],
+   "baris": [
+    [
+     7
+    ]
+   ]
+  }
+ ],
+ "p02-06": [
+  {
+   "kolom": [
+    "dept_name",
+    "total_sal"
+   ],
+   "baris": [
+    [
+     "IT",
+     "315000.00"
+    ],
+    [
+     "Finance",
+     "192000.00"
+    ]
+   ]
+  }
+ ],
+ "p02-07": [
+  {
+   "kolom": [
+    "dept",
+    "role",
+    "cnt"
+   ],
+   "baris": [
+    [
+     "Finance",
+     "Analyst",
+     2
+    ],
+    [
+     "Finance",
+     "Manager",
+     1
+    ],
+    [
+     "HR",
+     "Exec",
+     2
+    ],
+    [
+     "HR",
+     "Manager",
+     1
+    ],
+    [
+     "IT",
+     "Dev",
+     2
+    ],
+    [
+     "IT",
+     "Lead",
+     1
+    ],
+    [
+     "IT",
+     "QA",
+     1
+    ],
+    [
+     "(tanpa departemen)",
+     "Analyst",
+     1
+    ],
+    [
+     "(tanpa departemen)",
+     "Intern",
+     1
+    ]
+   ]
+  }
+ ],
+ "p02-08": [
+  {
+   "kolom": [
+    "dept_name",
+    "high_earners",
+    "high_earners_case"
+   ],
+   "baris": [
+    [
+     "Finance",
+     1,
+     1
+    ],
+    [
+     "HR",
+     1,
+     1
+    ],
+    [
+     "IT",
+     3,
+     3
+    ]
+   ]
+  }
+ ],
+ "p02-09": [
+  {
+   "kolom": [
+    "dept_name",
+    "emp_count",
+    "total_sal",
+    "avg_sal",
+    "min_sal",
+    "max_sal"
+   ],
+   "baris": [
+    [
+     "IT",
+     4,
+     "315000.00",
+     "78750",
+     "60000.00",
+     "95000.00"
+    ],
+    [
+     "Finance",
+     3,
+     "192000.00",
+     "64000",
+     "55000.00",
+     "72000.00"
+    ],
+    [
+     "HR",
+     3,
+     "150000.00",
+     "50000",
+     "35000.00",
+     "70000.00"
+    ]
+   ]
+  }
+ ],
+ "p03-01": [
+  {
+   "kolom": [
+    "name",
+    "dept_name"
+   ],
+   "baris": [
+    [
+     "Citra W.",
+     "Finance"
+    ],
+    [
+     "Hana",
+     "Finance"
+    ],
+    [
+     "Indra",
+     "Finance"
+    ],
+    [
+     "Eko",
+     "HR"
+    ],
+    [
+     "Fajar",
+     "HR"
+    ],
+    [
+     "Gita",
+     "HR"
+    ],
+    [
+     "Andi",
+     "IT"
+    ],
+    [
+     "Budi",
+     "IT"
+    ],
+    [
+     "Citra",
+     "IT"
+    ],
+    [
+     "Dewi",
+     "IT"
+    ]
+   ]
+  }
+ ],
+ "p03-02": [
+  {
+   "kolom": [
+    "name",
+    "dept_name"
+   ],
+   "baris": [
+    [
+     "Andi",
+     "IT"
+    ],
+    [
+     "Budi",
+     "IT"
+    ],
+    [
+     "Citra",
+     "IT"
+    ],
+    [
+     "Dewi",
+     "IT"
+    ],
+    [
+     "Eko",
+     "HR"
+    ],
+    [
+     "Fajar",
+     "HR"
+    ],
+    [
+     "Gita",
+     "HR"
+    ],
+    [
+     "Hana",
+     "Finance"
+    ],
+    [
+     "Indra",
+     "Finance"
+    ],
+    [
+     "Joko",
+     null
+    ],
+    [
+     "Sari",
+     null
+    ],
+    [
+     "Citra W.",
+     "Finance"
+    ]
+   ]
+  }
+ ],
+ "p03-03": [
+  {
+   "kolom": [
+    "dept_name",
+    "name"
+   ],
+   "baris": [
+    [
+     "Finance",
+     "Citra W."
+    ],
+    [
+     "Finance",
+     "Hana"
+    ],
+    [
+     "Finance",
+     "Indra"
+    ],
+    [
+     "HR",
+     "Eko"
+    ],
+    [
+     "HR",
+     "Fajar"
+    ],
+    [
+     "HR",
+     "Gita"
+    ],
+    [
+     "IT",
+     "Andi"
+    ],
+    [
+     "IT",
+     "Budi"
+    ],
+    [
+     "IT",
+     "Citra"
+    ],
+    [
+     "IT",
+     "Dewi"
+    ],
+    [
+     "Legal",
+     null
+    ]
+   ]
+  }
+ ],
+ "p03-04": [
+  {
+   "kolom": [
+    "employee",
+    "manager"
+   ],
+   "baris": [
+    [
+     "Andi",
+     null
+    ],
+    [
+     "Budi",
+     "Andi"
+    ],
+    [
+     "Citra",
+     "Andi"
+    ],
+    [
+     "Dewi",
+     "Budi"
+    ],
+    [
+     "Eko",
+     "Andi"
+    ],
+    [
+     "Fajar",
+     "Eko"
+    ],
+    [
+     "Gita",
+     "Eko"
+    ],
+    [
+     "Hana",
+     "Andi"
+    ],
+    [
+     "Indra",
+     "Hana"
+    ],
+    [
+     "Joko",
+     "Budi"
+    ],
+    [
+     "Sari",
+     "Hana"
+    ],
+    [
+     "Citra W.",
+     "Hana"
+    ]
+   ]
+  }
+ ],
+ "p03-05": [
+  {
+   "kolom": [
+    "name",
+    "dept_id"
+   ],
+   "baris": [
+    [
+     "Joko",
+     null
+    ],
+    [
+     "Sari",
+     99
+    ]
+   ]
+  }
+ ],
+ "p03-06": [
+  {
+   "kolom": [
+    "dept_name"
+   ],
+   "baris": [
+    [
+     "Legal"
+    ]
+   ]
+  }
+ ],
+ "p03-07": [
+  {
+   "kolom": [
+    "name",
+    "dept_name",
+    "city"
+   ],
+   "baris": [
+    [
+     "Citra W.",
+     "Finance",
+     "Bandung"
+    ],
+    [
+     "Hana",
+     "Finance",
+     "Bandung"
+    ],
+    [
+     "Indra",
+     "Finance",
+     "Bandung"
+    ],
+    [
+     "Eko",
+     "HR",
+     "Jakarta"
+    ],
+    [
+     "Fajar",
+     "HR",
+     "Jakarta"
+    ],
+    [
+     "Gita",
+     "HR",
+     "Jakarta"
+    ],
+    [
+     "Andi",
+     "IT",
+     "Jakarta"
+    ],
+    [
+     "Budi",
+     "IT",
+     "Jakarta"
+    ],
+    [
+     "Citra",
+     "IT",
+     "Jakarta"
+    ],
+    [
+     "Dewi",
+     "IT",
+     "Jakarta"
+    ]
+   ]
+  }
+ ],
+ "p03-08": [
+  {
+   "kolom": [
+    "employee",
+    "manager"
+   ],
+   "baris": [
+    [
+     "Budi",
+     "Andi"
+    ],
+    [
+     "Citra",
+     "Andi"
+    ],
+    [
+     "Eko",
+     "Andi"
+    ],
+    [
+     "Hana",
+     "Andi"
+    ],
+    [
+     "Dewi",
+     "Budi"
+    ],
+    [
+     "Joko",
+     "Budi"
+    ],
+    [
+     "Fajar",
+     "Eko"
+    ],
+    [
+     "Gita",
+     "Eko"
+    ],
+    [
+     "Citra W.",
+     "Hana"
+    ],
+    [
+     "Indra",
+     "Hana"
+    ],
+    [
+     "Sari",
+     "Hana"
+    ]
+   ]
+  }
+ ],
+ "p03-09": [
+  {
+   "kolom": [
+    "name",
+    "dept_id"
+   ],
+   "baris": [
+    [
+     "Sari",
+     99
+    ]
+   ]
+  }
+ ],
+ "p04-01": [
+  {
+   "kolom": [
+    "name",
+    "salary"
+   ],
+   "baris": [
+    [
+     "Andi",
+     "95000.00"
+    ],
+    [
+     "Budi",
+     "80000.00"
+    ],
+    [
+     "Citra",
+     "80000.00"
+    ],
+    [
+     "Indra",
+     "72000.00"
+    ],
+    [
+     "Eko",
+     "70000.00"
+    ],
+    [
+     "Hana",
+     "65000.00"
+    ]
+   ]
+  }
+ ],
+ "p04-02": [
+  {
+   "kolom": [
+    "name"
+   ],
+   "baris": [
+    [
+     "Citra W."
+    ],
+    [
+     "Hana"
+    ],
+    [
+     "Indra"
+    ]
+   ]
+  }
+ ],
+ "p04-03": [
+  {
+   "kolom": [
+    "name",
+    "dept_id",
+    "salary"
+   ],
+   "baris": [
+    [
+     "Andi",
+     10,
+     "95000.00"
+    ],
+    [
+     "Budi",
+     10,
+     "80000.00"
+    ],
+    [
+     "Citra",
+     10,
+     "80000.00"
+    ],
+    [
+     "Eko",
+     20,
+     "70000.00"
+    ],
+    [
+     "Indra",
+     30,
+     "72000.00"
+    ],
+    [
+     "Hana",
+     30,
+     "65000.00"
+    ]
+   ]
+  }
+ ],
+ "p04-04": [
+  {
+   "kolom": [
+    "name"
+   ],
+   "baris": [
+    [
+     "Citra W."
+    ],
+    [
+     "Indra"
+    ]
+   ]
+  }
+ ],
+ "p04-05": [
+  {
+   "kolom": [
+    "dept_name"
+   ],
+   "baris": [
+    [
+     "Finance"
+    ],
+    [
+     "HR"
+    ],
+    [
+     "IT"
+    ]
+   ]
+  }
+ ],
+ "p04-06": [
+  {
+   "kolom": [
+    "dept_name"
+   ],
+   "baris": [
+    [
+     "Legal"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "dept_name"
+   ],
+   "baris": []
+  }
+ ],
+ "p04-07": [
+  {
+   "kolom": [
+    "name"
+   ],
+   "baris": [
+    [
+     "Andi"
+    ],
+    [
+     "Budi"
+    ],
+    [
+     "Citra"
+    ],
+    [
+     "Dewi"
+    ],
+    [
+     "Eko"
+    ],
+    [
+     "Fajar"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "name"
+   ],
+   "baris": [
+    [
+     "Andi"
+    ],
+    [
+     "Budi"
+    ],
+    [
+     "Citra"
+    ],
+    [
+     "Citra"
+    ],
+    [
+     "Dewi"
+    ],
+    [
+     "Eko"
+    ],
+    [
+     "Fajar"
+    ]
+   ]
+  }
+ ],
+ "p04-08": [
+  {
+   "kolom": [
+    "name"
+   ],
+   "baris": [
+    [
+     "Citra"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "name"
+   ],
+   "baris": [
+    [
+     "Andi"
+    ],
+    [
+     "Budi"
+    ],
+    [
+     "Dewi"
+    ]
+   ]
+  }
+ ],
+ "p05-01": [
+  {
+   "kolom": [
+    "dept_name",
+    "name",
+    "salary",
+    "rn"
+   ],
+   "baris": [
+    [
+     "Finance",
+     "Indra",
+     "72000.00",
+     1
+    ],
+    [
+     "Finance",
+     "Hana",
+     "65000.00",
+     2
+    ],
+    [
+     "Finance",
+     "Citra W.",
+     "55000.00",
+     3
+    ],
+    [
+     "HR",
+     "Eko",
+     "70000.00",
+     1
+    ],
+    [
+     "HR",
+     "Fajar",
+     "45000.00",
+     2
+    ],
+    [
+     "HR",
+     "Gita",
+     "35000.00",
+     3
+    ],
+    [
+     "IT",
+     "Andi",
+     "95000.00",
+     1
+    ],
+    [
+     "IT",
+     "Budi",
+     "80000.00",
+     2
+    ],
+    [
+     "IT",
+     "Citra",
+     "80000.00",
+     3
+    ],
+    [
+     "IT",
+     "Dewi",
+     "60000.00",
+     4
+    ]
+   ]
+  }
+ ],
+ "p05-02": [
+  {
+   "kolom": [
+    "name",
+    "salary",
+    "rnk",
+    "drnk"
+   ],
+   "baris": [
+    [
+     "Andi",
+     "95000.00",
+     1,
+     1
+    ],
+    [
+     "Budi",
+     "80000.00",
+     2,
+     2
+    ],
+    [
+     "Citra",
+     "80000.00",
+     2,
+     2
+    ],
+    [
+     "Indra",
+     "72000.00",
+     4,
+     3
+    ],
+    [
+     "Eko",
+     "70000.00",
+     5,
+     4
+    ],
+    [
+     "Hana",
+     "65000.00",
+     6,
+     5
+    ],
+    [
+     "Dewi",
+     "60000.00",
+     7,
+     6
+    ],
+    [
+     "Sari",
+     "58000.00",
+     8,
+     7
+    ],
+    [
+     "Citra W.",
+     "55000.00",
+     9,
+     8
+    ],
+    [
+     "Fajar",
+     "45000.00",
+     10,
+     9
+    ],
+    [
+     "Gita",
+     "35000.00",
+     11,
+     10
+    ],
+    [
+     "Joko",
+     "30000.00",
+     12,
+     11
+    ]
+   ]
+  }
+ ],
+ "p05-03": [
+  {
+   "kolom": [
+    "name",
+    "salary",
+    "quartile"
+   ],
+   "baris": [
+    [
+     "Andi",
+     "95000.00",
+     1
+    ],
+    [
+     "Budi",
+     "80000.00",
+     1
+    ],
+    [
+     "Citra",
+     "80000.00",
+     1
+    ],
+    [
+     "Indra",
+     "72000.00",
+     2
+    ],
+    [
+     "Eko",
+     "70000.00",
+     2
+    ],
+    [
+     "Hana",
+     "65000.00",
+     2
+    ],
+    [
+     "Dewi",
+     "60000.00",
+     3
+    ],
+    [
+     "Sari",
+     "58000.00",
+     3
+    ],
+    [
+     "Citra W.",
+     "55000.00",
+     3
+    ],
+    [
+     "Fajar",
+     "45000.00",
+     4
+    ],
+    [
+     "Gita",
+     "35000.00",
+     4
+    ],
+    [
+     "Joko",
+     "30000.00",
+     4
+    ]
+   ]
+  }
+ ],
+ "p05-04": [
+  {
+   "kolom": [
+    "dept_name",
+    "name",
+    "salary"
+   ],
+   "baris": [
+    [
+     "Finance",
+     "Indra",
+     "72000.00"
+    ],
+    [
+     "Finance",
+     "Hana",
+     "65000.00"
+    ],
+    [
+     "HR",
+     "Eko",
+     "70000.00"
+    ],
+    [
+     "HR",
+     "Fajar",
+     "45000.00"
+    ],
+    [
+     "IT",
+     "Andi",
+     "95000.00"
+    ],
+    [
+     "IT",
+     "Budi",
+     "80000.00"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "dept_name",
+    "name",
+    "salary"
+   ],
+   "baris": [
+    [
+     "Finance",
+     "Indra",
+     "72000.00"
+    ],
+    [
+     "Finance",
+     "Hana",
+     "65000.00"
+    ],
+    [
+     "HR",
+     "Eko",
+     "70000.00"
+    ],
+    [
+     "HR",
+     "Fajar",
+     "45000.00"
+    ],
+    [
+     "IT",
+     "Andi",
+     "95000.00"
+    ],
+    [
+     "IT",
+     "Budi",
+     "80000.00"
+    ],
+    [
+     "IT",
+     "Citra",
+     "80000.00"
+    ]
+   ]
+  }
+ ],
+ "p05-05": [
+  {
+   "kolom": [
+    "emp_id",
+    "name",
+    "email"
+   ],
+   "baris": [
+    [
+     12,
+     "Citra W.",
+     "citra@bank.test"
+    ]
+   ]
+  }
+ ],
+ "p05-06": [
+  {
+   "kolom": [
+    "dept_name",
+    "name",
+    "salary",
+    "dept_rank"
+   ],
+   "baris": [
+    [
+     "Finance",
+     "Indra",
+     "72000.00",
+     1
+    ],
+    [
+     "Finance",
+     "Hana",
+     "65000.00",
+     2
+    ],
+    [
+     "Finance",
+     "Citra W.",
+     "55000.00",
+     3
+    ],
+    [
+     "HR",
+     "Eko",
+     "70000.00",
+     1
+    ],
+    [
+     "HR",
+     "Fajar",
+     "45000.00",
+     2
+    ],
+    [
+     "HR",
+     "Gita",
+     "35000.00",
+     3
+    ],
+    [
+     "IT",
+     "Andi",
+     "95000.00",
+     1
+    ],
+    [
+     "IT",
+     "Budi",
+     "80000.00",
+     2
+    ],
+    [
+     "IT",
+     "Citra",
+     "80000.00",
+     2
+    ],
+    [
+     "IT",
+     "Dewi",
+     "60000.00",
+     4
+    ]
+   ]
+  }
+ ],
+ "p05-07": [
+  {
+   "kolom": [
+    "salary"
+   ],
+   "baris": [
+    [
+     "72000.00"
+    ]
+   ]
+  }
+ ],
+ "p05-08": [
+  {
+   "kolom": [
+    "dept_name",
+    "name",
+    "salary"
+   ],
+   "baris": [
+    [
+     "Finance",
+     "Indra",
+     "72000.00"
+    ],
+    [
+     "HR",
+     "Eko",
+     "70000.00"
+    ],
+    [
+     "IT",
+     "Andi",
+     "95000.00"
+    ]
+   ]
+  }
+ ],
+ "p06-01": [
+  {
+   "kolom": [
+    "month",
+    "sales",
+    "prev_sales",
+    "next_sales"
+   ],
+   "baris": [
+    [
+     "2024-01-01",
+     "10000.00",
+     null,
+     "12000.00"
+    ],
+    [
+     "2024-02-01",
+     "12000.00",
+     "10000.00",
+     "15000.00"
+    ],
+    [
+     "2024-03-01",
+     "15000.00",
+     "12000.00",
+     "14000.00"
+    ],
+    [
+     "2024-04-01",
+     "14000.00",
+     "15000.00",
+     null
+    ]
+   ]
+  }
+ ],
+ "p06-02": [
+  {
+   "kolom": [
+    "dept_name",
+    "highest_sal",
+    "lowest_sal"
+   ],
+   "baris": [
+    [
+     "Finance",
+     "72000.00",
+     "55000.00"
+    ],
+    [
+     "HR",
+     "70000.00",
+     "35000.00"
+    ],
+    [
+     "IT",
+     "95000.00",
+     "60000.00"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "name",
+    "salary",
+    "bukan_terendah"
+   ],
+   "baris": [
+    [
+     "Andi",
+     "95000.00",
+     "95000.00"
+    ],
+    [
+     "Budi",
+     "80000.00",
+     "80000.00"
+    ],
+    [
+     "Citra",
+     "80000.00",
+     "80000.00"
+    ],
+    [
+     "Dewi",
+     "60000.00",
+     "60000.00"
+    ]
+   ]
+  }
+ ],
+ "p06-03": [
+  {
+   "kolom": [
+    "month",
+    "sales",
+    "running_total"
+   ],
+   "baris": [
+    [
+     "2024-01-01",
+     "10000.00",
+     "10000.00"
+    ],
+    [
+     "2024-02-01",
+     "12000.00",
+     "22000.00"
+    ],
+    [
+     "2024-03-01",
+     "15000.00",
+     "37000.00"
+    ],
+    [
+     "2024-04-01",
+     "14000.00",
+     "51000.00"
+    ]
+   ]
+  }
+ ],
+ "p06-04": [
+  {
+   "kolom": [
+    "month",
+    "sales",
+    "moving_avg_3"
+   ],
+   "baris": [
+    [
+     "2024-01-01",
+     "10000.00",
+     "10000.00"
+    ],
+    [
+     "2024-02-01",
+     "12000.00",
+     "11000.00"
+    ],
+    [
+     "2024-03-01",
+     "15000.00",
+     "12333.33"
+    ],
+    [
+     "2024-04-01",
+     "14000.00",
+     "13666.67"
+    ]
+   ]
+  }
+ ],
+ "p06-05": [
+  {
+   "kolom": [
+    "dept_name",
+    "emp_id",
+    "salary",
+    "cum_salary"
+   ],
+   "baris": [
+    [
+     "Finance",
+     8,
+     "65000.00",
+     "65000.00"
+    ],
+    [
+     "Finance",
+     9,
+     "72000.00",
+     "137000.00"
+    ],
+    [
+     "Finance",
+     12,
+     "55000.00",
+     "192000.00"
+    ],
+    [
+     "HR",
+     5,
+     "70000.00",
+     "70000.00"
+    ],
+    [
+     "HR",
+     6,
+     "45000.00",
+     "115000.00"
+    ],
+    [
+     "HR",
+     7,
+     "35000.00",
+     "150000.00"
+    ],
+    [
+     "IT",
+     1,
+     "95000.00",
+     "95000.00"
+    ],
+    [
+     "IT",
+     2,
+     "80000.00",
+     "175000.00"
+    ],
+    [
+     "IT",
+     3,
+     "80000.00",
+     "255000.00"
+    ],
+    [
+     "IT",
+     4,
+     "60000.00",
+     "315000.00"
+    ]
+   ]
+  }
+ ],
+ "p06-06": [
+  {
+   "kolom": [
+    "month",
+    "sales",
+    "prev_sales",
+    "mom_growth"
+   ],
+   "baris": [
+    [
+     "2024-01-01",
+     "10000.00",
+     null,
+     null
+    ],
+    [
+     "2024-02-01",
+     "12000.00",
+     "10000.00",
+     "20.00"
+    ],
+    [
+     "2024-03-01",
+     "15000.00",
+     "12000.00",
+     "25.00"
+    ],
+    [
+     "2024-04-01",
+     "14000.00",
+     "15000.00",
+     "-6.67"
+    ]
+   ]
+  }
+ ],
+ "p06-07": [
+  {
+   "kolom": [
+    "year",
+    "sales",
+    "prev_year_sales",
+    "yoy_growth"
+   ],
+   "baris": [
+    [
+     2021,
+     "100000.00",
+     null,
+     null
+    ],
+    [
+     2022,
+     "120000.00",
+     "100000.00",
+     "20.00"
+    ],
+    [
+     2023,
+     "150000.00",
+     "120000.00",
+     "25.00"
+    ],
+    [
+     2024,
+     "135000.00",
+     "150000.00",
+     "-10.00"
+    ]
+   ]
+  }
+ ],
+ "p06-08": [
+  {
+   "kolom": [
+    "user_id",
+    "start_date",
+    "end_date",
+    "days"
+   ],
+   "baris": [
+    [
+     101,
+     "2024-01-01",
+     "2024-01-03",
+     3
+    ],
+    [
+     101,
+     "2024-01-05",
+     "2024-01-05",
+     1
+    ],
+    [
+     102,
+     "2024-01-02",
+     "2024-01-04",
+     3
+    ]
+   ]
+  }
+ ],
+ "p07-01": [
+  {
+   "kolom": [
+    "second_highest"
+   ],
+   "baris": [
+    [
+     "80000.00"
+    ]
+   ]
+  }
+ ],
+ "p07-02": [
+  {
+   "kolom": [
+    "salary"
+   ],
+   "baris": [
+    [
+     "72000.00"
+    ]
+   ]
+  }
+ ],
+ "p07-03": [
+  {
+   "kolom": [
+    "name",
+    "salary",
+    "manager",
+    "manager_salary"
+   ],
+   "baris": [
+    [
+     "Indra",
+     "72000.00",
+     "Hana",
+     "65000.00"
+    ]
+   ]
+  }
+ ],
+ "p07-04": [
+  {
+   "kolom": [
+    "customer_id",
+    "name"
+   ],
+   "baris": [
+    [
+     5,
+     "Euis"
+    ]
+   ]
+  }
+ ],
+ "p07-05": [
+  {
+   "kolom": [
+    "user_id",
+    "start_date",
+    "end_date"
+   ],
+   "baris": [
+    [
+     101,
+     "2024-01-01",
+     "2024-01-03"
+    ],
+    [
+     101,
+     "2024-01-05",
+     "2024-01-05"
+    ],
+    [
+     102,
+     "2024-01-02",
+     "2024-01-04"
+    ]
+   ]
+  }
+ ],
+ "p07-06": [
+  {
+   "kolom": [
+    "start_id",
+    "end_id"
+   ],
+   "baris": [
+    [
+     1,
+     3
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     8,
+     8
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "missing_id"
+   ],
+   "baris": [
+    [
+     4
+    ],
+    [
+     7
+    ]
+   ]
+  }
+ ],
+ "p07-07": [
+  {
+   "kolom": [
+    "txn_id",
+    "amount",
+    "txn_date",
+    "cnt"
+   ],
+   "baris": [
+    [
+     "T-1001",
+     "250000.00",
+     "2024-03-01",
+     2
+    ]
+   ]
+  }
+ ],
+ "p07-08": [
+  {
+   "kolom": [
+    "customer_id",
+    "name"
+   ],
+   "baris": [
+    [
+     1,
+     "Ani"
+    ],
+    [
+     2,
+     "Bayu"
+    ]
+   ]
+  }
+ ],
+ "p07-09": [
+  {
+   "kolom": [
+    "category",
+    "product_name",
+    "total_qty"
+   ],
+   "baris": [
+    [
+     "Makanan",
+     "Biskuit",
+     6
+    ],
+    [
+     "Makanan",
+     "Roti Gandum",
+     3
+    ],
+    [
+     "Minuman",
+     "Kopi Arabika",
+     6
+    ],
+    [
+     "Minuman",
+     "Teh Hijau",
+     6
+    ],
+    [
+     "Rumah Tangga",
+     "Sabun",
+     2
+    ]
+   ]
+  }
+ ],
+ "p08-01": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on orders_besar (actual rows=218.00 loops=1)"
+    ],
+    [
+     "  Filter: (amount > '9990'::numeric)"
+    ],
+    [
+     "  Rows Removed by Filter: 199782"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Bitmap Heap Scan on orders_besar (actual rows=218.00 loops=1)"
+    ],
+    [
+     "  Recheck Cond: (amount > '9990'::numeric)"
+    ],
+    [
+     "  Heap Blocks: exact=218"
+    ],
+    [
+     "  ->  Bitmap Index Scan on idx_orders_amount (actual rows=218.00 loops=1)"
+    ],
+    [
+     "        Index Cond: (amount > '9990'::numeric)"
+    ],
+    [
+     "        Index Searches: 1"
+    ]
+   ]
+  }
+ ],
+ "p08-02": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on employee_besar"
+    ],
+    [
+     "  Filter: (upper(name) = 'PEGAWAI 4242'::text)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Index Scan using idx_emp_name on employee_besar"
+    ],
+    [
+     "  Index Cond: (name = 'Pegawai 4242'::text)"
+    ]
+   ]
+  }
+ ],
+ "p08-03": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Bitmap Heap Scan on employee_besar"
+    ],
+    [
+     "  Recheck Cond: (dept_id = 7)"
+    ],
+    [
+     "  ->  Bitmap Index Scan on idx_emp_dept_cover"
+    ],
+    [
+     "        Index Cond: (dept_id = 7)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Index Only Scan using idx_emp_dept_cover on employee_besar"
+    ],
+    [
+     "  Index Cond: (dept_id = 7)"
+    ]
+   ]
+  }
+ ],
+ "p08-04": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on orders_besar (actual rows=100138.00 loops=1)"
+    ],
+    [
+     "  Filter: (order_date >= '2024-01-01'::date)"
+    ],
+    [
+     "  Rows Removed by Filter: 99862"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit (actual rows=20.00 loops=1)"
+    ],
+    [
+     "  ->  Index Scan using idx_orders_date_id on orders_besar (actual rows=20.00 loops=1)"
+    ],
+    [
+     "        Index Cond: (order_date >= '2024-01-01'::date)"
+    ],
+    [
+     "        Index Searches: 1"
+    ]
+   ]
+  }
+ ],
+ "p08-05": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Aggregate  (cost=5238.80..5238.81 rows=1 width=8)"
+    ],
+    [
+     "  ->  Index Only Scan using idx_orders_date on orders_besar  (cost=0.29..5236.30 rows=1000 width=0)"
+    ],
+    [
+     "        Filter: (date_trunc('month'::text, (order_date)::timestamp with time zone) = '2024-03-01'::date)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Aggregate  (cost=223.12..223.13 rows=1 width=8)"
+    ],
+    [
+     "  ->  Index Only Scan using idx_orders_date on orders_besar  (cost=0.29..201.91 rows=8481 width=0)"
+    ],
+    [
+     "        Index Cond: ((order_date >= '2024-03-01'::date) AND (order_date < '2024-04-01'::date))"
+    ]
+   ]
+  }
+ ],
+ "p08-06": "jalan",
+ "p08-07": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Right Join"
+    ],
+    [
+     "  Output: e.emp_id, e.name, e.email, e.dept_id, e.salary, e.status, e.joining_date, d.dept_id, d.dept_name, d.location"
+    ],
+    [
+     "  Inner Unique: true"
+    ],
+    [
+     "  Hash Cond: (d.dept_id = e.dept_id)"
+    ],
+    [
+     "  ->  Seq Scan on public.department_besar d"
+    ],
+    [
+     "        Output: d.dept_id, d.dept_name, d.location"
+    ],
+    [
+     "  ->  Hash"
+    ],
+    [
+     "        Output: e.emp_id, e.name, e.email, e.dept_id, e.salary, e.status, e.joining_date"
+    ],
+    [
+     "        ->  Index Scan using employee_besar_pkey on public.employee_besar e"
+    ],
+    [
+     "              Output: e.emp_id, e.name, e.email, e.dept_id, e.salary, e.status, e.joining_date"
+    ],
+    [
+     "              Index Cond: (e.emp_id = 4242)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Index Scan using employee_besar_pkey on public.employee_besar e"
+    ],
+    [
+     "  Output: e.name"
+    ],
+    [
+     "  Index Cond: (e.emp_id = 4242)"
+    ]
+   ]
+  }
+ ],
+ "p08-08": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "GroupAggregate"
+    ],
+    [
+     "  Group Key: c.segment, (date_trunc('month'::text, (o.order_date)::timestamp with time zone))"
+    ],
+    [
+     "  ->  Sort"
+    ],
+    [
+     "        Sort Key: c.segment, (date_trunc('month'::text, (o.order_date)::timestamp with time zone))"
+    ],
+    [
+     "        ->  Nested Loop"
+    ],
+    [
+     "              ->  Seq Scan on orders_besar o"
+    ],
+    [
+     "                    Filter: ((EXTRACT(year FROM order_date) = '2024'::numeric) AND (EXTRACT(quarter FROM order_date) = '4'::numeric))"
+    ],
+    [
+     "              ->  Index Scan using customers_besar_pkey on customers_besar c"
+    ],
+    [
+     "                    Index Cond: (customer_id = o.customer_id)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "HashAggregate"
+    ],
+    [
+     "  Group Key: c.segment, date_trunc('month'::text, (o.order_date)::timestamp with time zone)"
+    ],
+    [
+     "  ->  Hash Join"
+    ],
+    [
+     "        Hash Cond: (o.customer_id = c.customer_id)"
+    ],
+    [
+     "        ->  Index Only Scan using idx_orders_date_cover on orders_besar o"
+    ],
+    [
+     "              Index Cond: ((order_date >= '2024-10-01'::date) AND (order_date < '2025-01-01'::date))"
+    ],
+    [
+     "        ->  Hash"
+    ],
+    [
+     "              ->  Seq Scan on customers_besar c"
+    ]
+   ]
+  }
+ ],
+ "p09-01": [
+  {
+   "kolom": [
+    "attname",
+    "correlation"
+   ],
+   "baris": [
+    [
+     "dept_id",
+     "0.020"
+    ],
+    [
+     "emp_id",
+     "1.000"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "attname",
+    "correlation"
+   ],
+   "baris": [
+    [
+     "dept_id",
+     "1.000"
+    ]
+   ]
+  }
+ ],
+ "p09-02": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on employee_besar"
+    ],
+    [
+     "  Filter: (dept_id = 7)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Bitmap Heap Scan on employee_besar"
+    ],
+    [
+     "  Recheck Cond: (dept_id = 7)"
+    ],
+    [
+     "  ->  Bitmap Index Scan on idx_emp_dept"
+    ],
+    [
+     "        Index Cond: (dept_id = 7)"
+    ]
+   ]
+  }
+ ],
+ "p09-03": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Bitmap Heap Scan on employee_besar"
+    ],
+    [
+     "  Recheck Cond: ((dept_id = 7) AND (salary > '140000'::numeric))"
+    ],
+    [
+     "  ->  Bitmap Index Scan on idx_emp_dept_salary"
+    ],
+    [
+     "        Index Cond: ((dept_id = 7) AND (salary > '140000'::numeric))"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Bitmap Heap Scan on employee_besar (actual rows=81.00 loops=1)"
+    ],
+    [
+     "  Recheck Cond: (salary > '149900'::numeric)"
+    ],
+    [
+     "  Heap Blocks: exact=81"
+    ],
+    [
+     "  ->  Bitmap Index Scan on idx_emp_dept_salary (actual rows=81.00 loops=1)"
+    ],
+    [
+     "        Index Cond: (salary > '149900'::numeric)"
+    ],
+    [
+     "        Index Searches: 51"
+    ]
+   ]
+  }
+ ],
+ "p09-04": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Index Only Scan using idx_emp_dept_cover on employee_besar (actual rows=2000.00 loops=1)"
+    ],
+    [
+     "  Index Cond: (dept_id = 7)"
+    ],
+    [
+     "  Heap Fetches: 0"
+    ],
+    [
+     "  Index Searches: 1"
+    ]
+   ]
+  }
+ ],
+ "p09-05": [
+  {
+   "kolom": [
+    "emp_id"
+   ],
+   "baris": []
+  },
+  {
+   "kolom": [
+    "emp_id",
+    "email",
+    "salary"
+   ],
+   "baris": [
+    [
+     7,
+     "pegawai7@bank.test",
+     "50000.00"
+    ]
+   ]
+  }
+ ],
+ "p09-06": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Bitmap Heap Scan on employee_besar"
+    ],
+    [
+     "  Recheck Cond: ((dept_id = 7) AND (status = 'ACTIVE'::text))"
+    ],
+    [
+     "  ->  Bitmap Index Scan on idx_emp_active_dept"
+    ],
+    [
+     "        Index Cond: (dept_id = 7)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on employee_besar"
+    ],
+    [
+     "  Filter: (dept_id = 7)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "index_name",
+    "size_kb"
+   ],
+   "baris": [
+    [
+     "idx_emp_active_dept",
+     656
+    ],
+    [
+     "idx_emp_dept_full",
+     728
+    ]
+   ]
+  }
+ ],
+ "p09-07": [
+  {
+   "kolom": [
+    "kolom",
+    "selectivity"
+   ],
+   "baris": [
+    [
+     "status",
+     "0.00002"
+    ],
+    [
+     "dept_id",
+     "0.00050"
+    ],
+    [
+     "email",
+     "1.00000"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "most_common_vals",
+    "most_common_freqs"
+   ],
+   "baris": [
+    [
+     "{ACTIVE,INACTIVE}",
+     [
+      0.9,
+      0.1
+     ]
+    ]
+   ]
+  }
+ ],
+ "p09-08": [
+  {
+   "kolom": [
+    "table_name",
+    "index_name",
+    "idx_scan",
+    "size"
+   ],
+   "baris": [
+    [
+     "orders_besar",
+     "idx_orders_note",
+     0,
+     "1504 kB"
+    ]
+   ]
+  }
+ ],
+ "p09-09": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit"
+    ],
+    [
+     "  ->  Sort"
+    ],
+    [
+     "        Sort Key: e.salary DESC"
+    ],
+    [
+     "        ->  Hash Join"
+    ],
+    [
+     "              Hash Cond: (e.dept_id = d.dept_id)"
+    ],
+    [
+     "              ->  Seq Scan on employee_besar e"
+    ],
+    [
+     "                    Filter: (salary > '145000'::numeric)"
+    ],
+    [
+     "              ->  Hash"
+    ],
+    [
+     "                    ->  Seq Scan on department_besar d"
+    ],
+    [
+     "                          Filter: (location = 'Bandung'::text)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit"
+    ],
+    [
+     "  ->  Nested Loop"
+    ],
+    [
+     "        ->  Index Scan using idx_emp_salary_desc on employee_besar e"
+    ],
+    [
+     "              Index Cond: (salary > '145000'::numeric)"
+    ],
+    [
+     "        ->  Memoize"
+    ],
+    [
+     "              Cache Key: e.dept_id"
+    ],
+    [
+     "              Cache Mode: logical"
+    ],
+    [
+     "              ->  Index Scan using department_besar_pkey on department_besar d"
+    ],
+    [
+     "                    Index Cond: (dept_id = e.dept_id)"
+    ],
+    [
+     "                    Filter: (location = 'Bandung'::text)"
+    ]
+   ]
+  }
+ ],
+ "p10-01": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on orders_besar  (cost=0.00..5577.00 rows=100018 width=92)"
+    ],
+    [
+     "  Filter: (amount > '5000'::numeric)"
+    ]
+   ]
+  }
+ ],
+ "p10-02": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on orders_besar  (cost=0.00..6077.00 rows=66667 width=8) (actual rows=218.00 loops=1)"
+    ],
+    [
+     "  Filter: ((amount * '2'::numeric) > '19980'::numeric)"
+    ],
+    [
+     "  Rows Removed by Filter: 199782"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on orders_besar  (cost=0.00..5577.00 rows=218 width=8) (actual rows=218.00 loops=1)"
+    ],
+    [
+     "  Filter: (amount > '9990'::numeric)"
+    ],
+    [
+     "  Rows Removed by Filter: 199782"
+    ]
+   ]
+  }
+ ],
+ "p10-03": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on orders_besar"
+    ],
+    [
+     "  Filter: ((order_date + 7) > '2024-12-31'::date)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Bitmap Heap Scan on orders_besar"
+    ],
+    [
+     "  Recheck Cond: (order_date > '2024-12-24'::date)"
+    ],
+    [
+     "  ->  Bitmap Index Scan on idx_orders_date"
+    ],
+    [
+     "        Index Cond: (order_date > '2024-12-24'::date)"
+    ]
+   ]
+  }
+ ],
+ "p10-04": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Sort  (cost=7402.19..7402.20 rows=5 width=48)"
+    ],
+    [
+     "  Sort Key: (sum(o.amount)) DESC"
+    ],
+    [
+     "  ->  HashAggregate  (cost=7402.07..7402.13 rows=5 width=48)"
+    ],
+    [
+     "        Group Key: c.city"
+    ],
+    [
+     "        ->  Hash Join  (cost=610.00..6502.07 rows=120000 width=14)"
+    ],
+    [
+     "              Hash Cond: (o.customer_id = c.customer_id)"
+    ],
+    [
+     "              ->  Seq Scan on orders_besar o  (cost=0.00..5577.00 rows=120000 width=10)"
+    ],
+    [
+     "                    Filter: (status = 'Delivered'::text)"
+    ],
+    [
+     "              ->  Hash  (cost=360.00..360.00 rows=20000 width=12)"
+    ],
+    [
+     "                    ->  Seq Scan on customers_besar c  (cost=0.00..360.00 rows=20000 width=12)"
+    ]
+   ]
+  }
+ ],
+ "p10-05": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on customers_besar c  (cost=0.00..111541110.00 rows=6667 width=17)"
+    ],
+    [
+     "  Filter: ((SubPlan expr_1) > 9)"
+    ],
+    [
+     "  SubPlan expr_1"
+    ],
+    [
+     "    ->  Aggregate  (cost=5577.02..5577.03 rows=1 width=8)"
+    ],
+    [
+     "          ->  Seq Scan on orders_besar o  (cost=0.00..5577.00 rows=10 width=0)"
+    ],
+    [
+     "                Filter: (customer_id = c.customer_id)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Join  (cost=6410.34..6822.85 rows=6667 width=17)"
+    ],
+    [
+     "  Hash Cond: (c.customer_id = orders_besar.customer_id)"
+    ],
+    [
+     "  ->  Seq Scan on customers_besar c  (cost=0.00..360.00 rows=20000 width=17)"
+    ],
+    [
+     "  ->  Hash  (cost=6327.00..6327.00 rows=6667 width=4)"
+    ],
+    [
+     "        ->  HashAggregate  (cost=6077.00..6327.00 rows=6667 width=4)"
+    ],
+    [
+     "              Group Key: orders_besar.customer_id"
+    ],
+    [
+     "              Filter: (count(*) > 9)"
+    ],
+    [
+     "              ->  Seq Scan on orders_besar  (cost=0.00..5077.00 rows=200000 width=4)"
+    ]
+   ]
+  }
+ ],
+ "p10-06": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit"
+    ],
+    [
+     "  ->  Sort"
+    ],
+    [
+     "        Sort Key: (count(*)) DESC"
+    ],
+    [
+     "        ->  HashAggregate"
+    ],
+    [
+     "              Group Key: c.segment, o.status"
+    ],
+    [
+     "              ->  Nested Loop"
+    ],
+    [
+     "                    ->  Index Scan using customers_besar_pkey on customers_besar c"
+    ],
+    [
+     "                          Index Cond: (customer_id < 500)"
+    ],
+    [
+     "                          Filter: (city = 'Medan'::text)"
+    ],
+    [
+     "                    ->  Index Scan using idx_orders_customer on orders_besar o"
+    ],
+    [
+     "                          Index Cond: (customer_id = c.customer_id)"
+    ]
+   ]
+  }
+ ],
+ "p10-07": [
+  {
+   "kolom": [
+    "n_distinct",
+    "most_common_vals",
+    "most_common_freqs"
+   ],
+   "baris": [
+    [
+     4,
+     "{Delivered,Shipped,Pending,Cancelled}",
+     [
+      0.6,
+      0.3,
+      0.08,
+      0.02
+     ]
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on orders_besar  (cost=0.00..5577.00 rows=4000 width=8) (actual rows=4000.00 loops=1)"
+    ],
+    [
+     "  Filter: (status = 'Cancelled'::text)"
+    ],
+    [
+     "  Rows Removed by Filter: 196000"
+    ]
+   ]
+  }
+ ],
+ "p10-08": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit"
+    ],
+    [
+     "  ->  Sort"
+    ],
+    [
+     "        Sort Key: order_date DESC"
+    ],
+    [
+     "        ->  Seq Scan on orders_besar"
+    ],
+    [
+     "              Filter: (status = 'Pending'::text)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit"
+    ],
+    [
+     "  ->  Index Scan using idx_orders_status_date on orders_besar"
+    ],
+    [
+     "        Index Cond: (status = 'Pending'::text)"
+    ]
+   ]
+  }
+ ],
+ "p11-01": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Join"
+    ],
+    [
+     "  Hash Cond: (o.customer_id = c.customer_id)"
+    ],
+    [
+     "  ->  Seq Scan on orders_besar o"
+    ],
+    [
+     "        Filter: (order_date >= '2024-12-25'::date)"
+    ],
+    [
+     "  ->  Hash"
+    ],
+    [
+     "        ->  Seq Scan on customers_besar c"
+    ],
+    [
+     "              Filter: (city = 'Medan'::text)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Join"
+    ],
+    [
+     "  Hash Cond: (o.customer_id = c.customer_id)"
+    ],
+    [
+     "  ->  Bitmap Heap Scan on orders_besar o"
+    ],
+    [
+     "        Recheck Cond: (order_date >= '2024-12-25'::date)"
+    ],
+    [
+     "        ->  Bitmap Index Scan on idx_orders_date"
+    ],
+    [
+     "              Index Cond: (order_date >= '2024-12-25'::date)"
+    ],
+    [
+     "  ->  Hash"
+    ],
+    [
+     "        ->  Seq Scan on customers_besar c"
+    ],
+    [
+     "              Filter: (city = 'Medan'::text)"
+    ]
+   ]
+  }
+ ],
+ "p11-02": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Join"
+    ],
+    [
+     "  Hash Cond: (e.dept_id = d.dept_id)"
+    ],
+    [
+     "  ->  Seq Scan on employee_besar e"
+    ],
+    [
+     "  ->  Hash"
+    ],
+    [
+     "        ->  Seq Scan on department_besar d"
+    ],
+    [
+     "              Filter: (location = 'Bandung'::text)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Left Join"
+    ],
+    [
+     "  Hash Cond: (e.dept_id = d.dept_id)"
+    ],
+    [
+     "  ->  Seq Scan on employee_besar e"
+    ],
+    [
+     "  ->  Hash"
+    ],
+    [
+     "        ->  Seq Scan on department_besar d"
+    ],
+    [
+     "              Filter: (location = 'Bandung'::text)"
+    ]
+   ]
+  }
+ ],
+ "p11-03": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Nested Loop (actual rows=50.00 loops=1)"
+    ],
+    [
+     "  ->  Index Scan using customers_besar_pkey on customers_besar c (actual rows=5.00 loops=1)"
+    ],
+    [
+     "        Index Cond: ((customer_id >= 1) AND (customer_id <= 5))"
+    ],
+    [
+     "        Index Searches: 1"
+    ],
+    [
+     "  ->  Bitmap Heap Scan on orders_besar o (actual rows=10.00 loops=5)"
+    ],
+    [
+     "        Recheck Cond: (c.customer_id = customer_id)"
+    ],
+    [
+     "        Heap Blocks: exact=50"
+    ],
+    [
+     "        ->  Bitmap Index Scan on idx_orders_customer (actual rows=10.00 loops=5)"
+    ],
+    [
+     "              Index Cond: (customer_id = c.customer_id)"
+    ],
+    [
+     "              Index Searches: 5"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Finalize HashAggregate"
+    ],
+    [
+     "  Group Key: c.segment"
+    ],
+    [
+     "  ->  Hash Join"
+    ],
+    [
+     "        Hash Cond: (o.customer_id = c.customer_id)"
+    ],
+    [
+     "        ->  Partial GroupAggregate"
+    ],
+    [
+     "              Group Key: o.customer_id"
+    ],
+    [
+     "              ->  Index Only Scan using idx_orders_customer on orders_besar o"
+    ],
+    [
+     "        ->  Hash"
+    ],
+    [
+     "              ->  Seq Scan on customers_besar c"
+    ]
+   ]
+  }
+ ],
+ "p11-04": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Merge Join"
+    ],
+    [
+     "  Merge Cond: (o.order_id = i.order_id)"
+    ],
+    [
+     "  ->  Index Scan using orders_besar_pkey on orders_besar o"
+    ],
+    [
+     "  ->  Index Scan using idx_items_order on order_items_besar i"
+    ]
+   ]
+  }
+ ],
+ "p11-05": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on employee_besar e  (cost=0.00..248003725.00 rows=33333 width=10)"
+    ],
+    [
+     "  Filter: (salary > (SubPlan expr_1))"
+    ],
+    [
+     "  SubPlan expr_1"
+    ],
+    [
+     "    ->  Aggregate  (cost=2480.00..2480.01 rows=1 width=32)"
+    ],
+    [
+     "          ->  Seq Scan on employee_besar i  (cost=0.00..2475.00 rows=2000 width=6)"
+    ],
+    [
+     "                Filter: (dept_id = e.dept_id)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Join  (cost=2726.25..5222.84 rows=33333 width=10)"
+    ],
+    [
+     "  Hash Cond: (e.dept_id = employee_besar.dept_id)"
+    ],
+    [
+     "  Join Filter: (e.salary > (avg(employee_besar.salary)))"
+    ],
+    [
+     "  ->  Seq Scan on employee_besar e  (cost=0.00..2225.00 rows=100000 width=14)"
+    ],
+    [
+     "  ->  Hash  (cost=2725.62..2725.62 rows=50 width=36)"
+    ],
+    [
+     "        ->  HashAggregate  (cost=2725.00..2725.62 rows=50 width=36)"
+    ],
+    [
+     "              Group Key: employee_besar.dept_id"
+    ],
+    [
+     "              ->  Seq Scan on employee_besar  (cost=0.00..2225.00 rows=100000 width=10)"
+    ]
+   ]
+  }
+ ],
+ "p11-06": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Join"
+    ],
+    [
+     "  Hash Cond: (c.customer_id = o.customer_id)"
+    ],
+    [
+     "  ->  Seq Scan on customers_besar c"
+    ],
+    [
+     "  ->  Hash"
+    ],
+    [
+     "        ->  HashAggregate"
+    ],
+    [
+     "              Group Key: o.customer_id"
+    ],
+    [
+     "              ->  Seq Scan on orders_besar o"
+    ],
+    [
+     "                    Filter: (status = 'Cancelled'::text)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Join"
+    ],
+    [
+     "  Hash Cond: (c.customer_id = o.customer_id)"
+    ],
+    [
+     "  ->  Seq Scan on customers_besar c"
+    ],
+    [
+     "  ->  Hash"
+    ],
+    [
+     "        ->  HashAggregate"
+    ],
+    [
+     "              Group Key: o.customer_id"
+    ],
+    [
+     "              ->  Seq Scan on orders_besar o"
+    ],
+    [
+     "                    Filter: (status = 'Cancelled'::text)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Right Anti Join"
+    ],
+    [
+     "  Hash Cond: (o.customer_id = c.customer_id)"
+    ],
+    [
+     "  ->  Seq Scan on orders_besar o"
+    ],
+    [
+     "        Filter: (status = 'Cancelled'::text)"
+    ],
+    [
+     "  ->  Hash"
+    ],
+    [
+     "        ->  Seq Scan on customers_besar c"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Right Anti Join"
+    ],
+    [
+     "  Hash Cond: (o.customer_id = c.customer_id)"
+    ],
+    [
+     "  ->  Seq Scan on orders_besar o"
+    ],
+    [
+     "        Filter: (status = 'Cancelled'::text)"
+    ],
+    [
+     "  ->  Hash"
+    ],
+    [
+     "        ->  Seq Scan on customers_besar c"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on customers_besar c"
+    ],
+    [
+     "  Filter: (NOT (ANY (customer_id = (hashed SubPlan any_1).col1)))"
+    ],
+    [
+     "  SubPlan any_1"
+    ],
+    [
+     "    ->  Seq Scan on orders_besar o"
+    ],
+    [
+     "          Filter: (status = 'Cancelled'::text)"
+    ]
+   ]
+  }
+ ],
+ "p11-07": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Nested Loop"
+    ],
+    [
+     "  ->  Hash Join"
+    ],
+    [
+     "        Hash Cond: (o.customer_id = c.customer_id)"
+    ],
+    [
+     "        ->  Hash Join"
+    ],
+    [
+     "              Hash Cond: (i.order_id = o.order_id)"
+    ],
+    [
+     "              ->  Seq Scan on order_items_besar i"
+    ],
+    [
+     "              ->  Hash"
+    ],
+    [
+     "                    ->  Seq Scan on orders_besar o"
+    ],
+    [
+     "                          Filter: (order_date >= '2024-12-25'::date)"
+    ],
+    [
+     "        ->  Hash"
+    ],
+    [
+     "              ->  Seq Scan on customers_besar c"
+    ],
+    [
+     "                    Filter: (city = 'Medan'::text)"
+    ],
+    [
+     "  ->  Index Scan using products_besar_pkey on products_besar p"
+    ],
+    [
+     "        Index Cond: (product_id = i.product_id)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Nested Loop"
+    ],
+    [
+     "  ->  Nested Loop"
+    ],
+    [
+     "        ->  Hash Join"
+    ],
+    [
+     "              Hash Cond: (o.customer_id = c.customer_id)"
+    ],
+    [
+     "              ->  Bitmap Heap Scan on orders_besar o"
+    ],
+    [
+     "                    Recheck Cond: (order_date >= '2024-12-25'::date)"
+    ],
+    [
+     "                    ->  Bitmap Index Scan on idx_orders_date"
+    ],
+    [
+     "                          Index Cond: (order_date >= '2024-12-25'::date)"
+    ],
+    [
+     "              ->  Hash"
+    ],
+    [
+     "                    ->  Seq Scan on customers_besar c"
+    ],
+    [
+     "                          Filter: (city = 'Medan'::text)"
+    ],
+    [
+     "        ->  Index Scan using idx_items_order on order_items_besar i"
+    ],
+    [
+     "              Index Cond: (order_id = o.order_id)"
+    ],
+    [
+     "  ->  Index Scan using products_besar_pkey on products_besar p"
+    ],
+    [
+     "        Index Cond: (product_id = i.product_id)"
+    ]
+   ]
+  }
+ ],
+ "p11-08": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Join"
+    ],
+    [
+     "  Hash Cond: (e.dept_id = d.dept_id)"
+    ],
+    [
+     "  ->  Index Scan using employee_besar_pkey on employee_besar e"
+    ],
+    [
+     "        Index Cond: (emp_id < 100)"
+    ],
+    [
+     "  ->  Hash"
+    ],
+    [
+     "        ->  Seq Scan on department_besar d"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Index Scan using employee_besar_pkey on employee_besar e"
+    ],
+    [
+     "  Index Cond: (emp_id < 100)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Index Scan using employee_besar_pkey on employee_besar e"
+    ],
+    [
+     "  Index Cond: (emp_id < 100)"
+    ]
+   ]
+  }
+ ],
+ "p11-09": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit"
+    ],
+    [
+     "  ->  Sort"
+    ],
+    [
+     "        Sort Key: (sum(o.amount)) DESC"
+    ],
+    [
+     "        ->  HashAggregate"
+    ],
+    [
+     "              Group Key: c.customer_id"
+    ],
+    [
+     "              ->  Hash Join"
+    ],
+    [
+     "                    Hash Cond: (i.order_id = o.order_id)"
+    ],
+    [
+     "                    ->  Seq Scan on order_items_besar i"
+    ],
+    [
+     "                    ->  Hash"
+    ],
+    [
+     "                          ->  Hash Join"
+    ],
+    [
+     "                                Hash Cond: (o.customer_id = c.customer_id)"
+    ],
+    [
+     "                                ->  Seq Scan on orders_besar o"
+    ],
+    [
+     "                                      Filter: ((order_date >= '2024-10-01'::date) AND (order_date < '2025-01-01'::date))"
+    ],
+    [
+     "                                ->  Hash"
+    ],
+    [
+     "                                      ->  Seq Scan on customers_besar c"
+    ],
+    [
+     "                                            Filter: (city = 'Medan'::text)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit"
+    ],
+    [
+     "  ->  Sort"
+    ],
+    [
+     "        Sort Key: (sum(orders_besar.amount)) DESC"
+    ],
+    [
+     "        ->  Hash Join"
+    ],
+    [
+     "              Hash Cond: (orders_besar.customer_id = c.customer_id)"
+    ],
+    [
+     "              ->  HashAggregate"
+    ],
+    [
+     "                    Group Key: orders_besar.customer_id"
+    ],
+    [
+     "                    ->  Index Only Scan using idx_orders_date_cover on orders_besar"
+    ],
+    [
+     "                          Index Cond: ((order_date >= '2024-10-01'::date) AND (order_date < '2025-01-01'::date))"
+    ],
+    [
+     "              ->  Hash"
+    ],
+    [
+     "                    ->  Seq Scan on customers_besar c"
+    ],
+    [
+     "                          Filter: (city = 'Medan'::text)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "selisih"
+   ],
+   "baris": [
+    [
+     0
+    ]
+   ]
+  }
+ ],
+ "p12-01": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on orders_besar"
+    ],
+    [
+     "  Filter: ((EXTRACT(year FROM order_date) = '2024'::numeric) AND (EXTRACT(month FROM order_date) = '3'::numeric))"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Bitmap Heap Scan on orders_besar"
+    ],
+    [
+     "  Recheck Cond: ((order_date >= '2024-03-01'::date) AND (order_date < '2024-04-01'::date))"
+    ],
+    [
+     "  ->  Bitmap Index Scan on idx_orders_date"
+    ],
+    [
+     "        Index Cond: ((order_date >= '2024-03-01'::date) AND (order_date < '2024-04-01'::date))"
+    ]
+   ]
+  }
+ ],
+ "p12-02": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Bitmap Heap Scan on orders_besar"
+    ],
+    [
+     "  Recheck Cond: ((status = 'Pending'::text) OR (status = 'Cancelled'::text))"
+    ],
+    [
+     "  ->  Bitmap Index Scan on idx_orders_status"
+    ],
+    [
+     "        Index Cond: (status = ANY ('{Pending,Cancelled}'::text[]))"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Bitmap Heap Scan on orders_besar"
+    ],
+    [
+     "  Recheck Cond: (status = ANY ('{Pending,Cancelled}'::text[]))"
+    ],
+    [
+     "  ->  Bitmap Index Scan on idx_orders_status"
+    ],
+    [
+     "        Index Cond: (status = ANY ('{Pending,Cancelled}'::text[]))"
+    ]
+   ]
+  }
+ ],
+ "p12-03": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit"
+    ],
+    [
+     "  ->  Sort"
+    ],
+    [
+     "        Sort Key: salary DESC"
+    ],
+    [
+     "        ->  Seq Scan on employee_besar"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit"
+    ],
+    [
+     "  ->  Index Scan using idx_emp_salary_desc on employee_besar"
+    ]
+   ]
+  }
+ ],
+ "p12-04": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "HashAggregate  (cost=2975.00..3975.00 rows=100000 width=25)"
+    ],
+    [
+     "  Group Key: dept_id, name"
+    ],
+    [
+     "  ->  Seq Scan on employee_besar  (cost=0.00..2225.00 rows=100000 width=17)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "HashAggregate  (cost=2725.00..2725.50 rows=50 width=12)"
+    ],
+    [
+     "  Group Key: dept_id"
+    ],
+    [
+     "  ->  Seq Scan on employee_besar  (cost=0.00..2225.00 rows=100000 width=4)"
+    ]
+   ]
+  }
+ ],
+ "p12-05": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "HashAggregate"
+    ],
+    [
+     "  Group Key: dept_id"
+    ],
+    [
+     "  ->  Seq Scan on employee_besar"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "HashAggregate"
+    ],
+    [
+     "  Group Key: dept_id"
+    ],
+    [
+     "  ->  Seq Scan on employee_besar"
+    ]
+   ]
+  }
+ ],
+ "p12-06": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on employee_besar"
+    ],
+    [
+     "  Filter: (lower(email) = 'pegawai500@bank.test'::text)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Index Scan using idx_emp_email on employee_besar"
+    ],
+    [
+     "  Index Cond: (email = 'pegawai500@bank.test'::text)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Bitmap Heap Scan on employee_besar"
+    ],
+    [
+     "  Recheck Cond: (lower(email) = 'pegawai500@bank.test'::text)"
+    ],
+    [
+     "  ->  Bitmap Index Scan on idx_emp_email_lower"
+    ],
+    [
+     "        Index Cond: (lower(email) = 'pegawai500@bank.test'::text)"
+    ]
+   ]
+  }
+ ],
+ "p12-07": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Join"
+    ],
+    [
+     "  Hash Cond: (o.customer_id = c.customer_id)"
+    ],
+    [
+     "  ->  Seq Scan on orders_besar o"
+    ],
+    [
+     "  ->  Hash"
+    ],
+    [
+     "        ->  Index Scan using customers_besar_pkey on customers_besar c"
+    ],
+    [
+     "              Index Cond: (customer_id < 100)"
+    ],
+    [
+     "              Filter: (city = 'Medan'::text)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Subquery Scan on t"
+    ],
+    [
+     "  Filter: (t.amount > '9990'::numeric)"
+    ],
+    [
+     "  ->  WindowAgg"
+    ],
+    [
+     "        Window: w1 AS (PARTITION BY orders_besar.customer_id ORDER BY orders_besar.amount ROWS UNBOUNDED PRECEDING)"
+    ],
+    [
+     "        ->  Sort"
+    ],
+    [
+     "              Sort Key: orders_besar.customer_id, orders_besar.amount DESC"
+    ],
+    [
+     "              ->  Seq Scan on orders_besar"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "WindowAgg"
+    ],
+    [
+     "  Window: w1 AS (ORDER BY orders_besar.amount ROWS UNBOUNDED PRECEDING)"
+    ],
+    [
+     "  ->  Sort"
+    ],
+    [
+     "        Sort Key: orders_besar.amount DESC"
+    ],
+    [
+     "        ->  Seq Scan on orders_besar"
+    ],
+    [
+     "              Filter: (customer_id = 123)"
+    ]
+   ]
+  }
+ ],
+ "p12-08": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "HashAggregate"
+    ],
+    [
+     "  Group Key: dept_id"
+    ],
+    [
+     "  ->  Seq Scan on employee_besar"
+    ],
+    [
+     "        Filter: (status = 'ACTIVE'::text)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "GroupAggregate"
+    ],
+    [
+     "  Group Key: dept_id"
+    ],
+    [
+     "  ->  Index Only Scan using idx_emp_inactive_cover on employee_besar"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on mv_gaji_dept"
+    ],
+    [
+     "  Filter: (status = 'ACTIVE'::text)"
+    ]
+   ]
+  }
+ ],
+ "p13-01": [
+  {
+   "kolom": [
+    "partisi",
+    "baris"
+   ],
+   "baris": [
+    [
+     "sales_2024_01",
+     8483
+    ],
+    [
+     "sales_2024_02",
+     7935
+    ],
+    [
+     "sales_2024_03",
+     8481
+    ],
+    [
+     "sales_2024_04",
+     8207
+    ],
+    [
+     "sales_2024_05",
+     8482
+    ],
+    [
+     "sales_2024_06",
+     8208
+    ],
+    [
+     "sales_2024_07",
+     8480
+    ],
+    [
+     "sales_2024_08",
+     8483
+    ],
+    [
+     "sales_2024_09",
+     8209
+    ],
+    [
+     "sales_2024_10",
+     8479
+    ],
+    [
+     "sales_2024_11",
+     8208
+    ],
+    [
+     "sales_2024_12",
+     8483
+    ]
+   ]
+  }
+ ],
+ "p13-02": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Aggregate"
+    ],
+    [
+     "  ->  Append"
+    ],
+    [
+     "        ->  Seq Scan on sales_2024_01 sales_partisi_1"
+    ],
+    [
+     "              Filter: (EXTRACT(month FROM sale_date) = '3'::numeric)"
+    ],
+    [
+     "        ->  Seq Scan on sales_2024_02 sales_partisi_2"
+    ],
+    [
+     "              Filter: (EXTRACT(month FROM sale_date) = '3'::numeric)"
+    ],
+    [
+     "        ->  Seq Scan on sales_2024_03 sales_partisi_3"
+    ],
+    [
+     "              Filter: (EXTRACT(month FROM sale_date) = '3'::numeric)"
+    ],
+    [
+     "        ->  Seq Scan on sales_2024_04 sales_partisi_4"
+    ],
+    [
+     "              Filter: (EXTRACT(month FROM sale_date) = '3'::numeric)"
+    ],
+    [
+     "        ->  Seq Scan on sales_2024_05 sales_partisi_5"
+    ],
+    [
+     "              Filter: (EXTRACT(month FROM sale_date) = '3'::numeric)"
+    ],
+    [
+     "        ->  Seq Scan on sales_2024_06 sales_partisi_6"
+    ],
+    [
+     "              Filter: (EXTRACT(month FROM sale_date) = '3'::numeric)"
+    ],
+    [
+     "        ->  Seq Scan on sales_2024_07 sales_partisi_7"
+    ],
+    [
+     "              Filter: (EXTRACT(month FROM sale_date) = '3'::numeric)"
+    ],
+    [
+     "        ->  Seq Scan on sales_2024_08 sales_partisi_8"
+    ],
+    [
+     "              Filter: (EXTRACT(month FROM sale_date) = '3'::numeric)"
+    ],
+    [
+     "        ->  Seq Scan on sales_2024_09 sales_partisi_9"
+    ],
+    [
+     "              Filter: (EXTRACT(month FROM sale_date) = '3'::numeric)"
+    ],
+    [
+     "        ->  Seq Scan on sales_2024_10 sales_partisi_10"
+    ],
+    [
+     "              Filter: (EXTRACT(month FROM sale_date) = '3'::numeric)"
+    ],
+    [
+     "        ->  Seq Scan on sales_2024_11 sales_partisi_11"
+    ],
+    [
+     "              Filter: (EXTRACT(month FROM sale_date) = '3'::numeric)"
+    ],
+    [
+     "        ->  Seq Scan on sales_2024_12 sales_partisi_12"
+    ],
+    [
+     "              Filter: (EXTRACT(month FROM sale_date) = '3'::numeric)"
+    ],
+    [
+     "        ->  Seq Scan on sales_lainnya sales_partisi_13"
+    ],
+    [
+     "              Filter: (EXTRACT(month FROM sale_date) = '3'::numeric)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Aggregate"
+    ],
+    [
+     "  ->  Seq Scan on sales_2024_03 sales_partisi"
+    ],
+    [
+     "        Filter: ((sale_date >= '2024-03-01'::date) AND (sale_date < '2024-04-01'::date))"
+    ]
+   ]
+  }
+ ],
+ "p13-03": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit (actual rows=20.00 loops=1)"
+    ],
+    [
+     "  ->  Index Scan using products_besar_pkey on products_besar (actual rows=40020.00 loops=1)"
+    ],
+    [
+     "        Index Searches: 1"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit (actual rows=20.00 loops=1)"
+    ],
+    [
+     "  ->  Index Scan using products_besar_pkey on products_besar (actual rows=20.00 loops=1)"
+    ],
+    [
+     "        Index Cond: (product_id > 40000)"
+    ],
+    [
+     "        Index Searches: 1"
+    ]
+   ]
+  }
+ ],
+ "p13-04": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit"
+    ],
+    [
+     "  ->  Sort"
+    ],
+    [
+     "        Sort Key: order_date DESC"
+    ],
+    [
+     "        ->  Seq Scan on orders_besar"
+    ],
+    [
+     "              Filter: (status = 'Pending'::text)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit"
+    ],
+    [
+     "  ->  Index Only Scan using idx_orders_pending on orders_besar"
+    ]
+   ]
+  }
+ ],
+ "p13-05": [
+  {
+   "kolom": [
+    "segment",
+    "total",
+    "pesanan"
+   ],
+   "baris": [
+    [
+     "korporat",
+     "811999.00",
+     170
+    ],
+    [
+     "prioritas",
+     "3210054.60",
+     678
+    ],
+    [
+     "retail",
+     "38325376.80",
+     7635
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "total"
+   ],
+   "baris": [
+    [
+     "38325376.80"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "total"
+   ],
+   "baris": [
+    [
+     "39325376.80"
+    ]
+   ]
+  }
+ ],
+ "p13-06": [
+  {
+   "kolom": [
+    "tanggal",
+    "total",
+    "pesanan"
+   ],
+   "baris": [
+    [
+     "2024-12-31",
+     "1287597.90",
+     275
+    ]
+   ]
+  }
+ ],
+ "p13-07": [
+  {
+   "kolom": [
+    "batch",
+    "baris"
+   ],
+   "baris": [
+    [
+     1,
+     50000
+    ],
+    [
+     2,
+     49862
+    ]
+   ]
+  }
+ ],
+ "p13-08": [
+  {
+   "kolom": [
+    "shard",
+    "nasabah"
+   ],
+   "baris": [
+    [
+     0,
+     4932
+    ],
+    [
+     1,
+     4918
+    ],
+    [
+     2,
+     5053
+    ],
+    [
+     3,
+     5097
+    ]
+   ]
+  }
+ ],
+ "p13-09": [
+  {
+   "kolom": [
+    "baris",
+    "id_awal",
+    "id_akhir"
+   ],
+   "baris": [
+    [
+     10,
+     49999,
+     50008
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "total_produk"
+   ],
+   "baris": [
+    [
+     50008
+    ]
+   ]
+  }
+ ],
+ "p14-01": [
+  {
+   "kolom": [
+    "deadlock_timeout"
+   ],
+   "baris": [
+    [
+     "1s"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "id"
+   ],
+   "baris": [
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "id",
+    "saldo"
+   ],
+   "baris": [
+    [
+     1,
+     "900.00"
+    ],
+    [
+     2,
+     "1100.00"
+    ]
+   ]
+  }
+ ],
+ "p14-02": [
+  {
+   "kolom": [
+    "id"
+   ],
+   "baris": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "akun",
+    "saldo"
+   ],
+   "baris": [
+    [
+     1,
+     "75.00"
+    ]
+   ]
+  }
+ ],
+ "p14-03": "jalan",
+ "p14-05": [
+  {
+   "kolom": [
+    "customer_id",
+    "name",
+    "pesanan",
+    "total"
+   ],
+   "baris": [
+    [
+     3,
+     "Nasabah 3",
+     10,
+     "55716.00"
+    ],
+    [
+     8,
+     "Nasabah 8",
+     10,
+     "54981.00"
+    ],
+    [
+     13,
+     "Nasabah 13",
+     10,
+     "54246.00"
+    ],
+    [
+     18,
+     "Nasabah 18",
+     10,
+     "53511.00"
+    ],
+    [
+     23,
+     "Nasabah 23",
+     10,
+     "52776.00"
+    ]
+   ]
+  }
+ ],
+ "p14-06": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit"
+    ],
+    [
+     "  ->  Sort"
+    ],
+    [
+     "        Sort Key: order_date DESC"
+    ],
+    [
+     "        ->  Seq Scan on orders_besar"
+    ],
+    [
+     "              Filter: (customer_id = 777)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit (actual rows=5.00 loops=1)"
+    ],
+    [
+     "  ->  Index Only Scan using idx_orders_customer_date on orders_besar (actual rows=5.00 loops=1)"
+    ],
+    [
+     "        Index Cond: (customer_id = 777)"
+    ],
+    [
+     "        Heap Fetches: 0"
+    ],
+    [
+     "        Index Searches: 1"
+    ]
+   ]
+  }
+ ],
+ "p14-07": [
+  {
+   "kolom": [
+    "product_id",
+    "product_name",
+    "price"
+   ],
+   "baris": [
+    [
+     11,
+     "Produk 11",
+     "412.00"
+    ],
+    [
+     42,
+     "Produk 42",
+     "564.00"
+    ],
+    [
+     4242,
+     "Produk 4242",
+     "744.00"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "product_id",
+    "product_name",
+    "pesanan_terakhir"
+   ],
+   "baris": [
+    [
+     11,
+     "Produk 11",
+     [
+      {
+       "order_id": 188710,
+       "quantity": 1
+      },
+      {
+       "order_id": 138710,
+       "quantity": 1
+      },
+      {
+       "order_id": 88710,
+       "quantity": 1
+      }
+     ]
+    ],
+    [
+     42,
+     "Produk 42",
+     [
+      {
+       "order_id": 188711,
+       "quantity": 2
+      },
+      {
+       "order_id": 138711,
+       "quantity": 2
+      },
+      {
+       "order_id": 88711,
+       "quantity": 2
+      }
+     ]
+    ]
+   ]
+  }
+ ],
+ "p14-08": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit (actual rows=10.00 loops=1)"
+    ],
+    [
+     "  ->  Sort (actual rows=10.00 loops=1)"
+    ],
+    [
+     "        Sort Key: o.amount DESC"
+    ],
+    [
+     "        Sort Method: top-N heapsort  Memory: 26kB"
+    ],
+    [
+     "        ->  Hash Join (actual rows=160.00 loops=1)"
+    ],
+    [
+     "              Hash Cond: (o.customer_id = c.customer_id)"
+    ],
+    [
+     "              ->  Seq Scan on orders_besar o (actual rows=160.00 loops=1)"
+    ],
+    [
+     "                    Filter: ((amount > '9900'::numeric) AND (status = 'Pending'::text))"
+    ],
+    [
+     "                    Rows Removed by Filter: 199840"
+    ],
+    [
+     "              ->  Hash (actual rows=20000.00 loops=1)"
+    ],
+    [
+     "                    Buckets: 32768  Batches: 1  Memory Usage: 984kB"
+    ],
+    [
+     "                    ->  Seq Scan on customers_besar c (actual rows=20000.00 loops=1)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit (actual rows=10.00 loops=1)"
+    ],
+    [
+     "  ->  Nested Loop (actual rows=10.00 loops=1)"
+    ],
+    [
+     "        ->  Index Scan using idx_orders_pending_amount on orders_besar o (actual rows=10.00 loops=1)"
+    ],
+    [
+     "              Index Cond: (amount > '9900'::numeric)"
+    ],
+    [
+     "              Index Searches: 1"
+    ],
+    [
+     "        ->  Index Scan using customers_besar_pkey on customers_besar c (actual rows=1.00 loops=10)"
+    ],
+    [
+     "              Index Cond: (customer_id = o.customer_id)"
+    ],
+    [
+     "              Index Searches: 10"
+    ]
+   ]
+  }
+ ],
+ "p14-09": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Sort"
+    ],
+    [
+     "  Sort Key: (sum(((i.quantity)::numeric * p.price))) DESC"
+    ],
+    [
+     "  ->  HashAggregate"
+    ],
+    [
+     "        Group Key: p.category"
+    ],
+    [
+     "        ->  Nested Loop"
+    ],
+    [
+     "              ->  Hash Join"
+    ],
+    [
+     "                    Hash Cond: (i.order_id = o.order_id)"
+    ],
+    [
+     "                    ->  Seq Scan on order_items_besar i"
+    ],
+    [
+     "                    ->  Hash"
+    ],
+    [
+     "                          ->  Hash Join"
+    ],
+    [
+     "                                Hash Cond: (o.customer_id = c.customer_id)"
+    ],
+    [
+     "                                ->  Seq Scan on orders_besar o"
+    ],
+    [
+     "                                      Filter: ((order_date >= '2024-10-01'::date) AND (order_date < '2025-01-01'::date))"
+    ],
+    [
+     "                                ->  Hash"
+    ],
+    [
+     "                                      ->  Seq Scan on customers_besar c"
+    ],
+    [
+     "                                            Filter: (segment = 'prioritas'::text)"
+    ],
+    [
+     "              ->  Index Scan using products_besar_pkey on products_besar p"
+    ],
+    [
+     "                    Index Cond: (product_id = i.product_id)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Sort"
+    ],
+    [
+     "  Sort Key: (sum(((i.quantity)::numeric * p.price))) DESC"
+    ],
+    [
+     "  ->  HashAggregate"
+    ],
+    [
+     "        Group Key: p.category"
+    ],
+    [
+     "        ->  Nested Loop"
+    ],
+    [
+     "              ->  Nested Loop"
+    ],
+    [
+     "                    ->  Hash Join"
+    ],
+    [
+     "                          Hash Cond: (o.customer_id = c.customer_id)"
+    ],
+    [
+     "                          ->  Bitmap Heap Scan on orders_besar o"
+    ],
+    [
+     "                                Recheck Cond: ((order_date >= '2024-10-01'::date) AND (order_date < '2025-01-01'::date))"
+    ],
+    [
+     "                                ->  Bitmap Index Scan on idx_orders_date_cust"
+    ],
+    [
+     "                                      Index Cond: ((order_date >= '2024-10-01'::date) AND (order_date < '2025-01-01'::date))"
+    ],
+    [
+     "                          ->  Hash"
+    ],
+    [
+     "                                ->  Seq Scan on customers_besar c"
+    ],
+    [
+     "                                      Filter: (segment = 'prioritas'::text)"
+    ],
+    [
+     "                    ->  Index Only Scan using idx_items_order on order_items_besar i"
+    ],
+    [
+     "                          Index Cond: (order_id = o.order_id)"
+    ],
+    [
+     "              ->  Index Scan using products_besar_pkey on products_besar p"
+    ],
+    [
+     "                    Index Cond: (product_id = i.product_id)"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "category",
+    "pendapatan"
+   ],
+   "baris": [
+    [
+     "Kategori 3",
+     "1012688.00"
+    ],
+    [
+     "Kategori 13",
+     "1010866.00"
+    ]
+   ]
+  }
+ ],
+ "p15-01": [
+  {
+   "kolom": [
+    "dept_id",
+    "dept_name",
+    "disimpan"
+   ],
+   "baris": [
+    [
+     "D1",
+     "IT",
+     2
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "dept_id",
+    "dept_name",
+    "pegawai"
+   ],
+   "baris": [
+    [
+     "D1",
+     "IT",
+     2
+    ],
+    [
+     "D2",
+     "HR",
+     1
+    ]
+   ]
+  }
+ ],
+ "p15-02": [
+  {
+   "kolom": [
+    "dept_id",
+    "nama_berbeda"
+   ],
+   "baris": [
+    [
+     "D1",
+     [
+      "IT",
+      "Tech"
+     ]
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "info_d2_tersisa"
+   ],
+   "baris": [
+    [
+     0
+    ]
+   ]
+  }
+ ],
+ "p15-03": [
+  {
+   "kolom": [
+    "fd",
+    "nilai"
+   ],
+   "baris": []
+  }
+ ],
+ "p16-05": [
+  {
+   "kolom": [
+    "emp_id",
+    "name",
+    "skills"
+   ],
+   "baris": [
+    [
+     101,
+     "Amit",
+     "SQL, Python"
+    ],
+    [
+     102,
+     "Neha",
+     "Java, SQL"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "emp_id",
+    "name",
+    "skill"
+   ],
+   "baris": [
+    [
+     101,
+     "Amit",
+     "Python"
+    ],
+    [
+     101,
+     "Amit",
+     "SQL"
+    ],
+    [
+     102,
+     "Neha",
+     "Java"
+    ],
+    [
+     102,
+     "Neha",
+     "SQL"
+    ]
+   ]
+  }
+ ],
+ "p16-06": [
+  {
+   "kolom": [
+    "roll_no",
+    "phone"
+   ],
+   "baris": [
+    [
+     101,
+     "9876"
+    ],
+    [
+     101,
+     "9123"
+    ]
+   ]
+  }
+ ],
+ "p16-07": [
+  {
+   "kolom": [
+    "order_id",
+    "customer",
+    "product"
+   ],
+   "baris": [
+    [
+     "01",
+     "Riya",
+     "P1"
+    ],
+    [
+     "01",
+     "Riya",
+     "P2"
+    ],
+    [
+     "02",
+     "Aryan",
+     "P3"
+    ],
+    [
+     "02",
+     "Aryan",
+     "P4"
+    ],
+    [
+     "02",
+     "Aryan",
+     "P5"
+    ]
+   ]
+  }
+ ],
+ "p16-08": [
+  {
+   "kolom": [
+    "user_id",
+    "interest"
+   ],
+   "baris": [
+    [
+     1,
+     "AI"
+    ],
+    [
+     1,
+     "Cloud"
+    ],
+    [
+     1,
+     "SQL"
+    ]
+   ]
+  }
+ ],
+ "p16-10": [
+  {
+   "kolom": [
+    "stud_id",
+    "name",
+    "course",
+    "phone"
+   ],
+   "baris": [
+    [
+     1,
+     "Amit",
+     "DB",
+     "9876"
+    ],
+    [
+     1,
+     "Amit",
+     "DB",
+     "9123"
+    ],
+    [
+     1,
+     "Amit",
+     "OS",
+     "9876"
+    ],
+    [
+     1,
+     "Amit",
+     "OS",
+     "9123"
+    ]
+   ]
+  }
+ ],
+ "p17-07": [
+  {
+   "kolom": [
+    "hilang",
+    "berlebih"
+   ],
+   "baris": [
+    [
+     0,
+     0
+    ]
+   ]
+  }
+ ],
+ "p19-01": [
+  {
+   "kolom": [
+    "baris_asli",
+    "baris_join"
+   ],
+   "baris": [
+    [
+     5,
+     5
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "student",
+    "hobby",
+    "skill"
+   ],
+   "baris": [
+    [
+     "S1",
+     "Painting",
+     "SQL"
+    ]
+   ]
+  }
+ ],
+ "p19-02": [
+  {
+   "kolom": [
+    "student",
+    "hobby",
+    "diulang"
+   ],
+   "baris": [
+    [
+     "S1",
+     "Music",
+     2
+    ],
+    [
+     "S1",
+     "Reading",
+     2
+    ]
+   ]
+  }
+ ],
+ "p19-03": [
+  {
+   "kolom": [
+    "baris_asli",
+    "baris_join",
+    "selisih"
+   ],
+   "baris": [
+    [
+     4,
+     4,
+     0
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "kombinasi_s1"
+   ],
+   "baris": [
+    [
+     6
+    ]
+   ]
+  }
+ ],
+ "p19-04": [
+  {
+   "kolom": [
+    "mvd",
+    "selisih"
+   ],
+   "baris": [
+    [
+     "course ->> teacher",
+     0
+    ]
+   ]
+  }
+ ],
+ "p19-05": [
+  {
+   "kolom": [
+    "supplier",
+    "part",
+    "project"
+   ],
+   "baris": [
+    [
+     "S2",
+     "P1",
+     "J2"
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "selisih"
+   ],
+   "baris": [
+    [
+     0
+    ]
+   ]
+  }
+ ],
+ "p19-06": [
+  {
+   "kolom": [
+    "baris",
+    "pasangan_sp"
+   ],
+   "baris": [
+    [
+     4,
+     3
+    ]
+   ]
+  }
+ ],
+ "p19-07": [
+  {
+   "kolom": [
+    "supplier",
+    "part",
+    "project"
+   ],
+   "baris": [
+    [
+     "S1",
+     "P1",
+     "J1"
+    ],
+    [
+     "S1",
+     "P1",
+     "J2"
+    ],
+    [
+     "S1",
+     "P2",
+     "J1"
+    ],
+    [
+     "S2",
+     "P1",
+     "J1"
+    ]
+   ]
+  }
+ ],
+ "p19-08": [
+  {
+   "kolom": [
+    "tabel",
+    "baris"
+   ],
+   "baris": [
+    [
+     "student_hobby",
+     2
+    ],
+    [
+     "student_skill",
+     2
+    ]
+   ]
+  }
+ ],
+ "p19-09": [
+  {
+   "kolom": [
+    "selisih"
+   ],
+   "baris": [
+    [
+     0
+    ]
+   ]
+  },
+  {
+   "kolom": [
+    "baris_baru_di_eps",
+    "baris_baru_di_employee_skill"
+   ],
+   "baris": [
+    [
+     2,
+     1
+    ]
+   ]
+  }
+ ],
+ "p19-10": [
+  {
+   "kolom": [
+    "supplier",
+    "part",
+    "project"
+   ],
+   "baris": [
+    [
+     "S1",
+     "P1",
+     "J1"
+    ],
+    [
+     "S1",
+     "P1",
+     "J2"
+    ],
+    [
+     "S1",
+     "P2",
+     "J1"
+    ],
+    [
+     "S2",
+     "P1",
+     "J1"
+    ],
+    [
+     "S2",
+     "P2",
+     "J1"
+    ]
+   ]
+  }
+ ]
+}

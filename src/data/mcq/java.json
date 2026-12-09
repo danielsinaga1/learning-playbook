@@ -2182,5 +2182,53 @@
   "`toMap(rekening, nominal)` lalu sort map hasilnya; key ganda otomatis dijumlahkan bila value bertipe `BigDecimal`",
   "`groupingBy(rekening)` lalu `summingDouble(nominal)`, karena `BigDecimal` tidak bisa dijumlahkan di collector",
   "`toConcurrentMap(rekening, nominal)` karena versi concurrent mengizinkan key ganda dan mempertahankan urutan"
+ ],
+ "JR-72": [
+  "Thread ke-4 dibuat saat tugas 6 datang (antrean berisi 4–5 sudah penuh); tugas 8 ditolak",
+  "Thread ke-4 dibuat saat tugas 4 datang, sebelum antrean dipakai sama sekali; tugas 6 ditolak",
+  "Thread ke-4 dibuat saat tugas 4 datang; tugas 8 masuk ke antrean yang tumbuh tanpa batas",
+  "Thread tidak pernah melebihi core 3, sehingga tugas 6, 7, dan 8 langsung ditolak"
+ ],
+ "JR-73": [
+  "Antreannya LinkedBlockingQueue tanpa batas, jadi tugas menumpuk di heap hingga OutOfMemoryError",
+  "Pool membuat thread baru tanpa batas untuk setiap callback hingga mesin kehabisan thread OS",
+  "Pool menolak callback saat semua thread sibuk dan membuang tugasnya tanpa mencatat log",
+  "Thread yang menganggur dimatikan setelah 60 detik, sehingga lonjakan berikutnya jadi lambat"
+ ],
+ "JR-74": [
+  "Tugas ditolak dijalankan thread pengirim, sehingga pengirim melambat (back-pressure) tanpa tugas hilang",
+  "Tugas ditolak dibuang diam-diam, sehingga pengirim tetap cepat tetapi data transaksi bisa hilang",
+  "Tugas ditolak dimasukkan ulang ke antrean tanpa batas sampai ada thread pool yang kosong",
+  "Pool membuat thread tambahan melebihi maximumPoolSize untuk menjalankan tugas yang ditolak"
+ ],
+ "JR-75": [
+  "Run tidak tumpang tindih; run berikutnya mulai setelah run sebelumnya selesai (jarak ~60 ms)",
+  "Tiga run berjalan paralel di thread berbeda agar jadwal setiap 20 ms tetap terpenuhi",
+  "Run yang terlambat dilewati seluruhnya, sehingga tugas hanya berjalan setiap 80 ms",
+  "Executor melempar RejectedExecutionException karena periodenya lebih kecil dari durasi tugas"
+ ],
+ "JR-76": [
+  "Run berikutnya dibatalkan diam-diam; exception hanya terlihat lewat get() pada ScheduledFuture",
+  "Exception dicetak ke stderr, lalu tugas tetap dijadwalkan pada run berikutnya seperti biasa",
+  "Thread pool ikut mati dan semua tugas terjadwal lain di executor itu berhenti dijalankan",
+  "Executor otomatis mencoba ulang run ketiga hingga tiga kali sebelum akhirnya menyerah"
+ ],
+ "JR-77": [
+  "sleep tetap memegang monitor; wait melepasnya dan wajib dipanggil di dalam synchronized",
+  "sleep melepas monitor selama tidur; wait tetap memegangnya sampai notify dipanggil",
+  "Keduanya melepas monitor; bedanya sleep bisa diinterupsi, sedangkan wait tidak bisa",
+  "Keduanya memegang monitor; wait hanya berbeda karena bisa dibangunkan oleh notify"
+ ],
+ "JR-78": [
+  "thenApply: thread yang menyelesaikan tahap sebelumnya (atau pemanggil); thenApplyAsync: executor/commonPool",
+  "thenApply selalu di thread pemanggil; thenApplyAsync selalu membuat thread platform baru per tahap",
+  "thenApply selalu di commonPool; thenApplyAsync selalu di thread yang sama dengan tahap sebelumnya",
+  "Keduanya selalu di ForkJoinPool.commonPool; versi Async hanya menaikkan prioritas thread-nya"
+ ],
+ "JR-79": [
+  "60: batas CPU 96 (64 × 1,5) dan batas memori ~60, ambil yang lebih kecil lalu ukur",
+  "96: batas CPU 64 × (1 + 50/100) selalu jadi ukuran pool yang tepat untuk tugas I/O",
+  "64: satu thread per core, karena thread tambahan hanya menambah context switch",
+  "128: dua kali jumlah core, aturan umum untuk tugas yang banyak menunggu I/O"
  ]
 }

@@ -1,0 +1,17 @@
+{
+  "name": "sql-practice-lab",
+  "private": true,
+  "type": "module",
+  "description": "Lab SQL Master Practice: 170 soal dengan solusi yang dijalankan di PostgreSQL 19 (PGlite)",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "hasil": "node tools/jalankan-soal.ts",
+    "ekspor": "node tools/ekspor-playbook.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.1"
+  }
+}

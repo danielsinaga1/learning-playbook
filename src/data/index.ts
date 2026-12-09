@@ -16,6 +16,10 @@ import { javaCoreModules, javaCoreSource, javaCoreTracks } from './java-core';
 import { javaReviewModules, javaReviewSource } from './java-backend-review';
 import { javaRoadmapBahasaModules, javaRoadmapSource } from './java-roadmap-bahasa';
 import { javaRoadmapPlatformModules } from './java-roadmap-platform';
+import { javaThreadPoolModule, javaThreadPoolSource } from './java-thread-pool';
+import { sqlPracticeSource, sqlPracticeTracks } from './sql-practice-kit';
+import { sqlPracticeModulesA } from './sql-practice';
+import { sqlPracticeModulesB } from './sql-practice-2';
 import { goModernModules, goModernSource } from './go-modern';
 import { goExtraModules, goExtraSource } from './go-extra';
 import { nodeCoreModules, nodeCoreSource, nodeCoreTracks } from './node-core';
@@ -142,7 +146,7 @@ const java = numbered({
     insertTracks(gen(javaGen).tracks, javaModernTracks, 'Java Functional & Lambda', 'after'),
     javaCoreTracks, 'Java Fundamentals', 'after',
   ),
-  sources: [...(gen(javaGen).sources ?? []), javaCoreSource, javaModernSource, dsaExtraSource, javaReviewSource, javaRoadmapSource],
+  sources: [...(gen(javaGen).sources ?? []), javaCoreSource, javaModernSource, dsaExtraSource, javaReviewSource, javaRoadmapSource, javaThreadPoolSource],
   // Pelengkap roadmap disisipkan setelah modul review (beberapa jangkarnya, mis. jc-concurrenthashmap, berasal dari sana).
   modules: insertModulesAfter([
     ...withTrack(algorithms.modules, 'Strategi Algoritma'),
@@ -151,7 +155,8 @@ const java = numbered({
     ...javaModernModules,
     ...javaCoreModules,
     ...dsaExtraModules.filter((m) => m.id !== BIG_O),
-  ], [...javaReviewModules, ...javaRoadmapBahasaModules, ...javaRoadmapPlatformModules]),
+  ], [...javaReviewModules, ...javaRoadmapBahasaModules, ...javaRoadmapPlatformModules,
+    { after: 'jc-concurrency-klasik', module: javaThreadPoolModule }]),
   intro: [...(algorithms.intro ?? []), ...(gen(javaGen).intro ?? [])],
 });
 
@@ -340,6 +345,16 @@ function mergeInterview(): Curriculum {
   };
 }
 
+/** SQL: track latihan 170 soal teruji disisipkan setelah "SQL: Pemula sampai Mahir". */
+const sqlBase = gen(sqlGen);
+const sql = numbered({
+  ...sqlBase,
+  description: `${sqlBase.description} Plus SQL Master Practice: 170 soal dari SELECT sampai 5NF dengan solusi yang dijalankan di PostgreSQL 19, rencana EXPLAIN sebelum/sesudah optimasi, dan library normalisasi yang diuji.`,
+  tracks: insertTracks(sqlBase.tracks, sqlPracticeTracks, 'SQL: Pemula sampai Mahir', 'after'),
+  sources: [...(sqlBase.sources ?? []), sqlPracticeSource],
+  modules: [...sqlBase.modules, ...sqlPracticeModulesA, ...sqlPracticeModulesB],
+});
+
 /** Go: pelajaran tambahan masuk ke track yang sudah ada. */
 const goBase = gen(goGen);
 const go = numbered({
@@ -424,7 +439,7 @@ export const curricula: Curriculum[] = withMcq([
   numbered(phpCurriculum),
   flutter,
   numbered(swiftCurriculum),
-  numbered(gen(sqlGen)),
+  sql,
   distributed,
   numbered(gen(lldGen)),
   devops,

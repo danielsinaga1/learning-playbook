@@ -1,0 +1,10 @@
+# application.yml (Spring Boot + HikariCP)
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 10          # mulai kecil; ukur, jangan menebak
+      minimum-idle: 10               # ukuran tetap: tidak ada lonjakan pembuatan koneksi
+      connection-timeout: 3000       # ms menunggu koneksi kosong sebelum gagal cepat
+      max-lifetime: 1800000          # ms; lebih pendek dari batas koneksi di server atau proxy
+      idle-timeout: 600000
+      leak-detection-threshold: 20000   # ms; log koneksi yang tidak dikembalikan

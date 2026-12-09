@@ -20,6 +20,7 @@ import testing from './testing.json';
 import llm from './llm.json';
 import interview from './interview.json';
 import english from './english.json';
+import sql from './sql.json';
 
 /**
  * Opsi pilihan ganda untuk soal yang ditulis sebagai Q&A terbuka, satu file per kurikulum
@@ -30,7 +31,7 @@ import english from './english.json';
 /** Array = opsi pertama benar, diacak saat tampil; objek = urutan tetap (soal yang sudah memuat huruf A–D sendiri). */
 type McqEntry = string[] | { o: string[]; k: number };
 
-export const MCQ_SETS: Record<string, Record<string, McqEntry>> = { jalur, tools, web, java, go, js, python, rust, cpp, kotlin, csharp, php, flutter, swift, distributed, lld, testing, llm, interview, english };
+export const MCQ_SETS: Record<string, Record<string, McqEntry>> = { jalur, tools, web, java, go, js, python, rust, cpp, kotlin, csharp, php, flutter, swift, distributed, lld, testing, llm, interview, english, sql };
 
 function eachQA(blocks: Block[], f: (q: QAItem) => void) {
   for (const b of blocks) {
