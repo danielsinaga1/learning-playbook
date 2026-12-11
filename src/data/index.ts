@@ -17,6 +17,7 @@ import { javaReviewModules, javaReviewSource } from './java-backend-review';
 import { javaRoadmapBahasaModules, javaRoadmapSource } from './java-roadmap-bahasa';
 import { javaRoadmapPlatformModules } from './java-roadmap-platform';
 import { javaThreadPoolModule, javaThreadPoolSource } from './java-thread-pool';
+import { javaMultithreadingModules, javaMultithreadingSource } from './java-multithreading';
 import { sqlPracticeSource, sqlPracticeTracks } from './sql-practice-kit';
 import { sqlPracticeModulesA } from './sql-practice';
 import { sqlPracticeModulesB } from './sql-practice-2';
@@ -146,8 +147,9 @@ const java = numbered({
     insertTracks(gen(javaGen).tracks, javaModernTracks, 'Java Functional & Lambda', 'after'),
     javaCoreTracks, 'Java Fundamentals', 'after',
   ),
-  sources: [...(gen(javaGen).sources ?? []), javaCoreSource, javaModernSource, dsaExtraSource, javaReviewSource, javaRoadmapSource, javaThreadPoolSource],
+  sources: [...(gen(javaGen).sources ?? []), javaCoreSource, javaModernSource, dsaExtraSource, javaReviewSource, javaRoadmapSource, javaThreadPoolSource, javaMultithreadingSource],
   // Pelengkap roadmap disisipkan setelah modul review (beberapa jangkarnya, mis. jc-concurrenthashmap, berasal dari sana).
+  // Lima modul buku "Multithreading in Java" menyusul Concurrency Lanjutan secara berantai, mengikuti urutan bab.
   modules: insertModulesAfter([
     ...withTrack(algorithms.modules, 'Strategi Algoritma'),
     ...dsaExtraModules.filter((m) => m.id === BIG_O),
@@ -156,7 +158,8 @@ const java = numbered({
     ...javaCoreModules,
     ...dsaExtraModules.filter((m) => m.id !== BIG_O),
   ], [...javaReviewModules, ...javaRoadmapBahasaModules, ...javaRoadmapPlatformModules,
-    { after: 'jc-concurrency-klasik', module: javaThreadPoolModule }]),
+    { after: 'jc-concurrency-klasik', module: javaThreadPoolModule },
+    ...javaMultithreadingModules.map((module, i, semua) => ({ after: i === 0 ? 'jr-concurrency-lanjutan' : semua[i - 1].id, module }))]),
   intro: [...(algorithms.intro ?? []), ...(gen(javaGen).intro ?? [])],
 });
 

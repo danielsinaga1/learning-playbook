@@ -133,11 +133,15 @@ class ThreadDasarTest {
 
     @Test
     void daemonDitentukanSebelumStart() throws InterruptedException {
-        Thread t = new Thread(() -> { });
+        AtomicBoolean lepas = new AtomicBoolean();
+        Thread t = new Thread(() -> {
+            while (!lepas.get()) Thread.onSpinWait();       // tetap hidup sampai pemeriksaan di bawah selesai
+        });
         assertThat(t.isDaemon()).isEqualTo(Thread.currentThread().isDaemon());   // diwarisi dari pembuatnya
         t.setDaemon(true);
         t.start();
-        assertThatThrownBy(() -> t.setDaemon(false)).isInstanceOf(IllegalThreadStateException.class);
+        assertThatThrownBy(() -> t.setDaemon(false)).isInstanceOf(IllegalThreadStateException.class);   // hanya selama hidup
+        lepas.set(true);
         t.join();
         assertThat(Thread.ofVirtual().unstarted(() -> { }).isDaemon()).isTrue();   // virtual thread selalu daemon
     }

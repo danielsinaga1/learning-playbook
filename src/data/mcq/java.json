@@ -2230,5 +2230,167 @@
   "96: batas CPU 64 × (1 + 50/100) selalu jadi ukuran pool yang tepat untuk tugas I/O",
   "64: satu thread per core, karena thread tambahan hanya menambah context switch",
   "128: dua kali jumlah core, aturan umum untuk tugas yang banyak menunggu I/O"
+ ],
+ "JR-80": [
+  "Keduanya membaca saldo 0 sebelum ada yang menulis, lalu masing-masing menulis 0 + 100; tulisan kedua menimpa yang pertama",
+  "JVM menggabungkan dua setoran yang datang bersamaan menjadi satu demi efisiensi cache CPU",
+  "Salah satu thread gagal karena ConcurrentModificationException lalu setorannya dibatalkan diam-diam",
+  "Field long tanpa volatile selalu ditulis dalam dua bagian 32-bit, sehingga separuh nilai setoran setiap thread hilang di tengah jalan"
+ ],
+ "JR-81": [
+  "`++` tetap baca, tambah, tulis; volatile hanya menjamin nilai terlihat, bukan atomisitas langkah gabungan itu",
+  "volatile membuat setiap thread menyimpan salinan pribadi counter, lalu salinan itu tidak pernah digabung kembali",
+  "volatile hanya berlaku untuk tipe int, sehingga counter long tetap dibaca dari cache CPU yang sudah basi",
+  "JIT menghapus penambahan pada field volatile yang tidak pernah dibaca thread lain selama loop berjalan"
+ ],
+ "JR-82": [
+  "Tanpa happens-before, JIT boleh membaca field sekali dan memakainya selamanya; jadikan volatile atau pakai AtomicBoolean",
+  "Thread pembaca berstatus BLOCKED menunggu monitor milik field itu; perbaikannya memanggil interrupt() pada thread pembaca tersebut",
+  "Field boolean statis disimpan di stack setiap thread; perbaikannya memindahkan field ke dalam objek instance",
+  "Loop kosong ditolak scheduler OS sehingga thread tidak pernah dijadwalkan lagi; tambahkan Thread.yield() di loop"
+ ],
+ "JR-83": [
+  "Tulis dan baca di tiap thread tertukar urutannya; diizinkan untuk field biasa, mustahil bila x dan y volatile",
+  "Kedua thread berjalan di core yang sama sehingga tidak ada yang menulis; mustahil bila memakai thread pool",
+  "CPU membuang tulisan yang tidak dibaca dalam satu nanodetik; mustahil bila kedua variabel bertipe long",
+  "JIT menghapus kedua tulisan karena nilainya tidak dipakai lagi oleh thread itu; mustahil bila kode dijalankan dengan -Xint"
+ ],
+ "JR-84": [
+  "Tidak menurut JLS 17.7: tulisan 64-bit non-volatile boleh terbelah dua; volatile long dan double dijamin utuh",
+  "Dijamin: setiap tulisan primitif di Java selalu atomik di semua platform, termasuk long dan double tanpa volatile",
+  "Dijamin hanya untuk double, karena floating point selalu ditulis lewat register FPU 80-bit yang utuh",
+  "Tidak dijamin, dan volatile pun tidak menolong; satu-satunya cara yang aman adalah memakai AtomicLong"
+ ],
+ "JR-85": [
+  "Tidak; method static synchronized mengunci Loket.class, sedangkan method instance mengunci objek loket1",
+  "Ya; semua method synchronized di satu kelas, static maupun instance, berbagi satu monitor milik kelas tersebut",
+  "Ya, tetapi hanya bila kedua method itu mengubah field yang sama di dalam objek loket1",
+  "Tidak, karena method static memang tidak pernah bisa dideklarasikan synchronized di Java"
+ ],
+ "JR-86": [
+  "Setiap panggilan mengunci objek baru yang tidak dipegang thread lain, jadi tidak ada pengecualian sama sekali",
+  "Objek baru langsung dikumpulkan GC sehingga blok synchronized melempar NullPointerException saat keluar",
+  "Kunci objek baru membuat setiap thread menunggu semua thread lain selesai lebih dulu, sehingga throughput turun drastis",
+  "Blok ini sah dan aman asalkan saldo dideklarasikan volatile agar perubahannya terlihat oleh thread lain"
+ ],
+ "JR-87": [
+  "setor dan tarik bisa berjalan bersamaan karena memegang monitor berbeda, sehingga update saldo bisa hilang",
+  "Kedua method saling menunggu selamanya karena masing-masing memegang satu kunci yang dibutuhkan lawannya (deadlock)",
+  "JVM menggabungkan kedua monitor secara otomatis karena keduanya mengubah field saldo yang sama",
+  "Hanya tarik yang aman, karena kunci pribadi selalu didahulukan daripada kunci this oleh scheduler"
+ ],
+ "JR-88": [
+  "Satu untuk jalur normal dan satu di handler exception, agar monitor tetap dilepas saat blok melempar exception",
+  "Satu untuk melepas kunci objek dan satu lagi untuk melepas kunci kelas yang ikut terkunci secara otomatis",
+  "Karena synchronized reentrant: monitorexit kedua menurunkan hitungan masuk tambahan dari monitorenter",
+  "javac menyalin isi blok untuk dua jalur eksekusi (interpreter dan compiler C2), masing-masing dengan monitorexit sendiri"
+ ],
+ "JR-89": [
+  "Sekitar 400 ms karena carrier ikut tertahan (pinned); pakai ReentrantLock agar selesai sekitar 100 ms",
+  "Sekitar 100 ms karena scheduler otomatis menambah carrier setiap kali ada virtual thread yang ter-pin",
+  "Sekitar 100 ms; pinning hanya terjadi bila virtual thread memanggil Object.wait, bukan Thread.sleep",
+  "Tidak pernah selesai karena virtual thread yang ter-pin menunggu monitor milik carrier-nya sendiri"
+ ],
+ "JR-90": [
+  "notify() bisa membangunkan thread sejenis yang lalu menunggu lagi, sehingga sinyalnya hilang dan keempatnya menunggu",
+  "notify() membangunkan semua thread sekaligus sehingga keempatnya berebut monitor sampai terjadi deadlock",
+  "wait() di dalam while membuat thread berputar terus (busy waiting) hingga CPU penuh dan sistem berhenti",
+  "notify() hanya boleh dipanggil oleh thread konsumen; produsen yang memanggilnya akan melempar IllegalMonitorStateException"
+ ],
+ "JR-91": [
+  "wait() pada objek dalam hanya melepas monitor dalam, sehingga pengirim tertahan di monitor luar yang masih dipegang",
+  "Dua thread saling memegang monitor yang dibutuhkan lawannya, dan ThreadMXBean.findDeadlockedThreads() melaporkannya sebagai deadlock",
+  "Thread memanggil wait() tanpa synchronized sehingga monitor tidak pernah diambil dan sinyal tidak terkirim",
+  "Monitor luar otomatis dilepas oleh wait(), tetapi monitor dalam tetap dipegang sampai thread di-interrupt"
+ ],
+ "JR-92": [
+  "Tetap BLOCKED sampai monitor dilepas; flag interrupt tersetel dan baru bisa diperiksa setelah ia masuk",
+  "Langsung keluar dari antrean monitor dengan InterruptedException, sama seperti saat sedang tidur",
+  "Berubah menjadi TERMINATED karena JVM menghentikan thread yang di-interrupt saat menunggu monitor",
+  "Mendapat monitor lebih dulu daripada thread lain karena interrupt menaikkan prioritasnya di antrean monitor"
+ ],
+ "JR-93": [
+  "Macet selamanya: write lock menunggu semua read lock dilepas, termasuk milik thread itu sendiri",
+  "Berhasil seketika karena ReentrantReadWriteLock menaikkan read lock menjadi write lock secara otomatis",
+  "Melempar IllegalMonitorStateException karena write lock hanya boleh diminta thread tanpa read lock",
+  "Berhasil setelah thread lain melepas read lock-nya, karena read lock milik sendiri tidak ikut dihitung"
+ ],
+ "JR-94": [
+  "State AQS satu int 32 bit dibagi dua: 16 bit atas untuk hitungan read, 16 bit bawah untuk hitungan write",
+  "Angka itu adalah jumlah maksimal thread platform yang boleh dibuat satu proses JVM di Windows dan Linux 64-bit",
+  "Setiap read hold disimpan di ThreadLocal berukuran tetap 64 KB untuk setiap thread pembaca",
+  "Spesifikasi JLS membatasi kedalaman reentrancy semua jenis lock di Java hingga 65.535"
+ ],
+ "JR-95": [
+  "Semaphore tidak mencatat pemilik izin, jadi release() tanpa acquire menambah izin melebihi batas awal",
+  "release() tanpa acquire melempar IllegalMonitorStateException sehingga koneksi ke core banking terputus",
+  "Izin yang dilepas thread lain dikembalikan ke pemilik aslinya, sehingga batas tetap 2 tetapi urutannya kacau",
+  "Semaphore mengunci izin per thread, sehingga thread yang tidak melakukan acquire tidak akan pernah bisa lewat"
+ ],
+ "JR-96": [
+  "compareAndSet membandingkan identitas (==), dan new String membuat objek lain walau isinya sama",
+  "compareAndSet membandingkan hashCode, dan new String selalu mendapat hashCode yang berbeda dari literal",
+  "AtomicReference untuk String hanya menerima nilai baru yang lebih panjang dari nilai lamanya",
+  "String bersifat immutable sehingga tidak bisa dipakai sebagai nilai di dalam AtomicReference"
+ ],
+ "JR-97": [
+  "Kedua thread bisa lolos cek 4 < 5 sebelum salah satunya menambah; cek dan tambah harus disatukan dalam satu CAS",
+  "incrementAndGet tidak atomik bila dipanggil dari dua thread berbeda dalam milidetik yang sama persis",
+  "AtomicInteger.get() membaca nilai dari cache CPU yang sudah basi karena field di dalamnya tidak dideklarasikan volatile",
+  "Kuota 5 dihitung mulai dari nol, sehingga nilai 6 sebenarnya masih berada di dalam batas kuota promo"
+ ],
+ "JR-98": [
+  "Bila CAS gagal karena nilai berubah di tengah jalan, fungsi dipanggil lagi, sehingga efek sampingnya bisa terulang",
+  "Fungsi dijalankan di thread pool terpisah yang tidak bisa mengakses variabel milik thread pemanggil",
+  "Efek samping di dalam fungsi membuat JVM melempar UnsupportedOperationException saat runtime",
+  "Fungsi dipanggil tepat sekali, tetapi hasilnya dibuang dan nilai lama dipertahankan bila fungsi itu memiliki efek samping"
+ ],
+ "JR-99": [
+  "Nilai berubah A → B → A di antara baca dan CAS sehingga CAS tetap berhasil; di Java muncul bila objek atau nilai dipakai ulang",
+  "CAS gagal terus-menerus karena dua thread menulis nilai yang sama berulang kali; di Java hanya muncul pada field long",
+  "Dua thread membaca nilai yang sama lalu salah satunya menulis null; di Java dicegah otomatis oleh kata kunci volatile",
+  "Nilai lama tertinggal di cache CPU setelah CAS selesai; di Java selalu terjadi kecuali bagian itu memakai synchronized"
+ ],
+ "JR-100": [
+  "Saat ada sangat banyak objek: updater statis bekerja pada field volatile long tanpa objek AtomicLong per instance",
+  "Saat field-nya tidak volatile, karena updater otomatis menambahkan memory barrier yang dibutuhkan field itu",
+  "Saat hanya ada satu objek, karena updater selalu lebih cepat daripada AtomicLong untuk satu counter global",
+  "Saat counter perlu dipecah ke banyak sel seperti LongAdder untuk mengurangi perebutan antar thread"
+ ],
+ "JR-101": [
+  "Tidak ada; exception disimpan di Future dan baru muncul sebagai ExecutionException saat get() dipanggil",
+  "Stack trace dicetak ke stderr oleh UncaughtExceptionHandler bawaan, lalu worker diganti thread baru",
+  "Pool berhenti menerima tugas dan melempar RejectedExecutionException untuk semua tugas berikutnya",
+  "JVM mencatat exception itu ke log GC sebagai tugas gagal lalu menjalankan ulang tugasnya satu kali"
+ ],
+ "JR-102": [
+  "invokeAll menunggu semua dan mengembalikan semua Future; invokeAny mengembalikan sukses pertama lalu membatalkan sisanya",
+  "invokeAll berhenti pada exception pertama; invokeAny menunggu semua tugas lalu memilih hasil yang paling cepat selesai",
+  "invokeAll menjalankan tugas berurutan di satu thread; invokeAny menjalankan semuanya paralel di common pool",
+  "Keduanya sama, hanya invokeAny yang melempar ExecutionException bila ada satu saja tugas yang gagal"
+ ],
+ "JR-103": [
+  "Tidak; argumen true diabaikan sehingga future dibatalkan tetapi tugasnya tetap berjalan sampai selesai",
+  "Ya; thread pelaksana di-interrupt sehingga panggilan HTTP ke biro kredit langsung dihentikan",
+  "Ya, tetapi hanya bila supplyAsync dijalankan di common pool, bukan di executor milik aplikasi",
+  "Tidak; cancel(true) melempar IllegalStateException karena tugas yang sedang berjalan tidak bisa dibatalkan"
+ ],
+ "JR-104": [
+  "Paralelisme common pool menjadi 1, sehingga setiap tugas async mendapat thread baru yang bukan daemon",
+  "Common pool menolak tugas ketiga dan seterusnya dengan RejectedExecutionException",
+  "Semua tugas async dijalankan berurutan di thread pemanggil, sehingga latensinya bertambah dua kali lipat",
+  "Common pool menggandakan jumlah thread menjadi empat untuk mengimbangi jumlah CPU yang sedikit"
+ ],
+ "JR-105": [
+  "ID ada di ThreadLocal thread pengirim; salin saat tugas dibuat, pasang di thread pelaksana, lalu hapus di finally",
+  "Logger menghapus MDC setiap kali thread berganti; perbaikannya memakai InheritableThreadLocal untuk ID jejak",
+  "Thread pool memakai ulang ThreadLocal milik thread pengirim, sehingga ID-nya tertimpa oleh tugas nasabah lain",
+  "ID jejak hanya ditulis ke log oleh thread daemon; perbaikannya menjadikan semua thread di pool non-daemon"
+ ],
+ "JR-106": [
+  "JVM keluar dan thread daemon dihentikan di tempat; finally-nya tidak dijalankan, jadi koneksi tidak ditutup",
+  "JVM menunggu thread daemon menyelesaikan blok finally lebih dulu, baru kemudian benar-benar keluar",
+  "Thread daemon menerima InterruptedException sehingga blok catch dan finally-nya sempat dijalankan",
+  "JVM tidak pernah keluar selama masih ada thread daemon yang sedang menulis ke berkas laporan"
  ]
 }

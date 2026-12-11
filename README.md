@@ -8,7 +8,7 @@ dan tiap dokumen sumber menjadi **track** (submodul) di dalam kurikulumnya.
 | **Jalur Belajar** | Mulai di Sini · Fondasi Pemrograman & Ilmu Komputer · Jalur Utama 12 Bulan · Jalur per Tujuan | Rekomendasi tulisan tangan yang menautkan modul di semua kurikulum |
 | **Git & Shell** | Git · Shell & Terminal | Pro Git, dokumentasi git-scm.com, GNU Bash Manual, GitHub Docs |
 | **Web & Keamanan** | Internet & HTTP · Keamanan Aplikasi | MDN, OWASP Top 10:2025 & Cheat Sheet Series, RFC HTTP, web.dev |
-| **Java & Spring Boot** | Java Fundamentals · Java Inti: Bahasa & Platform · Java Functional & Lambda · Java Modern (17–25) · Struktur Data (+ Big-O, Heap, Trie, Union-Find) · Strategi Algoritma (+ graf, binary search, bit manipulation) · Soal Struktur Data · Soal Algoritma · Coding Interview (Program Creek, 120 soal) · Greedy (6 track: Konsep & Graf, Penjadwalan, Koin/Knapsack/Huffman, Array & Angka, String, Sistem Operasi) · Design Patterns · Spring Boot: Inti · Data & Persistence (+ JPA mendalam) · Lanjutan & Produksi (+ Testcontainers, Resilience4j, cache, messaging, GraalVM) · Proyek & Studi Kasus · Karier & Sertifikasi | Java Algorithm Mastery (HTML), Materi-Java-SpringBoot, SpringBoot_Panduan_Lengkap, Struktur_Data_Java_Interview, Algoritma_Java, Design_Patterns_Java, Greedy_Algo.pdf (145 artikel), 100 Lambda Code Snippets.pdf, Java Functional Interfaces.pdf, Data Structure.pdf (tulisan tangan), Spring Dependency Injection.pdf, Coding Interview in Java.pdf, 60 days Java.pdf, Exploring the Java Ecosystem.pdf |
+| **Java & Spring Boot** | Java Fundamentals · Java Inti: Bahasa & Platform · Java Functional & Lambda · Java Modern (17–25) · Struktur Data (+ Big-O, Heap, Trie, Union-Find) · Strategi Algoritma (+ graf, binary search, bit manipulation) · Soal Struktur Data · Soal Algoritma · Coding Interview (Program Creek, 120 soal) · Greedy (6 track: Konsep & Graf, Penjadwalan, Koin/Knapsack/Huffman, Array & Angka, String, Sistem Operasi) · Design Patterns · Spring Boot: Inti · Data & Persistence (+ JPA mendalam) · Lanjutan & Produksi (+ Testcontainers, Resilience4j, cache, messaging, GraalVM) · Proyek & Studi Kasus · Karier & Sertifikasi | Java Algorithm Mastery (HTML), Materi-Java-SpringBoot, SpringBoot_Panduan_Lengkap, Struktur_Data_Java_Interview, Algoritma_Java, Design_Patterns_Java, Greedy_Algo.pdf (145 artikel), 100 Lambda Code Snippets.pdf, Java Functional Interfaces.pdf, Data Structure.pdf (tulisan tangan), Spring Dependency Injection.pdf, Coding Interview in Java.pdf, 60 days Java.pdf, Exploring the Java Ecosystem.pdf, Multithreading in Java.pdf (5 modul pelengkap) |
 | **Go** | Dasar (+ rune & time) · Concurrency (+ pola concurrency) · Idiom & Arsitektur (+ reflection, cobra) · Web API & DB (+ pgx, sqlc & goose, WebSocket/SSE) · Testing & Produksi (+ fuzzing, benchmark, govulncheck, GC tuning) · gRPC & GraphQL · Message Queue · Proyek Pencatat Keuangan · Proyek E-Commerce · Karier | Belajar_GoLang_Pemula_ke_Mahir, Golang_Masterclass_Lengkap, 05_GraphQL, Backend_Go_PencatatKeuangan_API |
 | **JavaScript & TypeScript** | HTML & CSS Dasar · JavaScript Dasar · JavaScript Lanjutan · TypeScript Dasar · React: Fondasi · Hooks, State & Performa · Ekosistem & Produksi (+ TanStack Query, React Hook Form) · Proyek React · React: Notes for Professionals · React Native · TypeScript Lanjutan · TypeScript Tingkat Mahir · Next.js: Fondasi · Next.js: Data & Full Stack · Next.js: Produksi & Proyek · Vue & Nuxt · Angular · Node.js: Inti Runtime (+ realtime, BullMQ, upload) · Node.js: Express · Node.js: NestJS · Roadmap Senior Web (12 Bulan) | Belajar-React-TypeScript-Lengkap, React_Panduan_Konsolidasi, React_Masterclass, Proyek_React v1 & v2, ReactNative_PencatatKeuangan_Mobile, 01_TypeScript_Penuh, dokumentasi resmi Next.js App Router, Angular, Express 1 & 2, Nest 1 & 2, 01-Web-Fase1…4, Lazy Loading React.pdf, React JS.pdf (GoalKicker), MDN, web.dev, TypeScript Handbook |
 | **Python** | Python Dasar · Python Inti · Python Praktik · Python Mahir · Python untuk Data · Kontrak API · FastAPI · Django | FastAPI 1 & 2, Django 1 & 2, dokumentasi resmi Python, pytest, Python Packaging User Guide, uv |
@@ -388,6 +388,46 @@ Koreksi terhadap slide:
 
 Materi ada di [`src/data/java-thread-pool.ts`](src/data/java-thread-pool.ts).
 
+### Multithreading in Java: lima modul teruji (10 Desember 2026)
+
+Masukan: buku "Multithreading in Java" (Pranoy Das, edisi pertama 2026, 11 bab, 272 halaman, contoh diuji penulisnya
+di JDK 25). Dasar sebagian besar bab sudah ada di Thread Dasar, Concurrency Klasik, Concurrency Lanjutan,
+ConcurrentHashMap, Thread Pool, 5 API Backend, dan Virtual Threads, jadi hanya ditautkan lewat tabel peta 11 bab di
+modul pertama. Celahnya menjadi lima modul baru di Java Inti, disisipkan berantai setelah "Concurrency Lanjutan"
+mengikuti urutan bab:
+
+| Modul | Bab | Isi |
+|---|---|---|
+| Java Memory Model Terukur | 4 | Lost update dan cek-lalu-bertindak yang dipaksa terjadi dengan latch, volatile vs synchronized vs atomic yang diukur, loop yang tidak pernah melihat flag karena JIT, uji lakmus reordering (r1 = r2 = 0) |
+| Monitor & synchronized dari Dalam | 5 | Kunci objek vs kunci kelas, kunci baru per panggilan, kunci terbelah, bytecode `monitorenter` vs `ACC_SYNCHRONIZED` dari javap, biased locking di JDK 11/17/21, pinning virtual thread |
+| wait/notify & Lock Eksplisit Mendalam | 3, 6, 7 | notify vs notifyAll vs Condition, nested monitor lockout, interrupt vs antrean monitor, `lockInterruptibly`, upgrade dan downgrade ReadWriteLock, batas 65.535 read lock, StampedLock, Semaphore, gerbang di atas AQS |
+| CAS, Atomic & ABA | 8, 9 | `compareAndSet` memakai `==`, atomic bukan berarti aman, loop CAS, `updateAndGet` yang dipanggil ulang, field updater, ABA pada Treiber stack dan perbaikannya dengan stempel versi |
+| Thread, Executor & Konteks di Produksi | 1–3, 10, 11 | Fakta thread JDK 21, execute vs submit, invokeAll vs invokeAny, pembatalan CompletableFuture, common pool di mesin 2 CPU, ThreadLocal di pool dan pembawa konteks ala MDC |
+
+Kode ada di paket `memori`, `monitor`, `kunci`, `atomik`, dan `konteks` di `labs/java-backend/roadmap`. Kelima paket
+punya 51 test (ditambah helper `UjiThread`), jadi `roadmap` kini punya 234 test di JDK 21. 28 blok kode di modul
+identik dengan file lab, dan 27 soal baru (JR-80 sampai JR-106) punya pilihan ganda.
+
+Hasil di JDK 21 yang berbeda dari buku:
+- ID thread `main` bernilai 1, bukan 3.
+- `synchronized` masih mem-pin virtual thread. Dengan satu carrier, empat tugas yang tidur 100 ms di dalam monitor
+  butuh sekitar 430 ms, sedangkan dengan ReentrantLock sekitar 104 ms. JEP 491 menghapus pinning ini di JDK 24; lab
+  tidak mengujinya.
+- Flag `-Djdk.tracePinnedThreads` mengubah hasil yang diukurnya: JVM menambah carrier kedua, sehingga waktunya menjadi
+  246–508 ms. Karena itu pengukuran waktu dan jejak pinning diuji terpisah.
+- Biased locking aktif bawaan di JDK 11, memberi peringatan deprecated di JDK 17, dan flag-nya ditolak di JDK 21.
+- `setDaemon` hanya melempar `IllegalThreadStateException` selama thread masih hidup. Setelah thread selesai,
+  pemanggilan itu tidak melempar.
+- Frekuensi reordering bergantung CPU. Di mesin uji (x86-64, 12 core), r1 = r2 = 0 muncul 25.468–88.431 kali per
+  200.000 putaran, dan 0 kali dengan volatile.
+- Di mesin 2 CPU, paralelisme common pool hanya 1, sehingga `supplyAsync` membuat thread baru (bukan daemon) untuk
+  setiap tugas.
+
+Perbaikan lain: test `daemonDitentukanSebelumStart` di paket `thread` kadang gagal karena thread sudah selesai sebelum
+`setDaemon` dipanggil. Thread kini ditahan hidup sampai pemeriksaan selesai.
+
+Materi ada di [`src/data/java-multithreading.ts`](src/data/java-multithreading.ts).
+
 ### Tes HackerRank DANA: SDE Lead (Backend) (27 & 30 November 2026)
 
 Dokumen persiapan tes online (PDF 22 halaman: 20 pilihan ganda dalam 4 section + 2 soal coding bertahap, 120 menit)
@@ -443,6 +483,7 @@ Topik yang belum tercakup dokumen sumber ditulis tangan dan digabung lewat `src/
 | Java & Spring Boot | Java Inti: OOP, String & Exception, Collections & Generics, Maven/Gradle + JUnit, NIO.2 & JDBC, Concurrency & JMM, JVM & GC · Spring: JPA mendalam, Cache/Scheduling/OpenAPI, messaging andal, GraalVM Native | `java-core.ts` |
 | Java (Struktur Data & Algoritma) | Big-O (pembuka track Struktur Data), Heap & Priority Queue, Trie, Union-Find, algoritma graf & topological sort, binary search sebagai pola, bit manipulation | `dsa-extra.ts` |
 | Java & Spring Boot | Pelengkap roadmap Java Backend: 16 modul dasar bahasa sampai JVM, refleksi, JPMS, jaringan, dan kriptografi (lihat bagian di atas) | `java-roadmap-bahasa.ts`, `java-roadmap-platform.ts` |
+| Java & Spring Boot | Thread Pool di Sistem Pembayaran · Multithreading in Java: JMM terukur, monitor & synchronized, wait/notify & lock eksplisit, CAS & ABA, executor & konteks thread (lihat bagian di atas) | `java-thread-pool.ts`, `java-multithreading.ts` |
 | LLM | Tool Calling Mendalam: LangChain v1 & LangGraph (ToolRuntime, ToolNode, middleware error/retry/limit/approval, test dengan model tiruan) | `ai-langgraph-tools.ts` |
 | Go | String/rune & time, pola concurrency, reflection & struct tag, CLI dengan cobra, WebSocket & SSE, runtime & GC tuning | `go-extra.ts` |
 | JavaScript & TypeScript | JavaScript Lanjutan: error & debugging, regex & Intl, iterator/generator/Proxy, DOM & Web API, tooling, proyek vanilla JS · TypeScript Tingkat Mahir: conditional types & infer, mapped & template literal types, declaration files, decorators & API client type-safe | `js-advanced.ts` |
@@ -468,6 +509,8 @@ Blok dibuat dengan helper bersama di `src/data/lesson-kit.ts`.
   tautan ke modul lamanya.
 - Buku latihan soal (SQL Master Practice) menjadi track soal tersendiri. Teori yang soalnya uji tidak ditulis ulang;
   modulnya menautkan modul teori yang sudah ada.
+- Buku konsep yang sebagian besar babnya sudah tercakup (Multithreading in Java) tidak dijadikan track sendiri. Modul
+  pertamanya memuat peta bab ke modul lama, dan hanya celahnya yang ditulis sebagai modul baru.
 
 ## Arsip Sumber: tidak ada isi yang hilang
 
