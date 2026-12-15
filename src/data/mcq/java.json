@@ -2392,5 +2392,209 @@
   "JVM menunggu thread daemon menyelesaikan blok finally lebih dulu, baru kemudian benar-benar keluar",
   "Thread daemon menerima InterruptedException sehingga blok catch dan finally-nya sempat dijalankan",
   "JVM tidak pernah keluar selama masih ada thread daemon yang sedang menulis ke berkas laporan"
+ ],
+ "ES-01": [
+  "Inverted index menunjuk langsung dokumen yang memuat token \"kopi\", sedangkan LIKE dengan wildcard di depan tidak bisa memakai index B-tree dan memindai semua baris",
+  "Elasticsearch menyimpan seluruh mutasi di memori sehingga selalu lebih cepat, dan karena itu bisa menggantikan database sebagai sumber kebenaran saldo nasabah",
+  "LIKE '%kopi%' sebenarnya memakai index B-tree, tetapi Elasticsearch lebih cepat karena menyimpan setiap mutasi dalam format kolom terkompresi",
+  "Elasticsearch menerjemahkan query menjadi SQL yang dioptimalkan lalu menjalankannya di replika database, sehingga beban database utama berkurang"
+ ],
+ "ES-02": [
+  "Mapping dinamis membuat kanal bertipe text (token bi dan fast); pakai kanal.keyword, lalu perbaiki bersih dengan index baru, _reindex, dan alias",
+  "Term peka huruf besar kecil, jadi cukup kirim \"bi-fast\" huruf kecil; mapping text tidak perlu diubah karena term ikut menganalisis input yang dikirim",
+  "Tanda hubung tidak didukung field keyword, jadi ubah tipe kanal langsung di mapping index lama menjadi keyword lalu jalankan _refresh pada index itu",
+  "Dokumen lama belum terlihat karena index belum di-refresh; panggil _refresh lalu ulangi query term yang sama tanpa mengubah mapping apa pun"
+ ],
+ "ES-04": [
+  "Analyzer standard tidak memotong imbuhan, jadi \"pembayaran\" berbeda dari \"bayar\"; tambahkan subfield ber-analyzer indonesian lalu index ulang data lama",
+  "Analyzer standard membuang kata berimbuhan sebagai stop word; ganti match dengan term agar \"bayar\" cocok dengan sebagian isi kata \"pembayaran\"",
+  "Pakai fuzziness AUTO, karena \"bayar\" dan \"pembayaran\" hanya berjarak satu edit sehingga keduanya langsung cocok tanpa mengubah mapping sama sekali",
+  "Pasang analyzer indonesian di sisi query saja; teks yang sudah tersimpan akan dianalisis ulang secara otomatis saat pencarian berikutnya dijalankan"
+ ],
+ "ES-05": [
+  "Keyword menyimpan nilai persis; pasang normalizer lowercase dan asciifolding, yang dipakai saat indexing maupun saat query term",
+  "Keyword sudah mengecilkan huruf saat indexing tetapi query term tidak; ubah filter term menjadi match agar input dari pengguna ikut dikecilkan",
+  "Pasang analyzer lowercase di field keyword itu; normalizer hanya berlaku untuk field text dan tidak pernah dipakai oleh query term",
+  "Ubah field merchant menjadi text saja, karena query term pada field text selalu cocok dengan semua variasi huruf besar dan kecil"
+ ],
+ "ES-17": [
+  "Variabel hanya diset di terminal, jadi placeholder yang tidak ditemukan terkirim apa adanya sebagai password; isi ELASTIC_PASSWORD di Run Configuration",
+  "Placeholder yang tidak ditemukan diubah Spring menjadi string kosong, dan Elasticsearch menjawab 401 untuk password kosong; isi nilai bawaan di properties",
+  "IntelliJ menjalankan profil Spring yang berbeda dan menonaktifkan SSL bundle, sehingga Elasticsearch menolak koneksi tanpa TLS dengan kode 401",
+  "Dari IntelliJ, Spring Boot tidak membaca application.properties dan memakai password bawaan \"changeme\" milik image Elasticsearch"
+ ],
+ "ES-18": [
+  "Tolak; daftarkan http_ca.crt sebagai PEM truststore di SSL bundle lalu pasang lewat spring.elasticsearch.restclient.ssl.bundle",
+  "Setujui untuk lokal saja dengan TrustManager yang menerima semua sertifikat, karena risiko man-in-the-middle tidak relevan selama URL-nya localhost",
+  "Ganti URL menjadi http://localhost:9200 agar sertifikat tidak diperlukan; Elasticsearch 9 dengan security aktif tetap menerima HTTP biasa di port yang sama",
+  "Impor http_ca.crt ke keystore aplikasi sebagai private key, karena klien perlu menandatangani handshake TLS dengan kunci milik CA tersebut"
+ ],
+ "ES-19": [
+  "Buat API key atau user khusus dengan hak minimum pada index transaksi, simpan di secret manager, dan pasang lewat spring.elasticsearch.api-key",
+  "Boleh, asalkan password elastic diganti setiap bulan dan disimpan di application.properties yang dienkripsi sebelum di-commit ke repository Git tim",
+  "Pakai user elastic tetapi matikan fitur security di cluster, sehingga tidak ada password yang perlu disimpan dan tidak ada yang bisa bocor",
+  "Buat user khusus dengan role superuser agar aplikasi tidak gagal saat index baru dibuat otomatis oleh repository ketika start"
+ ],
+ "ES-03": [
+  "match dengan operator and: input dianalisis menjadi token sehingga urutan kata tidak berpengaruh, dan kedua token wajib ada",
+  "term pada field text dengan nilai \"kebun kopi\", karena term menganalisis input lalu mencocokkan token tanpa memedulikan urutan",
+  "match_phrase pada field text, karena match_phrase mengabaikan urutan kata dan hanya mewajibkan semua token ada di dokumen",
+  "match biasa tanpa pengaturan tambahan, karena match bawaan sudah memakai operator and sehingga kedua token pasti wajib ada"
+ ],
+ "ES-06": [
+  "Teks bebas di must agar memengaruhi skor; rekening, kanal, status, dan rentang nominal di filter karena ya/tidak, tanpa skor, dan bisa di-cache",
+  "Semua kondisi di must agar Elasticsearch menghitung skor gabungan; filter hanya boleh dipakai untuk field bertipe date dan untuk query range",
+  "Teks bebas di filter supaya cepat dan bisa di-cache, sedangkan kanal dan status di must agar pilihan dropdown ikut menaikkan peringkat hasil pencarian",
+  "Teks bebas di should dan pilihan dropdown di must_not, karena should otomatis menjadi wajib cocok ketika query sudah memiliki must_not"
+ ],
+ "ES-07": [
+  "gte/lte dan Between inklusif, jadi cek mapping nominal, nilai yang benar-benar dikirim frontend, dan apakah ada kode yang memakai lt",
+  "Between di Spring Data eksklusif di batas atas, jadi tambahkan satu rupiah ke nilai maksimum di service sebelum query dikirim ke Elasticsearch",
+  "Range pada field long selalu eksklusif di kedua batas; ganti tipe nominal menjadi float agar transaksi yang tepat di batas atas ikut terhitung",
+  "lte hanya inklusif untuk field date; untuk field angka Elasticsearch membulatkan batas atas ke bawah sehingga nilai tepat di batas terbuang"
+ ],
+ "ES-08": [
+  "must_not untuk status GAGAL dan should untuk merchant kopi; karena sudah ada filter rekening, should hanya menaikkan peringkat",
+  "filter untuk status selain GAGAL dan must untuk merchant kopi, agar transaksi kopi naik ke atas tanpa membuang transaksi merchant yang lain",
+  "should untuk keduanya: should bernilai negatif untuk status GAGAL dan positif untuk merchant kopi, sehingga must_not tidak diperlukan lagi",
+  "must_not untuk merchant selain kopi dan filter untuk status GAGAL, agar hanya transaksi kopi yang tampil di urutan paling atas"
+ ],
+ "ES-09": [
+  "Jalankan _explain: terlihat idf, tf dengan normalisasi panjang field, dan boost; idf dihitung per shard dan ikut dokumen terhapus sampai merge",
+  "Skor ditentukan oleh klausa filter; bandingkan filter kedua dokumen karena filter memberi bobot sesuai selektivitas masing-masing nilai",
+  "Skor berbeda karena urutan penyimpanan dokumen di segmen; reindex dengan urutan yang sama akan menyamakan skor kedua dokumen itu",
+  "Jalankan _analyze pada kedua dokumen, karena skor hanya bergantung pada jumlah token dokumen dan sama sekali tidak memakai statistik index seperti idf"
+ ],
+ "ES-11": [
+  "@RequestParam wajib secara bawaan (400); dengan required = false, @Query posisional melempar ConversionException untuk null, jadi susun bool query di kode",
+  "@RequestParam wajib secara bawaan (400); dengan required = false, Spring Data membuang klausa yang argumennya null sehingga query langsung benar",
+  "Elasticsearch menolak query tanpa rentang nominal; dengan required = false, klausa range menjadi kosong dan query mengembalikan semua dokumen rekening",
+  "Validasi @Size menolak parameter kosong; dengan required = false, placeholder null diganti string \"null\" yang lalu dicocokkan apa adanya"
+ ],
+ "ES-13": [
+  "Tolak: input bisa menutup string dan mengubah struktur query hingga filter rekening hilang; pakai placeholder @Query atau query builder bertipe",
+  "Aman selama input dibatasi @Size(max = 100), karena injeksi ke struktur JSON selalu membutuhkan string yang jauh lebih panjang dari itu",
+  "Aman, karena Elasticsearch memvalidasi JSON sebelum dijalankan dan menolak setiap query yang strukturnya berbeda dari bentuk yang diharapkan aplikasi",
+  "Aman bila input di-trim dan diubah ke huruf kecil sebelum disambung, karena injeksi JSON hanya bekerja dengan kata kunci huruf besar"
+ ],
+ "ES-14": [
+  "Tambahkan service untuk aturan bisnis seperti validasi rentang dan filter rekening wajib, lalu kembalikan DTO agar kontrak API lepas dari dokumen index",
+  "Pindahkan semua query ke controller memakai @Query agar logika berada di satu tempat, lalu tetap kembalikan entity index apa adanya sebagai JSON",
+  "Kembalikan Map<String, Object> dari ElasticsearchOperations agar respons API selalu mengikuti mapping index terbaru tanpa perlu kelas DTO tambahan",
+  "Tambahkan @JsonIgnore di semua field entity yang sensitif sehingga entity bisa langsung dipakai sebagai DTO tanpa perlu lapisan service"
+ ],
+ "ES-10": [
+  "Near-real-time: repository me-refresh setelah save bila RefreshPolicy tidak diatur, sedangkan ElasticsearchOperations.save tidak; GET by id tetap real-time",
+  "ElasticsearchOperations.save hanya menulis ke translog dan baru masuk index setelah flush, sedangkan repository langsung menulis ke segmen Lucene",
+  "Repository dan ElasticsearchOperations memakai index yang berbeda, sehingga dokumen yang disimpan lewat operations tidak pernah ditemukan oleh method repository",
+  "Keduanya identik; perbedaannya kebetulan karena refresh_interval bawaan 30 detik sudah lewat saat test repository dijalankan"
+ ],
+ "ES-15": [
+  "save dengan ID yang sudah ada menggantikan seluruh dokumen; jalankan loader hanya di profil dev dan lewati bila index sudah berisi data",
+  "save dengan ID yang sudah ada hanya memperbarui field yang berubah, jadi penyebabnya cache Spring Data yang terus mengembalikan status lama",
+  "Elasticsearch menolak perubahan manual yang tidak membawa nomor versi, sehingga status kembali ke nilai awal setelah refresh berikutnya",
+  "Loader membuat dokumen baru dengan ID acak di setiap start, dan pencarian selalu mengembalikan dokumen PENDING yang paling baru dibuat"
+ ],
+ "ES-16": [
+  "Anotasi hanya mengganti index yang dibaca dan ditulis entity; index lama tetap utuh, jadi pindahkan data dengan _reindex lalu arahkan alias",
+  "Spring Data menghapus index lama ketika nama di @Document berubah, jadi data harus dipulihkan dari snapshot terakhir sebelum perubahan itu",
+  "Elasticsearch memindahkan dokumen ke index baru secara bertahap di latar belakang; tunggu sampai _count kedua index sama lalu ulangi pencarian",
+  "Index baru tetap memakai mapping lama sampai cluster di-restart, sehingga dokumen lama tidak cocok dengan query baru sampai restart"
+ ],
+ "ES-20": [
+  "Yellow: semua primary aktif tetapi replika tak bisa ditempatkan karena tidak pernah satu node dengan primary; replika memberi failover, bukan backup",
+  "Yellow berarti sebagian primary shard hilang; replika adalah backup harian yang bisa dipulihkan ke titik waktu tertentu bila ada data yang terhapus",
+  "Yellow berarti disk node hampir penuh; replika menyimpan salinan terkompresi sehingga bisa menggantikan snapshot sebagai backup harian cluster",
+  "Yellow wajar karena replika disimpan di node yang sama dengan primary; snapshot baru dibutuhkan setelah cluster berisi lebih dari satu node"
+ ],
+ "ES-12": [
+  "Pagination; from + size dibatasi max_result_window 10.000, total bawaan berhenti di 10.000 (gte) kecuali track_total_hits, dan ekspor pakai search_after",
+  "Naikkan index.max_result_window ke 1.000.000 lalu kirim semua dokumen sekaligus dengan kompresi gzip agar browser menerima seluruh data lebih cepat",
+  "Pakai scroll API untuk setiap halaman yang dilihat nasabah, karena scroll paling ringan untuk navigasi halaman maju dan mundur di UI",
+  "Pagination dengan from + size tanpa batas kedalaman; jumlah total selalu tepat karena Elasticsearch menghitung semua dokumen yang cocok"
+ ],
+ "ES-21": [
+  "Nomor halaman Spring Data berbasis nol (from = halaman × ukuran), jadi page 0 adalah halaman pertama; dokumentasikan atau konversi di controller",
+  "Nomor halaman berbasis satu, tetapi Elasticsearch melewati halaman pertama bila sort tidak menyertakan tiebreaker unik seperti field id",
+  "PageRequest.of(1, 5) berarti lima data mulai dari dokumen pertama, jadi yang salah adalah cara frontend membaca nilai totalPages dari respons",
+  "Nomor halaman berbasis nol hanya untuk ElasticsearchOperations, sedangkan method repository memakai nomor halaman berbasis satu"
+ ],
+ "ES-22": [
+  "PagedModel: content dan page (number, size, totalElements, totalPages); tampilkan number + 1, Berikutnya aktif bila number + 1 < totalPages",
+  "PageImpl langsung: field first, last, dan totalPages dijamin stabil di semua versi, jadi cukup kembalikan Page dari repository apa adanya",
+  "Hanya List<BarisMutasi>; jumlah halaman dihitung frontend dari panjang list yang diterima dibagi ukuran halaman yang diminta",
+  "PagedModel dengan page.number berbasis satu, sehingga halaman tampil = number dan tombol Berikutnya aktif selama number masih < totalPages"
+ ],
+ "ES-23": [
+  "Satu method yang menerima Pageable (halaman, ukuran, Sort); controller memvalidasi parameter urut lalu membangun PageRequest dengan tiebreaker id",
+  "Satu method per kolom urut tetap diperlukan, karena Pageable hanya membawa nomor halaman dan ukuran tanpa informasi Sort sama sekali",
+  "Satu @Query dengan klausa sort yang disambung langsung dari parameter urut milik klien, sehingga satu method cukup untuk semua kombinasi urutan",
+  "Ambil semua hasil dengan findAll, lalu urutkan dan potong per halaman di memori aplikasi agar repository cukup punya satu method"
+ ],
+ "ES-24": [
+  "Allowlist kolom urut, validasi arah asc/desc, batasi ukuran dan kedalaman halaman, lalu jawab 400 untuk input yang tidak valid",
+  "Tidak berbahaya: Elasticsearch otomatis memotong size menjadi 100 dan diam-diam mengabaikan semua field urut yang tidak dikenalnya",
+  "Cukup batasi ukuran halaman; field urut sembarang aman karena Elasticsearch hanya mau mengurutkan field bertipe keyword",
+  "Tangkap exception dari Elasticsearch lalu kembalikan 200 dengan daftar kosong agar klien tidak tahu struktur index"
+ ],
+ "ES-25": [
+  "Setiap shard mengumpulkan lalu membuang hit yang dilewati, dan from + size di atas 10.000 ditolak; pakai search_after dengan tiebreaker unik",
+  "Cache query Elasticsearch penuh di halaman ribuan; naikkan indices.queries.cache.size agar halaman yang dalam tetap cepat dan tidak lagi ditolak",
+  "from + size hanya lambat karena serialisasi JSON yang besar; pakai search_after dengan nomor halaman sebagai sort value berikutnya",
+  "Halaman dalam gagal karena socket-timeout bawaan Boot 30 detik; naikkan socket-timeout dan pertahankan from + size seperti semula"
+ ],
+ "ES-26": [
+  "Tambahkan fuzziness: \"AUTO\" pada match di field nama; \"apotik\" hanya berjarak 1 edit dari \"apotek\" sehingga ikut cocok",
+  "Ganti match dengan term \"apotik\", karena term mencocokkan nilai yang mirip pada field text tanpa memerlukan analyzer apa pun",
+  "Tambahkan wildcard \"*apotik*\", karena wildcard menoleransi satu huruf berbeda di tengah kata yang dicari",
+  "Tambahkan fuzziness: 2 secara eksplisit, karena \"apotik\" berjarak 2 edit dan AUTO hanya mengizinkan 1 edit"
+ ],
+ "ES-27": [
+  "Batasi fuzzy ke field nama, wajibkan panjang input minimum, pasang prefix_length, batasi hasil, dan pertahankan filter persis",
+  "Ganti fuzziness AUTO dengan fuzziness 2 untuk semua kata, agar hasil pencarian untuk kata yang pendek menjadi lebih stabil dan relevan",
+  "Aktifkan fuzzy di field keyword juga, karena field keyword lebih cepat daripada text untuk pencocokan term yang mirip",
+  "Matikan analyzer di field nama agar fuzzy tidak perlu lagi memeriksa token hasil analisis, sehingga query kembali cepat"
+ ],
+ "ES-28": [
+  "Fuzzy menoleransi salah ketik lewat jarak edit pada match; autocomplete melengkapi awalan dengan search_as_you_type dan bool_prefix",
+  "Keduanya sama-sama jarak edit; autocomplete hanyalah fuzzy dengan prefix_length 0 yang dipanggil setiap kali pengguna mengetik satu huruf",
+  "Fuzzy melengkapi awalan dengan field bertipe completion, sedangkan autocomplete memperbaiki salah ketik dengan fuzziness AUTO",
+  "Autocomplete adalah fuzzy pada field keyword, sedangkan fuzzy search memakai field text dengan analyzer standard bawaan"
+ ],
+ "ES-29": [
+  "Tambahkan subfield merchant.saran bertipe search_as_you_type lewat put mapping, lalu _update_by_query agar dokumen lama ikut terindeks",
+  "Ubah tipe field merchant langsung menjadi search_as_you_type lewat put mapping; dokumen lama otomatis diindeks ulang oleh cluster di latar belakang",
+  "Tambahkan subfield lewat put mapping saja; dokumen lama langsung ikut memiliki subfield itu tanpa langkah tambahan apa pun",
+  "Field text tidak bisa diberi subfield baru setelah index dibuat, jadi satu-satunya jalan adalah membuat index saran kedua"
+ ],
+ "ES-30": [
+  "Subfield itu dibuat otomatis oleh search_as_you_type (bersama _index_prefix), jadi jangan didefinisikan; query cukup menyebutnya",
+  "Wajib didefinisikan manual, karena search_as_you_type hanya membuat subfield _index_prefix dan sama sekali tidak membuat shingle",
+  "Boleh didefinisikan manual dengan tipe keyword agar shingle dua dan tiga kata dicocokkan persis tanpa melalui analyzer",
+  "Subfield itu hanya ada bila max_shingle_size diisi 3 secara eksplisit di mapping; tanpa itu hanya _2gram yang dibuat"
+ ],
+ "ES-31": [
+  "bool_prefix menggabungkan term dengan OR secara bawaan, jadi dokumen yang cocok sebagian (prefix \"ke\" pada Kebun) ikut di peringkat bawah",
+  "bool_prefix memakai fuzziness AUTO secara bawaan, sehingga \"kopi\" dianggap cukup mirip dengan \"kebun\" dan merchant itu ikut muncul di hasil",
+  "Subfield _2gram memasangkan \"kopi ke\" dengan semua merchant berawalan \"ke\", jadi subfield itu harus dihapus dari daftar field query saran",
+  "Ini bug analyzer search_as_you_type yang mengindeks awalan kata kedua; index harus dibuat ulang dengan analyzer keyword"
+ ],
+ "ES-32": [
+  "Tambahkan parameter Pageable di method repository dan kirim PageRequest.of(0, 5) dari controller",
+  "Kirim PageRequest.of(5, 0) dari controller agar Elasticsearch mengambil lima hasil teratas saja",
+  "Potong list menjadi lima item di frontend; ukuran respons API tidak memengaruhi performa pencarian",
+  "Tulis \"size\": 5 di dalam string @Query, karena Pageable diabaikan oleh method yang memakai @Query"
+ ],
+ "ES-33": [
+  "Index saran yang diisi sekali saat start tidak menerima perubahan; sinkronkan create, update, dan delete lewat event atau outbox",
+  "Index saran perlu di-refresh manual setiap jam, karena refresh_interval tidak berlaku untuk index yang memakai field bertipe search_as_you_type",
+  "Cache bawaan Spring Data menyimpan hasil saran; matikan cache repository agar nama merchant yang baru langsung muncul",
+  "Jalankan ulang loader di setiap start dengan ID acak, supaya nama lama dan nama baru sama-sama tersedia di index saran"
+ ],
+ "ES-34": [
+  "Debounce, panjang input minimum, dan batalkan request lama agar respons lambat tidak menimpa yang baru; backend tetap memvalidasi",
+  "Kirim request di setiap ketukan, tetapi tampilkan respons yang paling lambat datang karena isinya paling lengkap dan paling baru",
+  "Muat semua merchant sekali ke frontend lalu filter di browser, sehingga validasi panjang input di backend tidak diperlukan lagi sama sekali",
+  "Naikkan ukuran saran menjadi 50 per request agar frontend jarang perlu meminta data baru selama pengguna masih terus mengetik"
  ]
 }

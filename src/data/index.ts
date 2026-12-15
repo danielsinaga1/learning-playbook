@@ -18,6 +18,8 @@ import { javaRoadmapBahasaModules, javaRoadmapSource } from './java-roadmap-baha
 import { javaRoadmapPlatformModules } from './java-roadmap-platform';
 import { javaThreadPoolModule, javaThreadPoolSource } from './java-thread-pool';
 import { javaMultithreadingModules, javaMultithreadingSource } from './java-multithreading';
+import { springElasticsearchModules, springElasticsearchSource } from './spring-elasticsearch';
+import { ragInterviewModules, ragInterviewSource, ragInterviewTracks } from './rag-interview';
 import { sqlPracticeSource, sqlPracticeTracks } from './sql-practice-kit';
 import { sqlPracticeModulesA } from './sql-practice';
 import { sqlPracticeModulesB } from './sql-practice-2';
@@ -147,9 +149,10 @@ const java = numbered({
     insertTracks(gen(javaGen).tracks, javaModernTracks, 'Java Functional & Lambda', 'after'),
     javaCoreTracks, 'Java Fundamentals', 'after',
   ),
-  sources: [...(gen(javaGen).sources ?? []), javaCoreSource, javaModernSource, dsaExtraSource, javaReviewSource, javaRoadmapSource, javaThreadPoolSource, javaMultithreadingSource],
+  sources: [...(gen(javaGen).sources ?? []), javaCoreSource, javaModernSource, dsaExtraSource, javaReviewSource, javaRoadmapSource, javaThreadPoolSource, javaMultithreadingSource, springElasticsearchSource],
   // Pelengkap roadmap disisipkan setelah modul review (beberapa jangkarnya, mis. jc-concurrenthashmap, berasal dari sana).
   // Lima modul buku "Multithreading in Java" menyusul Concurrency Lanjutan secara berantai, mengikuti urutan bab.
+  // Lima modul "Elastic Search + Spring Boot" menutup track Spring Boot: Data & Persistence, juga berantai.
   modules: insertModulesAfter([
     ...withTrack(algorithms.modules, 'Strategi Algoritma'),
     ...dsaExtraModules.filter((m) => m.id === BIG_O),
@@ -159,7 +162,8 @@ const java = numbered({
     ...dsaExtraModules.filter((m) => m.id !== BIG_O),
   ], [...javaReviewModules, ...javaRoadmapBahasaModules, ...javaRoadmapPlatformModules,
     { after: 'jc-concurrency-klasik', module: javaThreadPoolModule },
-    ...javaMultithreadingModules.map((module, i, semua) => ({ after: i === 0 ? 'jr-concurrency-lanjutan' : semua[i - 1].id, module }))]),
+    ...javaMultithreadingModules.map((module, i, semua) => ({ after: i === 0 ? 'jr-concurrency-lanjutan' : semua[i - 1].id, module })),
+    ...springElasticsearchModules.map((module, i, semua) => ({ after: i === 0 ? 'jc-jpa-mendalam' : semua[i - 1].id, module }))]),
   intro: [...(algorithms.intro ?? []), ...(gen(javaGen).intro ?? [])],
 });
 
@@ -248,6 +252,7 @@ const english = numbered({
  * LLM: outline program Applied AI Engineer (Hacktiv8) masuk ke track Peta Belajar.
  * Jalur praktik AI Engineer (LangChain v1, LangGraph, Langfuse) disisipkan setelah RAG, sebelum Fase 2.
  * Pola Agent AI (tanpa framework) berada di antara AI Engineer: Fondasi dan LangChain & LangGraph.
+ * RAG Interview (300 soal handbook) menyusul RAG: Panduan Lengkap sebagai latihan interview.
  */
 const llmBase = gen(llmGen);
 const llmTracks = llmBase.tracks ?? [];
@@ -258,10 +263,12 @@ const llm = numbered({
   description: `${llmBase.description} Plus roadmap AI Engineer 8 tahap bertema perbankan (kurs, triase keluhan, RAG SOP dengan sitasi, MCP, eval, red team) dan jalur praktik: Claude API, pola agent tanpa framework (tool calling, planning, memory, multi-agent, human approval, evaluasi), LangChain v1, LangGraph, Langfuse, eval, dan full stack.`,
   tracks: insertTracks(
     insertTracks(
-      [...llmTracks.slice(0, aiEngineerIndex), ...aiEngineerTracks, ...llmTracks.slice(aiEngineerIndex)],
-      agentPatternTracks, aiEngineerTracks[0].title, 'after'),
-    aiRoadmapTracks, 'Peta Belajar', 'after'),
-  sources: [...(llmBase.sources ?? []), aiEngineerSource, agentPatternSource, aiRoadmapSource, aiLanggraphToolsSource],
+      insertTracks(
+        [...llmTracks.slice(0, aiEngineerIndex), ...aiEngineerTracks, ...llmTracks.slice(aiEngineerIndex)],
+        agentPatternTracks, aiEngineerTracks[0].title, 'after'),
+      aiRoadmapTracks, 'Peta Belajar', 'after'),
+    ragInterviewTracks, 'RAG: Panduan Lengkap', 'after'),
+  sources: [...(llmBase.sources ?? []), aiEngineerSource, agentPatternSource, aiRoadmapSource, aiLanggraphToolsSource, ragInterviewSource],
   intro: [
     { type: 'callout', tone: 'tip', title: 'Jalur praktik AI Engineer', text: 'Baru mulai? Ikuti [Roadmap 8 Tahap](#llm.ai8-peta-8-tahap): dari fondasi Python sampai red team, dengan proyek perbankan yang teruji. Ingin langsung membangun agent? Ikuti modul mulai dari [Peta Stack & Jalur Belajar](#llm.aie-roadmap-stack): Python modern dan Claude API, lalu track Pola Agent AI ([Peta Pola Agent](#llm.agent-peta-pola): tool calling, planning, memory, multi-agent, human approval, evaluasi) tanpa framework, kemudian LangChain v1, LangGraph, Langfuse, full stack FastAPI + Next.js, dan proyek akhir.' },
     ...(llmBase.intro ?? []),
@@ -278,6 +285,7 @@ const llm = numbered({
       source: 'Belajar Hacktiv8 (outline program Applied AI Engineer)',
     })),
     ...gen(llmGen).modules,
+    ...ragInterviewModules,
   ], [{ after: 'aie-langgraph-dasar', module: aieToolCallingModule }]),
 });
 

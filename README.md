@@ -8,7 +8,7 @@ dan tiap dokumen sumber menjadi **track** (submodul) di dalam kurikulumnya.
 | **Jalur Belajar** | Mulai di Sini · Fondasi Pemrograman & Ilmu Komputer · Jalur Utama 12 Bulan · Jalur per Tujuan | Rekomendasi tulisan tangan yang menautkan modul di semua kurikulum |
 | **Git & Shell** | Git · Shell & Terminal | Pro Git, dokumentasi git-scm.com, GNU Bash Manual, GitHub Docs |
 | **Web & Keamanan** | Internet & HTTP · Keamanan Aplikasi | MDN, OWASP Top 10:2025 & Cheat Sheet Series, RFC HTTP, web.dev |
-| **Java & Spring Boot** | Java Fundamentals · Java Inti: Bahasa & Platform · Java Functional & Lambda · Java Modern (17–25) · Struktur Data (+ Big-O, Heap, Trie, Union-Find) · Strategi Algoritma (+ graf, binary search, bit manipulation) · Soal Struktur Data · Soal Algoritma · Coding Interview (Program Creek, 120 soal) · Greedy (6 track: Konsep & Graf, Penjadwalan, Koin/Knapsack/Huffman, Array & Angka, String, Sistem Operasi) · Design Patterns · Spring Boot: Inti · Data & Persistence (+ JPA mendalam) · Lanjutan & Produksi (+ Testcontainers, Resilience4j, cache, messaging, GraalVM) · Proyek & Studi Kasus · Karier & Sertifikasi | Java Algorithm Mastery (HTML), Materi-Java-SpringBoot, SpringBoot_Panduan_Lengkap, Struktur_Data_Java_Interview, Algoritma_Java, Design_Patterns_Java, Greedy_Algo.pdf (145 artikel), 100 Lambda Code Snippets.pdf, Java Functional Interfaces.pdf, Data Structure.pdf (tulisan tangan), Spring Dependency Injection.pdf, Coding Interview in Java.pdf, 60 days Java.pdf, Exploring the Java Ecosystem.pdf, Multithreading in Java.pdf (5 modul pelengkap) |
+| **Java & Spring Boot** | Java Fundamentals · Java Inti: Bahasa & Platform · Java Functional & Lambda · Java Modern (17–25) · Struktur Data (+ Big-O, Heap, Trie, Union-Find) · Strategi Algoritma (+ graf, binary search, bit manipulation) · Soal Struktur Data · Soal Algoritma · Coding Interview (Program Creek, 120 soal) · Greedy (6 track: Konsep & Graf, Penjadwalan, Koin/Knapsack/Huffman, Array & Angka, String, Sistem Operasi) · Design Patterns · Spring Boot: Inti · Data & Persistence (+ JPA mendalam, Elasticsearch) · Lanjutan & Produksi (+ Testcontainers, Resilience4j, cache, messaging, GraalVM) · Proyek & Studi Kasus · Karier & Sertifikasi | Java Algorithm Mastery (HTML), Materi-Java-SpringBoot, SpringBoot_Panduan_Lengkap, Struktur_Data_Java_Interview, Algoritma_Java, Design_Patterns_Java, Greedy_Algo.pdf (145 artikel), 100 Lambda Code Snippets.pdf, Java Functional Interfaces.pdf, Data Structure.pdf (tulisan tangan), Spring Dependency Injection.pdf, Coding Interview in Java.pdf, 60 days Java.pdf, Exploring the Java Ecosystem.pdf, Multithreading in Java.pdf (5 modul pelengkap), Elastic Search + Spring Boot.pdf (5 modul) |
 | **Go** | Dasar (+ rune & time) · Concurrency (+ pola concurrency) · Idiom & Arsitektur (+ reflection, cobra) · Web API & DB (+ pgx, sqlc & goose, WebSocket/SSE) · Testing & Produksi (+ fuzzing, benchmark, govulncheck, GC tuning) · gRPC & GraphQL · Message Queue · Proyek Pencatat Keuangan · Proyek E-Commerce · Karier | Belajar_GoLang_Pemula_ke_Mahir, Golang_Masterclass_Lengkap, 05_GraphQL, Backend_Go_PencatatKeuangan_API |
 | **JavaScript & TypeScript** | HTML & CSS Dasar · JavaScript Dasar · JavaScript Lanjutan · TypeScript Dasar · React: Fondasi · Hooks, State & Performa · Ekosistem & Produksi (+ TanStack Query, React Hook Form) · Proyek React · React: Notes for Professionals · React Native · TypeScript Lanjutan · TypeScript Tingkat Mahir · Next.js: Fondasi · Next.js: Data & Full Stack · Next.js: Produksi & Proyek · Vue & Nuxt · Angular · Node.js: Inti Runtime (+ realtime, BullMQ, upload) · Node.js: Express · Node.js: NestJS · Roadmap Senior Web (12 Bulan) | Belajar-React-TypeScript-Lengkap, React_Panduan_Konsolidasi, React_Masterclass, Proyek_React v1 & v2, ReactNative_PencatatKeuangan_Mobile, 01_TypeScript_Penuh, dokumentasi resmi Next.js App Router, Angular, Express 1 & 2, Nest 1 & 2, 01-Web-Fase1…4, Lazy Loading React.pdf, React JS.pdf (GoalKicker), MDN, web.dev, TypeScript Handbook |
 | **Python** | Python Dasar · Python Inti · Python Praktik · Python Mahir · Python untuk Data · Kontrak API · FastAPI · Django | FastAPI 1 & 2, Django 1 & 2, dokumentasi resmi Python, pytest, Python Packaging User Guide, uv |
@@ -24,7 +24,7 @@ dan tiap dokumen sumber menjadi **track** (submodul) di dalam kurikulumnya.
 | **Low Level Design** | Peta Roadmap · Low-Level & Systems Programming · Database Internals & Search · Concurrency & Distributed Lanjutan · Green & Sustainable Computing | 00-Roadmap-Teknis-Lanjutan-Overview, 05-LowLevel-Fase1…4, 06-DBInternals-Fase1…4, 00-Roadmap-ConcDist-Green-Overview, 07-ConcDist-Fase1…4, 08-GreenComputing-Fase1…4 |
 | **Cloud & DevOps** | AWS untuk Java Developer · Docker · Kubernetes · Platform Engineering & SRE | AWS Roadmap (HTML), Docker-Kubernetes + Modul DevOps V2.pdf (bagian baru), Panduan_Backend_Platform_Engineering |
 | **Software Testing & QA** | Fondasi (+ FSD vs TSD) · Praktik · Automation · API Testing & TDD · Lanjutan & Snippet | Software_Testing_Lengkap, API Testing.pdf, End to End API Testing.pdf, TDD.pdf, FSD dan TSD.pdf |
-| **LLM** | Peta Belajar (termasuk program Hacktiv8) · AI Engineer: Roadmap 8 Tahap · Fase 0 · Fase 1 · RAG: Panduan Lengkap · AI Engineer: Fondasi · Pola Agent AI · LangChain & LangGraph · Observability & Produksi · Fase 2–4 · Proyek Akhir Terpadu · Referensi: Cheatsheet ML, DL & AI | 03-DataAI-Roadmap-Komprehensif, 03-DataAI-Fase1…4, Belajar_Hacktiv8, Retrieval Augmented Generation.pdf, All Cheatsheet ML DL AI (Stanford & MIT).pdf |
+| **LLM** | Peta Belajar (termasuk program Hacktiv8) · AI Engineer: Roadmap 8 Tahap · Fase 0 · Fase 1 · RAG: Panduan Lengkap · RAG Interview: 300 Soal · AI Engineer: Fondasi · Pola Agent AI · LangChain & LangGraph · Observability & Produksi · Fase 2–4 · Proyek Akhir Terpadu · Referensi: Cheatsheet ML, DL & AI | 03-DataAI-Roadmap-Komprehensif, 03-DataAI-Fase1…4, Belajar_Hacktiv8, Retrieval Augmented Generation.pdf, RAG Interview Handbook (300 soal), All Cheatsheet ML DL AI (Stanford & MIT).pdf |
 | **Interview Prep** | Cara Menjawab · Tes HackerRank DANA: SDE Lead (Backend) · Java, Spring Boot & AWS · Go · Python & AI Engineer · TypeScript & Node.js · Kotlin & C#/.NET · React & Spring Boot Advanced · Apache Kafka (Java) · System Design Interview | Interview Prep (HTML), 50_Soal_Advanced_React_SpringBoot, Apache Kafka.pdf, dokumentasi resmi tiap bahasa |
 | **English Learning** | Mulai di Sini (peta CEFR) · Vocabulary (4 track) · Vocabulary Lanjutan · Grammar Dasar · Struktur Kalimat · Adjectives & Numbers · Pengucapan & Listening · 16 Tenses · Grammar Menengah · English Profesional · Grammar & Strategi TOEFL · IELTS (5 track) · IELTS Vocabulary Booster | English_Vocabulary_and_Phrasal_Verbs_v3, English_Komprehensif v2 (dua file identik), Panduan_Master_IELTS.pdf, Ringkasan_IELTS_Vocabulary_Booster.pdf, Materi 1-4 (Parts of Speech, Phrase/Clause/Sentence, Sentence Structure, Superlative & Ordinal) |
 
@@ -428,6 +428,92 @@ Perbaikan lain: test `daemonDitentukanSebelumStart` di paket `thread` kadang gag
 
 Materi ada di [`src/data/java-multithreading.ts`](src/data/java-multithreading.ts).
 
+### Elasticsearch + Spring Boot: lima modul teruji (15 Desember 2026)
+
+Masukan: catatan "Elastic Search + Spring Boot: Interview Revision Notes" (Prathamesh Karatkar, Desember 2026, 39 halaman,
+14 bagian dan 34 soal skenario; Elasticsearch 9.5.7, Spring Boot 4.2.0, Spring Data Elasticsearch 6.2.0, Java 21).
+Contoh pencarian produk diganti pencarian mutasi rekening dan saran merchant Bank Nusantara (data fiktif). Hasilnya lima
+modul baru di akhir track "Spring Boot: Data & Persistence", berurutan setelah "JPA Mendalam":
+
+| Modul | Bagian catatan | Isi |
+|---|---|---|
+| Konsep, Koneksi HTTPS & Mapping Index | 1–4 | Peran Elasticsearch di samping database, koneksi HTTPS dengan CA dan password dari environment (TLS gagal, 401, placeholder yang tidak terbaca), text vs keyword, jebakan mapping dinamis, nominal `long`, normalizer, analyzer bahasa Indonesia |
+| Query DSL, Skor BM25 & Pencarian Dinamis | 5–7 | match vs term, bool must/filter/should/must_not, range "bulan Oktober" versi WIB, skor BM25 yang dihitung ulang, derived query dan `@Query`, filter opsional dengan NativeQuery, bukti injeksi JSON |
+| Penyimpanan, Near-Real-Time & Migrasi | 8 | Kapan dokumen terlihat oleh search, save vs update parsial, loader data contoh, `_reindex` dan alias, status yellow di cluster satu node, alur debugging saat pencarian kosong |
+| Pagination, Sorting & Kontrak API | 9 | Pageable berbasis nol, bentuk JSON `PagedModel`, sort dengan allowlist dan tiebreaker, batas 10.000 hasil, `search_after` |
+| Fuzzy, Autocomplete & Sinkronisasi | 10–11 | fuzziness AUTO per panjang kata, `prefix_length`, `search_as_you_type`, `bool_prefix`, sinkronisasi index saran lewat event idempoten |
+
+Bagian 12–14 (perbedaan kunci, jawaban interview, 34 soal skenario) menjadi soal ES-01 sampai ES-34 di kelima modul.
+
+Verifikasi di [`labs/elasticsearch-spring`](labs/elasticsearch-spring) (Spring Boot 4.2.0, Elasticsearch 9.5.7 sungguhan
+lewat Testcontainers, OpenJDK 21.0.2):
+- 58 test di 10 kelas: koneksi aman, mapping, Query DSL, pencarian dinamis, penyimpanan, cluster, pagination, controller,
+  fuzzy, dan autocomplete.
+- README lab menjelaskan cara menjalankan aplikasi dengan Elasticsearch di Docker dan mencoba endpoint dengan curl. Contoh
+  hasil di README diambil dari run sungguhan.
+- 26 blok kode di modul identik dengan file lab, dan 34 soal baru (ES-01 sampai ES-34) punya pilihan ganda.
+
+Koreksi terhadap catatan (ditulis sebagai callout di modul):
+- Placeholder `${ELASTIC_PASSWORD}` yang tidak terbaca tidak menjadi kosong. Spring Boot mengirim teks placeholder itu
+  sebagai password, jadi hasilnya tetap 401.
+- Dokumen yang disimpan lewat repository langsung terlihat oleh search, karena `SimpleElasticsearchRepository` memanggil
+  refresh setelah save bila RefreshPolicy tidak diatur. Near-real-time tetap berlaku untuk `ElasticsearchOperations` dan
+  bulk.
+- Tabel JSON Page di bagian 9.4 adalah serialisasi `PageImpl` apa adanya, yang di Boot 4.2 memicu peringatan. Lab
+  mengembalikan `PagedModel`.
+
+Temuan saat verifikasi:
+- Test yang membuat `SpringApplication` sendiri tidak memakai timeout dari test lain, sehingga memakai nilai bawaan Boot
+  (connect 1 detik) dan sesekali gagal saat mesin sibuk. Timeout kini diset eksplisit.
+- curl di Windows (Schannel) menolak CA lokal Elasticsearch dengan `CERT_TRUST_REVOCATION_STATUS_UNKNOWN`. README lab
+  memakai `--cacert` bersama `--ssl-no-revoke`; rantai sertifikat tetap diverifikasi, hanya pemeriksaan pencabutan yang
+  dilewati.
+
+Materi ada di [`src/data/spring-elasticsearch.ts`](src/data/spring-elasticsearch.ts).
+
+### RAG Interview Handbook: 300 soal dalam delapan modul (15 Desember 2026)
+
+Masukan: "RAG Interview Handbook: 300 Interview Questions & Answers" (Vishnu Vardhan, 16 halaman, 15 bagian). Banyak soal
+berulang (RAG vs fine-tuning di Q4 dan Q290, RRF di Q132 dan Q147, Q100 dan Q120 identik), jadi soal kembar digabung
+dan semua jawaban ditulis ulang. Hasilnya track baru **RAG Interview: 300 Soal** di kurikulum LLM, tepat setelah
+"RAG: Panduan Lengkap". Materi RAG yang sudah ada (RAG: Panduan Lengkap, Vector Database, evaluasi dengan Ragas &
+DeepEval, guardrails, AI Engineer tahap 5, 7, dan 8) ditautkan, bukan ditulis ulang.
+
+| Modul | Soal handbook | Isi |
+|---|---|---|
+| Fondasi RAG, Token, Context Window & Embedding | Q1–Q40 | RAG dalam satu kalimat, RAG vs fine-tuning, token dan context window, embedding dan dimensinya, memilih model embedding |
+| Vector Database, Similarity Search & Filter Metadata | Q41–Q60 | Cosine vs dot product vs Euclidean, index flat/HNSW/IVF/PQ, top-k, filter sebelum vs sesudah pencarian |
+| Document Loading, Ingestion & Chunking | Q61–Q100 | Loader, PDF dan OCR, metadata, hak akses sejak ingestion, ingestion inkremental, chunking tetap/rekursif/semantik/struktur, overlap dan biayanya |
+| Retrieval, BM25 & Hybrid Search | Q101–Q140 | Dense vs sparse, BM25 dan komponennya, RRF vs jumlah berbobot, bi-encoder vs cross-encoder, multi-stage, parent-child, self-query |
+| Reranking, MMR & Optimasi Konteks | Q141–Q160 | Reranker, ambang skor per model, MMR, kompresi konteks, urutan potongan ("lost in the middle"), anggaran token |
+| Arsitektur, Pola Lanjutan & Transformasi Kueri | Q161–Q220 | Naive vs advanced vs agentic, prompt RAG, Self-RAG, Corrective RAG, Graph RAG, multi-hop, routing, rewriting, HyDE, ekspansi |
+| Evaluasi & Metrik RAG | Q221–Q240 | Precision/Recall/Hit@K, MRR, nDCG, context precision versi Ragas, faithfulness, benchmark, evaluasi manusia, pipeline eval |
+| Optimasi, Keamanan & Skenario Produksi | Q241–Q300 | Latensi, biaya, cache, skala, monitoring, OWASP Top 10 for LLM 2025, prompt injection, data sensitif, multi-tenant, 20 skenario desain |
+
+Verifikasi di [`labs/rag-interview`](labs/rag-interview) (Python 3.12, hanya pustaka standar dan pytest, tanpa API key):
+- 27 test: similaritas dan filter metadata, chunking dengan overlap, BM25 tiga gaya (Elasticsearch, Lucene 8+, rumus
+  handbook), RRF dan jumlah berbobot, MMR dan urutan konteks, transformasi kueri, metrik evaluasi, gerbang relevansi, dan
+  cache semantik.
+- Untuk korpus yang sama, skor BM25 gaya Elasticsearch di lab cocok dengan skor Elasticsearch 9.5.7 sungguhan yang diuji
+  di `labs/elasticsearch-spring` (`QueryDslTest`).
+- 18 blok kode di modul identik dengan file lab, dan 133 soal baru (RAG-001 sampai RAG-133) punya pilihan ganda.
+
+Koreksi terhadap handbook (ditulis sebagai callout di modul):
+- RAG dan fine-tuning sama-sama bisa berhalusinasi, dan biaya RAG tidak selalu lebih rendah (Q4, Q290).
+- Llama 3 (8B dan 70B) punya context window 8K; "70K" tertukar dengan ukuran model 70B. Llama 3.1 menjadi 128K (Q25, Q155).
+- text-embedding-3-small berdimensi 1536 dan text-embedding-3-large 3072, dan keduanya bisa dipendekkan (Q29).
+- Cosine 0 berarti ortogonal. Skor teks yang tidak berhubungan sering tetap positif, jadi ambang harus dikalibrasi per
+  model (Q35, Q46).
+- Angka ukuran chunk di Q90, Q244, dan Q100/Q120 saling bertentangan; batas yang menentukan adalah input model embedding.
+- Rumus BM25 di Q104 kehilangan `b` di depan DL/avgDL.
+- MMR bukan metode penggabungan hasil (Q127), dan namanya Maximal, bukan Maximum, Marginal Relevance (Q108).
+- "Knowledge distillation" di Q153 seharusnya ekstraksi atau ringkasan terstruktur.
+- Nama makalahnya Corrective RAG, bukan "corrected RAG" (Q182). Self-RAG asli melatih model khusus (Q181).
+- Ragas adalah framework metrik, bukan benchmark (Q231).
+- Menyaring konten hasil retrieval saja tidak cukup untuk menahan prompt injection (Q262).
+
+Materi ada di [`src/data/rag-interview.ts`](src/data/rag-interview.ts).
+
 ### Tes HackerRank DANA: SDE Lead (Backend) (27 & 30 November 2026)
 
 Dokumen persiapan tes online (PDF 22 halaman: 20 pilihan ganda dalam 4 section + 2 soal coding bertahap, 120 menit)
@@ -484,7 +570,9 @@ Topik yang belum tercakup dokumen sumber ditulis tangan dan digabung lewat `src/
 | Java (Struktur Data & Algoritma) | Big-O (pembuka track Struktur Data), Heap & Priority Queue, Trie, Union-Find, algoritma graf & topological sort, binary search sebagai pola, bit manipulation | `dsa-extra.ts` |
 | Java & Spring Boot | Pelengkap roadmap Java Backend: 16 modul dasar bahasa sampai JVM, refleksi, JPMS, jaringan, dan kriptografi (lihat bagian di atas) | `java-roadmap-bahasa.ts`, `java-roadmap-platform.ts` |
 | Java & Spring Boot | Thread Pool di Sistem Pembayaran · Multithreading in Java: JMM terukur, monitor & synchronized, wait/notify & lock eksplisit, CAS & ABA, executor & konteks thread (lihat bagian di atas) | `java-thread-pool.ts`, `java-multithreading.ts` |
+| Java & Spring Boot | Elasticsearch + Spring Boot: koneksi HTTPS & mapping, Query DSL & pencarian dinamis, penyimpanan & migrasi index, pagination & kontrak API, fuzzy & autocomplete (lihat bagian di atas) | `spring-elasticsearch.ts` |
 | LLM | Tool Calling Mendalam: LangChain v1 & LangGraph (ToolRuntime, ToolNode, middleware error/retry/limit/approval, test dengan model tiruan) | `ai-langgraph-tools.ts` |
+| LLM | RAG Interview: 300 soal handbook dalam 8 modul, dari fondasi sampai produksi & keamanan (lihat bagian di atas) | `rag-interview.ts` |
 | Go | String/rune & time, pola concurrency, reflection & struct tag, CLI dengan cobra, WebSocket & SSE, runtime & GC tuning | `go-extra.ts` |
 | JavaScript & TypeScript | JavaScript Lanjutan: error & debugging, regex & Intl, iterator/generator/Proxy, DOM & Web API, tooling, proyek vanilla JS · TypeScript Tingkat Mahir: conditional types & infer, mapped & template literal types, declaration files, decorators & API client type-safe | `js-advanced.ts` |
 | JavaScript & TypeScript | TanStack Query mendalam, React Hook Form + Zod, Node realtime, BullMQ & Redis, upload & object storage · Vue & Nuxt: Vue 3 dasar, komponen, Pinia & Router, Nuxt, proyek Pencatat Keuangan | `js-ecosystem.ts` |

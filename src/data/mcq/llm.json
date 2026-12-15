@@ -418,5 +418,803 @@
   "Seluruh run dihentikan dan model tidak menerima informasi apa pun sampai pengguna memulai thread baru",
   "Tool tetap dijalankan dalam mode dry-run dan hasil simulasinya dikirim ke model sebagai ToolMessage sukses",
   "Model menerima pesan sistem baru yang melarang pemanggilan tool itu sepanjang sisa thread yang sama"
+ ],
+ "RAG-001": [
+  "Mengambil potongan dokumen relevan dan memberikannya ke LLM sebagai konteks; alurnya kueri, top-k, susun prompt, jawaban bersitasi",
+  "Model bahasa khusus yang dilatih ulang setiap malam dengan dokumen perusahaan, sehingga selalu tahu SOP terbaru tanpa perlu pencarian saat menjawab",
+  "Teknik kompresi prompt yang meringkas semua dokumen perusahaan menjadi satu prompt sistem panjang yang dikirim bersama setiap pertanyaan pengguna",
+  "Mesin pencari yang mengembalikan daftar dokumen terurut; LLM hanya dipakai untuk menerjemahkan judul dokumen ke bahasa pengguna sebelum ditampilkan"
+ ],
+ "RAG-002": [
+  "LLM tak tahu SOP internal dan perubahan setelah tanggal latih, dan bisa mengarang; RAG memberi data terkini plus sitasi tanpa latih ulang",
+  "LLM tidak bisa membaca bahasa Indonesia tanpa RAG, karena retrieval menerjemahkan pertanyaan nasabah ke bahasa Inggris sebelum dikirim ke model",
+  "LLM saja sudah cukup asalkan temperature diatur 0, karena halusinasi hanya terjadi ketika model diberi kebebasan sampling yang tinggi",
+  "LLM saja menolak menjawab pertanyaan perbankan karena aturan keamanannya, sedangkan RAG membuka akses itu dengan dokumen resmi bank"
+ ],
+ "RAG-003": [
+  "Arsitektur: retrieval dan generation bisa diganti masing-masing; hampir semua LLM bisa dipakai asal window cukup dan patuh grounding",
+  "Model: RAG adalah nama keluarga LLM khusus yang dilatih untuk membaca dokumen, jadi hanya model berlabel RAG yang bisa dipakai dalam sistem ini",
+  "Arsitektur, tetapi hanya bisa dipakai dengan LLM open-source karena API komersial tidak mengizinkan konteks tambahan di dalam prompt",
+  "Model: RAG adalah fitur bawaan LLM yang aktif otomatis bila prompt melebihi panjang tertentu, sehingga tidak perlu komponen retrieval sendiri"
+ ],
+ "RAG-004": [
+  "RAG untuk pengetahuan yang sering berubah, butuh sitasi, atau dibatasi akses; fine-tuning untuk perilaku; keduanya bisa berhalusinasi",
+  "RAG untuk mengubah gaya bahasa dan format jawaban, fine-tuning untuk menambah dokumen baru setiap hari karena lebih murah daripada indexing ulang",
+  "Fine-tuning selalu lebih baik bila data sudah lebih dari seribu dokumen, sedangkan RAG hanya cocok untuk prototipe dengan korpus yang kecil",
+  "RAG menghilangkan halusinasi sepenuhnya, jadi fine-tuning hanya dipakai bila perusahaan tidak punya dokumen tertulis sama sekali"
+ ],
+ "RAG-005": [
+  "Bergantung kualitas retrieval, masih bisa salah, menambah latensi dan biaya token, butuh pipeline data yang dirawat, lemah untuk agregat",
+  "Tidak bisa dipakai untuk dokumen lebih dari 100 halaman, karena vector database hanya menerima satu embedding untuk setiap file yang diunggah",
+  "Hanya mendukung bahasa Inggris, karena semua model embedding dilatih dengan korpus Wikipedia berbahasa Inggris saja dan tidak bisa diganti",
+  "Tidak bisa memberi sitasi, karena LLM tidak pernah tahu potongan mana yang dikirim retriever ke dalam prompt saat menyusun jawaban"
+ ],
+ "RAG-006": [
+  "Mesin pencari memberi daftar dokumen untuk dibaca sendiri; RAG memakai pencarian lalu LLM menyusun jawaban bersitasi",
+  "Mesin pencari memakai pencarian makna, sedangkan RAG hanya memakai pencocokan kata persis sehingga lebih presisi untuk istilah perbankan",
+  "Tidak ada bedanya; RAG hanyalah nama baru untuk mesin pencari internal yang menampilkan cuplikan dokumen di halaman hasil pencarian",
+  "RAG tidak memakai pencarian sama sekali; LLM membaca seluruh dokumen setiap kali pertanyaan masuk lalu memilih jawabannya sendiri"
+ ],
+ "RAG-007": [
+  "Unit teks hasil tokenizer, jumlahnya bergantung tokenizer; menentukan batas input dan output, biaya, ukuran chunk, dan latensi",
+  "Satu token selalu sama dengan satu kata, jadi jumlah token cukup dihitung dengan memecah teks berdasarkan spasi sebelum request dikirim",
+  "Token adalah kunci API yang dikirim bersama setiap request; makin banyak token yang dibeli, makin panjang jawaban yang diizinkan model",
+  "Satu token selalu sama dengan empat karakter di semua model dan semua bahasa, sehingga biaya bisa dihitung pasti dari panjang teks"
+ ],
+ "RAG-008": [
+  "Masih: biaya dan latensi naik bersama token, korpus melebihi window, hak akses tetap ditegakkan, info di tengah sering terlewat",
+  "Tidak lagi: window panjang memungkinkan seluruh korpus dikirim di setiap request tanpa tambahan biaya atau latensi yang berarti bagi pengguna",
+  "Tidak lagi: model ber-window panjang sudah otomatis mencari dokumen yang relevan di internet sebelum menjawab pertanyaan pengguna",
+  "Masih, tetapi hanya untuk dokumen berformat PDF, karena format lain bisa langsung ditempel ke prompt tanpa retrieval apa pun"
+ ],
+ "RAG-009": [
+  "Tokenisasi memecah teks menjadi token sebagai input model; embedding adalah vektor yang mewakili makna, jadi teks mirip berdekatan",
+  "Keduanya sama: embedding adalah daftar ID token yang diurutkan, sehingga dua teks dengan kata yang sama pasti punya embedding identik",
+  "Tokenisasi menghasilkan vektor makna, sedangkan embedding memecah vektor itu kembali menjadi kata-kata untuk ditampilkan ke pengguna",
+  "Embedding adalah hasil kompresi teks dengan gzip, sehingga dua dokumen yang mirip menghasilkan ukuran file kompresi yang hampir sama"
+ ],
+ "RAG-010": [
+  "Panjang vektor; dimensi besar menambah memori dan waktu cari, sedangkan kualitas lebih ditentukan model, jadi pilih lewat eval",
+  "Jumlah dokumen yang bisa disimpan; dimensi 1536 berarti index hanya menampung 1536 potongan sebelum harus dipecah ke shard baru",
+  "Makin besar selalu makin akurat, jadi pilih dimensi terbesar yang tersedia walaupun penyimpanan dan biaya pencarian ikut meningkat",
+  "Jumlah bahasa yang didukung model; dimensi 384 berarti model hanya memahami bahasa Inggris dan beberapa bahasa Eropa saja"
+ ],
+ "RAG-011": [
+  "Saring dari MTEB, utamakan multibahasa, uji recall@k dan MRR di pertanyaan nyata; perhatikan batas input, dimensi, biaya, lokasi data",
+  "Pilih model peringkat pertama di leaderboard bahasa Inggris, karena model terbaik untuk bahasa Inggris pasti juga terbaik untuk bahasa Indonesia",
+  "Pilih model dengan dimensi terbesar, karena dimensi besar otomatis menangkap semua bahasa tanpa perlu diuji lagi di data sendiri",
+  "Pakai LLM generator yang sama sebagai model embedding, karena hanya model generator yang memahami bahasa Indonesia dengan baik"
+ ],
+ "RAG-012": [
+  "Embedding dan LLM boleh beda vendor; kueri dan dokumen wajib satu model dan versi embedding; ganti model berarti embed ulang",
+  "Embedding dan LLM wajib dari vendor yang sama, sedangkan kueri boleh memakai model embedding lain asalkan dimensi vektornya sama",
+  "Boleh beda semua: vector database otomatis menerjemahkan vektor antar model embedding selama keduanya memakai ukuran cosine",
+  "Kueri sebaiknya memakai model embedding terbaru sementara dokumen tetap memakai model lama, agar indexing ulang tidak diperlukan"
+ ],
+ "RAG-013": [
+  "Jawaban meyakinkan yang salah atau tak didukung sumber; RAG menguranginya dengan konteks relevan, tidak menghilangkannya",
+  "Kesalahan ejaan dalam jawaban LLM; RAG menghilangkannya sepenuhnya karena model menyalin teks dokumen kata per kata ke dalam jawaban",
+  "Jawaban yang terlalu panjang; RAG menghilangkannya dengan membatasi jumlah token output sesuai panjang dokumen sumber yang dikirim",
+  "Jawaban meyakinkan yang salah; RAG menghilangkannya sepenuhnya asalkan dokumen di basis pengetahuan sudah benar dan terbaru"
+ ],
+ "RAG-014": [
+  "Embedding gambar, audio, dan multimodal (mis. CLIP) untuk korpus bergambar; alternatif sederhananya OCR atau caption lalu embedding teks",
+  "Hanya ada embedding teks; gambar harus selalu dibuang dari dokumen karena tidak ada model yang bisa mengubahnya menjadi vektor",
+  "Embedding audio dipakai untuk mempercepat pencarian teks biasa, karena vektor suara selalu lebih pendek daripada vektor kalimat",
+  "Embedding multimodal hanya dipakai untuk menghasilkan gambar baru, bukan untuk mencari dokumen di basis pengetahuan"
+ ],
+ "RAG-015": [
+  "Vector DB menyimpan vektor plus metadata dan mencari tetangga terdekat (ANN); relasional unggul di pencocokan persis, join, ACID",
+  "Vector DB adalah database relasional dengan kolom bertipe array, sehingga query SQL biasa sudah otomatis mencari berdasarkan makna kalimat",
+  "Vector DB menggantikan database transaksional karena lebih cepat, sehingga saldo dan mutasi rekening sebaiknya dipindahkan ke sana",
+  "Database relasional tidak bisa menyimpan vektor sama sekali, jadi setiap sistem RAG wajib memakai vector database khusus terpisah"
+ ],
+ "RAG-016": [
+  "Belum tentu: pgvector atau kNN Elasticsearch memakai operasi dan tim yang ada plus BM25 untuk hybrid; putuskan lewat uji beban dan recall",
+  "Wajib, karena PostgreSQL dan Elasticsearch tidak bisa menyimpan vektor dan hanya mendukung pencocokan kata persis untuk pencarian",
+  "Wajib, karena vector database khusus selalu memberi recall lebih tinggi daripada pgvector atau Elasticsearch untuk data apa pun",
+  "Tidak perlu apa pun: LLM bisa membaca tabel PostgreSQL langsung tanpa embedding, jadi pencarian vektor tidak pernah diperlukan"
+ ],
+ "RAG-017": [
+  "Cosine mengukur arah, dot arah dan panjang, Euclidean jarak; setelah dinormalisasi ke panjang 1, urutan ketiganya sama",
+  "Ketiganya selalu memberi urutan yang sama untuk vektor apa pun, karena semuanya hanya mengukur sudut di antara dua vektor",
+  "Cosine mengukur jarak, dot mengukur sudut, Euclidean mengukur panjang; hasilnya sama hanya bila dimensi vektor kurang dari 100",
+  "Dot product dan Euclidean sama-sama makin besar makin mirip, sehingga keduanya selalu sepakat sedangkan cosine yang berbeda"
+ ],
+ "RAG-018": [
+  "Ikuti rekomendasi model embedding, umumnya cosine; vektor ternormalisasi membuat dot setara; pakai ukuran yang sama saat index dan cari",
+  "Selalu Euclidean, karena cosine tidak bisa dihitung untuk vektor berdimensi lebih dari 512 dan dot product mengabaikan arah vektor",
+  "Selalu dot product tanpa normalisasi, karena panjang vektor menunjukkan seberapa penting sebuah dokumen bagi bank",
+  "Bebas dan boleh berbeda: index dibuat dengan Euclidean, lalu pencarian dengan cosine agar mendapat keuntungan keduanya"
+ ],
+ "RAG-019": [
+  "Jangan: skor teks tak berhubungan sering tetap positif dan rentangnya beda per model, jadi kalibrasi dengan data sendiri",
+  "Boleh, karena cosine 0,8 berarti 80% isi dokumen sama dengan kueri di semua model embedding yang memakai normalisasi vektor",
+  "Boleh, asalkan vektor dinormalisasi dulu, karena normalisasi membuat skor cosine semua model berada di skala yang sama persis",
+  "Jangan; ambang yang benar selalu 0,5 karena itu titik tengah rentang −1 sampai 1 untuk setiap model embedding"
+ ],
+ "RAG-020": [
+  "Struktur data (HNSW, IVF, PQ) agar tak membandingkan semua vektor; approximate karena tak menjamin tetangga terdekat sebenarnya, jadi recall diukur",
+  "Daftar kata kunci per dokumen; disebut approximate karena hasilnya dibulatkan ke dua desimal agar pencarian menjadi lebih cepat",
+  "Salinan cadangan vektor; disebut approximate karena salinan diperbarui dengan jeda beberapa menit dari data aslinya",
+  "Struktur data yang mengurutkan vektor menurut panjangnya; approximate karena urutan itu hanya berlaku untuk dot product"
+ ],
+ "RAG-021": [
+  "HNSW graf berlapis: cepat, recall tinggi, boros memori; IVF klaster k-means: hemat memori, perlu training, sensitif nprobe",
+  "HNSW: klaster k-means yang hemat memori; IVF: graf berlapis yang sangat cepat tetapi boros memori dan sulit ditambah data baru",
+  "HNSW selalu exact sehingga recall 100%, sedangkan IVF approximate; karena itu HNSW dipakai saat akurasi lebih penting dari kecepatan",
+  "Keduanya identik; IVF hanya nama lama HNSW sebelum algoritma itu diterbitkan sebagai makalah ilmiah"
+ ],
+ "RAG-022": [
+  "Jenis index; HNSW M, ef_construction, ef_search; IVF klaster dan nprobe; top-k, kuantisasi; ukur recall vs exact dan latensi",
+  "Hanya jumlah shard; parameter index lain diatur otomatis oleh vector database dan tidak memengaruhi recall maupun latensi kueri",
+  "Temperature dan top-p, karena keduanya menentukan seberapa acak vector database memilih dokumen yang dikembalikan ke aplikasi",
+  "Ukuran font dan bahasa dokumen, karena vector database membaca teks asli setiap kali kueri masuk untuk menghitung skornya"
+ ],
+ "RAG-023": [
+  "Mengambil k potongan berskor tertinggi; vektor selalu mengisi k hasil walau tak ada yang relevan, jadi butuh ambang skor atau reranker",
+  "Mengambil semua potongan yang skornya di atas k; bila tidak ada yang lolos, vector database otomatis menurunkan k sampai ada hasil",
+  "Mengambil k dokumen terbaru berdasarkan tanggal; jebakannya dokumen lama tidak pernah muncul walaupun paling relevan dengan kueri",
+  "Mengambil k potongan secara acak agar hasil beragam; jebakannya hasil berbeda setiap kali kueri yang sama dijalankan ulang"
+ ],
+ "RAG-024": [
+  "Filter pasca: top-k diambil dari semua dokumen lalu yang internal dibuang sehingga bisa kosong; pindahkan filter ke dalam kueri",
+  "Filter pra: dokumen internal dibuang sebelum pencarian sehingga index menjadi terlalu kecil untuk mengembalikan hasil apa pun ke nasabah",
+  "Model embedding gagal memahami pertanyaan publik, jadi solusinya mengganti model embedding dengan dimensi yang lebih besar",
+  "Ambang cosine terlalu tinggi sehingga dokumen publik tersaring; turunkan ambang agar dokumen publik ikut lolos ke konteks"
+ ],
+ "RAG-025": [
+  "Sharding, replika untuk baca dan ketersediaan, kuantisasi atau IVF-PQ, layanan terkelola; ukur recall dan latensi tiap langkah",
+  "Naikkan dimensi embedding agar setiap vektor membawa lebih banyak informasi sehingga jumlah vektor yang perlu disimpan berkurang drastis",
+  "Ganti semua index ANN dengan pencarian flat, karena pencarian exact paling cepat untuk data berukuran ratusan juta vektor",
+  "Simpan semua vektor di memori satu server terbesar yang tersedia, karena sharding selalu membuat hasil pencarian tidak konsisten"
+ ],
+ "RAG-026": [
+  "Plus: pencarian makna cepat dan skala besar. Minus: infrastruktur dan tuning, konsistensi eventual, bukan sumber transaksional",
+  "Plus: transaksi ACID dan join antar tabel. Minus: tidak bisa menyimpan metadata, jadi sitasi harus disimpan di sistem lain yang terpisah",
+  "Plus: tidak perlu tuning apa pun. Minus: hanya bisa menyimpan vektor berdimensi tetap 768, sehingga pilihan model embedding terbatas",
+  "Plus: menggantikan LLM untuk menjawab pertanyaan. Minus: hanya bisa dipakai untuk dokumen yang berbahasa Inggris"
+ ],
+ "RAG-027": [
+  "Proses offline: load, ekstrak dan bersihkan, metadata, chunk, embed, simpan dengan ID stabil; kualitas RAG sering rusak di sini",
+  "Proses saat kueri: setiap pertanyaan memicu pengunduhan ulang semua dokumen sumber agar jawaban selalu memakai versi yang paling baru",
+  "Proses melatih LLM dengan dokumen perusahaan sehingga model hafal isinya dan tidak lagi memerlukan retrieval saat menjawab pertanyaan",
+  "Proses menerjemahkan semua dokumen ke bahasa Inggris, karena vector database hanya bisa mengindeks teks yang berbahasa Inggris"
+ ],
+ "RAG-028": [
+  "Komponen pembaca format tertentu (PDF, DOCX, HTML, CSV, API) yang menghasilkan teks plus metadata seragam, mis. loader LangChain",
+  "Komponen yang mengunggah embedding ke vector database secara paralel agar indexing jutaan dokumen selesai jauh lebih cepat dari biasanya",
+  "Komponen yang memuat model LLM ke memori GPU sebelum request pertama masuk agar latensi jawaban pertama berkurang secara signifikan",
+  "Komponen yang memuat riwayat percakapan pengguna dari database sesi sebelum pertanyaan dikirim ke retriever untuk diproses"
+ ],
+ "RAG-029": [
+  "PDF berteks: pypdf, pdfplumber, atau parser layout (Unstructured, Docling); PDF scan perlu OCR; selalu cek sampel hasilnya",
+  "Semua PDF cukup dibuka dengan pypdf, karena teks hasil scan otomatis terbaca sebagai karakter oleh pustaka PDF mana pun tanpa OCR",
+  "PDF harus dikonversi menjadi gambar lalu dikirim ke embedding gambar, karena teks PDF tidak pernah bisa diekstrak secara andal",
+  "PDF scan cukup di-embed langsung sebagai file biner, karena model embedding modern bisa membaca format PDF tanpa ekstraksi teks"
+ ],
+ "RAG-030": [
+  "Buang header, footer, nomor halaman; normalisasi spasi dan encoding; ekstrak metadata; hapus duplikat; masking data pribadi",
+  "Ubah semua teks menjadi huruf kapital dan hapus angka, agar embedding tidak terpengaruh perbedaan nominal dan tanggal di dokumen",
+  "Terjemahkan ke bahasa Inggris dan hapus semua tanda baca, karena tanda baca membuat chunking gagal menemukan batas kalimat",
+  "Gabungkan semua dokumen menjadi satu file besar terlebih dulu, agar metadata tidak perlu lagi disimpan per dokumen"
+ ],
+ "RAG-031": [
+  "Untuk filter (produk, tanggal berlaku, hak akses), sitasi (dokumen, halaman), dan pembaruan (versi, last_modified)",
+  "Untuk menambah dimensi embedding, karena metadata digabung ke vektor dan membuat pencarian semantik otomatis lebih akurat",
+  "Untuk mengurangi biaya token, karena metadata menggantikan isi potongan yang dikirim ke LLM saat menyusun jawaban",
+  "Tidak terlalu penting; metadata hanya dipakai untuk menampilkan ikon jenis file di antarmuka chatbot nasabah"
+ ],
+ "RAG-032": [
+  "Pertanyaan deskriptif: ubah baris menjadi teks berkonteks kolom; hitungan atau filter persis: text-to-SQL atau tool query terbatas",
+  "Embed setiap sel tabel sebagai dokumen terpisah, karena retrieval potongan teks bisa menjumlahkan angka di dalam konteks dengan tepat",
+  "Ekspor tabel ke PDF lalu proses seperti dokumen biasa, agar semua data melewati pipeline OCR yang sama dengan dokumen lain",
+  "Kirim seluruh tabel ke prompt di setiap pertanyaan, karena LLM selalu menghitung total dan rata-rata dengan tepat tanpa alat bantu"
+ ],
+ "RAG-033": [
+  "Crawler ambil konten utama, buang navigasi dan script, simpan URL dan judul, chunk dan embed, lalu jadwalkan crawl ulang",
+  "Simpan HTML mentah lengkap dengan script dan menu, karena struktur tag membantu model embedding memahami halaman dengan lebih baik",
+  "Ambil tangkapan layar setiap halaman lalu embed sebagai gambar, karena teks HTML biasanya berubah setiap hari tanpa pemberitahuan",
+  "Unduh halaman sekali saja; konten web tidak perlu diperbarui karena perubahan dideteksi otomatis oleh vector database"
+ ],
+ "RAG-034": [
+  "Ingestion inkremental: deteksi perubahan (hash, last_modified, CDC), proses ulang yang berubah, hapus yang dicabut",
+  "Indeks ulang seluruh korpus setiap kali satu dokumen berubah, karena ingestion inkremental selalu membuat duplikat di index",
+  "Tidak perlu: vector database otomatis memantau folder sumber dan memperbarui embedding tanpa pipeline apa pun dari tim",
+  "Tambahkan versi baru tanpa menghapus versi lama, agar LLM bisa memilih sendiri versi yang paling masuk akal saat menjawab"
+ ],
+ "RAG-035": [
+  "Simpan info akses (peran, unit, kerahasiaan) sebagai metadata chunk lalu filter menurut identitas pengguna di kueri retrieval",
+  "Simpan semua dokumen tanpa info akses, lalu minta LLM di prompt sistem agar tidak menyebutkan isi dokumen rahasia kepada pengguna",
+  "Enkripsi embedding dokumen rahasia agar pengguna tanpa hak tidak bisa membaca vektornya saat pencarian sedang berjalan",
+  "Hapus kata-kata sensitif dari dokumen rahasia saat ingestion, sehingga dokumen itu aman dibaca oleh semua pengguna"
+ ],
+ "RAG-036": [
+  "Catat status per dokumen, jumlah dokumen dan chunk, durasi, ekstraksi kosong; dashboard dengan alert; uji retrieval sampel tiap ingestion",
+  "Cukup memantau penggunaan CPU server LLM, karena kegagalan ingestion selalu terlihat sebagai lonjakan beban model di produksi",
+  "Pantau jumlah pengguna aktif harian; bila turun, berarti ingestion gagal dan perlu dijalankan ulang secara manual oleh tim",
+  "Tidak perlu dipantau: kegagalan ingestion akan terlihat dari keluhan nasabah dalam beberapa hari setelah rilis berjalan"
+ ],
+ "RAG-037": [
+  "Memotong dokumen agar cukup kecil untuk di-embed dan masuk konteks namun utuh bermakna; memengaruhi recall dan biaya",
+  "Mengompres dokumen dengan algoritma zip agar embedding lebih kecil dan pencarian di vector database menjadi lebih cepat",
+  "Memecah kueri pengguna menjadi kata-kata terpisah agar setiap kata bisa dicari sendiri-sendiri di vector database",
+  "Membagi vector database menjadi beberapa server agar beban pencarian tersebar merata saat trafik sedang tinggi"
+ ],
+ "RAG-038": [
+  "Tetap: sederhana, bisa memutus kalimat; semantik: ikut pergantian topik, mahal; struktur: ikut heading atau pasal, cocok SOP",
+  "Tetap: paling koheren karena mengikuti topik; semantik: paling murah dan cepat; struktur: hanya untuk dokumen tanpa heading",
+  "Ketiganya menghasilkan potongan yang sama persis untuk dokumen apa pun, hanya berbeda kecepatan proses pemotongannya",
+  "Struktur: memotong per jumlah token; semantik: memotong per heading; tetap: memotong ketika topik berganti"
+ ],
+ "RAG-039": [
+  "Kalimat di perbatasan tetap utuh di salah satu chunk; langkah = ukuran − overlap, jadi 500/100 menyimpan 25% lebih banyak teks dan vektor",
+  "Overlap mengurangi jumlah chunk karena dua potongan yang bertumpuk digabung menjadi satu vektor saat proses indexing berlangsung",
+  "Overlap tidak menambah penyimpanan karena bagian yang tumpang tindih hanya disimpan sekali oleh vector database mana pun",
+  "Overlap dipakai agar setiap chunk punya ukuran yang persis sama, sehingga embedding lebih stabil di antara dokumen berbeda"
+ ],
+ "RAG-040": [
+  "Mulai dari beberapa ratus token, tentukan lewat recall@k dan MRR; perhatikan batas input embedding dan struktur dokumen",
+  "Samakan dengan context window LLM, karena chunk terbesar yang muat di window selalu memberi jawaban yang paling lengkap",
+  "Selalu 1.000 token untuk semua dokumen, karena itu ukuran standar yang direkomendasikan semua vendor embedding saat ini",
+  "Semakin kecil semakin baik, jadi potong per kalimat atau per kata agar setiap vektor mewakili satu makna tunggal yang jelas"
+ ],
+ "RAG-041": [
+  "Tabel ke Markdown atau CSV dengan header kolom di tiap potongan; kode dipotong per fungsi atau kelas dengan splitter yang sadar bahasa",
+  "Tabel dan kode dibuang dari dokumen sebelum ingestion, karena model embedding tidak bisa memproses karakter non-alfabet sama sekali",
+  "Tabel dipotong per sel dan kode per baris, agar setiap potongan sekecil mungkin dan hasil pencarian menjadi lebih presisi",
+  "Tabel dan kode diubah menjadi gambar lalu di-OCR ulang, agar formatnya seragam dengan dokumen PDF yang lain"
+ ],
+ "RAG-042": [
+  "Bandingkan strategi pada dataset sama: recall@k dan MRR, faithfulness, ukuran index dan biaya, plus contoh kegagalannya",
+  "Pilih strategi yang menghasilkan jumlah chunk paling sedikit, karena lebih sedikit chunk berarti retrieval selalu lebih akurat",
+  "Tanyakan ke LLM strategi mana yang paling baik, karena model tahu ukuran chunk ideal untuk setiap jenis dokumen perusahaan",
+  "Lihat panjang rata-rata chunk; bila sekitar 500 token berarti strategi sudah benar untuk semua jenis pertanyaan nasabah"
+ ],
+ "RAG-043": [
+  "Embedding multibahasa agar kueri Indonesia menemukan dokumen Inggris, metadata bahasa, dan ukur retrieval lintas bahasa terpisah",
+  "Pisahkan index per bahasa dan larang kueri lintas bahasa, karena embedding tidak pernah bisa membandingkan teks dari dua bahasa",
+  "Terjemahkan semua kueri ke bahasa Inggris, karena model embedding multibahasa hanya benar-benar memahami bahasa Inggris dengan baik",
+  "Gabungkan teks kedua bahasa dalam satu chunk agar setiap vektor mewakili kedua bahasa sekaligus tanpa perlu metadata"
+ ],
+ "RAG-044": [
+  "Dense, sparse (BM25), hybrid, multi-stage dengan rerank, dan agentic; variannya parent-child, multi-vector, self-query",
+  "Hanya dense retrieval; BM25 dan teknik lain sudah usang sejak model embedding modern tersedia untuk semua bahasa di dunia",
+  "Fine-tuning, prompt engineering, dan RLHF, karena ketiganya menentukan dokumen mana yang diambil oleh retriever",
+  "Caching, sharding, dan replikasi, karena ketiganya merupakan cara utama mengambil dokumen dari vector database"
+ ],
+ "RAG-045": [
+  "Kueri di-embed lalu dicari vektor terdekat sehingga parafrase cocok; lemah untuk kode, nomor pasal, singkatan",
+  "Kueri dicocokkan kata per kata dengan dokumen; kuat untuk kode produk tetapi selalu gagal untuk parafrase dan sinonim",
+  "LLM membaca seluruh korpus setiap kueri lalu memilih yang mirip; lambat tetapi tidak pernah melewatkan istilah persis",
+  "Kueri dikirim ke mesin pencari publik lalu hasilnya di-embed; cepat tetapi hanya bekerja untuk informasi di internet"
+ ],
+ "RAG-046": [
+  "Frekuensi term dengan saturasi k1, kelangkaan term (idf), normalisasi panjang dokumen lewat b; kuat untuk istilah persis",
+  "Model neural yang dilatih pada 25 dataset tanya jawab, sehingga skornya menangkap makna dan sinonim tanpa perlu embedding apa pun",
+  "Skor dari cosine antara vektor TF-IDF kueri dan dokumen, dengan b mengatur dimensi vektor dan k1 mengatur jumlah dokumen",
+  "Skor dari jumlah kata yang sama tanpa bobot, sehingga dokumen panjang selalu menang karena memuat lebih banyak kata"
+ ],
+ "RAG-047": [
+  "Menjalankan pencarian kata kunci dan vektor lalu menggabungkan hasilnya; istilah persis dan parafrase sama-sama tertangkap",
+  "Menjalankan dua model embedding berbeda lalu memilih vektor yang terpanjang, agar hasil lebih akurat untuk dokumen yang panjang",
+  "Menggabungkan pencarian di vector database dengan pencarian web, agar jawaban tidak hanya bergantung pada dokumen internal bank",
+  "Menyimpan setiap dokumen dua kali dengan ukuran chunk berbeda, lalu mengambil hasil dari index yang lebih cepat menjawab"
+ ],
+ "RAG-048": [
+  "Menjumlahkan 1/(k + posisi) dari tiap daftar, k umumnya 60; hanya posisi yang dipakai, jadi skor beda skala tak perlu normalisasi",
+  "Menjumlahkan skor asli BM25 dan cosine lalu membaginya dengan 60, agar kedua skor berada di skala yang sama sebelum diurutkan",
+  "Mengambil dokumen yang muncul di posisi 1 pada daftar mana pun, lalu membuang dokumen yang hanya muncul di satu daftar saja",
+  "Mengalikan posisi dokumen di setiap daftar, sehingga dokumen di posisi atas kedua daftar mendapat skor gabungan terbesar"
+ ],
+ "RAG-049": [
+  "BM25 tak berbatas sedangkan cosine 0–1, jadi BM25 mendominasi; normalisasi dulu dan tuning bobot, atau pakai RRF",
+  "Tidak ada masalah selama bobotnya 0,5, karena bobot yang sama membuat kedua skor berkontribusi setara pada urutan hasil akhir",
+  "Cosine yang menenggelamkan BM25, karena nilai cosine selalu lebih besar dari skor BM25 untuk dokumen yang relevan dengan kueri",
+  "Masalahnya hanya performa: penjumlahan skor lebih lambat dari RRF, tetapi urutan hasil akhirnya pasti sama persis"
+ ],
+ "RAG-050": [
+  "Bi-encoder meng-embed kueri dan dokumen terpisah, cepat untuk retrieval awal; cross-encoder membaca pasangannya bersama untuk rerank",
+  "Bi-encoder membaca pasangan kueri-dokumen bersama sehingga akurat untuk rerank; cross-encoder meng-embed terpisah untuk retrieval awal",
+  "Keduanya identik dan hanya berbeda nama vendor; cross-encoder adalah nama dagang bi-encoder dari salah satu penyedia",
+  "Cross-encoder lebih cepat karena vektor dokumen dihitung saat indexing, sedangkan bi-encoder menghitung ulang setiap kueri"
+ ],
+ "RAG-051": [
+  "Tahap cepat dan luas (mis. ambil 100) untuk recall, lalu tahap akurat tapi mahal memilih 5–10 untuk presisi",
+  "Menjalankan retrieval yang sama berulang kali dengan seed berbeda, lalu mengambil dokumen yang paling sering muncul di hasil",
+  "Mengirim kueri ke beberapa LLM secara bergantian sampai salah satu model memberi jawaban yang dilengkapi sitasi",
+  "Membagi dokumen menjadi beberapa tahap ingestion agar index besar bisa dibangun bertahap tanpa downtime layanan"
+ ],
+ "RAG-052": [
+  "Cari dengan potongan kecil yang embedding-nya fokus, tetapi kirim bagian induknya ke LLM agar konteksnya lengkap",
+  "Cari dengan dokumen induk yang panjang, lalu kirim hanya kalimat terpendek ke LLM agar jumlah token yang terpakai sedikit",
+  "Simpan dokumen induk di vector database dan potongan anak di database relasional, lalu gabungkan keduanya dengan join SQL",
+  "Bagi pengguna menjadi akun induk dan anak, lalu batasi akun anak agar hanya membaca potongan kecil dari setiap dokumen"
+ ],
+ "RAG-053": [
+  "Satu dokumen, beberapa vektor (bagian, ringkasan, pertanyaan hipotetis); kueri cukup cocok dengan salah satunya",
+  "Satu vektor dipakai untuk banyak dokumen sekaligus, agar ukuran index lebih kecil dan pencarian menjadi lebih cepat",
+  "Satu dokumen di-embed dengan beberapa model berbeda, lalu vektor dengan dimensi terbesar dipilih saat kueri masuk",
+  "Satu kueri di-embed beberapa kali dengan suhu berbeda, lalu hasil pencarian digabung dengan rata-rata skornya"
+ ],
+ "RAG-054": [
+  "LLM mengubah pertanyaan jadi teks cari plus filter metadata; filter divalidasi allowlist, filter hak akses ditambah kode",
+  "LLM menjawab pertanyaan sendiri lalu mencari dokumen yang mendukung jawabannya; risikonya model terlalu percaya diri",
+  "Pengguna menulis kueri dalam format SQL sendiri, lalu sistem menjalankannya langsung ke vector database tanpa validasi",
+  "Retriever mencari kueri yang mirip di log lama lalu memakai ulang hasilnya; risikonya hasil lama sudah basi"
+ ],
+ "RAG-055": [
+  "Tergantung window, panjang chunk, pertanyaan: 3–5 fokus, 5–10 umum, lebih banyak untuk tahap pertama; uji recall@k",
+  "Selalu 1, karena dokumen paling relevan sudah cukup dan potongan tambahan hanya akan membingungkan LLM saat menjawab",
+  "Sebanyak mungkin hingga context window penuh, karena lebih banyak konteks selalu menaikkan akurasi jawaban model",
+  "Sama dengan jumlah dokumen di index dibagi 100, agar proporsi hasil tetap sama ketika korpus terus bertambah"
+ ],
+ "RAG-056": [
+  "Sparse untuk istilah persis, ID, kode; dense untuk bahasa alami dan parafrase; hybrid sebagai bawaan, dibuktikan eval",
+  "Sparse untuk pertanyaan bahasa alami dan sinonim; dense untuk kode produk dan nomor pasal; hybrid hanya untuk dokumen PDF",
+  "Dense untuk semua kasus, karena sparse retrieval tidak bisa dipakai bersama vector database modern mana pun saat ini",
+  "Sparse untuk korpus di atas sejuta dokumen dan dense untuk di bawahnya, karena dense tidak bisa diskalakan sama sekali"
+ ],
+ "RAG-057": [
+  "Tuning bobot atau k RRF, kandidat, K akhir, reranker; ukur recall@k, MRR, nDCG di dataset tetap; ubah satu parameter per kali",
+  "Naikkan semua parameter sekaligus lalu bandingkan jawaban LLM secara acak dengan membaca beberapa contoh jawaban saja",
+  "Samakan bobot sparse dan dense selamanya, karena tuning bobot membuat sistem menjadi tidak stabil di lingkungan produksi",
+  "Tuning temperature LLM sampai jawaban terdengar paling meyakinkan, karena retrieval tidak memengaruhi kualitas jawaban"
+ ],
+ "RAG-058": [
+  "Elasticsearch masih mengalikan (k1 + 1) = 2,2 yang dihapus Lucene 8; faktor konstan mengubah skala, bukan urutan",
+  "Elasticsearch memakai TF-IDF klasik, bukan BM25, sehingga skornya selalu lebih kecil daripada rumus BM25 di kebanyakan artikel",
+  "Elasticsearch menambahkan skor cosine ke BM25 secara otomatis, sehingga skornya selalu lebih besar dari rumus di artikel",
+  "Elasticsearch membulatkan skor ke bilangan bulat agar pengurutan lebih cepat, sehingga angkanya berbeda tetapi urutannya sama"
+ ],
+ "RAG-059": [
+  "Tahap kedua yang mengurutkan ulang kandidat dengan model lebih akurat (cross-encoder atau LLM), karena top-k awal sering berisik",
+  "Mengurutkan dokumen menurut tanggal terbaru setelah retrieval, agar jawaban selalu memakai versi dokumen yang paling baru",
+  "Mengulang retrieval dengan K yang lebih besar sampai jumlah dokumen relevan mencapai target yang sudah ditentukan",
+  "Mengurutkan jawaban beberapa LLM menurut panjangnya lalu memilih yang terpanjang sebagai jawaban akhir untuk pengguna"
+ ],
+ "RAG-060": [
+  "Cross-encoder (bge-reranker, MS MARCO), LLM penilai, atau Cohere Rerank; pilih menurut bahasa, latensi, lokasi data",
+  "Model embedding bi-encoder yang sama dengan retriever, karena reranker wajib memakai vektor yang sudah tersimpan di index",
+  "BM25 dengan k1 yang lebih besar, karena reranker hanya memberi bobot lebih pada kata yang sering muncul di dokumen",
+  "Model generator gambar, karena reranker modern membandingkan tangkapan layar dokumen secara visual satu per satu"
+ ],
+ "RAG-061": [
+  "Kueri → retrieval awal (mis. 50) → reranker menilai tiap pasangan → ambil 5 teratas → susun konteks → LLM",
+  "Kueri → LLM menjawab → reranker menilai jawaban → retrieval mencari dokumen pendukung → hasilnya dikirim ke pengguna",
+  "Kueri → reranker menilai semua dokumen di index → retrieval mengambil 5 teratas → LLM menjawab tanpa memakai konteks",
+  "Kueri → retrieval mengambil 5 → reranker menambah 45 dokumen acak untuk keragaman → LLM memilih sendiri"
+ ],
+ "RAG-062": [
+  "Tidak; skala skor bergantung model (logit atau 0–1), jadi ambang dikalibrasi per model dengan data berlabel",
+  "Boleh, karena semua reranker mengeluarkan probabilitas 0–1 yang sudah dikalibrasi terhadap relevansi yang sebenarnya",
+  "Boleh, asalkan ambangnya 0,5, karena itu titik tengah yang netral untuk semua model reranking yang ada saat ini",
+  "Tidak perlu ambang sama sekali, karena reranker selalu membuang sendiri dokumen yang tidak relevan sebelum dikirim"
+ ],
+ "RAG-063": [
+  "Saat top-k berisik, pertanyaan ambigu, akurasi kritis, atau sebelum LLM mahal; lewati bila retrieval sudah tepat",
+  "Selalu dipakai di setiap sistem, karena reranker tidak menambah latensi apa pun dan selalu menaikkan kualitas jawaban",
+  "Hanya saat korpus berisi kurang dari 100 dokumen, karena reranker tidak bisa memproses jumlah kandidat yang banyak",
+  "Hanya untuk pertanyaan berbahasa Inggris, karena reranker tidak pernah mendukung bahasa lain dengan baik"
+ ],
+ "RAG-064": [
+  "Pilih satu per satu: λ·sim(kueri, d) − (1−λ)·sim maksimum ke yang terpilih; λ = 1 murni relevansi, λ lebih kecil makin beragam",
+  "Pilih dokumen dengan skor relevansi maksimum lalu buang semua yang kemiripannya di atas λ; λ = 1 membuang semua duplikat",
+  "Hitung rata-rata kemiripan semua kandidat lalu pilih yang paling dekat rata-rata; λ menentukan jumlah dokumen yang dipilih",
+  "Menggabungkan peringkat dua retriever dengan bobot λ; λ = 0,5 berarti kedua retriever dianggap sama penting"
+ ],
+ "RAG-065": [
+  "Memilih, merapikan, dan menyusun potongan sebelum ke LLM: relevan, tanpa duplikat, sesuai anggaran token",
+  "Menambah sebanyak mungkin dokumen ke konteks agar LLM punya banyak pilihan, lalu membiarkan model memilih sendiri",
+  "Mengoptimalkan ukuran font dan format tampilan jawaban agar mudah dibaca pengguna di aplikasi mobile bank",
+  "Melatih ulang LLM agar context window bertambah besar sehingga semua potongan muat tanpa perlu seleksi"
+ ],
+ "RAG-066": [
+  "Seleksi chunk terbaik, deduplikasi, kompresi, yang terkuat di tepi, filter metadata, dan pengemasan sesuai anggaran",
+  "Menaikkan temperature, menambah contoh few-shot, dan memperpanjang prompt sistem agar model lebih kreatif memakai konteks",
+  "Mengacak urutan potongan setiap request agar model tidak terbiasa dengan posisi tertentu di dalam konteks",
+  "Mengganti semua potongan dengan judul dokumennya saja agar konteks yang dikirim sependek mungkin"
+ ],
+ "RAG-067": [
+  "Memperkecil konteks dengan menjaga info kunci; risikonya biaya tambahan dan angka atau klausul hilang, jadi utamakan cara ekstraktif",
+  "Mengompres embedding agar dimensinya lebih kecil; risikonya hanya penyimpanan, karena isi teks konteks tidak berubah sama sekali",
+  "Menghapus semua angka dari konteks agar token berkurang; risikonya kecil karena LLM bisa menebak angka yang hilang dengan tepat",
+  "Mengirim konteks dalam format zip ke LLM; risikonya model tidak bisa membuka file terkompresi yang berukuran besar"
+ ],
+ "RAG-068": [
+  "Di machine learning berarti melatih model kecil meniru model besar; yang dimaksud Q153 lebih tepat disebut ekstraksi",
+  "Di machine learning berarti menyaring dokumen duplikat sebelum indexing; handbook memakai istilah itu dengan tepat",
+  "Di machine learning berarti memindahkan embedding dari satu vector database ke vector database lain tanpa indexing ulang",
+  "Di machine learning berarti mengurangi dimensi embedding dengan PCA; handbook memakainya untuk konteks karena prosesnya sama"
+ ],
+ "RAG-069": [
+  "Mengatur ulang urutan potongan; model lebih memakai info di awal dan akhir konteks panjang, jadi potongan terkuat ditaruh di tepi",
+  "Mengurutkan potongan menurut panjangnya agar model membaca yang pendek dulu, karena potongan pendek lebih mudah dipahami model",
+  "Mengurutkan potongan secara alfabetis menurut judul dokumen agar urutannya stabil dan lebih mudah disimpan di cache",
+  "Menaruh semua potongan terkuat di tengah konteks, karena bagian tengah konteks adalah bagian yang paling diperhatikan model"
+ ],
+ "RAG-070": [
+  "Sumber, tanggal berlaku, kategori, dan hak akses dipakai menyaring dan memprioritaskan: SOP yang berlaku, dokumen yang boleh dibaca",
+  "Metadata disisipkan ke embedding agar vektor lebih panjang dan pencarian semantik otomatis menjadi lebih akurat untuk semua kueri",
+  "Metadata menggantikan isi potongan di konteks, karena LLM cukup membaca judul dokumen untuk menjawab dengan benar",
+  "Metadata hanya dipakai untuk statistik penggunaan dan tidak pernah memengaruhi potongan yang dikirim ke LLM"
+ ],
+ "RAG-071": [
+  "Kurangi K atau rerank lebih ketat, buang duplikat, kompres atau ringkas hierarkis, kemas sesuai anggaran token",
+  "Biarkan API memotong otomatis bagian yang berlebih, karena model selalu membuang potongan yang paling tidak relevan lebih dulu",
+  "Kirim konteks dalam beberapa request terpisah dan minta model mengingat bagian sebelumnya tanpa mengirim riwayat",
+  "Naikkan max_tokens output, karena pengaturan itu juga memperbesar jumlah konteks yang bisa diterima model"
+ ],
+ "RAG-072": [
+  "Sesedikit mungkin yang memuat jawaban: mulai top-k 5–10, di bawah batas token, lalu tuning K dengan eval",
+  "Selalu isi context window sampai penuh, karena model memakai setiap token konteks tambahan untuk menaikkan akurasi",
+  "Tepat satu potongan, karena dua potongan atau lebih selalu membuat model mencampur informasi dari sumber berbeda",
+  "Sebanyak jumlah kata pertanyaan dikali sepuluh, karena pertanyaan panjang selalu butuh konteks yang sebanding"
+ ],
+ "RAG-073": [
+  "Offline: ingestion, chunking, embedding, index. Online: kueri, retriever, rerank, prompt, LLM, pasca-proses",
+  "Online saja: kueri langsung dikirim ke LLM yang melatih dirinya dengan dokumen baru di setiap request yang masuk",
+  "Offline: LLM membaca semua dokumen dan menyimpan jawaban; online: sistem mencari jawaban tersimpan yang paling mirip",
+  "Kueri → vector database → jawaban tanpa LLM, karena vector database sudah menyimpan kalimat jawaban yang siap pakai"
+ ],
+ "RAG-074": [
+  "Naive: retrieve lalu generate apa adanya. Advanced: tambah transformasi kueri, hybrid, rerank, filter, kompresi",
+  "Naive memakai LLM kecil, advanced memakai LLM besar; arsitektur retrieval keduanya selalu sama persis tanpa perbedaan",
+  "Naive memakai vector database, advanced tidak memakai retrieval sama sekali dan mengandalkan context window yang panjang",
+  "Naive untuk bahasa Inggris dan advanced untuk bahasa lain, karena bahasa lain membutuhkan komponen penerjemah khusus"
+ ],
+ "RAG-075": [
+  "Agen LLM memutuskan kapan dan di mana mencari, mencari lagi, memanggil API, verifikasi; butuh batas langkah, log, dan eval",
+  "RAG yang dijalankan oleh petugas manusia sebagai agen, yang memilih dokumen secara manual sebelum LLM menyusun jawaban",
+  "RAG yang memakai beberapa vector database cadangan, sehingga bila satu gagal, agen otomatis pindah ke database lain",
+  "RAG tanpa LLM, di mana agen berbasis aturan menyusun jawaban dari template berdasarkan kata kunci yang ditemukan"
+ ],
+ "RAG-076": [
+  "RAG atas teks, gambar, tabel, audio: parse per modalitas, caption atau embedding multimodal, lalu LLM multimodal menjawab",
+  "RAG yang menyediakan jawaban dalam beberapa format sekaligus, misalnya teks dan PDF, untuk setiap pertanyaan pengguna",
+  "RAG yang memakai beberapa LLM berbeda secara bergantian agar jawaban lebih beragam dari sisi gaya bahasanya",
+  "RAG yang hanya mengindeks gambar, karena teks sudah bisa ditangani LLM tanpa retrieval apa pun"
+ ],
+ "RAG-077": [
+  "Model memutuskan kapan mengambil dokumen dan menilai relevansi serta dukungan jawaban lewat token refleksi",
+  "Pengguna menilai sendiri setiap jawaban, lalu nilai itu dipakai untuk melatih ulang retriever setiap malam secara otomatis",
+  "RAG yang mengindeks jawabannya sendiri ke vector database, sehingga pertanyaan berikutnya dijawab dari jawaban lama",
+  "RAG tanpa retriever: model menghasilkan dokumen pendukung sendiri lalu memakainya sebagai konteks jawaban"
+ ],
+ "RAG-078": [
+  "Corrective RAG: evaluator menilai hasil retrieval; benar disaring, salah diganti sumber lain (web), ragu digabung",
+  "Corrected RAG: petugas mengoreksi jawaban LLM sebelum dikirim, dan koreksi itu disimpan sebagai dokumen baru di index",
+  "Cached RAG: jawaban yang pernah dikoreksi pengguna disimpan di cache dan dipakai ulang untuk pertanyaan yang mirip",
+  "Compressed RAG: konteks dikompres dengan LLM terpisah sebelum dikirim, agar token lebih sedikit dan biaya turun"
+ ],
+ "RAG-079": [
+  "Knowledge graph entitas dan relasi di samping vektor; untuk pertanyaan relasi dan agregat, tetapi mahal dirawat",
+  "RAG yang menampilkan jawaban dalam bentuk grafik batang, sehingga cocok untuk laporan keuangan dan dashboard eksekutif",
+  "RAG yang menyimpan vektor di graph database, karena graph database selalu lebih cepat daripada index HNSW mana pun",
+  "RAG yang menggambar diagram alur dari dokumen SOP lalu meng-embed gambar diagram itu untuk keperluan retrieval"
+ ],
+ "RAG-080": [
+  "Retrieval bertahap: hasil langkah pertama jadi kueri berikutnya, untuk fakta tersebar di beberapa dokumen",
+  "Retrieval yang mengambil dokumen dari beberapa vector database sekaligus dalam satu langkah paralel yang sama",
+  "Retrieval yang mengulang kueri yang sama beberapa kali sampai skor kemiripan melewati ambang yang ditentukan",
+  "Retrieval yang melompati dokumen pertama di hasil karena dianggap terlalu umum untuk pertanyaan yang spesifik"
+ ],
+ "RAG-081": [
+  "Memilih sumber dan strategi per kueri (SOP, API status transaksi, FAQ) lewat aturan, classifier, atau LLM",
+  "Mengarahkan request ke server dengan beban paling rendah agar latensi retrieval tetap stabil saat trafik sedang tinggi",
+  "Mengubah urutan langkah pipeline secara acak setiap request agar sistem tidak mudah ditebak oleh penyerang",
+  "Mengirim kueri ke semua sumber sekaligus lalu menggabungkan semua hasilnya tanpa memilih sumber yang tepat"
+ ],
+ "RAG-082": [
+  "Contextual memakai riwayat, profil, atau sesi untuk retrieval; memory-augmented menyimpan memori pendek dan panjang",
+  "Contextual memakai konteks yang lebih panjang, sedangkan memory-augmented memakai GPU dengan kapasitas memori lebih besar",
+  "Keduanya menyimpan seluruh riwayat semua nasabah di satu memori bersama agar jawaban konsisten untuk semua orang",
+  "Contextual RAG menambahkan tanggal dan jam ke setiap kueri, sedangkan memory-augmented menyimpan cache embedding"
+ ],
+ "RAG-083": [
+  "Memakai LLM ber-window besar untuk memuat lebih banyak potongan; retrieval tetap memilih, biaya dan latensi tetap diukur",
+  "RAG yang menghapus retrieval sepenuhnya, karena window besar memungkinkan seluruh korpus dikirim tanpa biaya tambahan",
+  "RAG khusus dokumen yang lebih panjang dari 100 halaman, karena dokumen pendek tidak memerlukan retrieval apa pun",
+  "RAG yang memperpanjang jawaban LLM sampai ribuan token agar setiap aspek pertanyaan pasti tercakup dalam jawaban"
+ ],
+ "RAG-084": [
+  "Instruksi jawab hanya dari dokumen, penolakan baku, sitasi per klaim, dokumen dibatasi sebagai data, lalu pertanyaan",
+  "Prompt sependek mungkin berisi pertanyaan saja, karena instruksi tambahan membuat model mengabaikan konteks dokumen",
+  "Instruksi agar model menjawab dari pengetahuannya sendiri dulu, lalu memakai dokumen hanya bila model merasa tidak yakin",
+  "Seluruh isi basis pengetahuan ditempel di prompt sistem, lalu pertanyaan pengguna ditaruh di awal tanpa pembatas apa pun"
+ ],
+ "RAG-085": [
+  "Menurut tugas, konteks, biaya, latensi, bahasa Indonesia, kepatuhan grounding, aturan data; uji dengan eval",
+  "Pilih model dengan jumlah parameter terbesar, karena ukuran model selalu menentukan kualitas jawaban sistem RAG",
+  "Pilih model yang sama dengan model embedding, karena retriever dan generator wajib berasal dari model yang sama",
+  "Pilih model terbaru setiap bulan tanpa evaluasi, karena model baru selalu lebih baik di semua tugas dan bahasa"
+ ],
+ "RAG-086": [
+  "Layanan terkelola (Bedrock, Azure AI Search) untuk index, retrieval, model; operasi ringan, kontrol berkurang",
+  "RAG tanpa server sama sekali: semua dokumen dan model dijalankan di browser pengguna agar data tidak pernah keluar",
+  "RAG yang hanya berjalan saat ada request, sehingga index dibangun ulang dari nol setiap kali pertanyaan masuk",
+  "RAG yang dikelola vendor LLM, sehingga bank tidak perlu menyiapkan dokumen apa pun untuk basis pengetahuannya"
+ ],
+ "RAG-087": [
+  "Mengubah kueri sebelum retrieval (rewriting, ekspansi, dekomposisi) agar selaras dengan bahasa dokumen",
+  "Mengubah jawaban LLM menjadi format kueri SQL agar bisa disimpan ke database untuk keperluan analisis berikutnya",
+  "Mengenkripsi kueri sebelum dikirim ke vector database agar pertanyaan pengguna tidak bisa dibaca oleh penyerang",
+  "Menerjemahkan dokumen ke bahasa kueri pada saat retrieval, sehingga index tidak perlu dibuat ulang sama sekali"
+ ],
+ "RAG-088": [
+  "Rewriting merumuskan ulang dengan maksud yang sama; expansion menambah sinonim ke kueri asli, mis. \"dicuri\" + \"hilang\"",
+  "Rewriting menambah sinonim ke kueri asli; expansion merumuskan ulang kalimat pertanyaan dengan maksud yang sama",
+  "Rewriting mengganti kueri dengan jawaban hipotetis; expansion memecah kueri menjadi beberapa sub-pertanyaan kecil",
+  "Keduanya sama persis; expansion hanyalah istilah untuk rewriting yang dilakukan tanpa bantuan LLM"
+ ],
+ "RAG-089": [
+  "Memecah pertanyaan kompleks jadi sub-kueri, mengambil dokumen untuk masing-masing, lalu menggabungkan",
+  "Memecah dokumen panjang menjadi chunk kecil saat ingestion agar retrieval lebih presisi untuk pertanyaan kompleks",
+  "Menghapus kata-kata umum dari kueri agar hanya kata kunci penting yang dikirim ke retriever untuk dicari",
+  "Menurunkan dimensi embedding kueri agar pencarian vektor lebih cepat untuk pertanyaan yang sangat panjang"
+ ],
+ "RAG-090": [
+  "LLM menulis jawaban hipotetis, di-embed, lalu dipakai mencari dokumen nyata yang mirip; jawaban akhir tetap dari dokumen nyata",
+  "LLM menulis jawaban hipotetis lalu langsung mengirimkannya ke pengguna bila skornya tinggi, tanpa retrieval apa pun",
+  "Retriever membuat dokumen palsu untuk menguji keamanan sistem terhadap data poisoning sebelum dirilis ke produksi",
+  "Sistem menyembunyikan dokumen sensitif dengan mengganti embedding-nya menjadi embedding dokumen hipotetis"
+ ],
+ "RAG-091": [
+  "Ekspansi berlebihan menarik dokumen melenceng dan bisa mengubah maksud; batasi istilah, pakai glosarium, ukur hasilnya",
+  "Tidak ada risiko: makin banyak istilah yang ditambahkan ke kueri, makin tinggi recall dan presisi secara bersamaan",
+  "Risikonya hanya latensi, karena kueri yang lebih panjang tidak pernah mengubah urutan hasil BM25 maupun vektor",
+  "Ekspansi hanya aman dengan LLM terbesar, karena glosarium buatan manusia selalu mengubah maksud kueri pengguna"
+ ],
+ "RAG-092": [
+  "Intent memilih strategi menurut tujuan kueri; bila ambigu (kartu tanpa jenis), tanya balik \"debit atau kredit?\"",
+  "Intent ditebak dari panjang kueri; kueri ambigu selalu dijawab dengan semua kemungkinan jawaban sekaligus dalam satu pesan",
+  "Klarifikasi berarti memperbaiki ejaan kueri otomatis, sedangkan intent adalah bahasa yang dipakai oleh pengguna",
+  "Sistem selalu memilih interpretasi paling umum tanpa bertanya, karena bertanya balik selalu menurunkan kepuasan pengguna"
+ ],
+ "RAG-093": [
+  "LLM menulis ulang kueri jadi pertanyaan mandiri dari riwayat sesi (\"biaya transfer BI-FAST?\"), lalu itu yang dicari",
+  "Cari \"yang tadi berapa biayanya\" apa adanya, karena embedding otomatis memahami rujukan ke percakapan sebelumnya",
+  "Kirim seluruh riwayat percakapan sebagai kueri retrieval tanpa ringkasan, agar tidak ada konteks yang hilang sedikit pun",
+  "Minta pengguna mengetik ulang pertanyaan lengkap, karena sistem RAG tidak pernah bisa memakai riwayat percakapan"
+ ],
+ "RAG-094": [
+  "Mengukur retrieval dan generation dengan dataset dan metrik tetap, agar regresi tertangkap sebelum rilis",
+  "Mengukur kecepatan server dan penggunaan memori, karena kualitas jawaban tidak pernah bisa diukur secara objektif",
+  "Meminta LLM menilai dirinya sendiri setelah setiap jawaban, sehingga dataset uji tidak lagi diperlukan sama sekali",
+  "Menghitung jumlah dokumen di index; makin banyak dokumen yang tersimpan, makin baik kualitas sistem RAG"
+ ],
+ "RAG-095": [
+  "Kegagalannya beda: dokumen benar tak terambil (retrieval) atau LLM salah memakai dokumen benar (generation)",
+  "Karena retrieval hanya bisa dievaluasi manusia, sedangkan generation hanya bisa dievaluasi otomatis dengan LLM",
+  "Karena tim retrieval dan tim LLM biasanya berbeda, sehingga laporan harus dipisah agar tidak saling menyalahkan",
+  "Tidak perlu dipisah: bila jawaban akhir benar, retrieval pasti benar, dan bila salah, retrieval pasti salah"
+ ],
+ "RAG-096": [
+  "Precision@K = relevan di top-K / K (kebersihan); Recall@K = relevan di top-K / total relevan (kelengkapan)",
+  "Precision@K = relevan di top-K / total relevan; Recall@K = relevan di top-K / K; keduanya selalu bernilai sama",
+  "Precision@K mengukur kecepatan retrieval, sedangkan Recall@K mengukur seberapa sering pengguna kembali bertanya",
+  "Precision@K = posisi relevan pertama / K; Recall@K = jumlah dokumen di index yang pernah diambil retriever"
+ ],
+ "RAG-097": [
+  "Rata-rata 1/posisi relevan pertama per kueri; di lab posisi 2 memberi 0,5, dirata-rata dengan posisi 1 menjadi 0,75",
+  "Rata-rata posisi semua dokumen relevan per kueri; makin besar nilainya, makin baik kualitas sistem retrieval",
+  "Jumlah dokumen relevan dibagi jumlah kueri; di lab nilainya 2/3 karena dua dari tiga dokumen relevan terambil",
+  "Median skor cosine dokumen relevan; nilai 0,75 berarti dokumen relevan rata-rata 75% mirip dengan kueri"
+ ],
+ "RAG-098": [
+  "Relevansi bertingkat didiskon posisi (rel/log2(posisi+1)) lalu dibagi nilai urutan ideal, sehingga 0–1",
+  "Jumlah dokumen relevan di top-K dibagi K, dengan bobot yang sama untuk setiap posisi; di lab hasilnya selalu 1,0",
+  "Rata-rata skor reranker dibagi skor maksimum, sehingga 1,0 berarti semua dokumen mendapat skor yang sempurna",
+  "Jumlah relevansi tanpa diskon posisi dibagi jumlah dokumen, jadi urutan tidak memengaruhi nilainya sama sekali"
+ ],
+ "RAG-099": [
+  "Hit@K = 1 bila ada satu relevan di top-K, cocok bila satu dokumen cukup; Recall@K bila jawaban butuh beberapa dokumen",
+  "Hit@K dipakai bila jawaban butuh semua dokumen relevan; Recall@K dipakai bila satu dokumen relevan sudah cukup",
+  "Hit@K mengukur jumlah klik pengguna pada sitasi, sedangkan Recall@K mengukur dokumen yang dibaca oleh LLM",
+  "Keduanya identik untuk semua dataset, sehingga cukup melaporkan salah satu saja tanpa penjelasan tambahan"
+ ],
+ "RAG-100": [
+  "Precision: potongan relevan di urutan atas (Ragas peka urutan); recall: berapa info jawaban acuan ada di konteks",
+  "Precision: jumlah token konteks dibagi window; recall: jumlah potongan dibagi K; keduanya tidak peka terhadap urutan",
+  "Precision mengukur kecepatan retrieval, sedangkan recall mengukur berapa kali konteks dipakai ulang dari cache",
+  "Keduanya identik dengan Precision@K dan Recall@K biasa, jadi urutan potongan tidak memengaruhi nilainya"
+ ],
+ "RAG-101": [
+  "Proporsi klaim jawaban yang didukung konteks; tinggi belum tentu benar bila konteksnya sendiri salah",
+  "Proporsi kata jawaban yang sama persis dengan dokumen; nilai 1 berarti jawaban menyalin dokumen apa adanya tanpa perubahan",
+  "Seberapa sering model memberi jawaban yang sama untuk pertanyaan yang sama; ini ukuran konsistensi model",
+  "Kepuasan pengguna terhadap jawaban berdasarkan survei; nilai tinggi menjamin jawaban benar secara fakta"
+ ],
+ "RAG-102": [
+  "Apakah jawaban menjawab pertanyaan, lengkap dan tak melantur, terlepas dari benar tidaknya fakta",
+  "Apakah jawaban memakai dokumen yang paling relevan; nilainya selalu sama dengan Precision@1 milik retrieval",
+  "Apakah jawaban relevan dengan profil pengguna, misalnya usia dan lokasi, bukan dengan isi pertanyaannya",
+  "Apakah jawaban memuat semua kata dari pertanyaan; makin banyak kata yang sama, makin relevan jawabannya"
+ ],
+ "RAG-103": [
+  "Framework open-source evaluasi RAG dengan LLM sebagai penilai: faithfulness, relevancy, context precision dan recall",
+  "Benchmark dataset publik berisi jutaan pertanyaan RAG dengan jawaban acuan, dipakai untuk peringkat model",
+  "Vector database open-source yang menyediakan metrik pencarian bawaan seperti recall dan latensi kueri",
+  "Model reranker open-source yang dilatih khusus untuk menilai relevansi dokumen berbahasa Inggris"
+ ],
+ "RAG-104": [
+  "NQ, HotpotQA, TriviaQA, MS MARCO; BEIR untuk retrieval; MTEB untuk embedding; Ragas framework, bukan benchmark",
+  "Ragas dan RAGBench sama-sama benchmark dataset, sehingga skor tinggi di keduanya menjamin kualitas di produksi bank",
+  "Cukup MTEB, karena benchmark embedding sudah mengukur kualitas jawaban LLM sekaligus kualitas retrieval",
+  "Benchmark publik selalu lebih andal daripada dataset sendiri, jadi dataset internal tidak perlu dibuat sama sekali"
+ ],
+ "RAG-105": [
+  "Saat metrik otomatis kurang: nada, kepatuhan, kasus berisiko tinggi, dan validasi LLM judge; sampel berkala",
+  "Tidak pernah dibutuhkan lagi, karena LLM judge sudah lebih konsisten daripada manusia untuk semua aspek penilaian",
+  "Hanya saat sistem pertama kali dibangun; setelah itu evaluasi manusia diganti sepenuhnya oleh metrik otomatis",
+  "Hanya untuk menilai kecepatan sistem, karena manusia lebih peka terhadap latensi daripada alat ukur otomatis"
+ ],
+ "RAG-106": [
+  "Faithfulness, NLI, LLM judge per klaim, cek sitasi, review manusia; sertakan pertanyaan di luar cakupan di dataset",
+  "Hitung panjang jawaban; jawaban yang lebih panjang dari konteks yang dikirim pasti mengandung halusinasi",
+  "Cek apakah jawaban memakai kata \"mungkin\" atau \"sepertinya\", karena halusinasi selalu terdengar ragu-ragu",
+  "Tidak perlu diukur bila memakai RAG, karena RAG menghilangkan halusinasi sepenuhnya dari jawaban model"
+ ],
+ "RAG-107": [
+  "Dataset dan K sama; bandingkan Recall@K, MRR, nDCG, faithfulness, latensi, dan biaya; konfirmasi A/B test",
+  "Tanyakan ke beberapa pengguna mana yang terasa lebih baik setelah mencoba masing-masing pendekatan selama satu hari",
+  "Bandingkan jumlah dokumen yang dikembalikan; pendekatan yang mengembalikan lebih banyak dokumen dianggap lebih baik",
+  "Jalankan masing-masing pada dataset berbeda yang paling cocok untuknya, agar keduanya dinilai dalam kondisi terbaik"
+ ],
+ "RAG-108": [
+  "Dataset berlabel, termasuk di luar cakupan → jalankan → hitung metrik → analisis → perbaiki; jadikan gerbang regresi di CI",
+  "Jalankan sistem di produksi dulu, lalu kumpulkan keluhan pengguna sebagai satu-satunya sumber evaluasi",
+  "Minta LLM membuat semua pertanyaan dan jawaban acuan tanpa ditinjau manusia, lalu jalankan sekali sebelum rilis",
+  "Ukur latensi saja di CI, karena kualitas jawaban tidak berubah selama model LLM yang dipakai tidak diganti"
+ ],
+ "RAG-109": [
+  "Tak ada metrik tunggal, ground truth mahal dan cepat basi, faithfulness sulit diukur, LLM judge tak konsisten",
+  "Tidak ada tantangan berarti, karena Ragas sudah memberi skor final yang berlaku sama untuk semua domain bisnis bank",
+  "Satu-satunya tantangan adalah biaya GPU untuk menjalankan model embedding selama proses evaluasi",
+  "Evaluasi hanya sulit untuk bahasa Inggris, karena bahasa lain punya metrik standar yang sudah baku"
+ ],
+ "RAG-110": [
+  "Kualitas retrieval dan jawaban, latensi, biaya, skalabilitas; semuanya saling tarik sehingga harus diukur",
+  "Hanya jumlah dokumen di index; makin banyak dokumen tersimpan, makin optimal sistem RAG tanpa perlu ukuran lain",
+  "Hanya panjang jawaban; jawaban yang lebih panjang dianggap lebih lengkap dan karena itu lebih optimal",
+  "Hanya biaya GPU, karena latensi dan kualitas sudah ditentukan sepenuhnya oleh vendor LLM yang dipakai"
+ ],
+ "RAG-111": [
+  "Ukur per tahap; tuning ANN, cache, paralelkan langkah, kurangi kandidat rerank dan K, model kecil, streaming",
+  "Naikkan K dan jumlah kandidat reranker, karena lebih banyak dokumen membuat LLM menjawab lebih cepat dan yakin",
+  "Pakai pencarian flat exact, karena index ANN selalu menambah latensi dibanding membandingkan semua vektor",
+  "Matikan streaming agar jawaban dikirim sekaligus, karena streaming menambah waktu total yang dirasakan pengguna"
+ ],
+ "RAG-112": [
+  "Hanya top-k relevan, buang duplikat, kompres konteks, model kecil untuk tugas rutin, cache kueri dan embedding",
+  "Selalu pakai model terbesar dengan K besar, karena jawaban yang benar sekali jalan lebih murah daripada retry",
+  "Hapus instruksi grounding dari prompt sistem, karena instruksi itu menghabiskan token paling banyak di setiap request",
+  "Kirim konteks dalam bahasa Inggris, karena token bahasa Inggris selalu gratis di semua penyedia LLM komersial"
+ ],
+ "RAG-113": [
+  "Simpan hasil kueri mirip; di lab ambang 0,85 memberi jawaban salah, jadi kalibrasi dan batasi per nasabah",
+  "Simpan semua jawaban selamanya tanpa ambang, karena pertanyaan yang mirip selalu punya jawaban yang sama persis",
+  "Cache semantik aman untuk semua data, termasuk saldo, asalkan ambangnya di atas 0,5 untuk semua model embedding",
+  "Cache hanya menyimpan embedding dokumen, sehingga tidak ada risiko jawaban salah atau bocor antar pengguna"
+ ],
+ "RAG-114": [
+  "Simpan embedding dokumen dan kueri yang sering muncul; kuncinya hash teks plus nama dan versi model",
+  "Simpan jawaban LLM dalam bentuk embedding agar jawaban bisa dicari ulang dengan pencarian vektor biasa",
+  "Simpan embedding hanya di memori GPU, karena embedding tidak boleh disimpan di disk untuk alasan keamanan",
+  "Simpan embedding dengan kunci tanggal saja, agar semua model embedding bisa memakai cache yang sama"
+ ],
+ "RAG-115": [
+  "Layanan stateless yang di-autoscale, vector DB terdistribusi, antrean async, jalur ingestion terpisah dari kueri",
+  "Satu server besar untuk semua komponen, karena memecah layanan selalu menambah latensi lebih dari manfaatnya",
+  "Gandakan context window LLM, karena skala RAG hanya dibatasi oleh panjang konteks yang bisa diterima model",
+  "Jalankan ingestion penuh setiap jam pada server yang sama dengan API kueri agar data selalu yang terbaru"
+ ],
+ "RAG-116": [
+  "Indexing inkremental (CDC, webhook, jadwal), metadata versi, invalidasi cache; saldo dan status transfer lewat API",
+  "Masukkan saldo dan status transaksi ke index setiap menit, agar RAG bisa menjawab data transaksional secara real-time",
+  "Matikan cache dan index ulang seluruh korpus di setiap request, agar data tidak pernah basi sedikit pun",
+  "Biarkan LLM menebak data terbaru dari pola dokumen lama, karena model bisa memperkirakan perubahan dengan baik"
+ ],
+ "RAG-117": [
+  "Latensi P50/P95 per tahap, biaya per kueri, error rate, Recall@K, faithfulness sampel, feedback; simpan trace",
+  "Hanya jumlah request per hari, karena kualitas jawaban tidak berubah setelah sistem lolos uji untuk pertama kali",
+  "Hanya penggunaan CPU dan memori server, karena masalah kualitas jawaban selalu muncul sebagai lonjakan beban",
+  "Hanya rating bintang dari pengguna, karena metrik teknis tidak relevan bagi bisnis maupun tim produk"
+ ],
+ "RAG-118": [
+  "Injeksi prompt tak langsung, kebocoran data, akses tanpa hak, kelemahan vektor dan embedding, konsumsi tak terbatas",
+  "Hanya serangan DDoS ke vector database, karena LLM dan dokumen di dalamnya tidak bisa disusupi oleh penyerang dari luar",
+  "Hanya pencurian model LLM, karena dokumen di basis pengetahuan tidak pernah sampai ke tangan pengguna",
+  "Tidak ada risiko khusus, karena RAG hanya membaca dokumen internal yang sudah dipercaya oleh bank"
+ ],
+ "RAG-119": [
+  "Tak ada satu filter cukup: pisahkan data dari instruksi, hak tool minimum, persetujuan manusia, validasi output, red team",
+  "Cukup filter kata kunci seperti \"abaikan instruksi\" di setiap dokumen, karena injeksi selalu memakai kalimat itu",
+  "Naikkan temperature agar model sulit dikendalikan penyerang, karena injeksi butuh perilaku model yang konsisten",
+  "Simpan dokumen dalam huruf kapital semua, karena model tidak menafsirkan teks berhuruf kapital sebagai instruksi"
+ ],
+ "RAG-120": [
+  "RBAC dengan filter di retrieval, enkripsi, masking PII sebelum embedding, retensi log terbatas, audit akses",
+  "Cukup minta LLM di prompt sistem untuk tidak menyebutkan data pribadi, karena model selalu mematuhi instruksi itu",
+  "Ubah data pribadi menjadi embedding, karena embedding tidak bisa dikembalikan ke teks aslinya oleh siapa pun",
+  "Simpan semua log percakapan tanpa batas waktu, agar audit kebocoran bisa dilakukan kapan saja di masa depan"
+ ],
+ "RAG-121": [
+  "Pemeriksaan di sekitar LLM: filter konten, kontrol topik, cek grounding, penolakan; di input, konteks, output",
+  "Batas keras jumlah token output agar jawaban tidak terlalu panjang; satu-satunya guardrail yang dibutuhkan RAG",
+  "Pagar fisik di pusat data yang menampung server LLM agar model tidak bisa dicuri secara langsung oleh orang lain",
+  "Daftar pengguna yang boleh mengakses chatbot; guardrail tidak memeriksa isi input maupun isi jawaban model"
+ ],
+ "RAG-122": [
+  "Berlapis: rerank, gerbang relevansi, prompt dengan penolakan, sitasi wajib, cek faithfulness, eskalasi",
+  "Naikkan temperature agar model lebih kreatif menemukan jawaban yang benar dari konteks yang tidak lengkap",
+  "Kirim lebih banyak dokumen tanpa ambang, karena konteks yang lebih banyak selalu menurunkan tingkat halusinasi",
+  "Ganti ke model yang lebih besar, karena model besar tidak pernah berhalusinasi bila sudah diberi dokumen"
+ ],
+ "RAG-123": [
+  "Metadata per chunk (judul, URL, halaman), kirim sumber bersama potongan, sitasi per klaim yang divalidasi ada di konteks",
+  "Minta model menebak sumber yang paling mungkin dari pengetahuannya sendiri setelah jawaban selesai ditulis",
+  "Tambahkan daftar semua dokumen di basis pengetahuan di akhir setiap jawaban sebagai daftar pustaka lengkap",
+  "Sitasi tidak perlu karena pengguna tidak membacanya, dan sitasi menambah biaya token yang sangat signifikan"
+ ],
+ "RAG-124": [
+  "Pasang ambang relevansi sebab vektor selalu mengisi top-k; bila tak ada yang lolos, jawab baku \"informasi tidak ditemukan\"",
+  "Kirim top-k apa adanya dan percayakan pada LLM, karena model selalu tahu kapan dokumen yang dikirim tidak relevan",
+  "Naikkan K sampai dokumen yang relevan ditemukan, karena jawaban pasti ada di suatu tempat di basis pengetahuan",
+  "Biarkan LLM menjawab dari pengetahuan umumnya tanpa sitasi, agar pengguna tetap mendapat jawaban apa pun"
+ ],
+ "RAG-125": [
+  "Dokumen usang terambil, info penting terlewat, halusinasi, konteks bertentangan antar versi, latensi tinggi",
+  "Hanya kegagalan jaringan, karena komponen RAG lain bersifat deterministik dan tidak mungkin gagal",
+  "Hanya jawaban yang terlalu pendek, karena retrieval selalu menemukan dokumen yang benar untuk setiap kueri nasabah",
+  "Hanya kesalahan ejaan pengguna, karena sistem selalu benar bila pertanyaannya ditulis dengan baik"
+ ],
+ "RAG-126": [
+  "Benchmark internal dengan jawaban acuan, Precision@K, Recall@K, faithfulness, kasus tepi, uji beban",
+  "Uji coba beberapa pertanyaan oleh tim pengembang, lalu rilis bila jawabannya sudah terdengar cukup wajar",
+  "Cukup unit test untuk kode API, karena kualitas jawaban LLM tidak bisa diuji sebelum sistem masuk produksi",
+  "Rilis ke semua pengguna lalu perbaiki berdasarkan keluhan, karena dataset uji internal tidak pernah realistis"
+ ],
+ "RAG-127": [
+  "Menguji ingestion, index, API; eval sebagai gerbang rilis; versi prompt, model, index; rollback lewat alias",
+  "Pipeline yang melatih ulang LLM di setiap commit agar model selalu mengenal kode dan dokumen terbaru dari aplikasi",
+  "Pipeline yang hanya mem-build container API, karena prompt dan index tidak perlu diberi versi apa pun",
+  "Deploy manual setiap bulan agar perubahan prompt bisa dibaca semua tim sebelum benar-benar dirilis"
+ ],
+ "RAG-128": [
+  "Isolasi per tenant (index, namespace, atau filter wajib), cache dan log per tenant; uji tenant A tak ambil dokumen B",
+  "Satu index dan satu cache bersama untuk semua tenant, karena isolasi data cukup dilakukan lewat instruksi di prompt sistem",
+  "Satu LLM terpisah untuk setiap tenant, karena isolasi data hanya bisa dijamin di tingkat model, bukan di tingkat index",
+  "Gabungkan dokumen semua tenant agar retrieval lebih kaya, lalu sembunyikan nama tenant di dalam jawaban akhir"
+ ],
+ "RAG-129": [
+  "Ingest SOP beserta hak akses dan tanggal berlaku; chunk per heading; hybrid, filter akses, rerank; sitasi; eval",
+  "Unggah semua dokumen ke chatbot publik pihak ketiga, karena layanan itu otomatis mengatur hak akses setiap karyawan",
+  "Fine-tune LLM dengan semua dokumen internal setiap minggu, sehingga retrieval dan hak akses tidak diperlukan lagi",
+  "Buat satu prompt sistem berisi seluruh SOP, lalu batasi akses dengan meminta model tidak membocorkan isinya"
+ ],
+ "RAG-130": [
+  "Embedding multibahasa, deteksi bahasa kueri, jawab dalam bahasa penanya; ukur retrieval per bahasa",
+  "Terjemahkan semua dokumen ke satu bahasa dan larang pengguna bertanya dalam bahasa lain di chatbot",
+  "Pakai model embedding bahasa Inggris untuk semua bahasa, karena kualitas lintas bahasa selalu sama baiknya",
+  "Buat chatbot terpisah per bahasa tanpa berbagi index, karena embedding tidak bisa membandingkan bahasa berbeda"
+ ],
+ "RAG-131": [
+  "Kumpulkan jempol, rating, koreksi; log kueri dan dokumen; jadikan kasus buruk item dataset eval; analisis pola sebelum mengubah",
+  "Pakai setiap jempol turun untuk langsung menghapus dokumen yang dikutip dari index secara otomatis tanpa peninjauan",
+  "Latih ulang LLM setiap malam dengan semua feedback mentah tanpa peninjauan agar model cepat belajar dari pengguna",
+  "Abaikan feedback negatif, karena pengguna cenderung memberi nilai buruk pada jawaban yang sebenarnya sudah benar"
+ ],
+ "RAG-132": [
+  "Versi dan tanggal berlaku sebagai metadata; saring ke versi yang berlaku; versi lama disimpan untuk audit",
+  "Timpa dokumen lama dengan versi baru tanpa menyimpan riwayat, karena versi lama tidak pernah dibutuhkan lagi oleh siapa pun",
+  "Simpan semua versi tanpa metadata dan biarkan LLM memilih versi yang paling meyakinkan saat menyusun jawaban",
+  "Gabungkan semua versi menjadi satu dokumen panjang agar LLM melihat seluruh riwayat perubahan sekaligus"
+ ],
+ "RAG-133": [
+  "Function calling: LLM memutuskan memanggil API (status transfer), aplikasi menjalankannya dengan otorisasi pengguna; aksi ubah data dikonfirmasi",
+  "LLM langsung terhubung ke database inti dengan akun admin agar bisa membaca dan mengubah data tanpa perantara apa pun",
+  "Ekspor data API ke PDF setiap hari lalu ingest ke index RAG, sehingga function calling tidak diperlukan sama sekali",
+  "Tool dipanggil oleh retriever sebelum LLM melihat kueri, tanpa otorisasi pengguna, agar proses berjalan lebih cepat"
  ]
 }

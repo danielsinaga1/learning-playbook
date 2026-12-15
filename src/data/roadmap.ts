@@ -125,6 +125,7 @@ const modules: Omit<Module, 'code'>[] = [
         ['Bulan 2: SQL', '[Pengenalan Database](#sql.pengenalan-database) → [Peta Belajar SQL](#sql.peta-belajar-sql).'],
         ['Bulan 2: Fondasi web', '[Cara Kerja Internet](#web.web-cara-kerja-internet) → [HTTP Mendalam](#web.web-http-mendalam) → [Desain REST API](#web.web-desain-rest-api).'],
         ['Bulan 3: Spring Boot', '[Spring Dasar](#java.spring-dasar) → [Spring Web MVC](#java.spring-web-mvc) → [Spring Data JPA](#java.spring-data-jpa) → [JPA Mendalam](#java.jc-jpa-mendalam) → [Testcontainers & Resilience4j](#java.spring-testcontainers-resilience).'],
+        ['Bulan 3–4 (opsional): Elasticsearch', '[Konsep, Koneksi & Mapping](#java.es-konsep-koneksi-mapping) → [Query DSL Dinamis](#java.es-query-dsl-dinamis) → [Penyimpanan & Migrasi](#java.es-penyimpanan-migrasi) → [Pagination & API](#java.es-pagination-api) → [Fuzzy & Autocomplete](#java.es-fuzzy-autocomplete); ambil bila proyek butuh pencarian teks.'],
         ['Bulan 4: Proyek & testing', '[Proyek Spring RESTful API](#java.proyek-spring-restful-api-contact-management) + [Fondasi Testing](#testing.pendahuluan) → [TDD](#testing.tdd-untuk-vibe-coding-red-green-refactor).'],
       ]),
       ...checklist('jalur-fase-1', [
@@ -170,7 +171,7 @@ const modules: Omit<Module, 'code'>[] = [
       route([
         ['Bulan 8: Python Dasar → Inti', 'Bila baru mengenal Python: [Python Dasar](#python.pyf-setup-variabel-string) (5 modul) dulu. Lalu [Fondasi Bahasa](#python.py-fondasi-bahasa) → [OOP & dataclass](#python.py-oop-dataclass) → [Generator & Decorator](#python.py-generator-decorator) → [Typing & Tooling](#python.py-typing-tooling) → [asyncio](#python.py-asyncio).'],
         ['Bulan 8: Python Praktik', '[pytest Mendalam](#python.py-pytest-mendalam) → [Packaging & pyproject](#python.py-packaging-pyproject) → [Proyek CLI & Otomasi](#python.py-proyek-cli-otomasi) → [pandas Mendalam](#python.pyf-pandas-mendalam).'],
-        ['Bulan 9: FastAPI & RAG', '[Mengenal FastAPI](#python.mengenal-fastapi) → [Peta Kurikulum Data/AI](#llm.peta-kurikulum-data-ai) → [Apa itu RAG](#llm.apa-itu-rag-manfaatnya).'],
+        ['Bulan 9: FastAPI & RAG', '[Mengenal FastAPI](#python.mengenal-fastapi) → [Peta Kurikulum Data/AI](#llm.peta-kurikulum-data-ai) → [Apa itu RAG](#llm.apa-itu-rag-manfaatnya); uji pemahaman dengan [RAG Interview: 300 Soal](#llm.ragi-fondasi-token-embedding) (8 modul).'],
         ['Bulan 10: AI Engineer', '[Peta Stack](#llm.aie-roadmap-stack) → [Claude API & Tool Calling](#llm.aie-llm-api-tool-calling) → [LangGraph Dasar](#llm.aie-langgraph-dasar) → [Langfuse Tracing](#llm.aie-langfuse-tracing) → [Proyek Akhir](#llm.aie-proyek-akhir).'],
       ]),
       ...checklist('jalur-fase-3', [
@@ -245,7 +246,7 @@ const modules: Omit<Module, 'code'>[] = [
             ['Python', '[Python Dasar](#python.pyf-setup-variabel-string) → [Fondasi Bahasa](#python.py-fondasi-bahasa) → [asyncio](#python.py-asyncio) → [pytest Mendalam](#python.py-pytest-mendalam) → [NumPy](#python.pyf-numpy) → [pandas](#python.pyf-pandas-mendalam).'],
             ['LLM', '[Prompt Engineering](#llm.prompt-engineering-sistematis) → [RAG](#llm.apa-itu-rag-manfaatnya) → [AI Engineer: Peta Stack](#llm.aie-roadmap-stack).'],
             ['Produksi', '[Evaluasi dengan Langfuse](#llm.aie-evaluasi-langfuse) → [Full Stack & Deploy](#llm.aie-fullstack-deploy) → [Proyek Akhir](#llm.aie-proyek-akhir).'],
-            ['Interview', '[Interview Python & AI Engineer](#interview.iv-python-ai).'],
+            ['Interview', '[Interview Python & AI Engineer](#interview.iv-python-ai) → [RAG Interview: 300 Soal](#llm.ragi-fondasi-token-embedding).'],
           ]),
         ] },
         { label: 'Systems (Rust)', blocks: [
