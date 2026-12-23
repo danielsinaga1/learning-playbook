@@ -10,7 +10,7 @@ export type Entri = {
   soal: string;
   file: string;
   catatan?: string;
-  db?: string;          // "kecil" (bawaan) atau "besar-pXX": salinan data besar per halaman
+  db?: string;          // "kecil" (bawaan), "bank" (halaman 20), "teori", atau "besar-pXX": salinan data besar per halaman
   setelah?: string;     // id soal lain yang dijalankan dulu di transaksi yang sama (hasilnya dibuang)
   hasil?: 'jalan';      // keluaran tidak deterministik (statistik server): cukup dipastikan berjalan
   copy?: string;        // berkas CSV untuk COPY ... FROM '/dev/blob'
@@ -59,20 +59,28 @@ async function jalankanCopy(db: PGlite, sql: string, csv: string): Promise<Hasil
   return hasil;
 }
 
-/** Jalankan banyak soal; database dibuat sekali per jenis/halaman. Error dicatat per soal, tidak menghentikan yang lain. */
+/**
+ * Jalankan banyak soal; database dibuat sekali per jenis/halaman dan ditutup saat halamannya selesai (data besar
+ * memakai banyak memori). Error dicatat per soal, tidak menghentikan yang lain.
+ */
 export async function jalankanSemua(filter?: RegExp, onHasil?: (id: string, h: HasilSet[] | 'jalan') => void) {
   const daftar = daftarSoal();
   const semua = new Map(daftar.map((e) => [e.id, e]));
-  const dbCache = new Map<string, PGlite>();
+  let db: PGlite | null = null;
+  let terbuka = '';
   const hasil: Record<string, HasilSet[] | 'jalan'> = {};
   const gagal: { id: string; pesan: string }[] = [];
   try {
     for (const e of daftar) {
       if (filter && !filter.test(e.id)) continue;
       const kunci = e.db ?? 'kecil';
-      if (!dbCache.has(kunci)) dbCache.set(kunci, await buatDbUntuk(kunci));
+      if (!db || terbuka !== kunci) {
+        await db?.close();
+        db = await buatDbUntuk(kunci);
+        terbuka = kunci;
+      }
       try {
-        const h = await jalankanSoal(dbCache.get(kunci)!, e, semua);
+        const h = await jalankanSoal(db, e, semua);
         if (h !== null) {
           hasil[e.id] = h;
           onHasil?.(e.id, h);
@@ -82,7 +90,7 @@ export async function jalankanSemua(filter?: RegExp, onHasil?: (id: string, h: H
       }
     }
   } finally {
-    for (const db of dbCache.values()) await db.close();
+    await db?.close();
   }
   return { hasil, gagal };
 }

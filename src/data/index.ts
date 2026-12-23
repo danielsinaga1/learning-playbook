@@ -23,6 +23,12 @@ import { ragInterviewModules, ragInterviewSource, ragInterviewTracks } from './r
 import { sqlPracticeSource, sqlPracticeTracks } from './sql-practice-kit';
 import { sqlPracticeModulesA } from './sql-practice';
 import { sqlPracticeModulesB } from './sql-practice-2';
+import { sqlPracticeIntegrasi, sqlPracticePeta } from './sql-practice-3';
+import { perkaya, sumberPendalaman } from './sql-pendalaman-kit';
+import { pendalamanQuery } from './sql-pendalaman';
+import { koreksiSqlNotes, pendalamanLanjut } from './sql-pendalaman-2';
+import { modulBcnf, modulFd } from './sql-normalisasi';
+import { modulBesar, modulExplain, modulOptimasi, modulProduksi } from './sql-lanjutan';
 import { goModernModules, goModernSource } from './go-modern';
 import { goExtraModules, goExtraSource } from './go-extra';
 import { nodeCoreModules, nodeCoreSource, nodeCoreTracks } from './node-core';
@@ -356,14 +362,27 @@ function mergeInterview(): Curriculum {
   };
 }
 
-/** SQL: track latihan 170 soal teruji disisipkan setelah "SQL: Pemula sampai Mahir". */
+/**
+ * SQL: bagian konsep buku SQL Master Practice memperkaya modul teori yang sudah ada (tanpa mengubah gen/sql.json);
+ * enam topik yang belum punya modul disisipkan setelah topik terdekatnya. Track latihan 180 soal menyusul teorinya.
+ */
 const sqlBase = gen(sqlGen);
 const sql = numbered({
   ...sqlBase,
-  description: `${sqlBase.description} Plus SQL Master Practice: 170 soal dari SELECT sampai 5NF dengan solusi yang dijalankan di PostgreSQL 19, rencana EXPLAIN sebelum/sesudah optimasi, dan library normalisasi yang diuji.`,
+  description: `${sqlBase.description} Teorinya diperdalam dengan contoh yang dijalankan di PostgreSQL: rencana eksekusi, partisi, normalisasi sampai 5NF, dan rekaman dua sesi untuk transaksi. Plus SQL Master Practice: 180 soal dari SELECT sampai integrasi perbankan, semuanya dengan solusi teruji.`,
   tracks: insertTracks(sqlBase.tracks, sqlPracticeTracks, 'SQL: Pemula sampai Mahir', 'after'),
-  sources: [...(sqlBase.sources ?? []), sqlPracticeSource],
-  modules: [...sqlBase.modules, ...sqlPracticeModulesA, ...sqlPracticeModulesB],
+  sources: [...(sqlBase.sources ?? []), sumberPendalaman, sqlPracticeSource],
+  modules: insertModulesAfter([
+    ...perkaya(sqlBase.modules, { ...pendalamanQuery, ...pendalamanLanjut, ...koreksiSqlNotes }),
+    sqlPracticePeta, ...sqlPracticeModulesA, ...sqlPracticeModulesB, sqlPracticeIntegrasi,
+  ], [
+    { after: 'desain-database-normalisasi', module: modulFd },
+    { after: modulFd.id, module: modulBcnf },
+    { after: 'index-optimasi-query', module: modulExplain },
+    { after: modulExplain.id, module: modulOptimasi },
+    { after: 'transaksi-konkurensi', module: modulBesar },
+    { after: modulBesar.id, module: modulProduksi },
+  ]),
 });
 
 /** Go: pelajaran tambahan masuk ke track yang sudah ada. */

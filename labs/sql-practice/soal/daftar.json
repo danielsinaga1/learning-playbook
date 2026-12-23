@@ -550,7 +550,7 @@
     "nomor": 3,
     "soal": "Rancang index gabungan untuk WHERE dept_id = ? AND salary > ?.",
     "file": "soal/p09/03.sql",
-    "catatan": "Kolom kesetaraan (=) di depan, kolom rentang (>) di belakang. \"Index Searches: 51\" menunjukkan skip scan PostgreSQL 18+: satu pencarian per nilai dept_id. Di versi lama dan di MySQL, index ini tidak bisa dipakai untuk filter salary saja.",
+    "catatan": "Kolom kesetaraan (=) di depan, kolom rentang (>) di belakang. \"Index Searches: 51\" menunjukkan skip scan PostgreSQL 18+: satu pencarian per nilai dept_id. Di PostgreSQL 17 ke bawah, filter salary saja tetap membaca seluruh index atau tabel. MySQL 8.0.13+ juga punya skip scan, tetapi syaratnya lebih ketat: satu tabel, semua kolom yang dibutuhkan ada di index, tanpa GROUP BY atau DISTINCT.",
     "db": "besar-p09"
   },
   {
@@ -1166,5 +1166,95 @@
     "file": "soal/p19/10.sql",
     "catatan": "Di desain 5NF, aturan bisnis siklik dijaga oleh struktur: satu fakta pasangan cukup ditulis sekali, dan kombinasi tiga atributnya diturunkan oleh join.",
     "db": "teori"
+  },
+  {
+    "id": "p20-01",
+    "halaman": 20,
+    "nomor": 1,
+    "soal": "Buat rekening koran Maret 2026 untuk R-001: saldo awal, setiap mutasi dengan saldo berjalan, lalu periksa saldo semua rekening.",
+    "file": "soal/p20/01.sql",
+    "catatan": "Bila WHERE bulan Maret ditaruh di dalam CTE, saldo berjalan akan dimulai dari nol: filter periode harus sesudah window function. `ORDER BY waktu, id` memutus seri (QR-01 dan QR-02 terjadi di menit yang sama). Query kontrol tidak mengembalikan baris: semua saldo cocok dengan mutasinya.",
+    "db": "bank"
+  },
+  {
+    "id": "p20-02",
+    "halaman": 20,
+    "nomor": 2,
+    "soal": "Rekonsiliasi transaksi mobile 10–12 Maret antara core banking dan file switching, lalu beri status setiap referensi.",
+    "file": "soal/p20/02.sql",
+    "catatan": "FULL JOIN menampilkan selisih dari kedua sisi sekaligus. Agregasi `file_switching` sebelum join mencegah TRF-05 yang tercatat dua kali menggandakan baris core. Status dihitung di CTE `banding` karena alias kolom hanya boleh dipakai sendirian di ORDER BY: `ORDER BY status = 'cocok'` di query yang sama dengan CASE-nya gagal dengan 42703.",
+    "db": "bank"
+  },
+  {
+    "id": "p20-03",
+    "halaman": 20,
+    "nomor": 3,
+    "soal": "Buat jadwal angsuran anuitas untuk pinjaman 12 juta, bunga 12% per tahun, tenor 6 bulan.",
+    "file": "soal/p20/03.sql",
+    "catatan": "Jatuh tempo dihitung dari tanggal cair, bukan dari baris sebelumnya: 31 Jan + 1 bulan = 28 Feb, tetapi angsuran kedua tetap 31 Mar. Pembulatan rupiah membuat angsuran terakhir sedikit berbeda, dan sisanya tepat 0. Tanpa `pokok::numeric`, PostgreSQL menolak karena tipe awal numeric(14,2) berbeda dari tipe hasil rekursinya (42804).",
+    "db": "bank"
+  },
+  {
+    "id": "p20-04",
+    "halaman": 20,
+    "nomor": 4,
+    "soal": "Temukan rekening dengan 3 atau lebih debit mobile dalam jendela 10 menit.",
+    "file": "soal/p20/04.sql",
+    "catatan": "`RANGE` dengan INTERVAL mengukur jarak waktu, bukan jumlah baris; `ROWS 2 PRECEDING` akan ikut menghitung transaksi kemarin. TRF-07 (01:30) tidak ikut karena sudah lebih dari 10 menit sejak TRF-06. Setiap nominal sengaja di bawah 5 juta: aturan nominal tunggal tidak akan menangkap pola ini.",
+    "db": "bank"
+  },
+  {
+    "id": "p20-05",
+    "halaman": 20,
+    "nomor": 5,
+    "soal": "Cari rekening dormant per 30 September 2026: 180 hari tanpa aktivitas nasabah.",
+    "file": "soal/p20/05.sql",
+    "catatan": "R-004 terlihat aktif karena biaya administrasi bulanan, padahal nasabahnya terakhir bertransaksi 18 Februari. R-006 tidak pernah punya mutasi, sehingga dihitung sejak rekening dibuka. Bila syarat kanal dipindah ke WHERE, R-006 hilang dari hasil.",
+    "db": "bank"
+  },
+  {
+    "id": "p20-06",
+    "halaman": 20,
+    "nomor": 6,
+    "soal": "Hitung nilai rupiah setiap transaksi valas dengan kurs yang berlaku pada tanggalnya (as-of join).",
+    "file": "soal/p20/06.sql",
+    "catatan": "Transaksi 2 (15 Maret) memakai kurs 1 Maret, bukan kurs 16 Maret yang lebih baru. Transaksi SGD terjadi sebelum kurs pertama tersedia: LEFT JOIN LATERAL menampilkannya dengan nilai NULL supaya bisa ditindaklanjuti; CROSS JOIN LATERAL akan menghilangkannya diam-diam. Index `(mata_uang, berlaku_mulai)` dari primary key melayani pencarian ini.",
+    "db": "bank"
+  },
+  {
+    "id": "p20-07",
+    "halaman": 20,
+    "nomor": 7,
+    "soal": "Hitung saldo rata-rata harian Maret 2026 per rekening beserta bunga 2% per tahun.",
+    "file": "soal/p20/07.sql",
+    "catatan": "Rata-rata langsung dari baris mutasi akan salah karena hari tanpa mutasi tidak terhitung; kalender dari generate_series mengisi semuanya. Untuk jutaan rekening, ganti join segitiga ini dengan saldo harian yang disimpan, atau window function atas mutasi harian.",
+    "db": "bank"
+  },
+  {
+    "id": "p20-08",
+    "halaman": 20,
+    "nomor": 8,
+    "soal": "Hitung retensi kohort: dari nasabah yang bergabung di bulan X, berapa persen aktif di bulan ke-0, 1, dan 2?",
+    "file": "soal/p20/08.sql",
+    "catatan": "Penyebutnya diambil dari tabel nasabah: Farid (kohort Maret) tidak pernah bertransaksi, sehingga M0 Maret hanya 50%. Bila penyebut dihitung dari nasabah yang aktif saja, bulan ke-0 selalu 100%. Angka 0 di bulan ke-2 bisa berarti \"semua berhenti\" atau \"bulannya belum lewat\": di laporan sungguhan, tampilkan hanya bulan yang datanya sudah lengkap.",
+    "db": "bank"
+  },
+  {
+    "id": "p20-09",
+    "halaman": 20,
+    "nomor": 9,
+    "soal": "Proses transfer yang aman diulang: permintaan dengan kunci yang sama tidak boleh memindahkan uang dua kali.",
+    "file": "soal/p20/09.sql",
+    "catatan": "CTE `baru` hanya mengembalikan baris saat kunci belum pernah dipakai, sehingga UPDATE pada kiriman kedua tidak menemukan apa pun. CHECK (saldo >= 0) membatalkan seluruh statement bila dana kurang, termasuk catatan permintaannya. Di aplikasi, periksa juga isinya: kunci yang sama dengan nominal berbeda adalah kesalahan pemanggil dan harus ditolak, bukan dianggap sukses.",
+    "db": "bank"
+  },
+  {
+    "id": "p20-10",
+    "halaman": 20,
+    "nomor": 10,
+    "soal": "Buat laporan volume transaksi per bulan dan segmen lengkap dengan subtotal, kontribusi, dan pertumbuhan bulanan.",
+    "file": "soal/p20/10.sql",
+    "catatan": "`GROUPING(segmen)` membedakan baris subtotal dari segmen yang bernilai NULL. `FILTER (WHERE subtotal = 0)` mencegah subtotal ikut dijumlahkan dalam penyebut persen. `LAG` membaca baris sebelumnya, bukan bulan sebelumnya: segmen prioritas tidak punya transaksi di Januari sehingga pertumbuhan Februari kosong.",
+    "db": "bank"
   }
 ]

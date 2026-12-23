@@ -221,6 +221,50 @@ test('review materi Java (ConcurrentHashMap, 5 API, Strategy, anotasi Spring Boo
   expect(errors).toEqual([]);
 });
 
+test('materi SQL yang diperdalam dan track latihannya tampil tanpa error', async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  const lessons: [string, string][] = [
+    ['#sql.select-mengambil-data', 'SELECT: Mengambil Data'],
+    ['#sql.window-function', 'Window Function'],
+    ['#sql.sql-fd-kunci-kandidat', 'Functional Dependency & Kunci Kandidat'],
+    ['#sql.sql-bcnf-4nf-5nf', 'BCNF, 4NF & 5NF'],
+    ['#sql.sql-explain-biaya-query', 'EXPLAIN & Biaya Query'],
+    ['#sql.sql-optimasi-join-query', 'Optimasi JOIN & Query'],
+    ['#sql.transaksi-konkurensi', 'Transaksi & Konkurensi'],
+    ['#sql.sql-database-besar', 'Database Besar: Partisi, Arsip, BRIN & Sharding'],
+    ['#sql.sql-performa-produksi', 'Performa di Produksi: Pool, N+1 & Debug'],
+  ];
+  for (const [hash, title] of lessons) {
+    await page.goto('/' + hash);
+    await expect(page.locator('.reader-sheet h1')).toHaveText(title);
+    await expect(page.locator('.reading-content pre').first()).toBeVisible();
+    await expect(page.locator('.reading-content table').first()).toBeVisible();
+    await expect(page.locator('.practice-card').first()).toBeVisible();
+  }
+  // rekaman dua sesi: satu kolom per sesi, dengan penanda langkah yang menunggu kunci
+  await page.goto('/#sql.transaksi-konkurensi');
+  const rekaman = page.locator('.reading-content table').filter({ hasText: 'Sesi B' }).filter({ hasText: 'menunggu kunci, lanjut setelah langkah' });
+  await expect(rekaman.first()).toBeVisible();
+  // solusi latihan dilipat, lalu menampilkan SQL dan hasilnya saat dibuka
+  await page.goto('/#sql.sp-integrasi-bank');
+  await expect(page.locator('.reader-sheet h1')).toHaveText('Practice 20: Integrasi Perbankan (10 Soal Buatan Playbook)');
+  const solusi = page.locator('.reading-content details').filter({ hasText: '20.4 Temukan rekening' });
+  await expect(solusi.locator('pre').first()).toBeHidden();
+  await solusi.locator('summary').first().click();
+  await expect(solusi.locator('pre').first()).toContainText('RANGE BETWEEN INTERVAL');
+  await expect(solusi.locator('table').first()).toContainText('TRF-06');
+  // peta buku menuntun ke modul teorinya
+  await page.goto('/#sql.sp-peta-buku');
+  await expect(page.locator('.reader-sheet h1')).toHaveText('Peta Buku & Daftar Koreksi');
+  await page.locator('.reading-content table').getByRole('link', { name: 'Optimasi JOIN & Query' }).first().click();
+  await expect(page).toHaveURL(/#sql\.sql-optimasi-join-query$/);
+  await page.goto('/#sql');
+  await expect(page.getByText('SQL Master Practice: 180 Soal Teruji', { exact: true }).first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('jalur AI Engineer dan pelajaran tambahan per bahasa tampil tanpa error', async ({ page }) => {
   test.setTimeout(120_000); // membuka banyak halaman berurutan; default 30 detik terlalu mepet
   const errors: string[] = [];

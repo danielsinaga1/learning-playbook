@@ -3142,7 +3142,7 @@
   "file": "labs/sql-practice/soal/p09/03.sql",
   "bahasa": "sql",
   "kode": "CREATE INDEX idx_emp_dept_salary ON employee_besar (dept_id, salary);\n\nEXPLAIN (COSTS OFF)\nSELECT emp_id, salary FROM employee_besar WHERE dept_id = 7 AND salary > 140000;\n\n-- Hanya kolom kedua: PostgreSQL 18+ bisa skip scan (melompat per nilai dept_id)\nEXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS OFF)\nSELECT emp_id FROM employee_besar WHERE salary > 149900;\n",
-  "catatan": "Kolom kesetaraan (=) di depan, kolom rentang (>) di belakang. \"Index Searches: 51\" menunjukkan skip scan PostgreSQL 18+: satu pencarian per nilai dept_id. Di versi lama dan di MySQL, index ini tidak bisa dipakai untuk filter salary saja.",
+  "catatan": "Kolom kesetaraan (=) di depan, kolom rentang (>) di belakang. \"Index Searches: 51\" menunjukkan skip scan PostgreSQL 18+: satu pencarian per nilai dept_id. Di PostgreSQL 17 ke bawah, filter salary saja tetap membaca seluruh index atau tabel. MySQL 8.0.13+ juga punya skip scan, tetapi syaratnya lebih ketat: satu tabel, semua kolom yang dibutuhkan ada di index, tanpa GROUP BY atau DISTINCT.",
   "hasil": [
    {
     "kolom": [
@@ -6685,6 +6685,602 @@
       "S2",
       "P2",
       "J1"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p20-01",
+  "halaman": 20,
+  "nomor": 1,
+  "soal": "Buat rekening koran Maret 2026 untuk R-001: saldo awal, setiap mutasi dengan saldo berjalan, lalu periksa saldo semua rekening.",
+  "file": "labs/sql-practice/soal/p20/01.sql",
+  "bahasa": "sql",
+  "kode": "-- Saldo berjalan dihitung dari SELURUH mutasi, baru dipotong ke periode yang diminta\nWITH berjalan AS (\n  SELECT id, waktu, ref,\n         CASE arah WHEN 'D' THEN nominal END AS debit,\n         CASE arah WHEN 'K' THEN nominal END AS kredit,\n         SUM(CASE arah WHEN 'K' THEN nominal ELSE -nominal END)\n           OVER (ORDER BY waktu, id ROWS UNBOUNDED PRECEDING) AS saldo\n  FROM mutasi\n  WHERE no_rek = 'R-001'\n)\nSELECT '01 Mar 00:00' AS waktu, 'SALDO AWAL' AS keterangan, NULL::numeric AS debit, NULL::numeric AS kredit,\n       COALESCE((SELECT saldo FROM berjalan WHERE waktu < DATE '2026-03-01' ORDER BY waktu DESC, id DESC LIMIT 1), 0) AS saldo\nUNION ALL\n(SELECT TO_CHAR(waktu, 'DD Mon HH24:MI'), ref, debit, kredit, saldo\n FROM berjalan\n WHERE waktu >= DATE '2026-03-01' AND waktu < DATE '2026-04-01'\n ORDER BY waktu, id);\n\n-- Kontrol: saldo rekening harus sama dengan jumlah seluruh mutasinya\nSELECT r.no_rek, r.saldo, COALESCE(SUM(CASE m.arah WHEN 'K' THEN m.nominal WHEN 'D' THEN -m.nominal END), 0) AS dari_mutasi\nFROM rekening r\nLEFT JOIN mutasi m USING (no_rek)\nGROUP BY r.no_rek, r.saldo\nHAVING r.saldo <> COALESCE(SUM(CASE m.arah WHEN 'K' THEN m.nominal WHEN 'D' THEN -m.nominal END), 0);\n",
+  "catatan": "Bila WHERE bulan Maret ditaruh di dalam CTE, saldo berjalan akan dimulai dari nol: filter periode harus sesudah window function. `ORDER BY waktu, id` memutus seri (QR-01 dan QR-02 terjadi di menit yang sama). Query kontrol tidak mengembalikan baris: semua saldo cocok dengan mutasinya.",
+  "hasil": [
+   {
+    "kolom": [
+     "waktu",
+     "keterangan",
+     "debit",
+     "kredit",
+     "saldo"
+    ],
+    "baris": [
+     [
+      "01 Mar 00:00",
+      "SALDO AWAL",
+      "NULL",
+      "NULL",
+      "4000000.00"
+     ],
+     [
+      "02 Mar 08:15",
+      "TRF-02",
+      "NULL",
+      "2500000.00",
+      "6500000.00"
+     ],
+     [
+      "10 Mar 19:20",
+      "QR-01",
+      "750000.00",
+      "NULL",
+      "5750000.00"
+     ],
+     [
+      "10 Mar 19:20",
+      "QR-02",
+      "250000.00",
+      "NULL",
+      "5500000.00"
+     ],
+     [
+      "31 Mar 23:59",
+      "BNG-01",
+      "NULL",
+      "12500.00",
+      "5512500.00"
+     ]
+    ]
+   },
+   {
+    "kolom": [
+     "no_rek",
+     "saldo",
+     "dari_mutasi"
+    ],
+    "baris": []
+   }
+  ]
+ },
+ {
+  "id": "p20-02",
+  "halaman": 20,
+  "nomor": 2,
+  "soal": "Rekonsiliasi transaksi mobile 10–12 Maret antara core banking dan file switching, lalu beri status setiap referensi.",
+  "file": "labs/sql-practice/soal/p20/02.sql",
+  "bahasa": "sql",
+  "kode": "WITH core AS (\n  SELECT ref, SUM(nominal) AS nominal, COUNT(*) AS kali\n  FROM mutasi\n  WHERE kanal = 'MOBILE' AND waktu >= DATE '2026-03-10' AND waktu < DATE '2026-03-13'\n  GROUP BY ref\n), sw AS (                                  -- agregasi dulu: baris ganda tidak boleh menggandakan hasil join\n  SELECT ref, MAX(nominal) AS nominal, COUNT(*) AS kali\n  FROM file_switching\n  GROUP BY ref\n), banding AS (\n  SELECT COALESCE(core.ref, sw.ref) AS ref,\n         core.nominal AS core, sw.nominal AS switching,\n         CASE\n           WHEN sw.ref   IS NULL THEN 'hanya di core'\n           WHEN core.ref IS NULL THEN 'hanya di switching'\n           WHEN sw.kali > 1      THEN 'dobel di switching'\n           WHEN core.nominal <> sw.nominal THEN 'beda nominal'\n           ELSE 'cocok'\n         END AS status\n  FROM core\n  FULL JOIN sw ON sw.ref = core.ref\n)\nSELECT ref, core, switching, status\nFROM banding\nORDER BY status = 'cocok', ref;             -- yang bermasalah tampil lebih dulu\n",
+  "catatan": "FULL JOIN menampilkan selisih dari kedua sisi sekaligus. Agregasi `file_switching` sebelum join mencegah TRF-05 yang tercatat dua kali menggandakan baris core. Status dihitung di CTE `banding` karena alias kolom hanya boleh dipakai sendirian di ORDER BY: `ORDER BY status = 'cocok'` di query yang sama dengan CASE-nya gagal dengan 42703.",
+  "hasil": [
+   {
+    "kolom": [
+     "ref",
+     "core",
+     "switching",
+     "status"
+    ],
+    "baris": [
+     [
+      "QR-02",
+      "250000.00",
+      "255000.00",
+      "beda nominal"
+     ],
+     [
+      "TRF-05",
+      "4900000.00",
+      "4900000.00",
+      "dobel di switching"
+     ],
+     [
+      "TRF-06",
+      "4900000.00",
+      "NULL",
+      "hanya di core"
+     ],
+     [
+      "TRF-99",
+      "NULL",
+      "100000.00",
+      "hanya di switching"
+     ],
+     [
+      "QR-01",
+      "750000.00",
+      "750000.00",
+      "cocok"
+     ],
+     [
+      "TRF-04",
+      "4900000.00",
+      "4900000.00",
+      "cocok"
+     ],
+     [
+      "TRF-07",
+      "2900000.00",
+      "2900000.00",
+      "cocok"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p20-03",
+  "halaman": 20,
+  "nomor": 3,
+  "soal": "Buat jadwal angsuran anuitas untuk pinjaman 12 juta, bunga 12% per tahun, tenor 6 bulan.",
+  "file": "labs/sql-practice/soal/p20/03.sql",
+  "bahasa": "sql",
+  "kode": "WITH RECURSIVE p AS (\n  SELECT id, pokok, tenor_bulan, cair, bunga_tahunan / 12 AS r,\n         ROUND(pokok * (bunga_tahunan / 12) / (1 - POWER(1 + bunga_tahunan / 12, -tenor_bulan)), 0) AS angsuran\n  FROM pinjaman\n  WHERE id = 1\n), jadwal AS (\n  SELECT 0 AS ke, cair AS jatuh_tempo, 0::numeric AS bunga, 0::numeric AS bayar_pokok, pokok::numeric AS sisa\n  FROM p\n  UNION ALL\n  SELECT j.ke + 1,\n         (p.cair + (j.ke + 1) * INTERVAL '1 month')::date,          -- selalu dari tanggal cair, bukan dari baris sebelumnya\n         ROUND(j.sisa * p.r, 0),\n         h.bayar_pokok,\n         j.sisa - h.bayar_pokok\n  FROM jadwal j\n  CROSS JOIN p\n  CROSS JOIN LATERAL (\n    SELECT CASE WHEN j.ke + 1 = p.tenor_bulan THEN j.sisa           -- angsuran terakhir melunasi sisa pembulatan\n                ELSE p.angsuran - ROUND(j.sisa * p.r, 0) END AS bayar_pokok\n  ) h\n  WHERE j.ke < p.tenor_bulan\n)\nSELECT ke, jatuh_tempo, ROUND(bunga + bayar_pokok, 0) AS angsuran, bunga,\n       ROUND(bayar_pokok, 0) AS bayar_pokok, ROUND(sisa, 0) AS sisa\nFROM jadwal\nWHERE ke > 0\nORDER BY ke;\n",
+  "catatan": "Jatuh tempo dihitung dari tanggal cair, bukan dari baris sebelumnya: 31 Jan + 1 bulan = 28 Feb, tetapi angsuran kedua tetap 31 Mar. Pembulatan rupiah membuat angsuran terakhir sedikit berbeda, dan sisanya tepat 0. Tanpa `pokok::numeric`, PostgreSQL menolak karena tipe awal numeric(14,2) berbeda dari tipe hasil rekursinya (42804).",
+  "hasil": [
+   {
+    "kolom": [
+     "ke",
+     "jatuh_tempo",
+     "angsuran",
+     "bunga",
+     "bayar_pokok",
+     "sisa"
+    ],
+    "baris": [
+     [
+      "1",
+      "2026-02-28",
+      "2070580",
+      "120000",
+      "1950580",
+      "10049420"
+     ],
+     [
+      "2",
+      "2026-03-31",
+      "2070580",
+      "100494",
+      "1970086",
+      "8079334"
+     ],
+     [
+      "3",
+      "2026-04-30",
+      "2070580",
+      "80793",
+      "1989787",
+      "6089547"
+     ],
+     [
+      "4",
+      "2026-05-31",
+      "2070580",
+      "60895",
+      "2009685",
+      "4079862"
+     ],
+     [
+      "5",
+      "2026-06-30",
+      "2070580",
+      "40799",
+      "2029781",
+      "2050081"
+     ],
+     [
+      "6",
+      "2026-07-31",
+      "2070582",
+      "20501",
+      "2050081",
+      "0"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p20-04",
+  "halaman": 20,
+  "nomor": 4,
+  "soal": "Temukan rekening dengan 3 atau lebih debit mobile dalam jendela 10 menit.",
+  "file": "labs/sql-practice/soal/p20/04.sql",
+  "bahasa": "sql",
+  "kode": "WITH jendela AS (\n  SELECT no_rek, waktu, ref, nominal,\n         COUNT(*)     OVER w AS jumlah_10_menit,\n         SUM(nominal) OVER w AS total_10_menit\n  FROM mutasi\n  WHERE arah = 'D' AND kanal = 'MOBILE'\n  WINDOW w AS (PARTITION BY no_rek ORDER BY waktu\n               RANGE BETWEEN INTERVAL '10 minutes' PRECEDING AND CURRENT ROW)\n)\nSELECT no_rek, TO_CHAR(waktu, 'DD Mon HH24:MI') AS waktu, ref, jumlah_10_menit, total_10_menit\nFROM jendela\nWHERE jumlah_10_menit >= 3\nORDER BY no_rek, waktu;\n",
+  "catatan": "`RANGE` dengan INTERVAL mengukur jarak waktu, bukan jumlah baris; `ROWS 2 PRECEDING` akan ikut menghitung transaksi kemarin. TRF-07 (01:30) tidak ikut karena sudah lebih dari 10 menit sejak TRF-06. Setiap nominal sengaja di bawah 5 juta: aturan nominal tunggal tidak akan menangkap pola ini.",
+  "hasil": [
+   {
+    "kolom": [
+     "no_rek",
+     "waktu",
+     "ref",
+     "jumlah_10_menit",
+     "total_10_menit"
+    ],
+    "baris": [
+     [
+      "R-003",
+      "12 Mar 01:09",
+      "TRF-06",
+      "3",
+      "14700000.00"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p20-05",
+  "halaman": 20,
+  "nomor": 5,
+  "soal": "Cari rekening dormant per 30 September 2026: 180 hari tanpa aktivitas nasabah.",
+  "file": "labs/sql-practice/soal/p20/05.sql",
+  "bahasa": "sql",
+  "kode": "-- Dormant per 30 September 2026: 180 hari tanpa aktivitas NASABAH (biaya dan bunga dari sistem tidak dihitung)\nSELECT r.no_rek, n.nama,\n       MAX(m.waktu)::date                          AS aktivitas_nasabah,\n       DATE '2026-09-30' - COALESCE(MAX(m.waktu)::date, r.dibuka) AS hari_diam\nFROM rekening r\nJOIN nasabah n USING (cif)\nLEFT JOIN mutasi m ON m.no_rek = r.no_rek AND m.kanal <> 'SISTEM'   -- syarat di ON, bukan di WHERE\nGROUP BY r.no_rek, n.nama, r.dibuka\nHAVING DATE '2026-09-30' - COALESCE(MAX(m.waktu)::date, r.dibuka) >= 180\n   AND r.dibuka <= DATE '2026-09-30' - 180                           -- rekening baru tidak ikut\nORDER BY hari_diam DESC;\n",
+  "catatan": "R-004 terlihat aktif karena biaya administrasi bulanan, padahal nasabahnya terakhir bertransaksi 18 Februari. R-006 tidak pernah punya mutasi, sehingga dihitung sejak rekening dibuka. Bila syarat kanal dipindah ke WHERE, R-006 hilang dari hasil.",
+  "hasil": [
+   {
+    "kolom": [
+     "no_rek",
+     "nama",
+     "aktivitas_nasabah",
+     "hari_diam"
+    ],
+    "baris": [
+     [
+      "R-004",
+      "Dewi",
+      "2026-02-18",
+      "224"
+     ],
+     [
+      "R-006",
+      "Farid",
+      "NULL",
+      "199"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p20-06",
+  "halaman": 20,
+  "nomor": 6,
+  "soal": "Hitung nilai rupiah setiap transaksi valas dengan kurs yang berlaku pada tanggalnya (as-of join).",
+  "file": "labs/sql-practice/soal/p20/06.sql",
+  "bahasa": "sql",
+  "kode": "SELECT t.id, t.tanggal, t.mata_uang, t.jumlah, k.berlaku_mulai AS kurs_sejak, k.ke_idr,\n       ROUND(t.jumlah * k.ke_idr, 0) AS nilai_idr\nFROM transaksi_valas t\nLEFT JOIN LATERAL (                       -- kurs terakhir yang sudah berlaku pada tanggal transaksi\n  SELECT berlaku_mulai, ke_idr\n  FROM kurs\n  WHERE kurs.mata_uang = t.mata_uang AND kurs.berlaku_mulai <= t.tanggal\n  ORDER BY berlaku_mulai DESC\n  LIMIT 1\n) k ON TRUE\nORDER BY t.id;\n",
+  "catatan": "Transaksi 2 (15 Maret) memakai kurs 1 Maret, bukan kurs 16 Maret yang lebih baru. Transaksi SGD terjadi sebelum kurs pertama tersedia: LEFT JOIN LATERAL menampilkannya dengan nilai NULL supaya bisa ditindaklanjuti; CROSS JOIN LATERAL akan menghilangkannya diam-diam. Index `(mata_uang, berlaku_mulai)` dari primary key melayani pencarian ini.",
+  "hasil": [
+   {
+    "kolom": [
+     "id",
+     "tanggal",
+     "mata_uang",
+     "jumlah",
+     "kurs_sejak",
+     "ke_idr",
+     "nilai_idr"
+    ],
+    "baris": [
+     [
+      "1",
+      "2026-02-27",
+      "USD",
+      "100.00",
+      "2026-01-01",
+      "16000.00",
+      "1600000"
+     ],
+     [
+      "2",
+      "2026-03-15",
+      "USD",
+      "200.00",
+      "2026-03-01",
+      "16250.00",
+      "3250000"
+     ],
+     [
+      "3",
+      "2026-03-16",
+      "USD",
+      "50.00",
+      "2026-03-16",
+      "16400.00",
+      "820000"
+     ],
+     [
+      "4",
+      "2026-03-05",
+      "SGD",
+      "300.00",
+      "NULL",
+      "NULL",
+      "NULL"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p20-07",
+  "halaman": 20,
+  "nomor": 7,
+  "soal": "Hitung saldo rata-rata harian Maret 2026 per rekening beserta bunga 2% per tahun.",
+  "file": "labs/sql-practice/soal/p20/07.sql",
+  "bahasa": "sql",
+  "kode": "-- Saldo rata-rata harian Maret 2026 (dasar bunga tabungan): setiap hari dihitung, juga hari tanpa mutasi\nWITH hari AS (\n  SELECT d::date AS tanggal\n  FROM generate_series(DATE '2026-03-01', DATE '2026-03-31', INTERVAL '1 day') d\n), harian AS (\n  SELECT r.no_rek, h.tanggal,\n         COALESCE(SUM(CASE m.arah WHEN 'K' THEN m.nominal WHEN 'D' THEN -m.nominal END), 0) AS saldo_akhir_hari\n  FROM rekening r\n  CROSS JOIN hari h\n  LEFT JOIN mutasi m ON m.no_rek = r.no_rek AND m.waktu < h.tanggal + 1    -- semua mutasi sampai akhir hari itu\n  GROUP BY r.no_rek, h.tanggal\n)\nSELECT no_rek, COUNT(*) AS hari, ROUND(AVG(saldo_akhir_hari), 2) AS saldo_rata_rata,\n       ROUND(AVG(saldo_akhir_hari) * 0.02 * COUNT(*) / 365, 0) AS bunga_2_persen\nFROM harian\nGROUP BY no_rek\nORDER BY no_rek;\n",
+  "catatan": "Rata-rata langsung dari baris mutasi akan salah karena hari tanpa mutasi tidak terhitung; kalender dari generate_series mengisi semuanya. Untuk jutaan rekening, ganti join segitiga ini dengan saldo harian yang disimpan, atau window function atas mutasi harian.",
+  "hasil": [
+   {
+    "kolom": [
+     "no_rek",
+     "hari",
+     "saldo_rata_rata",
+     "bunga_2_persen"
+    ],
+    "baris": [
+     [
+      "R-001",
+      "31",
+      "5710080.65",
+      "9699"
+     ],
+     [
+      "R-002",
+      "31",
+      "2564516.13",
+      "4356"
+     ],
+     [
+      "R-003",
+      "31",
+      "38645161.29",
+      "65644"
+     ],
+     [
+      "R-004",
+      "31",
+      "989677.42",
+      "1681"
+     ],
+     [
+      "R-005",
+      "31",
+      "9354838.71",
+      "15890"
+     ],
+     [
+      "R-006",
+      "31",
+      "0.00",
+      "0"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p20-08",
+  "halaman": 20,
+  "nomor": 8,
+  "soal": "Hitung retensi kohort: dari nasabah yang bergabung di bulan X, berapa persen aktif di bulan ke-0, 1, dan 2?",
+  "file": "labs/sql-practice/soal/p20/08.sql",
+  "bahasa": "sql",
+  "kode": "WITH aktif AS (                              -- satu baris per nasabah per bulan aktif (aktivitas sistem tidak dihitung)\n  SELECT DISTINCT n.cif, DATE_TRUNC('month', n.bergabung)::date AS kohort,\n         (EXTRACT(YEAR FROM m.waktu) * 12 + EXTRACT(MONTH FROM m.waktu)\n          - EXTRACT(YEAR FROM n.bergabung) * 12 - EXTRACT(MONTH FROM n.bergabung))::int AS bulan_ke\n  FROM nasabah n\n  JOIN rekening r USING (cif)\n  JOIN mutasi m   USING (no_rek)\n  WHERE m.kanal <> 'SISTEM'\n), ukuran AS (                               -- penyebut dari tabel nasabah: yang tidak pernah aktif tetap dihitung\n  SELECT DATE_TRUNC('month', bergabung)::date AS kohort, COUNT(*) AS nasabah\n  FROM nasabah\n  GROUP BY 1\n)\nSELECT TO_CHAR(u.kohort, 'YYYY-MM') AS kohort, u.nasabah,\n       COUNT(a.cif) FILTER (WHERE bulan_ke = 0) * 100 / u.nasabah AS m0_persen,\n       COUNT(a.cif) FILTER (WHERE bulan_ke = 1) * 100 / u.nasabah AS m1_persen,\n       COUNT(a.cif) FILTER (WHERE bulan_ke = 2) * 100 / u.nasabah AS m2_persen\nFROM ukuran u\nLEFT JOIN aktif a USING (kohort)\nGROUP BY u.kohort, u.nasabah\nORDER BY u.kohort;\n",
+  "catatan": "Penyebutnya diambil dari tabel nasabah: Farid (kohort Maret) tidak pernah bertransaksi, sehingga M0 Maret hanya 50%. Bila penyebut dihitung dari nasabah yang aktif saja, bulan ke-0 selalu 100%. Angka 0 di bulan ke-2 bisa berarti \"semua berhenti\" atau \"bulannya belum lewat\": di laporan sungguhan, tampilkan hanya bulan yang datanya sudah lengkap.",
+  "hasil": [
+   {
+    "kolom": [
+     "kohort",
+     "nasabah",
+     "m0_persen",
+     "m1_persen",
+     "m2_persen"
+    ],
+    "baris": [
+     [
+      "2026-01",
+      "2",
+      "100",
+      "50",
+      "100"
+     ],
+     [
+      "2026-02",
+      "2",
+      "100",
+      "50",
+      "0"
+     ],
+     [
+      "2026-03",
+      "2",
+      "50",
+      "50",
+      "0"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p20-09",
+  "halaman": 20,
+  "nomor": 9,
+  "soal": "Proses transfer yang aman diulang: permintaan dengan kunci yang sama tidak boleh memindahkan uang dua kali.",
+  "file": "labs/sql-practice/soal/p20/09.sql",
+  "bahasa": "sql",
+  "kode": "CREATE TABLE permintaan_transfer (\n  kunci_idempotensi TEXT PRIMARY KEY, dari TEXT NOT NULL, ke TEXT NOT NULL, nominal NUMERIC(14, 2) NOT NULL\n);\n\n-- Kiriman pertama: permintaan dicatat dan kedua saldo berubah dalam satu statement\nWITH baru AS (\n  INSERT INTO permintaan_transfer VALUES ('TRX-9001', 'R-001', 'R-002', 500000)\n  ON CONFLICT (kunci_idempotensi) DO NOTHING\n  RETURNING dari, ke, nominal\n), gerak AS (\n  SELECT dari AS no_rek, -nominal AS delta FROM baru\n  UNION ALL\n  SELECT ke, nominal FROM baru\n)\nUPDATE rekening r SET saldo = r.saldo + g.delta\nFROM gerak g\nWHERE r.no_rek = g.no_rek\nRETURNING r.no_rek, g.delta, r.saldo;\n\n-- Aplikasi mengulang karena timeout: kunci sama, tidak ada baris yang berubah\nWITH baru AS (\n  INSERT INTO permintaan_transfer VALUES ('TRX-9001', 'R-001', 'R-002', 500000)\n  ON CONFLICT (kunci_idempotensi) DO NOTHING\n  RETURNING dari, ke, nominal\n), gerak AS (\n  SELECT dari AS no_rek, -nominal AS delta FROM baru\n  UNION ALL\n  SELECT ke, nominal FROM baru\n)\nUPDATE rekening r SET saldo = r.saldo + g.delta\nFROM gerak g\nWHERE r.no_rek = g.no_rek\nRETURNING r.no_rek, g.delta, r.saldo;\n\nSELECT no_rek, saldo FROM rekening WHERE no_rek IN ('R-001', 'R-002') ORDER BY no_rek;\n",
+  "catatan": "CTE `baru` hanya mengembalikan baris saat kunci belum pernah dipakai, sehingga UPDATE pada kiriman kedua tidak menemukan apa pun. CHECK (saldo >= 0) membatalkan seluruh statement bila dana kurang, termasuk catatan permintaannya. Di aplikasi, periksa juga isinya: kunci yang sama dengan nominal berbeda adalah kesalahan pemanggil dan harus ditolak, bukan dianggap sukses.",
+  "hasil": [
+   {
+    "kolom": [
+     "no_rek",
+     "delta",
+     "saldo"
+    ],
+    "baris": [
+     [
+      "R-001",
+      "-500000.00",
+      "4012500.00"
+     ],
+     [
+      "R-002",
+      "500000.00",
+      "3200000.00"
+     ]
+    ]
+   },
+   {
+    "kolom": [
+     "no_rek",
+     "delta",
+     "saldo"
+    ],
+    "baris": []
+   },
+   {
+    "kolom": [
+     "no_rek",
+     "saldo"
+    ],
+    "baris": [
+     [
+      "R-001",
+      "4012500.00"
+     ],
+     [
+      "R-002",
+      "3200000.00"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p20-10",
+  "halaman": 20,
+  "nomor": 10,
+  "soal": "Buat laporan volume transaksi per bulan dan segmen lengkap dengan subtotal, kontribusi, dan pertumbuhan bulanan.",
+  "file": "labs/sql-practice/soal/p20/10.sql",
+  "bahasa": "sql",
+  "kode": "WITH bulanan AS (\n  SELECT DATE_TRUNC('month', m.waktu)::date AS bulan, n.segmen,\n         COUNT(*) AS transaksi, SUM(m.nominal) AS volume\n  FROM mutasi m\n  JOIN rekening r USING (no_rek)\n  JOIN nasabah  n USING (cif)\n  WHERE m.kanal <> 'SISTEM' AND m.waktu < DATE '2026-05-01'\n  GROUP BY 1, 2\n), laporan AS (\n  SELECT bulan, segmen, SUM(transaksi) AS transaksi, SUM(volume) AS volume, GROUPING(segmen) AS subtotal\n  FROM bulanan\n  GROUP BY GROUPING SETS ((bulan, segmen), (bulan))          -- rincian + subtotal per bulan\n)\nSELECT TO_CHAR(bulan, 'YYYY-MM') AS bulan,\n       CASE subtotal WHEN 1 THEN 'SEMUA SEGMEN' ELSE segmen END AS segmen,\n       transaksi, volume,\n       ROUND(100 * volume / SUM(volume) FILTER (WHERE subtotal = 0) OVER (PARTITION BY bulan), 1) AS persen_bulan,\n       ROUND(100 * (volume - LAG(volume) OVER w) / NULLIF(LAG(volume) OVER w, 0), 1) AS mom_persen\nFROM laporan\nWINDOW w AS (PARTITION BY subtotal, segmen ORDER BY bulan)\nORDER BY bulan, subtotal, segmen;\n",
+  "catatan": "`GROUPING(segmen)` membedakan baris subtotal dari segmen yang bernilai NULL. `FILTER (WHERE subtotal = 0)` mencegah subtotal ikut dijumlahkan dalam penyebut persen. `LAG` membaca baris sebelumnya, bukan bulan sebelumnya: segmen prioritas tidak punya transaksi di Januari sehingga pertumbuhan Februari kosong.",
+  "hasil": [
+   {
+    "kolom": [
+     "bulan",
+     "segmen",
+     "transaksi",
+     "volume",
+     "persen_bulan",
+     "mom_persen"
+    ],
+    "baris": [
+     [
+      "2026-01",
+      "retail",
+      "2",
+      "8000000.00",
+      "100.0",
+      "NULL"
+     ],
+     [
+      "2026-01",
+      "SEMUA SEGMEN",
+      "2",
+      "8000000.00",
+      "100.0",
+      "NULL"
+     ],
+     [
+      "2026-02",
+      "prioritas",
+      "1",
+      "50000000.00",
+      "96.2",
+      "NULL"
+     ],
+     [
+      "2026-02",
+      "retail",
+      "2",
+      "2000000.00",
+      "3.8",
+      "-75.0"
+     ],
+     [
+      "2026-02",
+      "SEMUA SEGMEN",
+      "3",
+      "52000000.00",
+      "100.0",
+      "550.0"
+     ],
+     [
+      "2026-03",
+      "prioritas",
+      "5",
+      "27600000.00",
+      "87.3",
+      "-44.8"
+     ],
+     [
+      "2026-03",
+      "retail",
+      "4",
+      "4000000.00",
+      "12.7",
+      "100.0"
+     ],
+     [
+      "2026-03",
+      "SEMUA SEGMEN",
+      "9",
+      "31600000.00",
+      "100.0",
+      "-39.2"
+     ],
+     [
+      "2026-04",
+      "prioritas",
+      "1",
+      "1000000.00",
+      "50.0",
+      "-96.4"
+     ],
+     [
+      "2026-04",
+      "retail",
+      "1",
+      "1000000.00",
+      "50.0",
+      "-75.0"
+     ],
+     [
+      "2026-04",
+      "SEMUA SEGMEN",
+      "2",
+      "2000000.00",
+      "100.0",
+      "-93.7"
      ]
     ]
    }

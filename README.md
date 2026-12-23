@@ -19,7 +19,7 @@ dan tiap dokumen sumber menjadi **track** (submodul) di dalam kurikulumnya.
 | **PHP & Laravel** | PHP Dasar · Laravel Dasar · Laravel Lanjutan · Proyek | php.net, dokumentasi Laravel, Pest |
 | **Mobile: Flutter & Cross-Platform** | Fondasi (+ Dart 3, async Dart) · Membangun Aplikasi (+ Pigeon, go_router, Firebase) · Menuju Produksi (+ aksesibilitas, lokalisasi, flavors & CI/CD) · Roadmap Senior Mobile (12 Bulan) | Flutter-Panduan-Lengkap, 02-Mobile-Fase1…4 |
 | **Swift & iOS** | Swift Dasar · Swift Concurrency · SwiftUI | swift.org, Apple Developer Documentation |
-| **Database & SQL** | Konsep Database · SQL: Pemula sampai Mahir · SQL Master Practice: 170 Soal Teruji · SQL Notes (Referensi Cepat) · NoSQL & Database Modern | SQL-Pemula-sampai-Mahir, Panduan_Belajar_Database_SQL_NoSQL, SQL Notes.pdf, SQL Master Practice Book |
+| **Database & SQL** | Konsep Database · SQL: Pemula sampai Mahir · SQL Master Practice: 180 Soal Teruji · SQL Notes (Referensi Cepat) · NoSQL & Database Modern | SQL-Pemula-sampai-Mahir, Panduan_Belajar_Database_SQL_NoSQL, SQL Notes.pdf, SQL Master Practice Book |
 | **Distributed System** | Roadmap 12 Bulan · System Design dalam 12 Baris (+ Lab Flash Sale & latihan insiden) · Arsitektur & Performa Sistem (+ 14 Microservices Design Patterns) · Distributed System dengan Spring Boot | 04-SysDesign-Fase1…4, Panduan-Arsitektur-dan-Performa-Sistem, E-Book Arsitektur & Performa Sistem Enterprise.pdf (bagian baru), Microservices Design Pattern.pdf, Panduan_Distributed_System_Spring_Boot |
 | **Low Level Design** | Peta Roadmap · Low-Level & Systems Programming · Database Internals & Search · Concurrency & Distributed Lanjutan · Green & Sustainable Computing | 00-Roadmap-Teknis-Lanjutan-Overview, 05-LowLevel-Fase1…4, 06-DBInternals-Fase1…4, 00-Roadmap-ConcDist-Green-Overview, 07-ConcDist-Fase1…4, 08-GreenComputing-Fase1…4 |
 | **Cloud & DevOps** | AWS untuk Java Developer · Docker · Kubernetes · Platform Engineering & SRE | AWS Roadmap (HTML), Docker-Kubernetes + Modul DevOps V2.pdf (bagian baru), Panduan_Backend_Platform_Engineering |
@@ -321,15 +321,20 @@ compact source file, module import). Bagian ini menunggu JDK 25 untuk verifikasi
 Materi ada di [`src/data/java-roadmap-bahasa.ts`](src/data/java-roadmap-bahasa.ts) dan
 [`src/data/java-roadmap-platform.ts`](src/data/java-roadmap-platform.ts).
 
-### SQL Master Practice: 170 soal teruji (9 Desember 2026)
+### SQL Master Practice: 180 soal teruji dan pendalaman teori (9 dan 23 Desember 2026)
 
-Masukan: e-book "SQL Master Practice Book" (19 halaman, 170 soal latihan, dari SELECT dasar sampai 5NF). Buku ini berisi
-soal tanpa solusi yang teruji, jadi isinya dijadikan track latihan tersendiri di kurikulum Database & SQL, tepat setelah
-"SQL: Pemula sampai Mahir". Teori yang sudah ada (SELECT, WHERE, JOIN, subquery, window function, index, transaksi,
-normalisasi) tidak ditulis ulang; setiap modul menautkan modul teori lama.
+Masukan: e-book "180 SQL Problems + Solutions" / "SQL Master Practice Book" (halaman 01–19; halaman 20 tidak ada di gambar
+yang tersedia). Setiap halamannya berisi bagian konsep dan bagian latihan, dan keduanya diolah dengan cara berbeda:
 
-| Modul | Soal | Isi |
+- **Latihan** (170 soal) menjadi track tersendiri, tepat setelah "SQL: Pemula sampai Mahir", sejak 9 Desember. Pada
+  23 Desember track ini ditambah *Peta Buku & Daftar Koreksi* dan *Practice 20: Integrasi Perbankan*, yaitu 10 soal buatan
+  playbook ini.
+- **Konsep** digabung ke modul teori yang sudah ada, karena topiknya sama. Hanya enam topik yang belum punya tempat
+  menjadi modul baru.
+
+| Modul latihan | Soal | Isi |
 |---|---|---|
+| Peta Buku & Daftar Koreksi | – | Halaman buku ke modul, cara memeriksa jawaban sendiri, 42 koreksi terhadap buku beserta buktinya |
 | Practice 1–2: Dasar, Filter & Agregasi | 18 | Filter, NULL, CASE, GROUP BY/HAVING, agregasi bersyarat, data seri dan yatim |
 | Practice 3–4: JOIN, Subquery & Set Operation | 17 | Semua jenis JOIN, subquery terkorelasi, EXISTS, set operation, jebakan NOT IN dengan NULL |
 | Practice 5–6: Window Function & SQL Analitik | 16 | Ranking, top-N per grup, LAG/LEAD, jebakan frame LAST_VALUE, MoM/YoY, login berturut-turut |
@@ -340,30 +345,55 @@ normalisasi) tidak ditulis ulang; setiap modul menautkan modul teori lama.
 | Practice 15: Desain Database & FD | 10 | Anomali dibuktikan dengan SQL, closure, aksioma Armstrong, minimal cover |
 | Practice 16–17: Kunci Kandidat, 1NF–3NF | 20 | Kunci kandidat, partial dan transitive dependency, normalisasi tiga kasus sampai 3NF |
 | Practice 18–19: BCNF, 4NF & 5NF | 20 | Dekomposisi BCNF, preservasi dependensi, chase, MVD dan JD dengan bukti SQL tanpa baris palsu |
+| Practice 20: Integrasi Perbankan | 10 | Rekening koran, rekonsiliasi, angsuran anuitas, debit beruntun, rekening dormant, kurs as-of, saldo rata-rata harian, retensi, transfer yang aman diulang, laporan subtotal |
+
+| Modul teori | Perubahan 23 Desember |
+|---|---|
+| Functional Dependency & Kunci Kandidat *(baru)* | Closure, kunci kandidat, minimal cover, menguji FD dengan SQL |
+| BCNF, 4NF & 5NF *(baru)* | Lossless, uji chase, menjaga dependensi, MVD, join dependency |
+| EXPLAIN & Biaya Query *(baru)* | Membaca rencana, menghitung biaya sendiri, statistik basi, `work_mem`, padanan MySQL dan SQL Server |
+| Optimasi JOIN & Query *(baru)* | Tiga algoritma JOIN, kondisi yang bisa memakai index, penulisan ulang yang diam-diam mengubah hasil |
+| Database Besar *(baru)* | Partisi, pruning, arsip, BRIN, cache, sharding dan pemindahan datanya |
+| Performa di Produksi *(baru)* | `pg_stat_statements`, ukuran pool, N+1, batas waktu, migrasi tanpa menahan aplikasi, replika baca |
+| 16 modul lama, dari DDL sampai Transaksi | Contoh teruji untuk konsep yang belum ada, kuis, dan perbaikan kode atau pernyataan yang keliru |
+| Transaksi & Konkurensi | Rekaman dua sesi PostgreSQL 17.7: lost update, write skew, deadlock, antrean, idempotency |
+| Lampiran A, B, dan D | Pola siap pakai, perbedaan dialek yang mengubah hasil, tabel kode error PostgreSQL |
+| SQL Notes (Referensi Cepat) | Pernyataan keliru diperbaiki di tempat, misalnya FULL JOIN tiruan yang menggandakan baris |
 
 Verifikasi di [`labs/sql-practice`](labs/sql-practice) (Node.js 22.18+, PGlite 0.6.1 = PostgreSQL 19.0, tanpa Docker):
-- 139 soal SQL/YAML berupa berkas `soal/pXX/NN.sql`. Sebanyak 138 dijalankan dan hasilnya dibekukan di `soal/hasil.json`;
-  dua di antaranya hanya dicek bisa jalan karena keluarannya bergantung pada kondisi server. Satu berkas YAML adalah
-  konfigurasi connection pool.
+- 149 soal SQL/YAML berupa berkas `soal/pXX/NN.sql`. Hasilnya dibekukan di `soal/hasil.json`; dua di antaranya hanya dicek
+  bisa jalan karena keluarannya bergantung pada kondisi server. 31 soal teori (closure, kunci, bentuk normal, chase)
+  dihitung oleh `src/normalisasi.ts`.
+- 98 contoh konsep di `konsep/`, termasuk contoh yang memang harus gagal beserta kode error-nya.
+- 15 skenario dua sesi di `dua-sesi/`, dijalankan di cluster PostgreSQL sementara. Butuh PostgreSQL yang terpasang; tanpa
+  itu tesnya dilewati.
 - Soal performa memakai dataset 570 ribu baris yang dibuat deterministik, dengan statistik sampel penuh, sehingga
   rencana EXPLAIN di modul sama di setiap run.
-- 31 soal teori (closure, kunci kandidat, minimal cover, bentuk normal, dekomposisi, chase) dihitung oleh
-  `src/normalisasi.ts`.
-- Total 36 test di `npm test`: snapshot semua hasil, klaim kunci per soal, jawaban teori, dan jumlah round trip N+1.
-- 144 blok kode di modul identik dengan file lab, dan 40 soal kuis baru (SQP-01 sampai SQP-40) punya pilihan ganda.
+- `npm run coba -- 7.2 jawaban.sql` membandingkan jawaban sendiri dengan solusinya.
+- 67 test di `npm test`. 253 blok kode di modul identik dengan file lab, dan 106 soal kuis (SQP-01 sampai SQP-46,
+  SQK-01 sampai SQK-60) punya pilihan ganda.
 
-Koreksi terhadap sumber (ditulis sebagai callout di modul):
+Koreksi terhadap buku ditulis sebagai callout di modulnya dan dirangkum di *Peta Buku & Daftar Koreksi*. Yang terpenting:
+- Beberapa "optimasi" di buku mengubah hasil: `UPPER(name) = 'AMIT'` menjadi `name = 'Amit'`, membuang INNER JOIN yang
+  kolomnya tidak dipakai, dan `salary > 54545` sebagai ganti `salary * 1.1 > 60000`.
+- `ROWS BETWEEN 2 PRECEDING` menghitung tiga baris, bukan tiga hari.
+- Di PostgreSQL, IN dan EXISTS menghasilkan rencana yang sama, begitu juga DISTINCT dan GROUP BY.
 - Contoh "Minimal Candidate Keys": untuk A → B, B → C, AC → D, kuncinya {A}, bukan {A, C}.
-- Di PostgreSQL, DISTINCT dan GROUP BY menghasilkan rencana identik. IN dan EXISTS juga sering menjadi semi join yang sama.
-- Kolom EXPLAIN, `CREATE CLUSTERED INDEX`, DMV, Index Seek, dan sintaks partisi di sumber adalah format MySQL atau
-  SQL Server. Query cache MySQL sudah dihapus sejak 8.0.
+- `CREATE CLUSTERED INDEX`, DMV, `type = ALL`, dan sintaks partisi di buku adalah milik MySQL atau SQL Server. Query cache
+  MySQL sudah dihapus sejak 8.0.
 
 Perilaku PostgreSQL 18/19 yang terlihat di rencana lab dan ikut dijelaskan: skip scan, penghapusan LEFT JOIN, outer join
 reduction, OR menjadi `= ANY`, NOT IN menjadi anti join hanya bila kolomnya NOT NULL, eager aggregation, dan Memoize.
 
-Materi ada di [`src/data/sql-practice.ts`](src/data/sql-practice.ts),
-[`src/data/sql-practice-2.ts`](src/data/sql-practice-2.ts), dan [`src/data/sql-practice-kit.ts`](src/data/sql-practice-kit.ts).
-Solusi dan hasil soal SQL diekspor dari lab ke `src/data/sql-practice-soal.json` dengan `npm run ekspor` di folder lab.
+Pengayaan modul lama tidak mengubah `gen/sql.json`: `perkaya()` di
+[`src/data/sql-pendalaman-kit.ts`](src/data/sql-pendalaman-kit.ts) menyisipkan blok setelah judul tertentu atau mengganti teks
+lama, dan build gagal bila judul atau teksnya sudah berubah. Isinya ada di
+[`sql-pendalaman.ts`](src/data/sql-pendalaman.ts) dan [`sql-pendalaman-2.ts`](src/data/sql-pendalaman-2.ts); modul baru di
+[`sql-normalisasi.ts`](src/data/sql-normalisasi.ts) dan [`sql-lanjutan.ts`](src/data/sql-lanjutan.ts); track latihan di
+[`sql-practice.ts`](src/data/sql-practice.ts), [`sql-practice-2.ts`](src/data/sql-practice-2.ts),
+[`sql-practice-3.ts`](src/data/sql-practice-3.ts), dan [`sql-practice-kit.ts`](src/data/sql-practice-kit.ts).
+SQL dan hasilnya diekspor dari lab ke `src/data/sql-practice-soal.json` dan `src/data/sql-konsep.json` dengan
+`npm run ekspor` di folder lab.
 
 ### Thread pool di sistem pembayaran (9 Desember 2026)
 
@@ -595,8 +625,8 @@ Blok dibuat dengan helper bersama di `src/data/lesson-kit.ts`.
   hanya bagian yang belum ada di versi lama yang ditambahkan ke modul topik yang sama, dengan judul *Pembaruan …*.
 - 23 soal *Coding Interview in Java* yang juga ada di track soal Java tetap ditampilkan (solusinya berbeda) dan diberi
   tautan ke modul lamanya.
-- Buku latihan soal (SQL Master Practice) menjadi track soal tersendiri. Teori yang soalnya uji tidak ditulis ulang;
-  modulnya menautkan modul teori yang sudah ada.
+- Buku yang berisi konsep dan latihan (SQL Master Practice) dipisah: latihannya menjadi track soal tersendiri, sedangkan
+  konsepnya memperkaya modul teori yang sudah ada. Modul baru hanya untuk topik yang belum punya tempat.
 - Buku konsep yang sebagian besar babnya sudah tercakup (Multithreading in Java) tidak dijadikan track sendiri. Modul
   pertamanya memuat peta bab ke modul lama, dan hanya celahnya yang ditulis sebagai modul baru.
 
@@ -637,9 +667,9 @@ tujuannya dalam URL, sehingga tetap bekerja saat dimuat ulang dan menggunakan to
 Soal tidak lagi ditampilkan di halaman materi. Setiap blok soal di modul diganti kartu ringkas (jumlah soal, status
 Paham/Ulangi, hasil kuis) yang membuka halaman latihan `#latihan.<kurikulum>[.<modul>|.track-<slug>]`:
 
-- **Flashcard** untuk semua 1.538 soal: balik kartu (`Spasi`), pindah (`←`/`→`), nilai **Ulangi** (`1`) atau **Paham** (`2`),
+- **Flashcard** untuk semua soal (1.982 per 23 Desember 2026): balik kartu (`Spasi`), pindah (`←`/`→`), nilai **Ulangi** (`1`) atau **Paham** (`2`),
   filter Semua/Belum dinilai/Ulangi/Paham, dan urutan acak.
-- **Kuis pilihan ganda berskor** untuk semua 1.538 soal (lihat bagian berikut): pilih sumber soal (semua, belum dijawab, salah terakhir),
+- **Kuis pilihan ganda berskor** untuk semua soal (lihat bagian berikut): pilih sumber soal (semua, belum dijawab, salah terakhir),
   jumlah (10/20/semua), dan urutan. Jawaban langsung dinilai dengan pembahasan, ada timer, dan hasil akhir menampilkan skor,
   persentase, waktu rata-rata per soal, serta daftar soal yang salah. Jawaban benar otomatis ditandai Paham, salah ditandai
   Ulangi. Skor terakhir dan terbaik per cakupan tersimpan.
@@ -728,8 +758,10 @@ src/
     php.ts, cpp.ts, swift.ts                       Kurikulum tulisan tangan: Jalur Belajar, Git & Shell, Web & Keamanan, Kotlin, C# & .NET, PHP & Laravel, C & C++, Swift & iOS
     html-css.ts, interview-languages.ts, system-design-interview.ts   HTML & CSS Dasar, interview per bahasa, system design interview
     hackerrank-dana.ts, hackerrank-dana-*.ts       Track Tes HackerRank DANA (kit soal, Section 1–4, coding, modul Lead, simulasi)
-    sql-practice.ts, sql-practice-2.ts, sql-practice-kit.ts
-    sql-practice-soal.json  Track SQL Master Practice; JSON diekspor dari labs/sql-practice (jangan diedit manual)
+    sql-practice.ts, sql-practice-2.ts, sql-practice-3.ts, sql-practice-kit.ts   Track SQL Master Practice
+    sql-pendalaman.ts, sql-pendalaman-2.ts, sql-pendalaman-kit.ts   Pengayaan dan koreksi modul teori di gen/sql.json
+    sql-normalisasi.ts, sql-lanjutan.ts    Enam modul teori SQL baru
+    sql-practice-soal.json, sql-konsep.json   Diekspor dari labs/sql-practice (jangan diedit manual)
   assets/                 Dua slide asli Belajar_Hacktiv8 (WebP)
 public/media/             Gambar halaman & ilustrasi (greedy/, rag/, stanford/, coding-interview/, reactjs/, sql-notes/,
                           api-testing-ci/, api-testing-bdd/, microservices-patterns/), dirujuk sebagai media/...

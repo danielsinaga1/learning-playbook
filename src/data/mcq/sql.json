@@ -238,5 +238,401 @@
   "Multivalued dependency yang sisi kirinya bukan superkey, seperti Student →→ Hobby pada relasi",
   "FD transitif yang masih tersisa setelah seluruh dekomposisi BCNF selesai dilakukan",
   "Kolom multi-nilai yang tersimpan sebagai array di dalam satu baris tabel yang sama"
+ ],
+ "SQK-01": [
+  "2 baris dan 1, karena `COUNT(DISTINCT kode)` tidak menghitung NULL",
+  "2 baris dan 2, karena keduanya memperlakukan NULL sebagai satu nilai",
+  "1 baris dan 1, karena `DISTINCT` membuang baris yang bernilai NULL",
+  "3 baris dan 1, karena setiap NULL dianggap berbeda dari NULL yang lain"
+ ],
+ "SQK-02": [
+  "`WHERE` diproses sebelum `SELECT`, sedangkan `ORDER BY` sesudahnya",
+  "`ORDER BY` membaca alias dari katalog, sedangkan `WHERE` hanya membaca index",
+  "Alias di `WHERE` harus ditulis di dalam tanda kutip ganda agar dikenali",
+  "`WHERE` hanya menerima kolom yang punya index atau menjadi bagian dari kunci"
+ ],
+ "SQK-03": [
+  "`a = 1 OR (a = 2 AND b > 10)`",
+  "`(a = 1 OR a = 2) AND b > 10`",
+  "`a = 1 OR a = (2 AND b > 10)`",
+  "Ditolak dengan error, karena `AND` dan `OR` wajib dipisah kurung"
+ ],
+ "SQK-04": [
+  "Batas akhirnya dibaca sebagai 31 Maret pukul 00.00",
+  "`BETWEEN` tidak menyertakan nilai batas atas, jadi tanggal 31 selalu terbuang",
+  "Zona waktu server menggeser semua transfer tanggal 31 ke tanggal 1 April",
+  "Nilai teks di `BETWEEN` dibandingkan menurut abjad, bukan menurut waktu"
+ ],
+ "SQK-05": [
+  "`OFFSET 80`, dan yang tampil pertama adalah baris ke-81",
+  "`OFFSET 100`, dan yang tampil pertama adalah baris ke-101",
+  "`OFFSET 80`, dan yang tampil pertama adalah baris ke-80",
+  "`OFFSET 81`, dan yang tampil pertama adalah baris ke-81"
+ ],
+ "SQK-06": [
+  "Sebagian baris bertanggal sama terlewat; tambahkan kolom unik ke urutan dan kondisinya",
+  "Halaman berikutnya mengulang semua baris halaman sebelumnya; ganti `>` dengan `>=`",
+  "Query-nya ditolak karena `tanggal` tidak unik; buat unique index pada `tanggal` dulu",
+  "Urutannya acak di setiap halaman; ganti keyset dengan `OFFSET` agar urutannya tetap sama"
+ ],
+ "SQK-07": [
+  "Pembagian bilangan bulat; tulis `100.0 * gagal / NULLIF(total, 0)`",
+  "Perkalian dikerjakan lebih dulu; tulis `(gagal / total) * 100` dengan kurung",
+  "Hasilnya dibulatkan ke bawah; bungkus semuanya dengan `ROUND(..., 2)`",
+  "Kolom `gagal` bernilai NULL; bungkus dengan `COALESCE(gagal, 0)`"
+ ],
+ "SQK-08": [
+  "PostgreSQL menghasilkan `Andi`, MySQL menghasilkan NULL",
+  "PostgreSQL menghasilkan NULL, MySQL menghasilkan `Andi`",
+  "Keduanya menghasilkan NULL, karena NULL menular ke seluruh hasil",
+  "Keduanya menghasilkan `Andi`, karena `CONCAT` melewati argumen NULL"
+ ],
+ "SQK-09": [
+  "`COUNT(*)` menghasilkan 0 dan `SUM(nominal)` menghasilkan NULL",
+  "Keduanya menghasilkan 0, karena tidak ada nilai yang dihitung",
+  "Keduanya menghasilkan NULL, karena tidak ada baris yang masuk ke kelompok",
+  "Hasilnya 0 baris, karena agregat butuh sedikitnya satu baris masukan"
+ ],
+ "SQK-10": [
+  "`COUNT` menghitung semua nilai yang bukan NULL, termasuk 0",
+  "`CASE` di dalam agregat selalu mengembalikan TRUE untuk setiap baris",
+  "`COUNT` menjumlahkan nilainya, sehingga perlu diganti dengan `COUNT(DISTINCT ...)`",
+  "`ELSE 0` membuat kondisi `status = 'batal'` tidak pernah diperiksa"
+ ],
+ "SQK-11": [
+  "Data yang kotanya memang NULL ikut dilabeli TOTAL oleh `COALESCE`",
+  "`COALESCE` tidak boleh dipakai pada kolom yang ada di `GROUP BY ROLLUP`",
+  "`GROUPING` menghitung subtotal lebih cepat karena tidak membaca ulang tabel",
+  "`COALESCE` mengubah nilai subtotalnya menjadi 0, bukan hanya labelnya"
+ ],
+ "SQK-12": [
+  "6 baris",
+  "2 baris",
+  "3 baris",
+  "5 baris"
+ ],
+ "SQK-13": [
+  "`ps.id` bernilai NULL pada baris itu, jadi syarat `JOIN` berikutnya tidak terpenuhi",
+  "`LEFT JOIN` hanya boleh dipakai satu kali dan harus ditulis paling akhir di `FROM`",
+  "Optimizer menukar urutan tabelnya, sehingga `LEFT JOIN` dijalankan paling akhir",
+  "Tabel `detail_pesanan` tidak punya index pada `pesanan_id`, sehingga barisnya dilewati"
+ ],
+ "SQK-14": [
+  "Dua tabel anak saling mengalikan baris; ringkas masing-masing dulu, baru gabungkan",
+  "Ada pembayaran yang tercatat dua kali; pasang `DISTINCT` di dalam `SUM` pembayarannya",
+  "`JOIN`-nya memakai index yang salah; ganti dengan `LEFT JOIN` ke kedua tabel",
+  "`GROUP BY`-nya kurang lengkap; tambahkan kolom barang ke dalam `GROUP BY`"
+ ],
+ "SQK-15": [
+  "`EXCEPT` menghasilkan 0 baris, `EXCEPT ALL` menghasilkan dua baris berisi 1",
+  "`EXCEPT` menghasilkan satu baris berisi 1, `EXCEPT ALL` menghasilkan dua baris",
+  "Keduanya menghasilkan 0 baris, karena nilai 1 ada di kedua tabel",
+  "Keduanya menghasilkan dua baris berisi 1, karena hanya satu baris yang terhapus"
+ ],
+ "SQK-16": [
+  "Baris tambahan di hasil baru tidak terlihat dari arah itu",
+  "`EXCEPT` hanya membandingkan kolom pertama dari kedua hasil",
+  "`EXCEPT` menganggap dua NULL berbeda, jadi selalu ada selisih",
+  "Urutan barisnya bisa berbeda, sehingga `EXCEPT` tidak bisa dipakai"
+ ],
+ "SQK-17": [
+  "`ALL` pada himpunan kosong bernilai TRUE",
+  "`ALL` pada himpunan kosong bernilai NULL, dan NULL diloloskan oleh `WHERE`",
+  "Subquery kosong dianggap 0, dan semua harga lebih besar daripada 0",
+  "PostgreSQL mengganti subquery yang kosong dengan harga terkecil di tabel"
+ ],
+ "SQK-18": [
+  "`IN` dan `EXISTS` setara; untuk \"yang tidak punya pasangan\" pakai `NOT EXISTS`",
+  "`EXISTS` untuk tabel besar, `IN` untuk tabel kecil, `NOT IN` untuk \"yang tidak punya pasangan\"",
+  "Ketiganya setara, termasuk saat subquery-nya memuat NULL",
+  "`IN` selalu lebih cepat daripada `EXISTS`, karena subquery-nya hanya dihitung satu kali"
+ ],
+ "SQK-19": [
+  "`DATE + INTERVAL` bertipe `TIMESTAMP`, sedangkan bagian awalnya bertipe `DATE`",
+  "`INTERVAL` tidak boleh dipakai di bagian rekursif tanpa fungsi `generate_series`",
+  "Bagian rekursifnya tidak punya `LIMIT`, sehingga dianggap berputar tanpa akhir",
+  "`WITH RECURSIVE` hanya menerima kolom bertipe angka sebagai penghitung"
+ ],
+ "SQK-20": [
+  "Ya, semua bagian membaca keadaan data sebelum perubahan",
+  "Tidak, karena bagian yang menghapus selalu dijalankan lebih dulu",
+  "Tidak, karena tabelnya terkunci sampai penghapusan selesai",
+  "Tergantung urutannya: bagian yang ditulis di bawah melihat hasil bagian di atasnya"
+ ],
+ "SQK-21": [
+  "3, 3, 2, dan 2",
+  "2, 2, 3, dan 3",
+  "3, 3, 3, dan 1",
+  "4, 2, 2, dan 2"
+ ],
+ "SQK-22": [
+  "Frame bawaannya memasukkan semua baris bertanggal sama sekaligus",
+  "`SUM() OVER` menghitung per tanggal karena tidak ada `PARTITION BY`",
+  "Kolom `tanggal` tidak menyimpan jam, jadi salah satu mutasinya dilewati",
+  "Window function dijalankan sebelum `WHERE`, jadi mutasinya belum lengkap"
+ ],
+ "SQK-23": [
+  "Juli dibandingkan dengan April; lengkapi dulu deret bulannya dan isi dengan 0",
+  "Juli menghasilkan NULL; bungkus hasil `LAG` dengan `COALESCE(..., 0)`",
+  "Mei dan Juni muncul dengan pertumbuhan 0; saring keduanya di `WHERE` lebih dulu",
+  "`LAG` menghasilkan error; ganti dengan `LEAD` yang dibaca dari belakang"
+ ],
+ "SQK-24": [
+  "Saat ada hari tanpa baris, atau lebih dari satu baris per hari",
+  "Saat `ORDER BY`-nya memakai kolom tanggal, bukan kolom waktu",
+  "Saat nilainya memuat desimal, karena `ROWS` membulatkan setiap baris",
+  "Tidak pernah; `ROWS 6 PRECEDING` selalu berarti tujuh hari kalender"
+ ],
+ "SQK-25": [
+  "`REFRESH` biasa mengunci pembacanya; buat unique index lalu pakai `CONCURRENTLY`",
+  "View-nya kehilangan index setiap kali disegarkan; jalankan `REINDEX` sesudahnya",
+  "Query dasbornya memakai snapshot lama; naikkan isolation level-nya ke `SERIALIZABLE`",
+  "Memorinya tidak cukup; ganti materialized view itu dengan view biasa"
+ ],
+ "SQK-26": [
+  "2NF; pindahkan ke tabel `produk (kode_produk, nama_produk)`",
+  "1NF; ubah `nama_produk` menjadi kolom bertipe array",
+  "3NF; tambahkan `nama_produk` ke dalam primary key tabel itu",
+  "BCNF; hapus `kode_produk`, karena sudah diwakili `nama_produk`"
+ ],
+ "SQK-27": [
+  "Otomatis 2NF, tetapi 3NF tetap harus diperiksa",
+  "Otomatis 2NF dan 3NF, karena tidak ada kunci gabungan",
+  "Otomatis 3NF, tetapi 2NF tetap harus diperiksa",
+  "Tidak ada yang otomatis; keduanya harus diperiksa dari awal"
+ ],
+ "SQK-28": [
+  "Unique index parsial pada `no_rekening` dengan syarat `peran = 'utama'`",
+  "`CHECK (peran = 'utama')` pada kolom `peran` di tabel `pemilik_rekening`",
+  "`UNIQUE (no_rekening, cif)` pada tabel `pemilik_rekening`",
+  "`SELECT` lebih dulu di aplikasi, lalu `INSERT` bila belum ada pemilik utama"
+ ],
+ "SQK-29": [
+  "Tidak; nilai yang jarang tetap bisa memakai index",
+  "Ya; kolom dengan kurang dari 10 nilai berbeda tidak pernah memakai index",
+  "Ya, kecuali tabelnya diurutkan ulang dengan `CLUSTER` setiap malam",
+  "Tidak; index selalu mempercepat pencarian, berapa pun sebaran nilainya"
+ ],
+ "SQK-30": [
+  "`(status, order_date)`, karena semua entri yang cocok bersebelahan",
+  "`(order_date, status)`, karena kolom dengan nilai terbanyak harus di depan",
+  "Keduanya sama, karena optimizer menukar sendiri urutan kolomnya",
+  "Dua index terpisah, karena index gabungan tidak melayani kondisi rentang"
+ ],
+ "SQK-31": [
+  "Baris yang tersebar secara fisik butuh hampir satu halaman per baris",
+  "Index-nya rusak, sehingga setiap baris dibaca berulang kali sampai ditemukan",
+  "Kolomnya punya terlalu sedikit nilai, sehingga seluruh index harus dibaca",
+  "Statistiknya basi, sehingga jumlah halaman yang ditampilkan hanya perkiraan"
+ ],
+ "SQK-32": [
+  "Kolomnya yang dikonversi ke `NUMERIC`, sehingga index pada `id` tidak cocok",
+  "`BigDecimal` dikirim sebagai teks, sehingga nilainya dibandingkan menurut abjad",
+  "Parameter selalu mematikan index; nilainya harus ditulis langsung di dalam SQL",
+  "Planner tidak mengenal nilai parameter, jadi selalu memilih `Seq Scan`"
+ ],
+ "SQK-33": [
+  "Lost update; hitung di dalam perintahnya: `SET saldo = saldo - 200`",
+  "Dirty read; naikkan isolation level kedua proses menjadi `READ COMMITTED`",
+  "Deadlock; pasang `lock_timeout` yang pendek, lalu ulangi transaksinya",
+  "Phantom read; tambahkan index pada kolom `saldo` agar barisnya terkunci"
+ ],
+ "SQK-34": [
+  "Kedua transaksi mengubah baris yang berbeda, jadi tidak ada konflik tulis",
+  "`REPEATABLE READ` membaca data yang belum di-commit oleh transaksi lain",
+  "Snapshot-nya diperbarui pada setiap perintah, jadi totalnya sempat berubah",
+  "Keduanya hanya memegang kunci baca, dan kunci baca tidak menahan penulis lain"
+ ],
+ "SQK-35": [
+  "Mengulang seluruh transaksi dari pembacaan pertama, dengan jumlah percobaan terbatas",
+  "Mengulang perintah terakhir saja, karena perintah sebelumnya sudah tersimpan",
+  "Mengirim `COMMIT`, karena hanya perintah terakhir yang dibatalkan oleh database",
+  "Menurunkan isolation level ke `READ UNCOMMITTED`, lalu melanjutkan transaksi yang sama"
+ ],
+ "SQK-36": [
+  "Tidak ada; `COMMIT` diperlakukan sebagai `ROLLBACK`",
+  "Semua perintah sebelum yang gagal, karena sudah dijalankan",
+  "Semua perintah selain yang gagal, seperti perilaku bawaan MySQL",
+  "Tergantung isolation level: di `READ COMMITTED` perintah yang berhasil tetap tersimpan"
+ ],
+ "SQK-37": [
+  "Belum; data hanya bisa membantah FD, tidak bisa membuktikannya",
+  "Boleh, selama jumlah barisnya cukup banyak untuk mewakili seluruh nasabah",
+  "Boleh, karena FD didefinisikan dari isi tabel pada saat diperiksa",
+  "Tidak, karena FD hanya berlaku untuk kolom yang menjadi primary key"
+ ],
+ "SQK-38": [
+  "A dan B wajib ada, dan `{A, B}` satu-satunya kunci",
+  "A, B, dan C wajib ada, dan kuncinya `{A, B, C}`",
+  "Hanya A yang wajib ada, dan kuncinya `{A, B}` atau `{A, C}`",
+  "Tidak ada yang wajib; `{A, B}` dan `{C}` sama-sama kunci"
+ ],
+ "SQK-39": [
+  "`PRIMARY KEY` untuk salah satu, lalu `UNIQUE` dan `NOT NULL` untuk yang lain",
+  "`PRIMARY KEY (no_kartu, cif, jenis)` agar ketiga kolomnya terjaga sekaligus",
+  "`PRIMARY KEY (no_kartu)` saja, karena kunci yang kedua sudah tersirat darinya",
+  "Dua `PRIMARY KEY` terpisah, satu untuk setiap kunci kandidat"
+ ],
+ "SQK-40": [
+  "Hitung closure `X+`, lalu periksa apakah Y ada di dalamnya",
+  "Hitung closure `Y+`, lalu periksa apakah X ada di dalamnya",
+  "Cari satu FD yang sisi kirinya persis X dan sisi kanannya persis Y",
+  "Buat minimal cover, lalu periksa apakah `X -> Y` masih tertulis di sana"
+ ],
+ "SQK-41": [
+  "Tidak; semua baris asli tetap ada, ditambah baris palsu",
+  "Ya; baris yang kuncinya tidak cocok terbuang saat digabungkan",
+  "Ya; baris kembar terbuang karena proyeksi menghapus duplikat",
+  "Tidak; gabungannya sama persis, hanya urutan barisnya yang berubah"
+ ],
+ "SQK-42": [
+  "`petugas` bukan superkey; setelah dipecah, satu aturan tidak lagi dijaga satu tabel",
+  "`layanan` bukan bagian dari kunci; setelah dipecah, sebagian baris aslinya hilang",
+  "`cif` muncul berulang; setelah dipecah, nasabah hanya boleh punya satu petugas",
+  "Tabelnya tidak punya kunci; setelah dipecah, setiap tabel butuh ID buatan sendiri"
+ ],
+ "SQK-43": [
+  "4NF, karena kontak dan minat adalah dua daftar yang tidak berhubungan",
+  "1NF, karena satu nasabah punya lebih dari satu nomor kontak",
+  "2NF, karena minat hanya bergantung pada sebagian kunci tabelnya",
+  "3NF, karena minat bergantung pada kontak, lalu kontak bergantung pada nasabah"
+ ],
+ "SQK-44": [
+  "Bila aturan bisnis menjamin setiap kombinasi dari ketiga pasangan itu berlaku",
+  "Bila menggabungkan ketiganya menghasilkan data yang sama dengan isi tabel hari ini",
+  "Bila ketiga kolomnya bersama-sama membentuk primary key tabel tersebut",
+  "Bila tabelnya sudah BCNF, karena 5NF selalu tercapai setelah BCNF"
+ ],
+ "SQK-45": [
+  "20.000 baris",
+  "10 baris",
+  "2.000 baris",
+  "200 baris"
+ ],
+ "SQK-46": [
+  "1.625",
+  "1.500",
+  "1.125",
+  "51.000"
+ ],
+ "SQK-47": [
+  "Memperbarui statistiknya dengan `ANALYZE`",
+  "Mematikan nested loop dengan `enable_nestloop = off`",
+  "Menaikkan `work_mem` agar hash join muat di memori",
+  "Menambah index baru pada semua kolom yang muncul di `WHERE`"
+ ],
+ "SQK-48": [
+  "Barisnya benar-benar terhapus; pakai `EXPLAIN` biasa atau bungkus dengan `ROLLBACK`",
+  "Hanya rencananya yang dihitung, tetapi tabelnya terkunci sampai sesinya ditutup",
+  "Rencananya tersimpan di cache dan dipakai terus; jalankan `DISCARD ALL` sesudahnya",
+  "Statistik tabelnya menjadi kosong; jalankan `ANALYZE` setelah perintah itu selesai dijalankan"
+ ],
+ "SQK-49": [
+  "Sisi luarnya sedikit baris, dan sisi dalamnya punya index pada kunci `JOIN`",
+  "Kedua sisinya besar dan sama-sama belum terurut menurut kunci `JOIN`",
+  "Syarat `JOIN`-nya kesamaan, dan memorinya cukup untuk menampung salah satu sisi",
+  "Kedua sisinya sudah terurut menurut kunci `JOIN` dan hampir semua barisnya cocok"
+ ],
+ "SQK-50": [
+  "Konstantanya dibulatkan, jadi gaji 54.545,45 ikut lolos",
+  "Index pada `salary` tidak bisa dipakai lagi setelah ditulis ulang",
+  "Arah perbandingannya terbalik karena kedua sisinya dibagi 1,1",
+  "Hasilnya sama, tetapi kolomnya berubah menjadi bilangan bulat"
+ ],
+ "SQK-51": [
+  "Bila constraint menjamin setiap baris punya tepat satu pasangan",
+  "Bila tabelnya kecil, sehingga jumlah barisnya tidak banyak berubah",
+  "Bila kolomnya punya index, karena optimizer sudah menghapusnya sendiri",
+  "Kapan saja, karena `JOIN` yang kolomnya tidak dipakai tidak memengaruhi hasil"
+ ],
+ "SQK-52": [
+  "Ganti `JOIN` dengan `EXISTS`, sehingga pencarian berhenti di pesanan pertama",
+  "Ganti `DISTINCT` dengan `GROUP BY c.id`, karena hasilnya tidak perlu diurutkan",
+  "Ganti `JOIN` dengan `LEFT JOIN`, sehingga nasabahnya tidak digandakan lagi",
+  "Tambahkan index pada `customers.id`, karena `DISTINCT` membacanya berulang kali"
+ ],
+ "SQK-53": [
+  "Keunikan hanya diperiksa per partisi, jadi kolom partisinya harus ikut di kunci",
+  "Tabel yang dipartisi tidak boleh punya primary key sama sekali",
+  "Tipe `BIGINT` tidak bisa dipakai pada tabel yang dipartisi menurut tanggal",
+  "Index unik harus dibuat dengan `CONCURRENTLY`, dan itu tidak berlaku untuk partisi"
+ ],
+ "SQK-54": [
+  "Yang berubah hanya katalognya; tidak ada baris yang ditandai satu per satu",
+  "Barisnya dihapus paralel oleh beberapa proses, sehingga lebih cepat selesai",
+  "Penghapusannya ditunda sampai `VACUUM`, sehingga bebannya pindah ke malam hari",
+  "Datanya dikompresi lebih dulu, sehingga WAL yang ditulis lebih kecil"
+ ],
+ "SQK-55": [
+  "Saat nilai kolomnya tersebar acak di tabel",
+  "Saat tabelnya hanya ditambah di bagian akhir",
+  "Saat query-nya menyaring satu rentang tanggal",
+  "Saat kolomnya bertipe tanggal dan nilainya terus naik"
+ ],
+ "SQK-56": [
+  "Sekitar 80% nasabah berpindah; pakai slot tetap dan tabel peta slot ke shard",
+  "Sekitar 20% nasabah berpindah; itu sudah paling sedikit, jadi tidak perlu dihindari",
+  "Semua nasabah tetap di tempatnya; hanya nasabah baru yang masuk ke shard kelima",
+  "Sekitar 50% nasabah berpindah; pakai rentang `cif` agar data barunya merata"
+ ],
+ "SQK-57": [
+  "5 koneksi",
+  "10 koneksi",
+  "50 koneksi",
+  "500 koneksi"
+ ],
+ "SQK-58": [
+  "Setiap query-nya cepat; lihat kolom `calls` di `pg_stat_statements`",
+  "Log-nya hanya mencatat query yang gagal; periksa error log server",
+  "Hasilnya diambil dari cache; kecilkan `shared_buffers` saat mengukur",
+  "Batas log-nya terlalu rendah; naikkan `log_min_duration_statement`"
+ ],
+ "SQK-59": [
+  "Ia menunggu transaksi lama dan query baru mengantre; pasang `lock_timeout` pendek",
+  "Ia menulis ulang seluruh tabel; jalankan dengan `CONCURRENTLY` di malam hari",
+  "Ia menghapus semua index di tabel itu; buat ulang index-nya setelah selesai",
+  "Ia menaikkan isolation level sesi lain; jalankan perintahnya di luar transaksi aplikasi"
+ ],
+ "SQK-60": [
+  "Saldonya dibaca dari replika yang belum menerima perubahannya",
+  "Transaksi di server utama belum di-commit walau responsnya sudah terkirim",
+  "Replikanya menolak pembacaan baru selama menerapkan perubahan itu",
+  "Index di replika belum dibangun ulang setelah saldonya berubah"
+ ],
+ "SQP-41": [
+  "`WHERE` berjalan lebih dulu, jadi mutasi sebelum Maret tidak ikut dijumlahkan",
+  "`WHERE` tidak boleh memakai kolom tanggal bila ada window function di query itu",
+  "Window function berjalan lebih dulu, jadi filternya tidak pernah diterapkan",
+  "Saldonya tetap benar, tetapi urutan barisnya menjadi acak setelah disaring"
+ ],
+ "SQP-42": [
+  "Satu baris core cocok dengan dua baris switching, jadi nominalnya terhitung ganda",
+  "`FULL JOIN` menolak kunci yang kembar, jadi query-nya berhenti dengan error",
+  "`FULL JOIN` hanya mengambil satu dari baris yang kembar, jadi yang dobel tersembunyi",
+  "Agregasi mengurutkan file lebih dulu, dan `FULL JOIN` mensyaratkan urutan itu"
+ ],
+ "SQP-43": [
+  "`RANGE` mengukur jarak waktu, sedangkan `ROWS` hanya menghitung baris",
+  "`RANGE` lebih cepat karena tidak perlu mengurutkan transaksi menurut waktu",
+  "`ROWS` tidak bisa dipakai bersama `PARTITION BY` pada nomor rekening",
+  "`ROWS` hanya menerima kolom angka, sedangkan waktu bertipe `TIMESTAMP`"
+ ],
+ "SQP-44": [
+  "Primary key pada kuncinya; `INSERT` yang kedua tidak mengembalikan baris",
+  "`SELECT` yang memeriksa kuncinya lebih dulu sebelum transfernya dijalankan",
+  "Kunci pada baris rekening, yang baru dilepas setelah permintaan kedua dibatalkan",
+  "Isolation level `SERIALIZABLE`, yang menolak dua transaksi dengan isi yang sama"
+ ],
+ "SQP-45": [
+  "Setelah 28 Februari tanggalnya tetap 28; hitung semuanya dari tanggal cair",
+  "Bulan Februari terlewati; tambahkan 30 hari, bukan satu bulan",
+  "Tanggal 31 ditolak oleh PostgreSQL; ubah dulu semua tanggal cair menjadi 28",
+  "`INTERVAL '1 month'` selalu berarti 30 hari; pakai `INTERVAL '31 days'`"
+ ],
+ "SQP-46": [
+  "Di `WHERE`, rekening tanpa mutasi nasabah terbuang karena kanalnya NULL",
+  "Di `WHERE`, kondisinya diperiksa sebelum `JOIN`, sehingga tidak berpengaruh",
+  "Di `ON`, kondisinya bisa memakai index, sedangkan di `WHERE` tidak bisa",
+  "Di `ON`, mutasi dari kanal SISTEM ikut dihitung sebagai aktivitas nasabah"
  ]
 }

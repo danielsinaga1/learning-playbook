@@ -3,16 +3,16 @@ import { code, heading, paragraph, table } from './lesson-kit';
 import soalData from './sql-practice-soal.json';
 
 /**
- * Track "SQL Master Practice: 170 Soal Teruji". Soal SQL diekspor dari labs/sql-practice
+ * Track "SQL Master Practice: 180 Soal Teruji" (170 soal buku + 10 soal integrasi buatan playbook). Soal SQL diekspor dari labs/sql-practice
  * (tools/ekspor-playbook.ts): kode = isi berkas lab apa adanya, hasil = keluaran PostgreSQL 19 yang sudah ditinjau.
  */
-export const TRACK_SQP = 'SQL Master Practice: 170 Soal Teruji';
-export const sqlPracticeSource = 'SQL Master Practice Book (Vishnu Vardhan, 19 halaman, 170 soal latihan); solusi ditulis ulang dan diuji di labs/sql-practice dengan PGlite 0.6.1 (PostgreSQL 19.0), 9 Desember 2026';
+export const TRACK_SQP = 'SQL Master Practice: 180 Soal Teruji';
+export const sqlPracticeSource = 'SQL Master Practice Book (Vishnu Vardhan), 170 soal latihan di halaman 1–19; solusi ditulis ulang dan diuji di labs/sql-practice dengan PGlite 0.6.1 (PostgreSQL 19.0), Desember 2026';
 
 export const sqlPracticeTracks: Track[] = [
   {
     title: TRACK_SQP,
-    summary: '170 soal dari dasar SELECT sampai 5NF, masing-masing dengan solusi yang dijalankan di PostgreSQL 19: query dengan hasil nyata, optimasi dengan rencana EXPLAIN sebelum/sesudah, dan teori normalisasi yang dihitung oleh library teruji. Termasuk koreksi untuk beberapa contoh di sumber.',
+    summary: '170 soal buku dari dasar SELECT sampai 5NF, ditambah 10 soal integrasi perbankan. Setiap solusi dijalankan di PostgreSQL 19: query dengan hasil nyata, optimasi dengan rencana EXPLAIN sebelum dan sesudah, dan normalisasi yang dihitung oleh library teruji. Mulai dari peta buku dan daftar koreksinya.',
   },
 ];
 

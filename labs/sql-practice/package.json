@@ -2,10 +2,14 @@
   "name": "sql-practice-lab",
   "private": true,
   "type": "module",
-  "description": "Lab SQL Master Practice: 170 soal dengan solusi yang dijalankan di PostgreSQL 19 (PGlite)",
+  "description": "Lab SQL: 180 soal latihan, 98 contoh konsep, dan 15 skenario dua sesi yang dijalankan di PostgreSQL",
   "scripts": {
     "test": "node --test \"test/**/*.test.ts\"",
+    "test:cepat": "node --test test/normalisasi.test.ts test/jejak-normalisasi.test.ts test/konsep.test.ts",
+    "coba": "node tools/coba.ts",
     "hasil": "node tools/jalankan-soal.ts",
+    "konsep": "node tools/jalankan-konsep.ts",
+    "dua-sesi": "node tools/dua-sesi.ts",
     "ekspor": "node tools/ekspor-playbook.ts"
   },
   "engines": {

@@ -45,3 +45,16 @@ test('bukti halaman 15-19', () => {
   assert.equal(nilai('p19-05', 1), 0);                                                 // 3 proyeksi: tepat
   assert.deepEqual((hasil['p17-07'] as HasilSet[])[0]!.baris, [[0, 0]]);
 });
+
+test('jawaban kunci halaman 20 (integrasi perbankan)', () => {
+  const baris = (id: string, set = 0) => (hasil[id] as HasilSet[])[set]!.baris;
+  assert.equal(baris('p20-01').at(-1)![4], '5512500.00');                        // saldo penutup rekening koran R-001
+  assert.deepEqual(baris('p20-01', 1), []);                                      // kontrol: saldo tersimpan = jumlah mutasi
+  const angsuran = baris('p20-03');
+  assert.equal(angsuran.reduce((n, b) => n + Number(b[4]), 0), 12_000_000);      // total pokok kembali utuh
+  assert.deepEqual([angsuran.at(-1)![2], angsuran.at(-1)![5]], ['2070582', '0']);
+  assert.deepEqual(baris('p20-05').map((b) => b[0]), ['R-004', 'R-006']);
+  assert.equal(baris('p20-07')[0]![2], '5710080.65');
+  assert.equal(baris('p20-09').length, 2);
+  assert.deepEqual(baris('p20-09', 1), []);                                      // kiriman kedua dengan kunci sama: tidak ada perubahan
+});

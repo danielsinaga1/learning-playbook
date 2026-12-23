@@ -1,0 +1,568 @@
+{
+ "versi": "17.7",
+ "skenario": {
+  "lost-update": {
+   "langkah": [
+    {
+     "sesi": "A",
+     "sql": "BEGIN;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "SELECT saldo FROM rekening WHERE id = 1;",
+     "keluaran": "saldo\n1000.00"
+    },
+    {
+     "sesi": "B",
+     "sql": "BEGIN;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "SELECT saldo FROM rekening WHERE id = 1;",
+     "keluaran": "saldo\n1000.00"
+    },
+    {
+     "sesi": "A",
+     "sql": "UPDATE rekening SET saldo = 900 WHERE id = 1;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "UPDATE rekening SET saldo = 800 WHERE id = 1;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    }
+   ],
+   "akhir": "id | saldo\n1 | 800.00"
+  },
+  "update-atomik": {
+   "langkah": [
+    {
+     "sesi": "A",
+     "sql": "BEGIN;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "UPDATE rekening SET saldo = saldo - 100 WHERE id = 1 AND saldo >= 100 RETURNING saldo;",
+     "keluaran": "saldo\n900.00"
+    },
+    {
+     "sesi": "B",
+     "sql": "UPDATE rekening SET saldo = saldo - 200 WHERE id = 1 AND saldo >= 200 RETURNING saldo;",
+     "keluaran": "saldo\n700.00",
+     "lanjutSetelah": 4
+    },
+    {
+     "sesi": "A",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    }
+   ],
+   "akhir": "id | saldo\n1 | 700.00"
+  },
+  "select-for-update": {
+   "langkah": [
+    {
+     "sesi": "A",
+     "sql": "BEGIN;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "SELECT saldo FROM rekening WHERE id = 1 FOR UPDATE;",
+     "keluaran": "saldo\n1000.00"
+    },
+    {
+     "sesi": "B",
+     "sql": "BEGIN;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "SELECT saldo FROM rekening WHERE id = 1 FOR UPDATE;",
+     "keluaran": "saldo\n900.00",
+     "lanjutSetelah": 6
+    },
+    {
+     "sesi": "A",
+     "sql": "UPDATE rekening SET saldo = 900 WHERE id = 1;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "UPDATE rekening SET saldo = 700 WHERE id = 1;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    }
+   ],
+   "akhir": "id | saldo\n1 | 700.00"
+  },
+  "read-committed": {
+   "langkah": [
+    {
+     "sesi": "A",
+     "sql": "BEGIN ISOLATION LEVEL READ COMMITTED;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "SELECT saldo FROM rekening WHERE id = 1;",
+     "keluaran": "saldo\n1000.00"
+    },
+    {
+     "sesi": "B",
+     "sql": "UPDATE rekening SET saldo = 500 WHERE id = 1;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "SELECT saldo FROM rekening WHERE id = 1;",
+     "keluaran": "saldo\n500.00"
+    },
+    {
+     "sesi": "A",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    }
+   ]
+  },
+  "repeatable-read": {
+   "langkah": [
+    {
+     "sesi": "A",
+     "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "SELECT saldo FROM rekening WHERE id = 1;",
+     "keluaran": "saldo\n1000.00"
+    },
+    {
+     "sesi": "B",
+     "sql": "UPDATE rekening SET saldo = 500 WHERE id = 1;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "SELECT saldo FROM rekening WHERE id = 1;",
+     "keluaran": "saldo\n1000.00"
+    },
+    {
+     "sesi": "A",
+     "sql": "UPDATE rekening SET saldo = saldo - 100 WHERE id = 1;",
+     "keluaran": "ERROR:  40001: could not serialize access due to concurrent update"
+    },
+    {
+     "sesi": "A",
+     "sql": "ROLLBACK;",
+     "keluaran": ""
+    }
+   ],
+   "akhir": "id | saldo\n1 | 500.00"
+  },
+  "write-skew": {
+   "langkah": [
+    {
+     "sesi": "A",
+     "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "SELECT SUM(saldo) AS total FROM rekening;",
+     "keluaran": "total\n2000.00"
+    },
+    {
+     "sesi": "B",
+     "sql": "SELECT SUM(saldo) AS total FROM rekening;",
+     "keluaran": "total\n2000.00"
+    },
+    {
+     "sesi": "A",
+     "sql": "UPDATE rekening SET saldo = saldo - 1500 WHERE id = 1;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "UPDATE rekening SET saldo = saldo - 1500 WHERE id = 2;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    }
+   ],
+   "akhir": "total\n-1000.00"
+  },
+  "serializable": {
+   "langkah": [
+    {
+     "sesi": "A",
+     "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "SELECT SUM(saldo) AS total FROM rekening;",
+     "keluaran": "total\n2000.00"
+    },
+    {
+     "sesi": "B",
+     "sql": "SELECT SUM(saldo) AS total FROM rekening;",
+     "keluaran": "total\n2000.00"
+    },
+    {
+     "sesi": "A",
+     "sql": "UPDATE rekening SET saldo = saldo - 1500 WHERE id = 1;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "UPDATE rekening SET saldo = saldo - 1500 WHERE id = 2;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "COMMIT;",
+     "keluaran": "ERROR:  40001: could not serialize access due to read/write dependencies among transactions"
+    }
+   ],
+   "akhir": "total\n500.00"
+  },
+  "deadlock": {
+   "langkah": [
+    {
+     "sesi": "A",
+     "sql": "BEGIN;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "BEGIN;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "UPDATE rekening SET saldo = saldo - 100 WHERE id = 1;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "UPDATE rekening SET saldo = saldo - 50 WHERE id = 2;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "UPDATE rekening SET saldo = saldo + 100 WHERE id = 2;",
+     "keluaran": "",
+     "lanjutSetelah": 6
+    },
+    {
+     "sesi": "B",
+     "sql": "UPDATE rekening SET saldo = saldo + 50 WHERE id = 1;",
+     "keluaran": "ERROR:  40P01: deadlock detected"
+    },
+    {
+     "sesi": "B",
+     "sql": "ROLLBACK;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    }
+   ],
+   "akhir": "id | saldo\n1 | 900.00\n2 | 1100.00"
+  },
+  "urutan-kunci": {
+   "langkah": [
+    {
+     "sesi": "A",
+     "sql": "BEGIN;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "BEGIN;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "SELECT id FROM rekening WHERE id IN (1, 2) ORDER BY id FOR UPDATE;",
+     "keluaran": "id\n1\n2"
+    },
+    {
+     "sesi": "B",
+     "sql": "SELECT id FROM rekening WHERE id IN (2, 1) ORDER BY id FOR UPDATE;",
+     "keluaran": "id\n1\n2",
+     "lanjutSetelah": 6
+    },
+    {
+     "sesi": "A",
+     "sql": "UPDATE rekening SET saldo = saldo + CASE id WHEN 1 THEN -100 ELSE 100 END WHERE id IN (1, 2);",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "UPDATE rekening SET saldo = saldo + CASE id WHEN 2 THEN -50 ELSE 50 END WHERE id IN (1, 2);",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    }
+   ],
+   "akhir": "id | saldo\n1 | 950.00\n2 | 1050.00"
+  },
+  "skip-locked": {
+   "langkah": [
+    {
+     "sesi": "A",
+     "sql": "BEGIN;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "SELECT id FROM antrean WHERE status = 'baru' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED;",
+     "keluaran": "id\n1"
+    },
+    {
+     "sesi": "B",
+     "sql": "BEGIN;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "SELECT id FROM antrean WHERE status = 'baru' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED;",
+     "keluaran": "id\n2"
+    },
+    {
+     "sesi": "B",
+     "sql": "SELECT id FROM antrean WHERE id = 1 FOR UPDATE NOWAIT;",
+     "keluaran": "ERROR:  55P03: could not obtain lock on row in relation \"antrean\""
+    },
+    {
+     "sesi": "B",
+     "sql": "ROLLBACK;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "UPDATE antrean SET status = 'selesai' WHERE id = 1;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    }
+   ]
+  },
+  "lock-timeout": {
+   "langkah": [
+    {
+     "sesi": "A",
+     "sql": "BEGIN;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "UPDATE rekening SET saldo = saldo - 100 WHERE id = 1;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "SET lock_timeout = '200ms';",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "UPDATE rekening SET saldo = saldo - 200 WHERE id = 1;",
+     "keluaran": "ERROR:  55P03: canceling statement due to lock timeout"
+    },
+    {
+     "sesi": "A",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    }
+   ],
+   "akhir": "id | saldo\n1 | 900.00"
+  },
+  "idempotency": {
+   "langkah": [
+    {
+     "sesi": "A",
+     "sql": "BEGIN;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "INSERT INTO pembayaran VALUES ('PAY-77', 250000) ON CONFLICT DO NOTHING RETURNING kunci_idempotensi;",
+     "keluaran": "kunci_idempotensi\nPAY-77"
+    },
+    {
+     "sesi": "B",
+     "sql": "INSERT INTO pembayaran VALUES ('PAY-77', 250000) ON CONFLICT DO NOTHING RETURNING kunci_idempotensi;",
+     "keluaran": "kunci_idempotensi",
+     "lanjutSetelah": 4
+    },
+    {
+     "sesi": "A",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    }
+   ],
+   "akhir": "jumlah_pembayaran\n1"
+  },
+  "cari-pemblokir": {
+   "langkah": [
+    {
+     "sesi": "A",
+     "sql": "BEGIN;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "UPDATE rekening SET saldo = saldo - 100 WHERE id = 1;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "UPDATE rekening SET saldo = saldo - 200 WHERE id = 1;",
+     "keluaran": "",
+     "lanjutSetelah": 5
+    },
+    {
+     "sesi": "A",
+     "sql": "SELECT application_name AS sesi, wait_event_type, wait_event, pg_blocking_pids(pid) = ARRAY[pg_backend_pid()] AS diblokir_sesi_ini FROM pg_stat_activity WHERE datname = current_database() AND cardinality(pg_blocking_pids(pid)) > 0;",
+     "keluaran": "sesi | wait_event_type | wait_event | diblokir_sesi_ini\nB | Lock | transactionid | t"
+    },
+    {
+     "sesi": "A",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    }
+   ],
+   "akhir": "id | saldo\n1 | 700.00"
+  },
+  "batas-waktu": {
+   "langkah": [
+    {
+     "sesi": "A",
+     "sql": "SET statement_timeout = '300ms';",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "BEGIN;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "UPDATE rekening SET saldo = 0 WHERE id = 1;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "SELECT pg_sleep(5);",
+     "keluaran": "ERROR:  57014: canceling statement due to statement timeout"
+    },
+    {
+     "sesi": "A",
+     "sql": "SELECT saldo FROM rekening WHERE id = 1;",
+     "keluaran": "ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block"
+    },
+    {
+     "sesi": "A",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    }
+   ],
+   "akhir": "id | saldo\n1 | 1000.00"
+  },
+  "migrasi-antre": {
+   "langkah": [
+    {
+     "sesi": "A",
+     "sql": "BEGIN;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "A",
+     "sql": "SELECT COUNT(*) AS baris FROM rekening;",
+     "keluaran": "baris\n1"
+    },
+    {
+     "sesi": "B",
+     "sql": "SET lock_timeout = '300ms';",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "ALTER TABLE rekening ADD COLUMN catatan TEXT;",
+     "keluaran": "ERROR:  55P03: canceling statement due to lock timeout"
+    },
+    {
+     "sesi": "A",
+     "sql": "COMMIT;",
+     "keluaran": ""
+    },
+    {
+     "sesi": "B",
+     "sql": "ALTER TABLE rekening ADD COLUMN catatan TEXT;",
+     "keluaran": ""
+    }
+   ]
+  }
+ }
+}

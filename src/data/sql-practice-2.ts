@@ -1,7 +1,7 @@
 import { callout, code, heading, paragraph, practice, references, table } from './lesson-kit';
 import { details, hitung, kuis, list, type ModulSqp, soalHalaman, soalSql, soalTeori, sqlPracticeSource, TRACK_SQP } from './sql-practice-kit';
 
-/* Track "SQL Master Practice: 170 Soal Teruji", modul 6-10 (halaman 11-19). */
+/* Track "SQL Master Practice: 180 Soal Teruji", halaman 11-19. */
 
 const base = { track: TRACK_SQP, source: sqlPracticeSource };
 
@@ -12,7 +12,7 @@ const optimasi: ModulSqp = {
   summary: 'Nested loop, hash join, dan merge join; outer join reduction; subquery terkorelasi ke JOIN; IN vs EXISTS dan NOT IN; join elimination; SARGable; OR vs IN; ORDER BY dengan index; DISTINCT vs GROUP BY; index ekspresi; predicate pushdown; dan optimasi agregasi.',
   duration: '2,5 jam', level: 'Hard',
   blocks: [
-    paragraph('Lanjutan dari modul [Practice 8–10](#sql.sp-performa-index-plan) dengan data besar yang sama. Beberapa rencana menunjukkan optimasi otomatis di PostgreSQL 18–19 yang membuat sebagian saran lama tidak lagi diperlukan; saran itu tetap penting untuk database lain dan versi lama.'),
+    paragraph('Teorinya ada di [Optimasi JOIN & Query](#sql.sql-optimasi-join-query). Data besarnya sama dengan [Practice 8–10](#sql.sp-performa-index-plan). Beberapa rencana menunjukkan optimasi otomatis di PostgreSQL 18–19 yang membuat sebagian saran lama tidak lagi diperlukan; saran itu tetap penting untuk database lain dan versi lama.'),
     table(['Algoritma join', 'Cocok saat', 'Ciri di rencana'], [
       ['Nested Loop', 'Sisi luar sedikit baris, sisi dalam punya index pada kunci join', '`loops=N` di node dalam'],
       ['Hash Join', 'Banyak baris di kedua sisi, tanpa urutan', 'Node `Hash` di salah satu sisi'],
@@ -48,7 +48,8 @@ const produksi: ModulSqp = {
   summary: 'Range partition dan partition pruning, keyset pagination, materialized view, tabel ringkasan, batch update, sharding, COPY, deadlock dan urutan kunci, SKIP LOCKED, timeout transaksi, konfigurasi connection pool, N+1, round trip, dan alur debug query produksi.',
   duration: '3 jam', level: 'Hard',
   blocks: [
-    paragraph('Konsep transaksi dan locking ada di [Transaksi & Konkurensi](#sql.transaksi-konkurensi). Beberapa soal halaman 14 butuh dua koneksi sekaligus (deadlock, contention), sesuatu yang tidak bisa dijalankan PGlite. Bagian itu ditulis sebagai skenario, dan perilakunya dibuktikan di lab Java: 100 transfer bolak-balik paralel tanpa deadlock di [Konteks DANA](#interview.hr-dana-domain).'),
+    paragraph('Teorinya ada di [Database Besar](#sql.sql-database-besar), [Transaksi & Konkurensi](#sql.transaksi-konkurensi), dan [Performa di Produksi](#sql.sql-performa-produksi).'),
+    paragraph('Beberapa soal halaman 14 butuh dua koneksi sekaligus (deadlock, contention), sesuatu yang tidak bisa dijalankan PGlite. Di sini soalnya ditulis sebagai skenario. Rekaman aslinya dengan dua sesi PostgreSQL ada di [Transaksi & Konkurensi](#sql.transaksi-konkurensi), dan uji 100 transfer paralel dengan Java ada di [Konteks DANA](#interview.hr-dana-domain).'),
     callout('warn', 'Koreksi dan beda dialek', 'Contoh partisi di sumber (`PARTITION BY RANGE (YEAR(order_date)) (PARTITION p2024 VALUES LESS THAN (2025) ...)`) adalah sintaks MySQL; PostgreSQL memakai partisi deklaratif (soal 13.1). Query cache MySQL yang disebut sebagai contoh caching sudah dihapus sejak MySQL 8.0. Perintah refresh yang benar adalah REFRESH MATERIALIZED VIEW. SHOW ENGINE INNODB STATUS khusus MySQL; di PostgreSQL deadlock tercatat di log server dan bisa dipantau lewat pg_locks dan pg_stat_activity.'),
     table(['Masalah', 'Teknik', 'Soal'], [
       ['Tabel tumbuh terus berdasarkan waktu', 'Range partition + pruning', '13.1, 13.2'],
@@ -162,7 +163,7 @@ const desainFd: ModulSqp = {
   summary: 'Redundansi dan anomali insert/update/delete yang dibuktikan dengan SQL, menemukan FD, FD trivial, attribute closure, F+, aksioma Armstrong, kunci kandidat lewat closure, minimal cover, dan normalisasi ke 3NF/BCNF dengan library yang diuji.',
   duration: '90 menit', level: 'Med',
   blocks: [
-    paragraph('Pengantar normalisasi ada di [Desain Database & Normalisasi](#sql.desain-database-normalisasi). Soal teori (closure, kunci, minimal cover) dihitung dengan library kecil di `labs/sql-practice/src/normalisasi.ts`; setiap jawaban di bawah diperiksa oleh `test/normalisasi.test.ts`.'),
+    paragraph('Teorinya ada di [Desain Database & Normalisasi](#sql.desain-database-normalisasi) dan [Functional Dependency & Kunci Kandidat](#sql.sql-fd-kunci-kandidat). Soal teori (closure, kunci, minimal cover) dihitung dengan library kecil di `labs/sql-practice/src/normalisasi.ts`; setiap jawaban di bawah diperiksa oleh `test/normalisasi.test.ts`.'),
     table(['Istilah', 'Arti'], [
       ['FD X → Y', 'Nilai X menentukan nilai Y secara unik'],
       ['FD trivial', 'Y bagian dari X (A, B → A): selalu benar'],
@@ -440,7 +441,8 @@ const kunci1nf3nf: ModulSqp = {
   summary: 'Kunci kandidat, superkey, atribut prime, kunci minimal (termasuk koreksi contoh sumber), konversi ke 1NF dengan SQL, partial dan transitive dependency, serta normalisasi Employee, Student, dan Sales sampai 3NF.',
   duration: '2 jam', level: 'Med',
   blocks: [
-    callout('warn', 'Koreksi terhadap sumber', 'Contoh "Minimal Candidate Keys" di sumber menyebut kunci {A, C} untuk R(A, B, C, D) dengan A → B, B → C, AC → D dan menyatakan keduanya diperlukan. Perhitungan closure menunjukkan {A}+ = {A, B, C, D}, jadi A saja sudah kunci, sedangkan {A, C} hanya superkey. Selain itu, contoh prime attribute ditulis "R(A, C, D)" padahal kuncinya memuat B (seharusnya R(A, B, C, D)), dan contoh transitive dependency menulis "Enrollee → DeptID" untuk EmpID → DeptName.'),
+    paragraph('Teorinya ada di [Functional Dependency & Kunci Kandidat](#sql.sql-fd-kunci-kandidat) dan [Desain Database & Normalisasi](#sql.desain-database-normalisasi).'),
+    callout('warn', 'Koreksi terhadap sumber', 'Contoh "Minimal Candidate Keys" di sumber menyebut kunci {A, C} untuk R(A, B, C, D) dengan A → B, B → C, AC → D dan menyatakan keduanya diperlukan. Perhitungan closure menunjukkan {A}+ = {A, B, C, D}, jadi A saja sudah kunci, sedangkan {A, C} hanya superkey. Selain itu, contoh prime attribute ditulis "R(A, C, D)" padahal kuncinya memuat B (seharusnya R(A, B, C, D)).'),
     table(['Bentuk', 'Syarat', 'Pelanggaran umum'], [
       ['1NF', 'Nilai atomik, tanpa repeating group', 'Kolom "SQL, Python"; phone1, phone2'],
       ['2NF', '1NF + tidak ada atribut non-prime yang bergantung pada sebagian kunci', 'CourseName bergantung pada CourseID saja di kunci (StudID, CourseID)'],
@@ -511,6 +513,7 @@ const bcnf: ModulSqp = {
   summary: 'BCNF dan pelanggarannya, determinan, dekomposisi BCNF, 3NF vs BCNF (preservasi dependensi), uji lossless biner dan metode chase, multivalued dependency dan 4NF, join dependency dan 5NF, dengan bukti SQL bahwa dekomposisi kembali ke data awal tanpa baris palsu.',
   duration: '2,5 jam', level: 'Hard',
   blocks: [
+    paragraph('Teorinya ada di [BCNF, 4NF & 5NF](#sql.sql-bcnf-4nf-5nf).'),
     table(['Bentuk', 'Syarat', 'Contoh pelanggaran'], [
       ['BCNF', 'Setiap FD non-trivial X → Y: X superkey', 'Instructor → Course pada (Student, Course, Instructor)'],
       ['4NF', 'BCNF + setiap MVD non-trivial X →→ Y: X superkey', 'Student →→ Hobby, Student →→ Skill'],

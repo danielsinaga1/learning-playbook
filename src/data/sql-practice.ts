@@ -1,11 +1,11 @@
 import { callout, code, heading, paragraph, practice, references, table } from './lesson-kit';
 import { details, kuis, type ModulSqp, soalHalaman, sqlPracticeSource, TRACK_SQP } from './sql-practice-kit';
 
-/* Track "SQL Master Practice: 170 Soal Teruji", modul 1-5 (halaman 1-10). Modul 6-10 di sql-practice-2.ts. */
+/* Track "SQL Master Practice: 180 Soal Teruji", halaman 1-10. Halaman 11-19 di sql-practice-2.ts; peta buku dan Practice 20 di sql-practice-3.ts. */
 
 const base = { track: TRACK_SQP, source: sqlPracticeSource };
 
-const caraPakai = callout('tip', 'Cara memakai modul ini', 'Tulis query-mu sendiri dulu, baru buka solusinya. Setiap solusi dijalankan di PostgreSQL 19 (PGlite) oleh `labs/sql-practice` dan hasil yang tampil adalah keluaran nyata. Perbedaan dialek MySQL/SQL Server disebut di catatan soal.');
+const caraPakai = callout('tip', 'Cara memakai modul ini', 'Tulis query-mu sendiri dulu, lalu periksa dari folder `labs/sql-practice`, misalnya `npm run coba -- 1.3 jawaban.sql` untuk soal 1.3. Setiap solusi dijalankan di PostgreSQL 19 (PGlite), dan hasil yang tampil adalah keluaran nyata. Perbedaan dialek MySQL/SQL Server disebut di catatan soal.');
 
 const dasar: ModulSqp = {
   ...base,
@@ -14,7 +14,7 @@ const dasar: ModulSqp = {
   summary: 'SELECT, DISTINCT, WHERE, ORDER BY, LIMIT/OFFSET, BETWEEN, IN, LIKE, NULL, CASE, fungsi agregat, GROUP BY, HAVING, dan agregasi bersyarat, dengan dataset yang sengaja punya nilai seri, NULL, dan data yatim.',
   duration: '90 menit', level: 'Easy',
   blocks: [
-    paragraph('Konsepnya sudah dibahas di [SELECT](#sql.select-mengambil-data), [WHERE](#sql.menyaring-data-dengan-where), [Mengurutkan & Membatasi](#sql.mengurutkan-membatasi-hasil), dan [Agregasi: GROUP BY & HAVING](#sql.agregasi-group-by-having). Track ini fokus ke latihan: 170 soal dari buku latihan SQL Master Practice, ditulis ulang dengan dataset fiktif bertema bank dan diuji satu per satu.'),
+    paragraph('Konsepnya sudah dibahas di [SELECT](#sql.select-mengambil-data), [WHERE](#sql.menyaring-data-dengan-where), [Mengurutkan & Membatasi](#sql.mengurutkan-membatasi-hasil), dan [Agregasi: GROUP BY & HAVING](#sql.agregasi-group-by-having). Modul ini berisi latihannya, dengan dataset fiktif. Tempat setiap halaman buku ada di [Peta Buku & Daftar Koreksi](#sql.sp-peta-buku).'),
     caraPakai,
     heading('Dataset latihan'),
     paragraph('Satu dataset kecil dipakai halaman 1–7. Isinya sengaja memuat kasus tepi: dua karyawan bergaji seri (Budi dan Citra, 80.000), karyawan tanpa departemen (Joko), karyawan dengan dept_id yang tidak ada (Sari, 99), departemen tanpa karyawan (Legal), email ganda, dan login ganda di hari yang sama.'),
@@ -240,13 +240,13 @@ const window: ModulSqp = {
   summary: 'ROW_NUMBER, RANK, DENSE_RANK, NTILE, PERCENT_RANK, top-N per grup, duplikat, LAG/LEAD, FIRST_VALUE/LAST_VALUE beserta jebakan frame, total berjalan, rata-rata bergerak, pertumbuhan MoM/YoY, dan rentang login berturut-turut.',
   duration: '2 jam', level: 'Med',
   blocks: [
-    paragraph('Konsep dasar ada di [Window Function](#sql.window-function). Modul ini menambah fungsi yang belum dibahas di sana (NTILE, PERCENT_RANK, FIRST_VALUE/LAST_VALUE), jebakan frame, dan pola analitik yang sering keluar di tes.'),
+    paragraph('Konsepnya ada di [Window Function](#sql.window-function), termasuk NTILE, PERCENT_RANK, dan jebakan frame pada LAST_VALUE. Modul ini melatihnya lewat pola analitik yang sering keluar di tes.'),
     caraPakai,
     table(['Fungsi', 'Nilai 100, 100, 90, 80', 'Dipakai untuk'], [
       ['`ROW_NUMBER()`', '1, 2, 3, 4', 'Nomor unik; ambil tepat N per grup; hapus duplikat'],
       ['`RANK()`', '1, 1, 3, 4', 'Peringkat dengan lompatan setelah seri'],
       ['`DENSE_RANK()`', '1, 1, 2, 3', 'Nilai tertinggi ke-N yang berbeda'],
-      ['`NTILE(2)`', '1, 1, 2, 2', 'Bagi baris ke kelompok sama besar'],
+      ['`NTILE(2)`', '1, 1, 2, 2', 'Bagi baris ke N kelompok; ukurannya berselisih paling banyak 1'],
       ['`LAG()` / `LEAD()`', 'nilai baris sebelum / sesudah', 'Perbandingan periode, deteksi celah'],
       ['`SUM() OVER (ORDER BY ...)`', 'akumulasi', 'Total berjalan, saldo berjalan'],
     ]),
@@ -311,7 +311,7 @@ const performa: ModulSqp = {
   summary: 'Membaca EXPLAIN dan EXPLAIN ANALYZE, full scan vs index scan, covering index, index gabungan dan skip scan PostgreSQL 18+, unique dan partial index, selectivity, index tak terpakai, estimasi kardinalitas, dan biaya query, semuanya dibuktikan dengan rencana nyata di data 570 ribu baris.',
   duration: '3 jam', level: 'Hard',
   blocks: [
-    paragraph('Dasar index ada di [Index & Optimasi Query](#sql.index-optimasi-query). Soal performa dijalankan di salinan data besar (100 ribu pegawai, 200 ribu pesanan, 200 ribu item, 50 ribu produk, 20 ribu nasabah). Setiap soal berjalan di dalam transaksi yang di-rollback, jadi index yang dibuat satu soal tidak memengaruhi soal lain.'),
+    paragraph('Teorinya ada di [Index & Optimasi Query](#sql.index-optimasi-query) dan [EXPLAIN & Biaya Query](#sql.sql-explain-biaya-query). Soal performa dijalankan di salinan data besar (100 ribu pegawai, 200 ribu pesanan, 200 ribu item, 50 ribu produk, 20 ribu nasabah). Setiap soal berjalan di dalam transaksi yang di-rollback, jadi index yang dibuat satu soal tidak memengaruhi soal lain.'),
     callout('info', 'Cara membaca output', 'EXPLAIN (COSTS OFF) menampilkan bentuk rencana. EXPLAIN (ANALYZE, ...) menjalankan query dan menambahkan baris aktual. TIMING, SUMMARY, dan BUFFERS dimatikan agar output stabil di setiap run; di server sendiri, nyalakan BUFFERS untuk melihat baca disk vs cache.'),
     details('Pembuat data besar (labs/sql-practice/src/data-besar.ts)', [
       code('labs/sql-practice/src/data-besar.ts', `import { PGlite } from '@electric-sql/pglite';
@@ -431,7 +431,7 @@ export async function buatDbBesar(_jenis: string): Promise<PGlite> {
     ...kuis(
       ['SQP-17', 'Rencana menunjukkan Seq Scan dengan "Rows Removed by Filter: 199782" untuk hasil 218 baris. Apa artinya?', 'Database membaca seluruh tabel dan membuang hampir semua baris. Kolom filter adalah kandidat kuat untuk index, karena hasilnya sangat selektif (sekitar 0,1%).'],
       ['SQP-18', 'Kapan PostgreSQL bisa melakukan Index Only Scan, dan apa arti "Heap Fetches"?', 'Saat semua kolom yang dibutuhkan ada di index (kunci atau INCLUDE) dan visibility map sudah diperbarui VACUUM. Heap Fetches adalah jumlah baris yang tetap harus dicek ke tabel karena halamannya belum ditandai all-visible.'],
-      ['SQP-19', 'Ada index (dept_id, salary). Bisakah query `WHERE salary > 149900` memakainya di PostgreSQL 19?', 'Bisa, lewat skip scan (sejak PostgreSQL 18): index ditelusuri sekali per nilai dept_id ("Index Searches: 51"). Ini efisien bila kolom depan punya sedikit nilai berbeda; di versi lama dan di MySQL, index ini praktis tidak terpakai untuk filter salary saja.'],
+      ['SQP-19', 'Ada index (dept_id, salary). Bisakah query `WHERE salary > 149900` memakainya di PostgreSQL 19?', 'Bisa, lewat skip scan (sejak PostgreSQL 18): index ditelusuri sekali per nilai dept_id ("Index Searches: 51"). Ini efisien bila kolom depan punya sedikit nilai berbeda. PostgreSQL 17 ke bawah membaca seluruh index atau tabel. MySQL 8.0.13+ juga punya skip scan, tetapi syaratnya lebih ketat.'],
       ['SQP-20', 'Untuk `WHERE amount * 2 > 19980`, planner memperkirakan 66.667 baris padahal aktualnya 218. Mengapa, dan apa perbaikannya?', 'Planner tidak punya statistik untuk ekspresi itu dan memakai selektivitas bawaan (sepertiga baris). Tulis ulang menjadi `amount > 9990` agar statistik kolom terpakai, atau buat index ekspresi lalu ANALYZE.'],
     ),
     ...practice('sp-performa', [

@@ -1,0 +1,5789 @@
+{
+ "contoh": {
+  "select-distinct-null": {
+   "file": "labs/sql-practice/konsep/select/distinct-null.sql",
+   "kode": "-- DISTINCT menganggap semua NULL sama, jadi dua NULL menjadi satu baris\nSELECT DISTINCT kode\nFROM   (VALUES ('A'), (NULL), ('A'), (NULL)) AS t(kode)\nORDER  BY kode;\n\n-- COUNT(DISTINCT kode) mengabaikan NULL: hasilnya 1, bukan 2\nSELECT COUNT(DISTINCT kode) AS nilai_berbeda,\n       COUNT(*)             AS semua_baris\nFROM   (VALUES ('A'), (NULL), ('A'), (NULL)) AS t(kode);",
+   "hasil": [
+    {
+     "label": "DISTINCT menganggap semua NULL sama, jadi dua NULL menjadi satu baris",
+     "kolom": [
+      "kode"
+     ],
+     "baris": [
+      [
+       "A"
+      ],
+      [
+       "NULL"
+      ]
+     ]
+    },
+    {
+     "label": "COUNT(DISTINCT kode) mengabaikan NULL: hasilnya 1, bukan 2",
+     "kolom": [
+      "nilai_berbeda",
+      "semua_baris"
+     ],
+     "baris": [
+      [
+       "1",
+       "4"
+      ]
+     ]
+    }
+   ]
+  },
+  "select-distinct-on": {
+   "file": "labs/sql-practice/konsep/select/distinct-on.sql",
+   "kode": "-- PostgreSQL: pesanan terbaru setiap pelanggan\nSELECT DISTINCT ON (pelanggan_id)\n       pelanggan_id, id AS pesanan_id, tanggal, status\nFROM   pesanan\nORDER  BY pelanggan_id, tanggal DESC, id DESC;\n\n-- Versi portabel dengan ROW_NUMBER: hasilnya sama\nSELECT pelanggan_id, pesanan_id, tanggal, status\nFROM  (SELECT pelanggan_id, id AS pesanan_id, tanggal, status,\n              ROW_NUMBER() OVER (PARTITION BY pelanggan_id\n                                 ORDER BY tanggal DESC, id DESC) AS rn\n       FROM   pesanan) t\nWHERE  rn = 1\nORDER  BY pelanggan_id;",
+   "hasil": [
+    {
+     "label": "PostgreSQL: pesanan terbaru setiap pelanggan",
+     "kolom": [
+      "pelanggan_id",
+      "pesanan_id",
+      "tanggal",
+      "status"
+     ],
+     "baris": [
+      [
+       "1",
+       "106",
+       "2025-06-25",
+       "baru"
+      ],
+      [
+       "2",
+       "102",
+       "2025-03-05",
+       "selesai"
+      ],
+      [
+       "3",
+       "104",
+       "2025-05-21",
+       "dikirim"
+      ],
+      [
+       "4",
+       "105",
+       "2025-06-02",
+       "batal"
+      ],
+      [
+       "5",
+       "107",
+       "2025-07-09",
+       "selesai"
+      ]
+     ]
+    },
+    {
+     "label": "Versi portabel dengan ROW_NUMBER: hasilnya sama",
+     "kolom": [
+      "pelanggan_id",
+      "pesanan_id",
+      "tanggal",
+      "status"
+     ],
+     "baris": [
+      [
+       "1",
+       "106",
+       "2025-06-25",
+       "baru"
+      ],
+      [
+       "2",
+       "102",
+       "2025-03-05",
+       "selesai"
+      ],
+      [
+       "3",
+       "104",
+       "2025-05-21",
+       "dikirim"
+      ],
+      [
+       "4",
+       "105",
+       "2025-06-02",
+       "batal"
+      ],
+      [
+       "5",
+       "107",
+       "2025-07-09",
+       "selesai"
+      ]
+     ]
+    }
+   ]
+  },
+  "select-urutan-logis": {
+   "file": "labs/sql-practice/konsep/select/urutan-logis.sql",
+   "kode": "-- Alias belum ada saat WHERE diproses\nSELECT nama, harga * stok AS nilai FROM produk WHERE nilai > 3000000;\n\n-- Agregat belum dihitung saat WHERE diproses\nSELECT kategori_id FROM produk WHERE COUNT(*) > 2 GROUP BY kategori_id;\n\n-- Alias sudah ada saat ORDER BY diproses\nSELECT nama, harga * stok AS nilai FROM produk ORDER BY nilai DESC LIMIT 3;",
+   "hasil": [
+    {
+     "label": "Alias belum ada saat WHERE diproses",
+     "galat": "ERROR 42703: column \"nilai\" does not exist"
+    },
+    {
+     "label": "Agregat belum dihitung saat WHERE diproses",
+     "galat": "ERROR 42803: aggregate functions are not allowed in WHERE"
+    },
+    {
+     "label": "Alias sudah ada saat ORDER BY diproses",
+     "kolom": [
+      "nama",
+      "nilai"
+     ],
+     "baris": [
+      [
+       "Keripik Singkong",
+       "3600000.00"
+      ],
+      [
+       "Kopi Arabika 250g",
+       "3400000.00"
+      ],
+      [
+       "Teh Hijau 100g",
+       "3375000.00"
+      ]
+     ]
+    }
+   ]
+  },
+  "where-tabel-kebenaran": {
+   "file": "labs/sql-practice/konsep/where/tabel-kebenaran.sql",
+   "kode": "SELECT a, b,\n       a AND b AS \"a AND b\",\n       a OR b  AS \"a OR b\",\n       NOT a   AS \"NOT a\"\nFROM   (VALUES (TRUE), (FALSE), (NULL)) AS x(a)\nCROSS  JOIN (VALUES (TRUE), (FALSE), (NULL)) AS y(b)\nORDER  BY a DESC NULLS LAST, b DESC NULLS LAST;",
+   "hasil": [
+    {
+     "kolom": [
+      "a",
+      "b",
+      "a AND b",
+      "a OR b",
+      "NOT a"
+     ],
+     "baris": [
+      [
+       "true",
+       "true",
+       "true",
+       "true",
+       "false"
+      ],
+      [
+       "true",
+       "false",
+       "false",
+       "true",
+       "false"
+      ],
+      [
+       "true",
+       "NULL",
+       "NULL",
+       "true",
+       "false"
+      ],
+      [
+       "false",
+       "true",
+       "false",
+       "true",
+       "true"
+      ],
+      [
+       "false",
+       "false",
+       "false",
+       "false",
+       "true"
+      ],
+      [
+       "false",
+       "NULL",
+       "false",
+       "NULL",
+       "true"
+      ],
+      [
+       "NULL",
+       "true",
+       "NULL",
+       "true",
+       "NULL"
+      ],
+      [
+       "NULL",
+       "false",
+       "false",
+       "NULL",
+       "NULL"
+      ],
+      [
+       "NULL",
+       "NULL",
+       "NULL",
+       "NULL",
+       "NULL"
+      ]
+     ]
+    }
+   ]
+  },
+  "where-null-hilang": {
+   "file": "labs/sql-practice/konsep/where/null-hilang.sql",
+   "kode": "-- 6 pelanggan, satu bernama Andi: harapannya 5, hasilnya 4 karena email Fajar NULL\nSELECT COUNT(*) AS jumlah FROM pelanggan WHERE email <> 'andi@mail.com';\n\n-- IS DISTINCT FROM memperlakukan NULL sebagai nilai biasa\nSELECT COUNT(*) AS jumlah FROM pelanggan WHERE email IS DISTINCT FROM 'andi@mail.com';\n\n-- NULL di dalam daftar IN dan NOT IN\nSELECT 1 IN (1, NULL)     AS \"1 IN (1, NULL)\",\n       5 IN (1, NULL)     AS \"5 IN (1, NULL)\",\n       5 NOT IN (1, NULL) AS \"5 NOT IN (1, NULL)\";",
+   "hasil": [
+    {
+     "label": "6 pelanggan, satu bernama Andi: harapannya 5, hasilnya 4 karena email Fajar NULL",
+     "kolom": [
+      "jumlah"
+     ],
+     "baris": [
+      [
+       "4"
+      ]
+     ]
+    },
+    {
+     "label": "IS DISTINCT FROM memperlakukan NULL sebagai nilai biasa",
+     "kolom": [
+      "jumlah"
+     ],
+     "baris": [
+      [
+       "5"
+      ]
+     ]
+    },
+    {
+     "label": "NULL di dalam daftar IN dan NOT IN",
+     "kolom": [
+      "1 IN (1, NULL)",
+      "5 IN (1, NULL)",
+      "5 NOT IN (1, NULL)"
+     ],
+     "baris": [
+      [
+       "true",
+       "NULL",
+       "NULL"
+      ]
+     ]
+    }
+   ]
+  },
+  "where-between-waktu": {
+   "file": "labs/sql-practice/konsep/where/between-waktu.sql",
+   "kode": "CREATE TEMP TABLE transfer (id INT PRIMARY KEY, waktu TIMESTAMP NOT NULL);\nINSERT INTO transfer VALUES\n  (1, '2025-03-01 00:00:00'),\n  (2, '2025-03-31 00:00:00'),\n  (3, '2025-03-31 09:15:00'),\n  (4, '2025-03-31 23:59:59.7'),\n  (5, '2025-04-01 00:00:00');\n\n-- '2025-03-31' dibaca sebagai pukul 00:00, jadi transfer 3 dan 4 hilang\nSELECT id, waktu FROM transfer\nWHERE  waktu BETWEEN '2025-03-01' AND '2025-03-31' ORDER BY id;\n\n-- Menambal dengan 23:59:59 masih melewatkan transfer 4\nSELECT id, waktu FROM transfer\nWHERE  waktu BETWEEN '2025-03-01' AND '2025-03-31 23:59:59' ORDER BY id;\n\n-- Rentang setengah terbuka: benar untuk DATE maupun TIMESTAMP\nSELECT id, waktu FROM transfer\nWHERE  waktu >= '2025-03-01' AND waktu < '2025-04-01' ORDER BY id;\n\n-- Batas terbalik tidak galat, hanya kosong\nSELECT COUNT(*) AS jumlah FROM transfer\nWHERE  waktu BETWEEN '2025-03-31' AND '2025-03-01';",
+   "hasil": [
+    {
+     "label": "'2025-03-31' dibaca sebagai pukul 00:00, jadi transfer 3 dan 4 hilang",
+     "kolom": [
+      "id",
+      "waktu"
+     ],
+     "baris": [
+      [
+       "1",
+       "2025-03-01 00:00:00"
+      ],
+      [
+       "2",
+       "2025-03-31 00:00:00"
+      ]
+     ]
+    },
+    {
+     "label": "Menambal dengan 23:59:59 masih melewatkan transfer 4",
+     "kolom": [
+      "id",
+      "waktu"
+     ],
+     "baris": [
+      [
+       "1",
+       "2025-03-01 00:00:00"
+      ],
+      [
+       "2",
+       "2025-03-31 00:00:00"
+      ],
+      [
+       "3",
+       "2025-03-31 09:15:00"
+      ]
+     ]
+    },
+    {
+     "label": "Rentang setengah terbuka: benar untuk DATE maupun TIMESTAMP",
+     "kolom": [
+      "id",
+      "waktu"
+     ],
+     "baris": [
+      [
+       "1",
+       "2025-03-01 00:00:00"
+      ],
+      [
+       "2",
+       "2025-03-31 00:00:00"
+      ],
+      [
+       "3",
+       "2025-03-31 09:15:00"
+      ],
+      [
+       "4",
+       "2025-03-31 23:59:59.7"
+      ]
+     ]
+    },
+    {
+     "label": "Batas terbalik tidak galat, hanya kosong",
+     "kolom": [
+      "jumlah"
+     ],
+     "baris": [
+      [
+       "0"
+      ]
+     ]
+    }
+   ]
+  },
+  "where-kurung-and-or": {
+   "file": "labs/sql-practice/konsep/where/kurung-and-or.sql",
+   "kode": "-- Tanpa kurung: AND lebih dulu, sehingga SEMUA produk kategori 1 ikut\nSELECT nama, kategori_id, harga, stok\nFROM   produk\nWHERE  kategori_id = 1 OR kategori_id = 3 AND harga >= 50000 AND stok > 10\nORDER  BY id;\n\n-- Dengan kurung: ketiga syarat berlaku untuk kedua kategori\nSELECT nama, kategori_id, harga, stok\nFROM   produk\nWHERE  (kategori_id = 1 OR kategori_id = 3) AND harga >= 50000 AND stok > 10\nORDER  BY id;",
+   "hasil": [
+    {
+     "label": "Tanpa kurung: AND lebih dulu, sehingga SEMUA produk kategori 1 ikut",
+     "kolom": [
+      "nama",
+      "kategori_id",
+      "harga",
+      "stok"
+     ],
+     "baris": [
+      [
+       "Kopi Arabika 250g",
+       "1",
+       "85000.00",
+       "40"
+      ],
+      [
+       "Teh Hijau 100g",
+       "1",
+       "45000.00",
+       "75"
+      ],
+      [
+       "Cokelat Bubuk 500g",
+       "1",
+       "120000.00",
+       "12"
+      ],
+      [
+       "Gelas Keramik",
+       "3",
+       "55000.00",
+       "60"
+      ]
+     ]
+    },
+    {
+     "label": "Dengan kurung: ketiga syarat berlaku untuk kedua kategori",
+     "kolom": [
+      "nama",
+      "kategori_id",
+      "harga",
+      "stok"
+     ],
+     "baris": [
+      [
+       "Kopi Arabika 250g",
+       "1",
+       "85000.00",
+       "40"
+      ],
+      [
+       "Cokelat Bubuk 500g",
+       "1",
+       "120000.00",
+       "12"
+      ],
+      [
+       "Gelas Keramik",
+       "3",
+       "55000.00",
+       "60"
+      ]
+     ]
+    }
+   ]
+  },
+  "where-like-regex": {
+   "file": "labs/sql-practice/konsep/where/like-regex.sql",
+   "kode": "-- Garis bawah adalah wildcard satu karakter, jadi DISKONX10 ikut cocok\nSELECT kode FROM (VALUES ('DISKON_10'), ('DISKONX10'), ('DISKON10')) AS promo(kode)\nWHERE  kode LIKE 'DISKON_10';\n\n-- Dengan ESCAPE, garis bawah dibaca harfiah\nSELECT kode FROM (VALUES ('DISKON_10'), ('DISKONX10'), ('DISKON10')) AS promo(kode)\nWHERE  kode LIKE 'DISKON!_10' ESCAPE '!';\n\n-- Regex PostgreSQL untuk aturan yang tidak bisa ditulis dengan LIKE\nSELECT nomor, nomor ~ '^08[0-9]{8,11}$' AS sah\nFROM   (VALUES ('081234567890'), ('0812-3456'), ('628123456789')) AS t(nomor);",
+   "hasil": [
+    {
+     "label": "Garis bawah adalah wildcard satu karakter, jadi DISKONX10 ikut cocok",
+     "kolom": [
+      "kode"
+     ],
+     "baris": [
+      [
+       "DISKON_10"
+      ],
+      [
+       "DISKONX10"
+      ]
+     ]
+    },
+    {
+     "label": "Dengan ESCAPE, garis bawah dibaca harfiah",
+     "kolom": [
+      "kode"
+     ],
+     "baris": [
+      [
+       "DISKON_10"
+      ]
+     ]
+    },
+    {
+     "label": "Regex PostgreSQL untuk aturan yang tidak bisa ditulis dengan LIKE",
+     "kolom": [
+      "nomor",
+      "sah"
+     ],
+     "baris": [
+      [
+       "081234567890",
+       "true"
+      ],
+      [
+       "0812-3456",
+       "false"
+      ],
+      [
+       "628123456789",
+       "false"
+      ]
+     ]
+    }
+   ]
+  },
+  "urut-rumus-offset": {
+   "file": "labs/sql-practice/konsep/urut/rumus-offset.sql",
+   "kode": "-- Halaman 3 dengan 5 baris per halaman: OFFSET (3 - 1) * 5 = 10, yaitu baris 11 sampai 15\nSELECT MIN(n) AS dari, MAX(n) AS sampai, COUNT(*) AS jumlah\nFROM  (SELECT n FROM generate_series(1, 23) AS n ORDER BY n LIMIT 5 OFFSET 10) AS halaman;\n\n-- Halaman terakhir boleh kurang dari 5 baris\nSELECT CEIL(23 / 5.0) AS jumlah_halaman, MIN(n) AS dari, MAX(n) AS sampai\nFROM  (SELECT n FROM generate_series(1, 23) AS n ORDER BY n LIMIT 5 OFFSET 20) AS halaman;",
+   "hasil": [
+    {
+     "label": "Halaman 3 dengan 5 baris per halaman: OFFSET (3 - 1) * 5 = 10, yaitu baris 11 sampai 15",
+     "kolom": [
+      "dari",
+      "sampai",
+      "jumlah"
+     ],
+     "baris": [
+      [
+       "11",
+       "15",
+       "5"
+      ]
+     ]
+    },
+    {
+     "label": "Halaman terakhir boleh kurang dari 5 baris",
+     "kolom": [
+      "jumlah_halaman",
+      "dari",
+      "sampai"
+     ],
+     "baris": [
+      [
+       "5",
+       "21",
+       "23"
+      ]
+     ]
+    }
+   ]
+  },
+  "urut-with-ties": {
+   "file": "labs/sql-practice/konsep/urut/with-ties.sql",
+   "kode": "-- ROWS ONLY memotong di tengah nilai seri: salah satu harga 95000 hilang tanpa peringatan\nSELECT harga_satuan FROM detail_pesanan\nORDER  BY harga_satuan DESC FETCH FIRST 3 ROWS ONLY;\n\n-- WITH TIES menyertakan semua baris yang seri dengan baris terakhir\nSELECT harga_satuan FROM detail_pesanan\nORDER  BY harga_satuan DESC FETCH FIRST 3 ROWS WITH TIES;",
+   "hasil": [
+    {
+     "label": "ROWS ONLY memotong di tengah nilai seri: salah satu harga 95000 hilang tanpa peringatan",
+     "kolom": [
+      "harga_satuan"
+     ],
+     "baris": [
+      [
+       "150000.00"
+      ],
+      [
+       "120000.00"
+      ],
+      [
+       "95000.00"
+      ]
+     ]
+    },
+    {
+     "label": "WITH TIES menyertakan semua baris yang seri dengan baris terakhir",
+     "kolom": [
+      "harga_satuan"
+     ],
+     "baris": [
+      [
+       "150000.00"
+      ],
+      [
+       "120000.00"
+      ],
+      [
+       "95000.00"
+      ],
+      [
+       "95000.00"
+      ]
+     ]
+    }
+   ]
+  },
+  "urut-posisi-null": {
+   "file": "labs/sql-practice/konsep/urut/posisi-null.sql",
+   "kode": "-- PostgreSQL menganggap NULL paling besar, jadi muncul PERTAMA pada DESC\nSELECT nama, email FROM pelanggan ORDER BY email DESC LIMIT 2;\n\n-- NULLS LAST memindahkannya ke belakang\nSELECT nama, email FROM pelanggan ORDER BY email DESC NULLS LAST LIMIT 2;\n\n-- Versi portabel untuk MySQL dan SQL Server\nSELECT nama, email FROM pelanggan\nORDER  BY CASE WHEN email IS NULL THEN 1 ELSE 0 END, email DESC LIMIT 2;",
+   "hasil": [
+    {
+     "label": "PostgreSQL menganggap NULL paling besar, jadi muncul PERTAMA pada DESC",
+     "kolom": [
+      "nama",
+      "email"
+     ],
+     "baris": [
+      [
+       "Fajar Nugroho",
+       "NULL"
+      ],
+      [
+       "Eka Wijaya",
+       "eka@mail.com"
+      ]
+     ]
+    },
+    {
+     "label": "NULLS LAST memindahkannya ke belakang",
+     "kolom": [
+      "nama",
+      "email"
+     ],
+     "baris": [
+      [
+       "Eka Wijaya",
+       "eka@mail.com"
+      ],
+      [
+       "Dian Kusuma",
+       "dian@mail.com"
+      ]
+     ]
+    },
+    {
+     "label": "Versi portabel untuk MySQL dan SQL Server",
+     "kolom": [
+      "nama",
+      "email"
+     ],
+     "baris": [
+      [
+       "Eka Wijaya",
+       "eka@mail.com"
+      ],
+      [
+       "Dian Kusuma",
+       "dian@mail.com"
+      ]
+     ]
+    }
+   ]
+  },
+  "urut-keyset-dua-kolom": {
+   "file": "labs/sql-practice/konsep/urut/keyset-dua-kolom.sql",
+   "kode": "-- Halaman 1, berakhir di (Jakarta, 2)\nSELECT kota, id, nama FROM pelanggan ORDER BY kota, id LIMIT 2;\n\n-- SALAH: kunci halaman hanya kota, sehingga Fajar (juga Jakarta) terlewat\nSELECT kota, id, nama FROM pelanggan\nWHERE  kota > 'Jakarta' ORDER BY kota, id LIMIT 2;\n\n-- BENAR: bandingkan pasangan (kota, id) dengan baris terakhir halaman sebelumnya\nSELECT kota, id, nama FROM pelanggan\nWHERE  (kota, id) > ('Jakarta', 2) ORDER BY kota, id LIMIT 2;",
+   "hasil": [
+    {
+     "label": "Halaman 1, berakhir di (Jakarta, 2)",
+     "kolom": [
+      "kota",
+      "id",
+      "nama"
+     ],
+     "baris": [
+      [
+       "Bandung",
+       "3",
+       "Citra Dewi"
+      ],
+      [
+       "Jakarta",
+       "2",
+       "Budi Santoso"
+      ]
+     ]
+    },
+    {
+     "label": "SALAH: kunci halaman hanya kota, sehingga Fajar (juga Jakarta) terlewat",
+     "kolom": [
+      "kota",
+      "id",
+      "nama"
+     ],
+     "baris": [
+      [
+       "Surabaya",
+       "1",
+       "Andi Pratama"
+      ],
+      [
+       "Surabaya",
+       "4",
+       "Dian Kusuma"
+      ]
+     ]
+    },
+    {
+     "label": "BENAR: bandingkan pasangan (kota, id) dengan baris terakhir halaman sebelumnya",
+     "kolom": [
+      "kota",
+      "id",
+      "nama"
+     ],
+     "baris": [
+      [
+       "Jakarta",
+       "6",
+       "Fajar Nugroho"
+      ],
+      [
+       "Surabaya",
+       "1",
+       "Andi Pratama"
+      ]
+     ]
+    }
+   ]
+  },
+  "urut-keyset-bukan-offset": {
+   "file": "labs/sql-practice/konsep/urut/keyset-bukan-offset.sql",
+   "kode": "-- OFFSET 3 berarti lewati 3 baris\nSELECT id FROM pesanan ORDER BY id LIMIT 2 OFFSET 3;\n\n-- id > 3 berarti NILAI id di atas 3: di tabel ini semua baris lolos\nSELECT id FROM pesanan WHERE id > 3 ORDER BY id LIMIT 2;\n\n-- Keyset memakai id terakhir yang sudah tampil (103)\nSELECT id FROM pesanan WHERE id > 103 ORDER BY id LIMIT 2;",
+   "hasil": [
+    {
+     "label": "OFFSET 3 berarti lewati 3 baris",
+     "kolom": [
+      "id"
+     ],
+     "baris": [
+      [
+       "104"
+      ],
+      [
+       "105"
+      ]
+     ]
+    },
+    {
+     "label": "id > 3 berarti NILAI id di atas 3: di tabel ini semua baris lolos",
+     "kolom": [
+      "id"
+     ],
+     "baris": [
+      [
+       "101"
+      ],
+      [
+       "102"
+      ]
+     ]
+    },
+    {
+     "label": "Keyset memakai id terakhir yang sudah tampil (103)",
+     "kolom": [
+      "id"
+     ],
+     "baris": [
+      [
+       "104"
+      ],
+      [
+       "105"
+      ]
+     ]
+    }
+   ]
+  },
+  "fungsi-concat-null": {
+   "file": "labs/sql-practice/konsep/fungsi/concat-null.sql",
+   "kode": "SELECT 'Andi' || NULL                            AS \"operator ||\",\n       CONCAT('Andi', NULL)                      AS \"CONCAT\",\n       CONCAT_WS(', ', 'Andi', NULL, 'Jakarta')  AS \"CONCAT_WS\";",
+   "hasil": [
+    {
+     "kolom": [
+      "operator ||",
+      "CONCAT",
+      "CONCAT_WS"
+     ],
+     "baris": [
+      [
+       "NULL",
+       "Andi",
+       "Andi, Jakarta"
+      ]
+     ]
+    }
+   ]
+  },
+  "fungsi-pembagian": {
+   "file": "labs/sql-practice/konsep/fungsi/pembagian.sql",
+   "kode": "SELECT 10 / 3              AS \"10 / 3\",\n       10 / 3.0            AS \"10 / 3.0\",\n       ROUND(10 / 3.0, 2)  AS dibulatkan,\n       10 % 3              AS sisa;\n\n-- Persentase: kalikan 100.0 lebih dulu dan lindungi pembagi dengan NULLIF\nSELECT 1 / 7 * 100                 AS salah,\n       ROUND(100.0 * 1 / 7, 2)     AS benar,\n       100.0 * 1 / NULLIF(0, 0)    AS pembagi_nol;",
+   "hasil": [
+    {
+     "kolom": [
+      "10 / 3",
+      "10 / 3.0",
+      "dibulatkan",
+      "sisa"
+     ],
+     "baris": [
+      [
+       "3",
+       "3.3333333333333333",
+       "3.33",
+       "1"
+      ]
+     ]
+    },
+    {
+     "label": "Persentase: kalikan 100.0 lebih dulu dan lindungi pembagi dengan NULLIF",
+     "kolom": [
+      "salah",
+      "benar",
+      "pembagi_nol"
+     ],
+     "baris": [
+      [
+       "0",
+       "14.29",
+       "NULL"
+      ]
+     ]
+    }
+   ]
+  },
+  "fungsi-case-null-dan-urutan": {
+   "file": "labs/sql-practice/konsep/fungsi/case-null-dan-urutan.sql",
+   "kode": "-- CASE email WHEN NULL membandingkan dengan =, jadi cabangnya tidak pernah cocok\nSELECT nama,\n       CASE email WHEN NULL THEN 'kosong' ELSE 'terisi' END     AS salah,\n       CASE WHEN email IS NULL THEN 'kosong' ELSE 'terisi' END  AS benar\nFROM   pelanggan WHERE id IN (5, 6) ORDER BY id;\n\n-- Batas terendah di depan menelan cabang di bawahnya\nSELECT nama, harga,\n       CASE WHEN harga >= 50000 THEN 'Medium' WHEN harga >= 80000 THEN 'High' ELSE 'Low' END AS salah,\n       CASE WHEN harga >= 80000 THEN 'High' WHEN harga >= 50000 THEN 'Medium' ELSE 'Low' END AS benar\nFROM   produk WHERE id IN (1, 4, 6) ORDER BY harga DESC;",
+   "hasil": [
+    {
+     "label": "CASE email WHEN NULL membandingkan dengan =, jadi cabangnya tidak pernah cocok",
+     "kolom": [
+      "nama",
+      "salah",
+      "benar"
+     ],
+     "baris": [
+      [
+       "Eka Wijaya",
+       "terisi",
+       "terisi"
+      ],
+      [
+       "Fajar Nugroho",
+       "terisi",
+       "kosong"
+      ]
+     ]
+    },
+    {
+     "label": "Batas terendah di depan menelan cabang di bawahnya",
+     "kolom": [
+      "nama",
+      "harga",
+      "salah",
+      "benar"
+     ],
+     "baris": [
+      [
+       "Kopi Arabika 250g",
+       "85000.00",
+       "Medium",
+       "High"
+      ],
+      [
+       "Gelas Keramik",
+       "55000.00",
+       "Medium",
+       "Medium"
+      ],
+      [
+       "Keripik Singkong",
+       "18000.00",
+       "Low",
+       "Low"
+      ]
+     ]
+    }
+   ]
+  },
+  "agregat-himpunan-kosong": {
+   "file": "labs/sql-practice/konsep/agregat/himpunan-kosong.sql",
+   "kode": "-- Tidak ada produk di atas 1 juta: COUNT = 0, agregat lain NULL\nSELECT COUNT(*) AS \"COUNT(*)\", SUM(stok) AS \"SUM\", AVG(harga) AS \"AVG\", MAX(harga) AS \"MAX\",\n       COALESCE(SUM(stok), 0) AS \"SUM aman\"\nFROM   produk WHERE harga > 1000000;\n\n-- Dengan GROUP BY tidak ada grup sama sekali, jadi 0 baris\nSELECT kategori_id, COUNT(*) AS jumlah\nFROM   produk WHERE harga > 1000000 GROUP BY kategori_id;",
+   "hasil": [
+    {
+     "label": "Tidak ada produk di atas 1 juta: COUNT = 0, agregat lain NULL",
+     "kolom": [
+      "COUNT(*)",
+      "SUM",
+      "AVG",
+      "MAX",
+      "SUM aman"
+     ],
+     "baris": [
+      [
+       "0",
+       "NULL",
+       "NULL",
+       "NULL",
+       "0"
+      ]
+     ]
+    },
+    {
+     "label": "Dengan GROUP BY tidak ada grup sama sekali, jadi 0 baris",
+     "kolom": [
+      "kategori_id",
+      "jumlah"
+     ],
+     "baris": []
+    }
+   ]
+  },
+  "agregat-tiga-count": {
+   "file": "labs/sql-practice/konsep/agregat/tiga-count.sql",
+   "kode": "SELECT COUNT(*)             AS semua_baris,\n       COUNT(email)         AS email_terisi,\n       COUNT(DISTINCT kota) AS kota_berbeda\nFROM   pelanggan;",
+   "hasil": [
+    {
+     "kolom": [
+      "semua_baris",
+      "email_terisi",
+      "kota_berbeda"
+     ],
+     "baris": [
+      [
+       "6",
+       "5",
+       "4"
+      ]
+     ]
+    }
+   ]
+  },
+  "agregat-bersyarat": {
+   "file": "labs/sql-practice/konsep/agregat/bersyarat.sql",
+   "kode": "-- COUNT menghitung semua yang bukan NULL, termasuk angka 0\nSELECT COUNT(*) FILTER (WHERE status = 'selesai')              AS \"FILTER\",\n       COUNT(CASE WHEN status = 'selesai' THEN 1 END)          AS \"COUNT CASE\",\n       SUM(CASE WHEN status = 'selesai' THEN 1 ELSE 0 END)     AS \"SUM CASE\",\n       COUNT(CASE WHEN status = 'selesai' THEN 1 ELSE 0 END)   AS \"salah: COUNT + ELSE 0\"\nFROM   pesanan;\n\n-- AVG bersyarat: ELSE 0 ikut menjadi pembagi\nSELECT ROUND(AVG(harga) FILTER (WHERE kategori_id = 1), 2)              AS benar,\n       ROUND(AVG(CASE WHEN kategori_id = 1 THEN harga ELSE 0 END), 2)   AS salah\nFROM   produk;",
+   "hasil": [
+    {
+     "label": "COUNT menghitung semua yang bukan NULL, termasuk angka 0",
+     "kolom": [
+      "FILTER",
+      "COUNT CASE",
+      "SUM CASE",
+      "salah: COUNT + ELSE 0"
+     ],
+     "baris": [
+      [
+       "4",
+       "4",
+       "4",
+       "7"
+      ]
+     ]
+    },
+    {
+     "label": "AVG bersyarat: ELSE 0 ikut menjadi pembagi",
+     "kolom": [
+      "benar",
+      "salah"
+     ],
+     "baris": [
+      [
+       "83333.33",
+       "31250.00"
+      ]
+     ]
+    }
+   ]
+  },
+  "agregat-teks-dan-array": {
+   "file": "labs/sql-practice/konsep/agregat/teks-dan-array.sql",
+   "kode": "SELECT kota,\n       COUNT(*)                            AS jumlah,\n       STRING_AGG(nama, ', ' ORDER BY nama) AS daftar_nama,\n       ARRAY_AGG(id ORDER BY id)            AS daftar_id\nFROM   pelanggan\nGROUP  BY kota\nORDER  BY kota;",
+   "hasil": [
+    {
+     "kolom": [
+      "kota",
+      "jumlah",
+      "daftar_nama",
+      "daftar_id"
+     ],
+     "baris": [
+      [
+       "Bandung",
+       "1",
+       "Citra Dewi",
+       "{3}"
+      ],
+      [
+       "Jakarta",
+       "2",
+       "Budi Santoso, Fajar Nugroho",
+       "{2,6}"
+      ],
+      [
+       "Surabaya",
+       "2",
+       "Andi Pratama, Dian Kusuma",
+       "{1,4}"
+      ],
+      [
+       "Yogyakarta",
+       "1",
+       "Eka Wijaya",
+       "{5}"
+      ]
+     ]
+    }
+   ]
+  },
+  "agregat-median-modus": {
+   "file": "labs/sql-practice/konsep/agregat/median-modus.sql",
+   "kode": "-- Satu gaji direktur menarik rata-rata jauh dari gaji \"umumnya\"\nSELECT ROUND(AVG(gaji))                                       AS rata_rata,\n       PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY gaji)      AS median,\n       MODE() WITHIN GROUP (ORDER BY gaji)                    AS modus,\n       PERCENTILE_DISC(0.9) WITHIN GROUP (ORDER BY gaji)      AS p90\nFROM   (VALUES (5000000), (5500000), (5500000), (6000000), (90000000)) AS t(gaji);",
+   "hasil": [
+    {
+     "label": "Satu gaji direktur menarik rata-rata jauh dari gaji \"umumnya\"",
+     "kolom": [
+      "rata_rata",
+      "median",
+      "modus",
+      "p90"
+     ],
+     "baris": [
+      [
+       "22400000",
+       "5500000",
+       "5500000",
+       "90000000"
+      ]
+     ]
+    }
+   ]
+  },
+  "agregat-rollup-grouping": {
+   "file": "labs/sql-practice/konsep/agregat/rollup-grouping.sql",
+   "kode": "SELECT CASE WHEN GROUPING(pl.kota) = 1 THEN 'SEMUA KOTA' ELSE pl.kota END        AS kota,\n       CASE WHEN GROUPING(ps.status) = 1 THEN 'semua status' ELSE ps.status END  AS status,\n       COUNT(*)                                                                  AS jumlah\nFROM   pesanan ps\nJOIN   pelanggan pl ON pl.id = ps.pelanggan_id\nGROUP  BY ROLLUP (pl.kota, ps.status)\nORDER  BY GROUPING(pl.kota), pl.kota, GROUPING(ps.status), ps.status;",
+   "hasil": [
+    {
+     "kolom": [
+      "kota",
+      "status",
+      "jumlah"
+     ],
+     "baris": [
+      [
+       "Bandung",
+       "dikirim",
+       "1"
+      ],
+      [
+       "Bandung",
+       "semua status",
+       "1"
+      ],
+      [
+       "Jakarta",
+       "selesai",
+       "1"
+      ],
+      [
+       "Jakarta",
+       "semua status",
+       "1"
+      ],
+      [
+       "Surabaya",
+       "baru",
+       "1"
+      ],
+      [
+       "Surabaya",
+       "batal",
+       "1"
+      ],
+      [
+       "Surabaya",
+       "selesai",
+       "2"
+      ],
+      [
+       "Surabaya",
+       "semua status",
+       "4"
+      ],
+      [
+       "Yogyakarta",
+       "selesai",
+       "1"
+      ],
+      [
+       "Yogyakarta",
+       "semua status",
+       "1"
+      ],
+      [
+       "SEMUA KOTA",
+       "semua status",
+       "7"
+      ]
+     ]
+    }
+   ]
+  },
+  "agregat-having": {
+   "file": "labs/sql-practice/konsep/agregat/having.sql",
+   "kode": "-- HAVING tanpa GROUP BY: seluruh tabel dianggap satu grup\nSELECT SUM(stok) AS total_stok FROM produk HAVING SUM(stok) > 400;\n\n-- Syarat baris di WHERE: Sendok Kayu (stok 0) tidak ikut dirata-rata\nSELECT kategori_id, COUNT(*) AS jumlah, ROUND(AVG(harga)) AS rata\nFROM   produk WHERE stok > 0\nGROUP  BY kategori_id HAVING AVG(harga) > 80000 ORDER BY kategori_id;\n\n-- Tanpa WHERE: rata-rata kategori 3 turun, sehingga grupnya hilang\nSELECT kategori_id, COUNT(*) AS jumlah, ROUND(AVG(harga)) AS rata\nFROM   produk\nGROUP  BY kategori_id HAVING AVG(harga) > 80000 ORDER BY kategori_id;",
+   "hasil": [
+    {
+     "label": "HAVING tanpa GROUP BY: seluruh tabel dianggap satu grup",
+     "kolom": [
+      "total_stok"
+     ],
+     "baris": [
+      [
+       "425"
+      ]
+     ]
+    },
+    {
+     "label": "Syarat baris di WHERE: Sendok Kayu (stok 0) tidak ikut dirata-rata",
+     "kolom": [
+      "kategori_id",
+      "jumlah",
+      "rata"
+     ],
+     "baris": [
+      [
+       "1",
+       "3",
+       "83333"
+      ],
+      [
+       "3",
+       "2",
+       "102500"
+      ]
+     ]
+    },
+    {
+     "label": "Tanpa WHERE: rata-rata kategori 3 turun, sehingga grupnya hilang",
+     "kolom": [
+      "kategori_id",
+      "jumlah",
+      "rata"
+     ],
+     "baris": [
+      [
+       "1",
+       "3",
+       "83333"
+      ]
+     ]
+    }
+   ]
+  },
+  "agregat-kolom-di-luar-group": {
+   "file": "labs/sql-practice/konsep/agregat/kolom-di-luar-group.sql",
+   "kode": "-- nama bukan agregat dan tidak disebut di GROUP BY\nSELECT kategori_id, nama, MAX(harga) FROM produk GROUP BY kategori_id;\n\n-- Boleh: k.id adalah primary key, jadi k.nama pasti tunggal per grup\nSELECT k.id, k.nama, COUNT(p.id) AS jumlah\nFROM   kategori k LEFT JOIN produk p ON p.kategori_id = k.id\nGROUP  BY k.id\nORDER  BY k.id;",
+   "hasil": [
+    {
+     "label": "nama bukan agregat dan tidak disebut di GROUP BY",
+     "galat": "ERROR 42803: column \"produk.nama\" must appear in the GROUP BY clause or be used in an aggregate function"
+    },
+    {
+     "label": "Boleh: k.id adalah primary key, jadi k.nama pasti tunggal per grup",
+     "kolom": [
+      "id",
+      "nama",
+      "jumlah"
+     ],
+     "baris": [
+      [
+       "1",
+       "Minuman",
+       "3"
+      ],
+      [
+       "2",
+       "Makanan",
+       "2"
+      ],
+      [
+       "3",
+       "Peralatan",
+       "3"
+      ]
+     ]
+    }
+   ]
+  },
+  "join-jumlah-baris": {
+   "file": "labs/sql-practice/konsep/join/jumlah-baris.sql",
+   "kode": "WITH kiri(k)  AS (VALUES ('A'), ('A'), ('B')),\n     kanan(k) AS (VALUES ('A'), ('A'), ('A'), ('C'))\nSELECT 'INNER' AS jenis, COUNT(*) AS baris FROM kiri JOIN kanan USING (k)\nUNION ALL SELECT 'LEFT',  COUNT(*) FROM kiri LEFT  JOIN kanan USING (k)\nUNION ALL SELECT 'RIGHT', COUNT(*) FROM kiri RIGHT JOIN kanan USING (k)\nUNION ALL SELECT 'FULL',  COUNT(*) FROM kiri FULL  JOIN kanan USING (k)\nUNION ALL SELECT 'CROSS', COUNT(*) FROM kiri CROSS JOIN kanan;",
+   "hasil": [
+    {
+     "kolom": [
+      "jenis",
+      "baris"
+     ],
+     "baris": [
+      [
+       "INNER",
+       "6"
+      ],
+      [
+       "LEFT",
+       "7"
+      ],
+      [
+       "RIGHT",
+       "7"
+      ],
+      [
+       "FULL",
+       "8"
+      ],
+      [
+       "CROSS",
+       "12"
+      ]
+     ]
+    }
+   ]
+  },
+  "join-fan-out": {
+   "file": "labs/sql-practice/konsep/join/fan-out.sql",
+   "kode": "-- SALAH: dua tabel anak digabung sekaligus, sehingga barisnya saling mengalikan\nWITH pembayaran(pesanan_id, jumlah) AS (VALUES (101, 224000), (103, 200000), (103, 200000))\nSELECT ps.id, COUNT(*) AS baris,\n       SUM(d.qty * d.harga_satuan) AS total_barang,\n       SUM(b.jumlah)               AS total_bayar\nFROM   pesanan ps\nJOIN   detail_pesanan d ON d.pesanan_id = ps.id\nJOIN   pembayaran b     ON b.pesanan_id = ps.id\nGROUP  BY ps.id\nORDER  BY ps.id;\n\n-- BENAR: ringkas setiap tabel anak menjadi satu baris per pesanan, baru digabung\nWITH pembayaran(pesanan_id, jumlah) AS (VALUES (101, 224000), (103, 200000), (103, 200000)),\n     barang AS (SELECT pesanan_id, SUM(qty * harga_satuan) AS total FROM detail_pesanan GROUP BY pesanan_id),\n     bayar  AS (SELECT pesanan_id, SUM(jumlah) AS total FROM pembayaran GROUP BY pesanan_id)\nSELECT ps.id, br.total AS total_barang, by.total AS total_bayar, br.total - by.total AS sisa\nFROM   pesanan ps\nJOIN   barang br ON br.pesanan_id = ps.id\nJOIN   bayar by  ON by.pesanan_id = ps.id\nORDER  BY ps.id;",
+   "hasil": [
+    {
+     "label": "SALAH: dua tabel anak digabung sekaligus, sehingga barisnya saling mengalikan",
+     "kolom": [
+      "id",
+      "baris",
+      "total_barang",
+      "total_bayar"
+     ],
+     "baris": [
+      [
+       "101",
+       "2",
+       "224000.00",
+       "448000"
+      ],
+      [
+       "103",
+       "6",
+       "800000.00",
+       "1200000"
+      ]
+     ]
+    },
+    {
+     "label": "BENAR: ringkas setiap tabel anak menjadi satu baris per pesanan, baru digabung",
+     "kolom": [
+      "id",
+      "total_barang",
+      "total_bayar",
+      "sisa"
+     ],
+     "baris": [
+      [
+       "101",
+       "224000.00",
+       "224000",
+       "0.00"
+      ],
+      [
+       "103",
+       "400000.00",
+       "400000",
+       "0.00"
+      ]
+     ]
+    }
+   ]
+  },
+  "join-left-lalu-inner": {
+   "file": "labs/sql-practice/konsep/join/left-lalu-inner.sql",
+   "kode": "-- INNER JOIN terakhir membuang lagi pelanggan tanpa pesanan: 5 dari 6 yang tersisa\nSELECT COUNT(DISTINCT pl.id) AS pelanggan_tampil\nFROM   pelanggan pl\nLEFT   JOIN pesanan ps       ON ps.pelanggan_id = pl.id\nJOIN   detail_pesanan d      ON d.pesanan_id = ps.id;\n\n-- LEFT JOIN sampai ujung rantai\nSELECT COUNT(DISTINCT pl.id) AS pelanggan_tampil\nFROM   pelanggan pl\nLEFT   JOIN pesanan ps       ON ps.pelanggan_id = pl.id\nLEFT   JOIN detail_pesanan d ON d.pesanan_id = ps.id;\n\n-- Atau kelompokkan INNER JOIN di dalam kurung\nSELECT COUNT(DISTINCT pl.id) AS pelanggan_tampil\nFROM   pelanggan pl\nLEFT   JOIN (pesanan ps JOIN detail_pesanan d ON d.pesanan_id = ps.id)\n         ON ps.pelanggan_id = pl.id;",
+   "hasil": [
+    {
+     "label": "INNER JOIN terakhir membuang lagi pelanggan tanpa pesanan: 5 dari 6 yang tersisa",
+     "kolom": [
+      "pelanggan_tampil"
+     ],
+     "baris": [
+      [
+       "5"
+      ]
+     ]
+    },
+    {
+     "label": "LEFT JOIN sampai ujung rantai",
+     "kolom": [
+      "pelanggan_tampil"
+     ],
+     "baris": [
+      [
+       "6"
+      ]
+     ]
+    },
+    {
+     "label": "Atau kelompokkan INNER JOIN di dalam kurung",
+     "kolom": [
+      "pelanggan_tampil"
+     ],
+     "baris": [
+      [
+       "6"
+      ]
+     ]
+    }
+   ]
+  },
+  "join-using-natural": {
+   "file": "labs/sql-practice/konsep/join/using-natural.sql",
+   "kode": "-- USING: kolom kunci muncul sekali di SELECT *\nSELECT *\nFROM   (VALUES (1, 'Andi'), (2, 'Budi')) AS a(id, nama)\nJOIN   (VALUES (1, 'Jakarta')) AS b(id, kota) USING (id);\n\n-- NATURAL JOIN mencocokkan SEMUA kolom bernama sama, di sini id dan nama sekaligus\nSELECT COUNT(*) AS baris FROM produk NATURAL JOIN kategori;",
+   "hasil": [
+    {
+     "label": "USING: kolom kunci muncul sekali di SELECT *",
+     "kolom": [
+      "id",
+      "nama",
+      "kota"
+     ],
+     "baris": [
+      [
+       "1",
+       "Andi",
+       "Jakarta"
+      ]
+     ]
+    },
+    {
+     "label": "NATURAL JOIN mencocokkan SEMUA kolom bernama sama, di sini id dan nama sekaligus",
+     "kolom": [
+      "baris"
+     ],
+     "baris": [
+      [
+       "0"
+      ]
+     ]
+    }
+   ]
+  },
+  "join-rentang": {
+   "file": "labs/sql-practice/konsep/join/rentang.sql",
+   "kode": "WITH tingkat(nama, dari, sebelum, persen) AS (\n       VALUES ('Reguler', 0, 200000, 0), ('Silver', 200000, 350000, 5), ('Gold', 350000, NULL, 10)),\n     total AS (SELECT pesanan_id, SUM(qty * harga_satuan) AS nilai FROM detail_pesanan GROUP BY pesanan_id)\nSELECT t.pesanan_id, t.nilai, g.nama AS tingkat, ROUND(t.nilai * g.persen / 100, 2) AS potongan\nFROM   total t\nJOIN   tingkat g ON t.nilai >= g.dari AND (t.nilai < g.sebelum OR g.sebelum IS NULL)\nORDER  BY t.nilai DESC;",
+   "hasil": [
+    {
+     "kolom": [
+      "pesanan_id",
+      "nilai",
+      "tingkat",
+      "potongan"
+     ],
+     "baris": [
+      [
+       "103",
+       "400000.00",
+       "Gold",
+       "40000.00"
+      ],
+      [
+       "107",
+       "275000.00",
+       "Silver",
+       "13750.00"
+      ],
+      [
+       "104",
+       "260000.00",
+       "Silver",
+       "13000.00"
+      ],
+      [
+       "105",
+       "240000.00",
+       "Silver",
+       "12000.00"
+      ],
+      [
+       "101",
+       "224000.00",
+       "Silver",
+       "11200.00"
+      ],
+      [
+       "106",
+       "180000.00",
+       "Reguler",
+       "0.00"
+      ],
+      [
+       "102",
+       "45000.00",
+       "Reguler",
+       "0.00"
+      ]
+     ]
+    }
+   ]
+  },
+  "join-lateral": {
+   "file": "labs/sql-practice/konsep/join/lateral.sql",
+   "kode": "-- Untuk SETIAP kategori, subquery kanan dijalankan dengan k.id milik baris itu\nSELECT k.nama AS kategori, t.nama AS produk, t.harga\nFROM   kategori k\nCROSS  JOIN LATERAL (SELECT p.nama, p.harga\n                     FROM   produk p\n                     WHERE  p.kategori_id = k.id\n                     ORDER  BY p.harga DESC\n                     LIMIT  2) t\nORDER  BY k.id, t.harga DESC;",
+   "hasil": [
+    {
+     "label": "Untuk SETIAP kategori, subquery kanan dijalankan dengan k.id milik baris itu",
+     "kolom": [
+      "kategori",
+      "produk",
+      "harga"
+     ],
+     "baris": [
+      [
+       "Minuman",
+       "Cokelat Bubuk 500g",
+       "120000.00"
+      ],
+      [
+       "Minuman",
+       "Kopi Arabika 250g",
+       "85000.00"
+      ],
+      [
+       "Makanan",
+       "Madu Hutan 500ml",
+       "95000.00"
+      ],
+      [
+       "Makanan",
+       "Keripik Singkong",
+       "18000.00"
+      ],
+      [
+       "Peralatan",
+       "Teko Kaca 1L",
+       "150000.00"
+      ],
+      [
+       "Peralatan",
+       "Gelas Keramik",
+       "55000.00"
+      ]
+     ]
+    }
+   ]
+  },
+  "join-rekonsiliasi": {
+   "file": "labs/sql-practice/konsep/join/rekonsiliasi.sql",
+   "kode": "WITH internal(ref, nominal) AS (VALUES ('TRF-01', 500000), ('TRF-02', 250000), ('TRF-03', 100000)),\n     bank(ref, nominal)     AS (VALUES ('TRF-01', 500000), ('TRF-02', 275000), ('TRF-04', 90000))\nSELECT COALESCE(i.ref, b.ref) AS ref,\n       i.nominal AS internal,\n       b.nominal AS bank,\n       CASE WHEN b.ref IS NULL         THEN 'hanya di internal'\n            WHEN i.ref IS NULL         THEN 'hanya di bank'\n            WHEN i.nominal <> b.nominal THEN 'nominal berbeda'\n            ELSE 'cocok' END AS status\nFROM   internal i\nFULL   JOIN bank b ON b.ref = i.ref\nORDER  BY 1;",
+   "hasil": [
+    {
+     "kolom": [
+      "ref",
+      "internal",
+      "bank",
+      "status"
+     ],
+     "baris": [
+      [
+       "TRF-01",
+       "500000",
+       "500000",
+       "cocok"
+      ],
+      [
+       "TRF-02",
+       "250000",
+       "275000",
+       "nominal berbeda"
+      ],
+      [
+       "TRF-03",
+       "100000",
+       "NULL",
+       "hanya di internal"
+      ],
+      [
+       "TRF-04",
+       "NULL",
+       "90000",
+       "hanya di bank"
+      ]
+     ]
+    }
+   ]
+  },
+  "set-all-multiset": {
+   "file": "labs/sql-practice/konsep/set/all-multiset.sql",
+   "kode": "-- a berisi 1, 1, 1, 2 dan b berisi 1, 1, 3\nWITH a(v) AS (VALUES (1), (1), (1), (2)), b(v) AS (VALUES (1), (1), (3)),\n     hasil(urut, operator, v) AS (\n       SELECT 1, 'UNION', v         FROM (SELECT v FROM a UNION SELECT v FROM b) x\n       UNION ALL SELECT 2, 'UNION ALL', v     FROM (SELECT v FROM a UNION ALL SELECT v FROM b) x\n       UNION ALL SELECT 3, 'INTERSECT', v     FROM (SELECT v FROM a INTERSECT SELECT v FROM b) x\n       UNION ALL SELECT 4, 'INTERSECT ALL', v FROM (SELECT v FROM a INTERSECT ALL SELECT v FROM b) x\n       UNION ALL SELECT 5, 'EXCEPT', v        FROM (SELECT v FROM a EXCEPT SELECT v FROM b) x\n       UNION ALL SELECT 6, 'EXCEPT ALL', v    FROM (SELECT v FROM a EXCEPT ALL SELECT v FROM b) x)\nSELECT operator, STRING_AGG(v::text, ', ' ORDER BY v) AS isi, COUNT(*) AS baris\nFROM   hasil\nGROUP  BY urut, operator\nORDER  BY urut;",
+   "hasil": [
+    {
+     "label": "a berisi 1, 1, 1, 2 dan b berisi 1, 1, 3",
+     "kolom": [
+      "operator",
+      "isi",
+      "baris"
+     ],
+     "baris": [
+      [
+       "UNION",
+       "1, 2, 3",
+       "3"
+      ],
+      [
+       "UNION ALL",
+       "1, 1, 1, 1, 1, 2, 3",
+       "7"
+      ],
+      [
+       "INTERSECT",
+       "1",
+       "1"
+      ],
+      [
+       "INTERSECT ALL",
+       "1, 1",
+       "2"
+      ],
+      [
+       "EXCEPT",
+       "2",
+       "1"
+      ],
+      [
+       "EXCEPT ALL",
+       "1, 2",
+       "2"
+      ]
+     ]
+    }
+   ]
+  },
+  "set-prioritas": {
+   "file": "labs/sql-practice/konsep/set/prioritas.sql",
+   "kode": "-- INTERSECT dikerjakan lebih dulu: 1 UNION (2 INTERSECT 2)\nSELECT 1 AS n UNION SELECT 2 INTERSECT SELECT 2 ORDER BY n;\n\n-- Dengan kurung: (1 UNION 2) INTERSECT 2\n(SELECT 1 AS n UNION SELECT 2) INTERSECT SELECT 2;",
+   "hasil": [
+    {
+     "label": "INTERSECT dikerjakan lebih dulu: 1 UNION (2 INTERSECT 2)",
+     "kolom": [
+      "n"
+     ],
+     "baris": [
+      [
+       "1"
+      ],
+      [
+       "2"
+      ]
+     ]
+    },
+    {
+     "label": "Dengan kurung: (1 UNION 2) INTERSECT 2",
+     "kolom": [
+      "n"
+     ],
+     "baris": [
+      [
+       "2"
+      ]
+     ]
+    }
+   ]
+  },
+  "set-null-sama": {
+   "file": "labs/sql-practice/konsep/set/null-sama.sql",
+   "kode": "-- Set operator menganggap dua NULL sama; operator = di JOIN tidak\nSELECT (SELECT COUNT(*) FROM (SELECT NULL::int UNION SELECT NULL::int) u)     AS \"baris UNION\",\n       (SELECT COUNT(*) FROM (SELECT NULL::int INTERSECT SELECT NULL::int) i) AS \"baris INTERSECT\",\n       (SELECT COUNT(*) FROM (SELECT NULL::int AS v) a\n                        JOIN (SELECT NULL::int AS v) b ON a.v = b.v)          AS \"baris JOIN\";",
+   "hasil": [
+    {
+     "label": "Set operator menganggap dua NULL sama; operator = di JOIN tidak",
+     "kolom": [
+      "baris UNION",
+      "baris INTERSECT",
+      "baris JOIN"
+     ],
+     "baris": [
+      [
+       "1",
+       "1",
+       "0"
+      ]
+     ]
+    }
+   ]
+  },
+  "set-bandingkan-query": {
+   "file": "labs/sql-practice/konsep/set/bandingkan-query.sql",
+   "kode": "-- Selisih dua arah 0 baris berarti kedua query menghasilkan data yang sama persis\nWITH v1 AS (SELECT pl.id, pl.nama FROM pelanggan pl\n            LEFT JOIN pesanan ps ON ps.pelanggan_id = pl.id WHERE ps.id IS NULL),\n     v2 AS (SELECT pl.id, pl.nama FROM pelanggan pl\n            WHERE NOT EXISTS (SELECT 1 FROM pesanan ps WHERE ps.pelanggan_id = pl.id))\nSELECT COUNT(*) AS baris_berbeda\nFROM  ((TABLE v1 EXCEPT ALL TABLE v2) UNION ALL (TABLE v2 EXCEPT ALL TABLE v1)) selisih;",
+   "hasil": [
+    {
+     "label": "Selisih dua arah 0 baris berarti kedua query menghasilkan data yang sama persis",
+     "kolom": [
+      "baris_berbeda"
+     ],
+     "baris": [
+      [
+       "0"
+      ]
+     ]
+    }
+   ]
+  },
+  "subquery-skalar": {
+   "file": "labs/sql-practice/konsep/subquery/skalar.sql",
+   "kode": "-- 0 baris menjadi NULL, bukan galat\nSELECT pl.nama,\n       (SELECT ps.id FROM pesanan ps WHERE ps.pelanggan_id = pl.id AND ps.status = 'batal') AS pesanan_batal\nFROM   pelanggan pl WHERE pl.id IN (3, 4) ORDER BY pl.id;\n\n-- Lebih dari 1 baris: galat, dan baru muncul saat datanya sudah lebih dari satu\nSELECT pl.nama,\n       (SELECT ps.id FROM pesanan ps WHERE ps.pelanggan_id = pl.id) AS pesanan\nFROM   pelanggan pl;",
+   "hasil": [
+    {
+     "label": "0 baris menjadi NULL, bukan galat",
+     "kolom": [
+      "nama",
+      "pesanan_batal"
+     ],
+     "baris": [
+      [
+       "Citra Dewi",
+       "NULL"
+      ],
+      [
+       "Dian Kusuma",
+       "105"
+      ]
+     ]
+    },
+    {
+     "label": "Lebih dari 1 baris: galat, dan baru muncul saat datanya sudah lebih dari satu",
+     "galat": "ERROR 21000: more than one row returned by a subquery used as an expression"
+    }
+   ]
+  },
+  "subquery-any-all": {
+   "file": "labs/sql-practice/konsep/subquery/any-all.sql",
+   "kode": "-- Harga kategori 2 adalah 18000 dan 95000\nSELECT nama, harga,\n       harga > ANY (SELECT harga FROM produk WHERE kategori_id = 2) AS \"> ANY\",\n       harga > ALL (SELECT harga FROM produk WHERE kategori_id = 2) AS \"> ALL\"\nFROM   produk WHERE kategori_id = 3 ORDER BY harga;\n\n-- Subquery kosong: ALL bernilai TRUE, ANY bernilai FALSE\nSELECT 1 > ALL (SELECT harga FROM produk WHERE kategori_id = 99) AS \"ALL kosong\",\n       1 > ANY (SELECT harga FROM produk WHERE kategori_id = 99) AS \"ANY kosong\";",
+   "hasil": [
+    {
+     "label": "Harga kategori 2 adalah 18000 dan 95000",
+     "kolom": [
+      "nama",
+      "harga",
+      "> ANY",
+      "> ALL"
+     ],
+     "baris": [
+      [
+       "Sendok Kayu",
+       "12000.00",
+       "false",
+       "false"
+      ],
+      [
+       "Gelas Keramik",
+       "55000.00",
+       "true",
+       "false"
+      ],
+      [
+       "Teko Kaca 1L",
+       "150000.00",
+       "true",
+       "true"
+      ]
+     ]
+    },
+    {
+     "label": "Subquery kosong: ALL bernilai TRUE, ANY bernilai FALSE",
+     "kolom": [
+      "ALL kosong",
+      "ANY kosong"
+     ],
+     "baris": [
+      [
+       "true",
+       "false"
+      ]
+     ]
+    }
+   ]
+  },
+  "subquery-not-in-null": {
+   "file": "labs/sql-practice/konsep/subquery/not-in-null.sql",
+   "kode": "WITH impor(pelanggan_id) AS (VALUES (1), (2), (NULL))\nSELECT (SELECT COUNT(*) FROM pelanggan\n        WHERE id NOT IN (SELECT pelanggan_id FROM impor))                                  AS \"NOT IN\",\n       (SELECT COUNT(*) FROM pelanggan pl\n        WHERE NOT EXISTS (SELECT 1 FROM impor i WHERE i.pelanggan_id = pl.id))             AS \"NOT EXISTS\",\n       (SELECT COUNT(*) FROM pelanggan\n        WHERE id NOT IN (SELECT pelanggan_id FROM impor WHERE pelanggan_id IS NOT NULL))   AS \"NOT IN tanpa NULL\";",
+   "hasil": [
+    {
+     "kolom": [
+      "NOT IN",
+      "NOT EXISTS",
+      "NOT IN tanpa NULL"
+     ],
+     "baris": [
+      [
+       "0",
+       "4",
+       "4"
+      ]
+     ]
+    }
+   ]
+  },
+  "subquery-update-terkorelasi": {
+   "file": "labs/sql-practice/konsep/subquery/update-terkorelasi.sql",
+   "kode": "-- Sendok Kayu tidak pernah terjual: subquery-nya kosong, jadi harganya diisi NULL\nUPDATE produk p\nSET    harga = (SELECT MAX(d.harga_satuan) FROM detail_pesanan d WHERE d.produk_id = p.id);\n\n-- Batasi ke baris yang memang punya pasangan\nUPDATE produk p\nSET    harga = (SELECT MAX(d.harga_satuan) FROM detail_pesanan d WHERE d.produk_id = p.id)\nWHERE  EXISTS (SELECT 1 FROM detail_pesanan d WHERE d.produk_id = p.id);\n\n-- Harga produk 8 tidak berubah\nSELECT id, nama, harga FROM produk WHERE id IN (1, 8) ORDER BY id;",
+   "hasil": [
+    {
+     "label": "Sendok Kayu tidak pernah terjual: subquery-nya kosong, jadi harganya diisi NULL",
+     "galat": "ERROR 23502: null value in column \"harga\" of relation \"produk\" violates not-null constraint\nDETAIL: Failing row contains (8, Sendok Kayu, 3, null, 0)."
+    },
+    {
+     "label": "Harga produk 8 tidak berubah",
+     "kolom": [
+      "id",
+      "nama",
+      "harga"
+     ],
+     "baris": [
+      [
+       "1",
+       "Kopi Arabika 250g",
+       "85000.00"
+      ],
+      [
+       "8",
+       "Sendok Kayu",
+       "12000.00"
+      ]
+     ]
+    }
+   ]
+  },
+  "cte-deret-tanggal": {
+   "file": "labs/sql-practice/konsep/cte/deret-tanggal.sql",
+   "kode": "-- GAGAL di PostgreSQL: DATE + INTERVAL menghasilkan TIMESTAMP\nWITH RECURSIVE deret AS (\n    SELECT DATE '2025-07-07' AS tgl\n    UNION ALL\n    SELECT tgl + INTERVAL '1 day' FROM deret WHERE tgl < DATE '2025-07-10'\n)\nSELECT tgl FROM deret;\n\n-- BENAR: kembalikan hasilnya ke DATE\nWITH RECURSIVE deret AS (\n    SELECT DATE '2025-07-07' AS tgl\n    UNION ALL\n    SELECT (tgl + INTERVAL '1 day')::date FROM deret WHERE tgl < DATE '2025-07-10'\n)\nSELECT d.tgl, COUNT(ps.id) AS jumlah_pesanan\nFROM   deret d\nLEFT   JOIN pesanan ps ON ps.tanggal = d.tgl\nGROUP  BY d.tgl\nORDER  BY d.tgl;",
+   "hasil": [
+    {
+     "label": "GAGAL di PostgreSQL: DATE + INTERVAL menghasilkan TIMESTAMP",
+     "galat": "ERROR 42804: recursive query \"deret\" column 1 has type date in non-recursive term but type timestamp without time zone overall\nHINT: Cast the output of the non-recursive term to the correct type."
+    },
+    {
+     "label": "BENAR: kembalikan hasilnya ke DATE",
+     "kolom": [
+      "tgl",
+      "jumlah_pesanan"
+     ],
+     "baris": [
+      [
+       "2025-07-07",
+       "0"
+      ],
+      [
+       "2025-07-08",
+       "0"
+      ],
+      [
+       "2025-07-09",
+       "1"
+      ],
+      [
+       "2025-07-10",
+       "0"
+      ]
+     ]
+    }
+   ]
+  },
+  "cte-hierarki-jalur": {
+   "file": "labs/sql-practice/konsep/cte/hierarki-jalur.sql",
+   "kode": "CREATE TABLE karyawan (id INT PRIMARY KEY, nama TEXT NOT NULL, atasan_id INT REFERENCES karyawan(id));\nINSERT INTO karyawan VALUES (1, 'Rina', NULL), (2, 'Sandi', 1), (3, 'Tono', 1), (4, 'Umi', 2), (5, 'Vera', 4);\n\n-- Kolom jalur membuat bawahan tampil tepat di bawah atasannya\nWITH RECURSIVE hierarki AS (\n    SELECT id, nama, 1 AS level, nama AS jalur\n    FROM   karyawan WHERE atasan_id IS NULL\n    UNION ALL\n    SELECT k.id, k.nama, h.level + 1, h.jalur || ' > ' || k.nama\n    FROM   karyawan k JOIN hierarki h ON k.atasan_id = h.id\n)\nSELECT REPEAT('— ', level - 1) || nama AS struktur, level, jalur\nFROM   hierarki\nORDER  BY jalur;\n\n-- Jumlah seluruh bawahan (langsung dan tidak langsung) tiap orang\nWITH RECURSIVE bawahan AS (\n    SELECT id AS atasan, id AS anggota FROM karyawan\n    UNION ALL\n    SELECT b.atasan, k.id FROM bawahan b JOIN karyawan k ON k.atasan_id = b.anggota\n)\nSELECT k.nama, COUNT(*) - 1 AS jumlah_bawahan\nFROM   bawahan b JOIN karyawan k ON k.id = b.atasan\nGROUP  BY k.id, k.nama\nORDER  BY jumlah_bawahan DESC, k.nama;",
+   "hasil": [
+    {
+     "label": "Kolom jalur membuat bawahan tampil tepat di bawah atasannya",
+     "kolom": [
+      "struktur",
+      "level",
+      "jalur"
+     ],
+     "baris": [
+      [
+       "Rina",
+       "1",
+       "Rina"
+      ],
+      [
+       "— Sandi",
+       "2",
+       "Rina > Sandi"
+      ],
+      [
+       "— — Umi",
+       "3",
+       "Rina > Sandi > Umi"
+      ],
+      [
+       "— — — Vera",
+       "4",
+       "Rina > Sandi > Umi > Vera"
+      ],
+      [
+       "— Tono",
+       "2",
+       "Rina > Tono"
+      ]
+     ]
+    },
+    {
+     "label": "Jumlah seluruh bawahan (langsung dan tidak langsung) tiap orang",
+     "kolom": [
+      "nama",
+      "jumlah_bawahan"
+     ],
+     "baris": [
+      [
+       "Rina",
+       "4"
+      ],
+      [
+       "Sandi",
+       "2"
+      ],
+      [
+       "Umi",
+       "1"
+      ],
+      [
+       "Tono",
+       "0"
+      ],
+      [
+       "Vera",
+       "0"
+      ]
+     ]
+    }
+   ]
+  },
+  "cte-siklus": {
+   "file": "labs/sql-practice/konsep/cte/siklus.sql",
+   "kode": "CREATE TABLE karyawan (id INT PRIMARY KEY, nama TEXT NOT NULL, atasan_id INT);\n-- Data salah: Rina melapor ke Vera, padahal Vera bawahan tidak langsung Rina\nINSERT INTO karyawan VALUES (1, 'Rina', 5), (2, 'Sandi', 1), (4, 'Umi', 2), (5, 'Vera', 4);\n\n-- Tanpa CYCLE query ini tidak pernah selesai\nWITH RECURSIVE atasan AS (\n    SELECT id, nama, atasan_id FROM karyawan WHERE id = 4\n    UNION ALL\n    SELECT k.id, k.nama, k.atasan_id\n    FROM   karyawan k JOIN atasan a ON k.id = a.atasan_id\n) CYCLE id SET berputar USING jalur\nSELECT id, nama, berputar, jalur FROM atasan;",
+   "hasil": [
+    {
+     "label": "Tanpa CYCLE query ini tidak pernah selesai",
+     "kolom": [
+      "id",
+      "nama",
+      "berputar",
+      "jalur"
+     ],
+     "baris": [
+      [
+       "4",
+       "Umi",
+       "false",
+       "{(4)}"
+      ],
+      [
+       "2",
+       "Sandi",
+       "false",
+       "{(4),(2)}"
+      ],
+      [
+       "1",
+       "Rina",
+       "false",
+       "{(4),(2),(1)}"
+      ],
+      [
+       "5",
+       "Vera",
+       "false",
+       "{(4),(2),(1),(5)}"
+      ],
+      [
+       "4",
+       "Umi",
+       "true",
+       "{(4),(2),(1),(5),(4)}"
+      ]
+     ]
+    }
+   ]
+  },
+  "cte-pindah-arsip": {
+   "file": "labs/sql-practice/konsep/cte/pindah-arsip.sql",
+   "kode": "CREATE TABLE pesanan_arsip (LIKE pesanan INCLUDING ALL);\n\n-- Hapus detail, hapus pesanan, dan simpan ke arsip dalam SATU perintah atomik\nWITH detail_terhapus AS (\n    DELETE FROM detail_pesanan\n    WHERE  pesanan_id IN (SELECT id FROM pesanan WHERE status = 'batal')\n), dipindah AS (\n    DELETE FROM pesanan WHERE status = 'batal' RETURNING *\n)\nINSERT INTO pesanan_arsip SELECT * FROM dipindah RETURNING id, tanggal, status;\n\n-- Tabel asal tidak lagi memuatnya\nSELECT (SELECT COUNT(*) FROM pesanan WHERE status = 'batal') AS sisa_batal,\n       (SELECT COUNT(*) FROM pesanan_arsip)                  AS di_arsip;",
+   "hasil": [
+    {
+     "label": "Hapus detail, hapus pesanan, dan simpan ke arsip dalam SATU perintah atomik",
+     "kolom": [
+      "id",
+      "tanggal",
+      "status"
+     ],
+     "baris": [
+      [
+       "105",
+       "2025-06-02",
+       "batal"
+      ]
+     ]
+    },
+    {
+     "label": "Tabel asal tidak lagi memuatnya",
+     "kolom": [
+      "sisa_batal",
+      "di_arsip"
+     ],
+     "baris": [
+      [
+       "0",
+       "1"
+      ]
+     ]
+    }
+   ]
+  },
+  "cte-materialized": {
+   "file": "labs/sql-practice/konsep/cte/materialized.sql",
+   "kode": "-- CTE yang dirujuk sekali digabung ke query luar: filter sampai ke index\nEXPLAIN (COSTS OFF)\nWITH p AS (SELECT * FROM orders_besar)\nSELECT * FROM p WHERE order_id = 10;\n\n-- MATERIALIZED memaksa CTE dihitung utuh dulu, baru disaring\nEXPLAIN (COSTS OFF)\nWITH p AS MATERIALIZED (SELECT * FROM orders_besar)\nSELECT * FROM p WHERE order_id = 10;",
+   "hasil": [
+    {
+     "label": "CTE yang dirujuk sekali digabung ke query luar: filter sampai ke index",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Index Scan using orders_besar_pkey on orders_besar"
+      ],
+      [
+       "  Index Cond: (order_id = 10)"
+      ]
+     ]
+    },
+    {
+     "label": "MATERIALIZED memaksa CTE dihitung utuh dulu, baru disaring",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "CTE Scan on p"
+      ],
+      [
+       "  Filter: (order_id = 10)"
+      ],
+      [
+       "  CTE p"
+      ],
+      [
+       "    ->  Seq Scan on orders_besar"
+      ]
+     ]
+    }
+   ]
+  },
+  "window-saldo-frame-seri": {
+   "file": "labs/sql-practice/konsep/window/saldo-frame-seri.sql",
+   "kode": "WITH mutasi(id, tanggal, nominal) AS (VALUES\n       (1, DATE '2025-03-01', 100), (2, DATE '2025-03-02', 50),\n       (3, DATE '2025-03-02', -30), (4, DATE '2025-03-03', 20))\nSELECT id, tanggal, nominal,\n       SUM(nominal) OVER (ORDER BY tanggal)                              AS frame_bawaan,\n       SUM(nominal) OVER (ORDER BY tanggal, id ROWS UNBOUNDED PRECEDING) AS saldo_berjalan\nFROM   mutasi\nORDER  BY id;",
+   "hasil": [
+    {
+     "kolom": [
+      "id",
+      "tanggal",
+      "nominal",
+      "frame_bawaan",
+      "saldo_berjalan"
+     ],
+     "baris": [
+      [
+       "1",
+       "2025-03-01",
+       "100",
+       "100",
+       "100"
+      ],
+      [
+       "2",
+       "2025-03-02",
+       "50",
+       "120",
+       "150"
+      ],
+      [
+       "3",
+       "2025-03-02",
+       "-30",
+       "120",
+       "120"
+      ],
+      [
+       "4",
+       "2025-03-03",
+       "20",
+       "140",
+       "140"
+      ]
+     ]
+    }
+   ]
+  },
+  "window-rows-range-groups": {
+   "file": "labs/sql-practice/konsep/window/rows-range-groups.sql",
+   "kode": "WITH t(hari, nominal) AS (VALUES (1, 10), (2, 20), (2, 30), (4, 40))\nSELECT hari, nominal,\n       SUM(nominal) OVER (ORDER BY hari, nominal ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS \"ROWS 1\",\n       SUM(nominal) OVER (ORDER BY hari GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW)        AS \"GROUPS 1\",\n       SUM(nominal) OVER (ORDER BY hari RANGE BETWEEN 1 PRECEDING AND CURRENT ROW)         AS \"RANGE 1\"\nFROM   t\nORDER  BY hari, nominal;",
+   "hasil": [
+    {
+     "kolom": [
+      "hari",
+      "nominal",
+      "ROWS 1",
+      "GROUPS 1",
+      "RANGE 1"
+     ],
+     "baris": [
+      [
+       "1",
+       "10",
+       "10",
+       "10",
+       "10"
+      ],
+      [
+       "2",
+       "20",
+       "30",
+       "60",
+       "60"
+      ],
+      [
+       "2",
+       "30",
+       "50",
+       "60",
+       "60"
+      ],
+      [
+       "4",
+       "40",
+       "70",
+       "90",
+       "40"
+      ]
+     ]
+    }
+   ]
+  },
+  "window-ntile-persentil": {
+   "file": "labs/sql-practice/konsep/window/ntile-persentil.sql",
+   "kode": "SELECT nama, harga,\n       NTILE(3)    OVER w                             AS ntile_3,\n       ROUND((PERCENT_RANK() OVER w)::numeric, 2)     AS percent_rank,\n       ROUND((CUME_DIST()    OVER w)::numeric, 2)     AS cume_dist\nFROM   produk\nWINDOW w AS (ORDER BY harga DESC)\nORDER  BY harga DESC;",
+   "hasil": [
+    {
+     "kolom": [
+      "nama",
+      "harga",
+      "ntile_3",
+      "percent_rank",
+      "cume_dist"
+     ],
+     "baris": [
+      [
+       "Teko Kaca 1L",
+       "150000.00",
+       "1",
+       "0.00",
+       "0.13"
+      ],
+      [
+       "Cokelat Bubuk 500g",
+       "120000.00",
+       "1",
+       "0.14",
+       "0.25"
+      ],
+      [
+       "Madu Hutan 500ml",
+       "95000.00",
+       "1",
+       "0.29",
+       "0.38"
+      ],
+      [
+       "Kopi Arabika 250g",
+       "85000.00",
+       "2",
+       "0.43",
+       "0.50"
+      ],
+      [
+       "Gelas Keramik",
+       "55000.00",
+       "2",
+       "0.57",
+       "0.63"
+      ],
+      [
+       "Teh Hijau 100g",
+       "45000.00",
+       "2",
+       "0.71",
+       "0.75"
+      ],
+      [
+       "Keripik Singkong",
+       "18000.00",
+       "3",
+       "0.86",
+       "0.88"
+      ],
+      [
+       "Sendok Kayu",
+       "12000.00",
+       "3",
+       "1.00",
+       "1.00"
+      ]
+     ]
+    }
+   ]
+  },
+  "window-nth-value": {
+   "file": "labs/sql-practice/konsep/window/nth-value.sql",
+   "kode": "SELECT kategori_id, nama, harga,\n       FIRST_VALUE(nama)  OVER w AS termahal,\n       NTH_VALUE(nama, 2) OVER w AS termahal_kedua,\n       LAST_VALUE(nama)   OVER w AS termurah\nFROM   produk\nWINDOW w AS (PARTITION BY kategori_id ORDER BY harga DESC\n             ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)\nORDER  BY kategori_id, harga DESC;",
+   "hasil": [
+    {
+     "kolom": [
+      "kategori_id",
+      "nama",
+      "harga",
+      "termahal",
+      "termahal_kedua",
+      "termurah"
+     ],
+     "baris": [
+      [
+       "1",
+       "Cokelat Bubuk 500g",
+       "120000.00",
+       "Cokelat Bubuk 500g",
+       "Kopi Arabika 250g",
+       "Teh Hijau 100g"
+      ],
+      [
+       "1",
+       "Kopi Arabika 250g",
+       "85000.00",
+       "Cokelat Bubuk 500g",
+       "Kopi Arabika 250g",
+       "Teh Hijau 100g"
+      ],
+      [
+       "1",
+       "Teh Hijau 100g",
+       "45000.00",
+       "Cokelat Bubuk 500g",
+       "Kopi Arabika 250g",
+       "Teh Hijau 100g"
+      ],
+      [
+       "2",
+       "Madu Hutan 500ml",
+       "95000.00",
+       "Madu Hutan 500ml",
+       "Keripik Singkong",
+       "Keripik Singkong"
+      ],
+      [
+       "2",
+       "Keripik Singkong",
+       "18000.00",
+       "Madu Hutan 500ml",
+       "Keripik Singkong",
+       "Keripik Singkong"
+      ],
+      [
+       "3",
+       "Teko Kaca 1L",
+       "150000.00",
+       "Teko Kaca 1L",
+       "Gelas Keramik",
+       "Sendok Kayu"
+      ],
+      [
+       "3",
+       "Gelas Keramik",
+       "55000.00",
+       "Teko Kaca 1L",
+       "Gelas Keramik",
+       "Sendok Kayu"
+      ],
+      [
+       "3",
+       "Sendok Kayu",
+       "12000.00",
+       "Teko Kaca 1L",
+       "Gelas Keramik",
+       "Sendok Kayu"
+      ]
+     ]
+    }
+   ]
+  },
+  "window-lag-offset": {
+   "file": "labs/sql-practice/konsep/window/lag-offset.sql",
+   "kode": "WITH penjualan(kuartal, nilai) AS (VALUES\n       ('2024-Q1', 100), ('2024-Q2', 120), ('2024-Q3', 90), ('2024-Q4', 150), ('2025-Q1', 130), ('2025-Q2', 180))\nSELECT kuartal, nilai,\n       LAG(nilai)       OVER w AS sebelumnya,\n       LAG(nilai, 1, 0) OVER w AS dengan_bawaan_0,\n       LAG(nilai, 4)    OVER w AS kuartal_sama_tahun_lalu,\n       ROUND(100.0 * (nilai - LAG(nilai, 4) OVER w) / NULLIF(LAG(nilai, 4) OVER w, 0), 1) AS yoy_persen\nFROM   penjualan\nWINDOW w AS (ORDER BY kuartal)\nORDER  BY kuartal;",
+   "hasil": [
+    {
+     "kolom": [
+      "kuartal",
+      "nilai",
+      "sebelumnya",
+      "dengan_bawaan_0",
+      "kuartal_sama_tahun_lalu",
+      "yoy_persen"
+     ],
+     "baris": [
+      [
+       "2024-Q1",
+       "100",
+       "NULL",
+       "0",
+       "NULL",
+       "NULL"
+      ],
+      [
+       "2024-Q2",
+       "120",
+       "100",
+       "100",
+       "NULL",
+       "NULL"
+      ],
+      [
+       "2024-Q3",
+       "90",
+       "120",
+       "120",
+       "NULL",
+       "NULL"
+      ],
+      [
+       "2024-Q4",
+       "150",
+       "90",
+       "90",
+       "NULL",
+       "NULL"
+      ],
+      [
+       "2025-Q1",
+       "130",
+       "150",
+       "150",
+       "100",
+       "30.0"
+      ],
+      [
+       "2025-Q2",
+       "180",
+       "130",
+       "130",
+       "120",
+       "50.0"
+      ]
+     ]
+    }
+   ]
+  },
+  "window-isi-nilai-kosong": {
+   "file": "labs/sql-practice/konsep/window/isi-nilai-kosong.sql",
+   "kode": "-- PostgreSQL 19: IGNORE NULLS melanjutkan kurs terakhir yang diketahui\nWITH kurs(tanggal, nilai) AS (VALUES\n       (DATE '2025-06-02', 16300), (DATE '2025-06-03', NULL), (DATE '2025-06-04', NULL), (DATE '2025-06-05', 16250))\nSELECT tanggal, nilai, LAST_VALUE(nilai) IGNORE NULLS OVER (ORDER BY tanggal) AS kurs_berlaku\nFROM   kurs ORDER BY tanggal;\n\n-- PostgreSQL 18 ke bawah: COUNT(nilai) menjadi nomor kelompok, lalu ambil nilainya\nWITH kurs(tanggal, nilai) AS (VALUES\n       (DATE '2025-06-02', 16300), (DATE '2025-06-03', NULL), (DATE '2025-06-04', NULL), (DATE '2025-06-05', 16250)),\n     bernomor AS (SELECT *, COUNT(nilai) OVER (ORDER BY tanggal) AS kelompok FROM kurs)\nSELECT tanggal, nilai, MAX(nilai) OVER (PARTITION BY kelompok) AS kurs_berlaku\nFROM   bernomor ORDER BY tanggal;",
+   "hasil": [
+    {
+     "label": "PostgreSQL 19: IGNORE NULLS melanjutkan kurs terakhir yang diketahui",
+     "kolom": [
+      "tanggal",
+      "nilai",
+      "kurs_berlaku"
+     ],
+     "baris": [
+      [
+       "2025-06-02",
+       "16300",
+       "16300"
+      ],
+      [
+       "2025-06-03",
+       "NULL",
+       "16300"
+      ],
+      [
+       "2025-06-04",
+       "NULL",
+       "16300"
+      ],
+      [
+       "2025-06-05",
+       "16250",
+       "16250"
+      ]
+     ]
+    },
+    {
+     "label": "PostgreSQL 18 ke bawah: COUNT(nilai) menjadi nomor kelompok, lalu ambil nilainya",
+     "kolom": [
+      "tanggal",
+      "nilai",
+      "kurs_berlaku"
+     ],
+     "baris": [
+      [
+       "2025-06-02",
+       "16300",
+       "16300"
+      ],
+      [
+       "2025-06-03",
+       "NULL",
+       "16300"
+      ],
+      [
+       "2025-06-04",
+       "NULL",
+       "16300"
+      ],
+      [
+       "2025-06-05",
+       "16250",
+       "16250"
+      ]
+     ]
+    }
+   ]
+  },
+  "window-bulan-bolong": {
+   "file": "labs/sql-practice/konsep/window/bulan-bolong.sql",
+   "kode": "-- LAG membandingkan Juli dengan April, karena Mei dan Juni tidak punya baris\nWITH per_bulan AS (\n       SELECT DATE_TRUNC('month', ps.tanggal)::date AS bulan, SUM(d.qty * d.harga_satuan) AS total\n       FROM   pesanan ps JOIN detail_pesanan d ON d.pesanan_id = ps.id\n       WHERE  ps.status = 'selesai' GROUP BY 1)\nSELECT bulan, total, LAG(total) OVER (ORDER BY bulan) AS baris_sebelumnya\nFROM   per_bulan ORDER BY bulan;\n\n-- Buat kalender lengkap dulu, baru LAG berarti \"bulan sebelumnya\"\nWITH per_bulan AS (\n       SELECT DATE_TRUNC('month', ps.tanggal)::date AS bulan, SUM(d.qty * d.harga_satuan) AS total\n       FROM   pesanan ps JOIN detail_pesanan d ON d.pesanan_id = ps.id\n       WHERE  ps.status = 'selesai' GROUP BY 1),\n     kalender AS (\n       SELECT g::date AS bulan\n       FROM   generate_series(DATE '2025-03-01', DATE '2025-07-01', INTERVAL '1 month') g)\nSELECT k.bulan, COALESCE(p.total, 0) AS total,\n       LAG(COALESCE(p.total, 0)) OVER (ORDER BY k.bulan) AS bulan_sebelumnya\nFROM   kalender k LEFT JOIN per_bulan p ON p.bulan = k.bulan\nORDER  BY k.bulan;",
+   "hasil": [
+    {
+     "label": "LAG membandingkan Juli dengan April, karena Mei dan Juni tidak punya baris",
+     "kolom": [
+      "bulan",
+      "total",
+      "baris_sebelumnya"
+     ],
+     "baris": [
+      [
+       "2025-03-01",
+       "269000.00",
+       "NULL"
+      ],
+      [
+       "2025-04-01",
+       "400000.00",
+       "269000.00"
+      ],
+      [
+       "2025-07-01",
+       "275000.00",
+       "400000.00"
+      ]
+     ]
+    },
+    {
+     "label": "Buat kalender lengkap dulu, baru LAG berarti \"bulan sebelumnya\"",
+     "kolom": [
+      "bulan",
+      "total",
+      "bulan_sebelumnya"
+     ],
+     "baris": [
+      [
+       "2025-03-01",
+       "269000.00",
+       "NULL"
+      ],
+      [
+       "2025-04-01",
+       "400000.00",
+       "269000.00"
+      ],
+      [
+       "2025-05-01",
+       "0",
+       "400000.00"
+      ],
+      [
+       "2025-06-01",
+       "0",
+       "0"
+      ],
+      [
+       "2025-07-01",
+       "275000.00",
+       "0"
+      ]
+     ]
+    }
+   ]
+  },
+  "window-rata-bergerak-hari-bolong": {
+   "file": "labs/sql-practice/konsep/window/rata-bergerak-hari-bolong.sql",
+   "kode": "-- Tanggal 4 sampai 7 tidak punya data\nWITH harian(tanggal, nilai) AS (VALUES\n       (DATE '2025-03-01', 10), (DATE '2025-03-02', 20), (DATE '2025-03-03', 30),\n       (DATE '2025-03-08', 40), (DATE '2025-03-09', 50))\nSELECT tanggal, nilai,\n       ROUND(AVG(nilai) OVER (ORDER BY tanggal ROWS 2 PRECEDING), 1)                    AS \"3 baris\",\n       ROUND(AVG(nilai) OVER (ORDER BY tanggal RANGE INTERVAL '2 days' PRECEDING), 1)   AS \"3 hari\"\nFROM   harian\nORDER  BY tanggal;",
+   "hasil": [
+    {
+     "label": "Tanggal 4 sampai 7 tidak punya data",
+     "kolom": [
+      "tanggal",
+      "nilai",
+      "3 baris",
+      "3 hari"
+     ],
+     "baris": [
+      [
+       "2025-03-01",
+       "10",
+       "10.0",
+       "10.0"
+      ],
+      [
+       "2025-03-02",
+       "20",
+       "15.0",
+       "15.0"
+      ],
+      [
+       "2025-03-03",
+       "30",
+       "20.0",
+       "20.0"
+      ],
+      [
+       "2025-03-08",
+       "40",
+       "30.0",
+       "40.0"
+      ],
+      [
+       "2025-03-09",
+       "50",
+       "40.0",
+       "45.0"
+      ]
+     ]
+    }
+   ]
+  },
+  "window-sesi": {
+   "file": "labs/sql-practice/konsep/window/sesi.sql",
+   "kode": "WITH akses(nasabah, waktu) AS (VALUES\n       (1, TIMESTAMP '2025-03-01 09:00'), (1, TIMESTAMP '2025-03-01 09:10'), (1, TIMESTAMP '2025-03-01 09:50'),\n       (1, TIMESTAMP '2025-03-01 10:05'), (2, TIMESTAMP '2025-03-01 09:05')),\n     tanda AS (  -- 1 = awal sesi baru (jeda lebih dari 30 menit, atau akses pertama)\n       SELECT *, CASE WHEN waktu - LAG(waktu) OVER (PARTITION BY nasabah ORDER BY waktu) <= INTERVAL '30 minutes'\n                      THEN 0 ELSE 1 END AS awal\n       FROM akses),\n     bernomor AS (\n       SELECT *, SUM(awal) OVER (PARTITION BY nasabah ORDER BY waktu ROWS UNBOUNDED PRECEDING) AS sesi FROM tanda)\nSELECT nasabah, sesi, MIN(waktu) AS mulai, MAX(waktu) AS selesai, COUNT(*) AS akses\nFROM   bernomor\nGROUP  BY nasabah, sesi\nORDER  BY nasabah, sesi;",
+   "hasil": [
+    {
+     "kolom": [
+      "nasabah",
+      "sesi",
+      "mulai",
+      "selesai",
+      "akses"
+     ],
+     "baris": [
+      [
+       "1",
+       "1",
+       "2025-03-01 09:00:00",
+       "2025-03-01 09:10:00",
+       "2"
+      ],
+      [
+       "1",
+       "2",
+       "2025-03-01 09:50:00",
+       "2025-03-01 10:05:00",
+       "2"
+      ],
+      [
+       "2",
+       "1",
+       "2025-03-01 09:05:00",
+       "2025-03-01 09:05:00",
+       "1"
+      ]
+     ]
+    }
+   ]
+  },
+  "window-hapus-duplikat": {
+   "file": "labs/sql-practice/konsep/window/hapus-duplikat.sql",
+   "kode": "CREATE TABLE impor (email TEXT, nama TEXT, diterima DATE);   -- hasil impor, tanpa primary key\nINSERT INTO impor VALUES\n  ('andi@mail.com', 'Andi', '2025-01-01'), ('andi@mail.com', 'Andi P.', '2025-02-01'),\n  ('budi@mail.com', 'Budi', '2025-01-05'), ('andi@mail.com', 'Andi', '2025-01-01');\n\n-- Sisakan baris terbaru per email; ctid adalah alamat fisik baris di PostgreSQL\nDELETE FROM impor\nWHERE  ctid IN (SELECT ctid\n                FROM  (SELECT ctid, ROW_NUMBER() OVER (PARTITION BY email ORDER BY diterima DESC) AS rn FROM impor) t\n                WHERE  rn > 1)\nRETURNING email, nama, diterima;\n\n-- Sisa tabel\nSELECT * FROM impor ORDER BY email;",
+   "hasil": [
+    {
+     "label": "Sisakan baris terbaru per email; ctid adalah alamat fisik baris di PostgreSQL",
+     "kolom": [
+      "email",
+      "nama",
+      "diterima"
+     ],
+     "baris": [
+      [
+       "andi@mail.com",
+       "Andi",
+       "2025-01-01"
+      ],
+      [
+       "andi@mail.com",
+       "Andi",
+       "2025-01-01"
+      ]
+     ]
+    },
+    {
+     "label": "Sisa tabel",
+     "kolom": [
+      "email",
+      "nama",
+      "diterima"
+     ],
+     "baris": [
+      [
+       "andi@mail.com",
+       "Andi P.",
+       "2025-02-01"
+      ],
+      [
+       "budi@mail.com",
+       "Budi",
+       "2025-01-05"
+      ]
+     ]
+    }
+   ]
+  },
+  "window-ditolak": {
+   "file": "labs/sql-practice/konsep/window/ditolak.sql",
+   "kode": "-- Window function dihitung setelah WHERE\nSELECT nama FROM produk WHERE ROW_NUMBER() OVER (ORDER BY harga DESC) <= 2;\n\n-- COUNT(DISTINCT ...) tidak didukung sebagai window function\nSELECT nama, kota, COUNT(DISTINCT kota) OVER () AS jumlah_kota FROM pelanggan;\n\n-- Penggantinya: nilai DENSE_RANK terbesar sama dengan jumlah nilai berbeda\nSELECT nama, kota, MAX(urutan) OVER () AS jumlah_kota\nFROM  (SELECT nama, kota, DENSE_RANK() OVER (ORDER BY kota) AS urutan FROM pelanggan) t\nORDER  BY nama LIMIT 3;",
+   "hasil": [
+    {
+     "label": "Window function dihitung setelah WHERE",
+     "galat": "ERROR 42P20: window functions are not allowed in WHERE"
+    },
+    {
+     "label": "COUNT(DISTINCT ...) tidak didukung sebagai window function",
+     "galat": "ERROR 0A000: DISTINCT is not implemented for window functions"
+    },
+    {
+     "label": "Penggantinya: nilai DENSE_RANK terbesar sama dengan jumlah nilai berbeda",
+     "kolom": [
+      "nama",
+      "kota",
+      "jumlah_kota"
+     ],
+     "baris": [
+      [
+       "Andi Pratama",
+       "Surabaya",
+       "4"
+      ],
+      [
+       "Budi Santoso",
+       "Jakarta",
+       "4"
+      ],
+      [
+       "Citra Dewi",
+       "Bandung",
+       "4"
+      ]
+     ]
+    }
+   ]
+  },
+  "view-refresh-concurrently": {
+   "file": "labs/sql-practice/konsep/view/refresh-concurrently.sql",
+   "kode": "CREATE MATERIALIZED VIEW mv_penjualan_bulanan AS\nSELECT DATE_TRUNC('month', ps.tanggal)::date AS bulan, SUM(d.qty * d.harga_satuan) AS total\nFROM   pesanan ps JOIN detail_pesanan d ON d.pesanan_id = ps.id\nWHERE  ps.status = 'selesai' GROUP BY 1;\n\n-- Tanpa unique index, CONCURRENTLY ditolak\nREFRESH MATERIALIZED VIEW CONCURRENTLY mv_penjualan_bulanan;\n\nCREATE UNIQUE INDEX uq_mv_bulan ON mv_penjualan_bulanan (bulan);\nUPDATE pesanan SET status = 'selesai' WHERE id = 104;\n\n-- Data baru belum terlihat: isinya masih hasil refresh terakhir\nSELECT bulan, total FROM mv_penjualan_bulanan ORDER BY bulan;\n\nREFRESH MATERIALIZED VIEW CONCURRENTLY mv_penjualan_bulanan;\n\n-- Setelah refresh, bulan Mei muncul\nSELECT bulan, total FROM mv_penjualan_bulanan ORDER BY bulan;",
+   "hasil": [
+    {
+     "label": "Tanpa unique index, CONCURRENTLY ditolak",
+     "galat": "ERROR 55000: cannot refresh materialized view \"public.mv_penjualan_bulanan\" concurrently\nHINT: Create a unique index with no WHERE clause on one or more columns of the materialized view."
+    },
+    {
+     "label": "Data baru belum terlihat: isinya masih hasil refresh terakhir",
+     "kolom": [
+      "bulan",
+      "total"
+     ],
+     "baris": [
+      [
+       "2025-03-01",
+       "269000.00"
+      ],
+      [
+       "2025-04-01",
+       "400000.00"
+      ],
+      [
+       "2025-07-01",
+       "275000.00"
+      ]
+     ]
+    },
+    {
+     "label": "Setelah refresh, bulan Mei muncul",
+     "kolom": [
+      "bulan",
+      "total"
+     ],
+     "baris": [
+      [
+       "2025-03-01",
+       "269000.00"
+      ],
+      [
+       "2025-04-01",
+       "400000.00"
+      ],
+      [
+       "2025-05-01",
+       "260000.00"
+      ],
+      [
+       "2025-07-01",
+       "275000.00"
+      ]
+     ]
+    }
+   ]
+  },
+  "index-empat-halaman": {
+   "file": "labs/sql-practice/konsep/index/empat-halaman.sql",
+   "kode": "-- Lewat index: akar, cabang, daun, lalu satu halaman tabel\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT order_id, amount FROM orders_besar WHERE order_id = 123456;\n\n-- Tanpa index pada kolom filter: semua halaman tabel dibaca\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT order_id, amount FROM orders_besar WHERE amount = 7.5;",
+   "hasil": [
+    {
+     "label": "Lewat index: akar, cabang, daun, lalu satu halaman tabel",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Index Scan using orders_besar_pkey on orders_besar (actual rows=1.00 loops=1)"
+      ],
+      [
+       "  Index Cond: (order_id = 123456)"
+      ],
+      [
+       "  Index Searches: 1"
+      ],
+      [
+       "  Buffers: shared hit=4"
+      ]
+     ]
+    },
+    {
+     "label": "Tanpa index pada kolom filter: semua halaman tabel dibaca",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Seq Scan on orders_besar (actual rows=2.00 loops=1)"
+      ],
+      [
+       "  Filter: (amount = 7.5)"
+      ],
+      [
+       "  Rows Removed by Filter: 199998"
+      ],
+      [
+       "  Buffers: shared hit=3077"
+      ]
+     ]
+    }
+   ]
+  },
+  "index-selektivitas": {
+   "file": "labs/sql-practice/konsep/index/selektivitas.sql",
+   "kode": "CREATE INDEX idx_orders_status ON orders_besar (status);\n\n-- Sebaran nilai: inilah yang dipakai planner, bukan sekadar jumlah nilai berbeda\nSELECT status, COUNT(*) AS baris,\n       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 0) AS persen\nFROM orders_besar\nGROUP BY status\nORDER BY baris;\n\n-- 2% baris: index dipakai\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT order_id, amount FROM orders_besar WHERE status = 'Cancelled';\n\n-- 60% baris: planner memilih Seq Scan\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT order_id, amount FROM orders_besar WHERE status = 'Delivered';",
+   "hasil": [
+    {
+     "label": "Sebaran nilai: inilah yang dipakai planner, bukan sekadar jumlah nilai berbeda",
+     "kolom": [
+      "status",
+      "baris",
+      "persen"
+     ],
+     "baris": [
+      [
+       "Cancelled",
+       "4000",
+       "2"
+      ],
+      [
+       "Pending",
+       "16000",
+       "8"
+      ],
+      [
+       "Shipped",
+       "60000",
+       "30"
+      ],
+      [
+       "Delivered",
+       "120000",
+       "60"
+      ]
+     ]
+    },
+    {
+     "label": "2% baris: index dipakai",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Bitmap Heap Scan on orders_besar (actual rows=4000.00 loops=1)"
+      ],
+      [
+       "  Recheck Cond: (status = 'Cancelled'::text)"
+      ],
+      [
+       "  Heap Blocks: exact=3077"
+      ],
+      [
+       "  Buffers: shared hit=3082"
+      ],
+      [
+       "  ->  Bitmap Index Scan on idx_orders_status (actual rows=4000.00 loops=1)"
+      ],
+      [
+       "        Index Cond: (status = 'Cancelled'::text)"
+      ],
+      [
+       "        Index Searches: 1"
+      ],
+      [
+       "        Buffers: shared hit=5"
+      ]
+     ]
+    },
+    {
+     "label": "60% baris: planner memilih Seq Scan",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Seq Scan on orders_besar (actual rows=120000.00 loops=1)"
+      ],
+      [
+       "  Filter: (status = 'Delivered'::text)"
+      ],
+      [
+       "  Rows Removed by Filter: 80000"
+      ],
+      [
+       "  Buffers: shared hit=3077"
+      ]
+     ]
+    }
+   ]
+  },
+  "index-korelasi": {
+   "file": "labs/sql-practice/konsep/index/korelasi.sql",
+   "kode": "CREATE INDEX idx_orders_date ON orders_besar (order_date);\n\n-- Kedekatan urutan fisik tabel dengan urutan kolom: 1 = searah, 0 = acak\nSELECT attname AS kolom, ROUND(correlation::numeric, 2) AS correlation\nFROM pg_stats\nWHERE tablename = 'orders_besar' AND attname IN ('order_id', 'order_date')\nORDER BY attname DESC;\n\n-- 3.828 baris menurut order_id: barisnya bersebelahan\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT amount FROM orders_besar WHERE order_id BETWEEN 100001 AND 103828;\n\n-- 3.828 baris menurut order_date: barisnya tersebar di hampir semua halaman\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT amount FROM orders_besar\nWHERE order_date BETWEEN DATE '2024-03-01' AND DATE '2024-03-14';\n\nCLUSTER orders_besar USING idx_orders_date;\nANALYZE orders_besar;\n\n-- Query yang sama setelah tabel diurutkan ulang menurut order_date\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT amount FROM orders_besar\nWHERE order_date BETWEEN DATE '2024-03-01' AND DATE '2024-03-14';",
+   "hasil": [
+    {
+     "label": "Kedekatan urutan fisik tabel dengan urutan kolom: 1 = searah, 0 = acak",
+     "kolom": [
+      "kolom",
+      "correlation"
+     ],
+     "baris": [
+      [
+       "order_id",
+       "1.00"
+      ],
+      [
+       "order_date",
+       "0.00"
+      ]
+     ]
+    },
+    {
+     "label": "3.828 baris menurut order_id: barisnya bersebelahan",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Index Scan using orders_besar_pkey on orders_besar (actual rows=3828.00 loops=1)"
+      ],
+      [
+       "  Index Cond: ((order_id >= 100001) AND (order_id <= 103828))"
+      ],
+      [
+       "  Index Searches: 1"
+      ],
+      [
+       "  Buffers: shared hit=73"
+      ]
+     ]
+    },
+    {
+     "label": "3.828 baris menurut order_date: barisnya tersebar di hampir semua halaman",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Bitmap Heap Scan on orders_besar (actual rows=3828.00 loops=1)"
+      ],
+      [
+       "  Recheck Cond: ((order_date >= '2024-03-01'::date) AND (order_date <= '2024-03-14'::date))"
+      ],
+      [
+       "  Heap Blocks: exact=2783"
+      ],
+      [
+       "  Buffers: shared hit=2788"
+      ],
+      [
+       "  ->  Bitmap Index Scan on idx_orders_date (actual rows=3828.00 loops=1)"
+      ],
+      [
+       "        Index Cond: ((order_date >= '2024-03-01'::date) AND (order_date <= '2024-03-14'::date))"
+      ],
+      [
+       "        Index Searches: 1"
+      ],
+      [
+       "        Buffers: shared hit=5"
+      ]
+     ]
+    },
+    {
+     "label": "Query yang sama setelah tabel diurutkan ulang menurut order_date",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Index Scan using idx_orders_date on orders_besar (actual rows=3828.00 loops=1)"
+      ],
+      [
+       "  Index Cond: ((order_date >= '2024-03-01'::date) AND (order_date <= '2024-03-14'::date))"
+      ],
+      [
+       "  Index Searches: 1"
+      ],
+      [
+       "  Buffers: shared hit=65"
+      ]
+     ]
+    }
+   ]
+  },
+  "index-gabungan-dan-urutan": {
+   "file": "labs/sql-practice/konsep/index/gabungan-dan-urutan.sql",
+   "kode": "CREATE INDEX idx_status ON orders_besar (status);\nCREATE INDEX idx_date   ON orders_besar (order_date);\n\n-- A. Dua index terpisah: hasilnya digabung di memori, lalu tabel tetap dibaca\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT COUNT(*) FROM orders_besar WHERE status = 'Cancelled' AND order_date >= DATE '2024-07-01';\n\nDROP INDEX idx_status;\nDROP INDEX idx_date;\nCREATE INDEX idx_date_status ON orders_besar (order_date, status);\n\n-- B. Satu index gabungan, kolom rentang di depan: semua entri setengah tahun itu dilewati\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT COUNT(*) FROM orders_besar WHERE status = 'Cancelled' AND order_date >= DATE '2024-07-01';\n\nDROP INDEX idx_date_status;\nCREATE INDEX idx_status_date ON orders_besar (status, order_date);\n\n-- C. Satu index gabungan, kolom kesetaraan di depan: hanya entri yang cocok yang dibaca\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT COUNT(*) FROM orders_besar WHERE status = 'Cancelled' AND order_date >= DATE '2024-07-01';",
+   "hasil": [
+    {
+     "label": "A. Dua index terpisah: hasilnya digabung di memori, lalu tabel tetap dibaca",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Aggregate (actual rows=1.00 loops=1)"
+      ],
+      [
+       "  Buffers: shared hit=1059"
+      ],
+      [
+       "  ->  Bitmap Heap Scan on orders_besar (actual rows=1006.00 loops=1)"
+      ],
+      [
+       "        Recheck Cond: ((status = 'Cancelled'::text) AND (order_date >= '2024-07-01'::date))"
+      ],
+      [
+       "        Heap Blocks: exact=1006"
+      ],
+      [
+       "        Buffers: shared hit=1059"
+      ],
+      [
+       "        ->  BitmapAnd (actual rows=0.00 loops=1)"
+      ],
+      [
+       "              Buffers: shared hit=53"
+      ],
+      [
+       "              ->  Bitmap Index Scan on idx_status (actual rows=4000.00 loops=1)"
+      ],
+      [
+       "                    Index Cond: (status = 'Cancelled'::text)"
+      ],
+      [
+       "                    Index Searches: 1"
+      ],
+      [
+       "                    Buffers: shared hit=5"
+      ],
+      [
+       "              ->  Bitmap Index Scan on idx_date (actual rows=50342.00 loops=1)"
+      ],
+      [
+       "                    Index Cond: (order_date >= '2024-07-01'::date)"
+      ],
+      [
+       "                    Index Searches: 1"
+      ],
+      [
+       "                    Buffers: shared hit=48"
+      ]
+     ]
+    },
+    {
+     "label": "B. Satu index gabungan, kolom rentang di depan: semua entri setengah tahun itu dilewati",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Aggregate (actual rows=1.00 loops=1)"
+      ],
+      [
+       "  Buffers: shared hit=50"
+      ],
+      [
+       "  ->  Index Only Scan using idx_date_status on orders_besar (actual rows=1006.00 loops=1)"
+      ],
+      [
+       "        Index Cond: ((order_date >= '2024-07-01'::date) AND (status = 'Cancelled'::text))"
+      ],
+      [
+       "        Heap Fetches: 0"
+      ],
+      [
+       "        Index Searches: 2"
+      ],
+      [
+       "        Buffers: shared hit=50"
+      ]
+     ]
+    },
+    {
+     "label": "C. Satu index gabungan, kolom kesetaraan di depan: hanya entri yang cocok yang dibaca",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Aggregate (actual rows=1.00 loops=1)"
+      ],
+      [
+       "  Buffers: shared hit=6"
+      ],
+      [
+       "  ->  Index Only Scan using idx_status_date on orders_besar (actual rows=1006.00 loops=1)"
+      ],
+      [
+       "        Index Cond: ((status = 'Cancelled'::text) AND (order_date >= '2024-07-01'::date))"
+      ],
+      [
+       "        Heap Fetches: 0"
+      ],
+      [
+       "        Index Searches: 1"
+      ],
+      [
+       "        Buffers: shared hit=6"
+      ]
+     ]
+    }
+   ]
+  },
+  "index-skip-scan": {
+   "file": "labs/sql-practice/konsep/index/skip-scan.sql",
+   "kode": "CREATE INDEX idx_status_customer ON orders_besar (status, customer_id);\n\n-- Kolom depan hanya punya 4 nilai berbeda: PostgreSQL 18+ melompat per nilai (skip scan)\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT order_id FROM orders_besar WHERE customer_id = 777;\n\nDROP INDEX idx_status_customer;\nCREATE INDEX idx_amount_customer ON orders_besar (amount, customer_id);\n\n-- Kolom depan punya 100.000 nilai berbeda: seluruh index tetap dibaca\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT order_id FROM orders_besar WHERE customer_id = 777;",
+   "hasil": [
+    {
+     "label": "Kolom depan hanya punya 4 nilai berbeda: PostgreSQL 18+ melompat per nilai (skip scan)",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Index Scan using idx_status_customer on orders_besar (actual rows=10.00 loops=1)"
+      ],
+      [
+       "  Index Cond: (customer_id = 777)"
+      ],
+      [
+       "  Index Searches: 8"
+      ],
+      [
+       "  Buffers: shared hit=35"
+      ]
+     ]
+    },
+    {
+     "label": "Kolom depan punya 100.000 nilai berbeda: seluruh index tetap dibaca",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Index Scan using idx_amount_customer on orders_besar (actual rows=10.00 loops=1)"
+      ],
+      [
+       "  Index Cond: (customer_id = 777)"
+      ],
+      [
+       "  Index Searches: 1"
+      ],
+      [
+       "  Buffers: shared hit=779"
+      ]
+     ]
+    }
+   ]
+  },
+  "index-like-dan-kolasi": {
+   "file": "labs/sql-practice/konsep/index/like-dan-kolasi.sql",
+   "kode": "CREATE INDEX idx_nama ON employee_besar (name);\n\n-- Kolasi C (urutan byte): LIKE berawalan memakai index biasa\nEXPLAIN (COSTS OFF) SELECT emp_id FROM employee_besar WHERE name LIKE 'Pegawai 4242%';\n\n-- Pola yang diawali % tidak punya titik awal pencarian\nEXPLAIN (COSTS OFF) SELECT emp_id FROM employee_besar WHERE name LIKE '%4242';\n\nCREATE TABLE pegawai_icu AS\nSELECT emp_id, name COLLATE \"und-x-icu\" AS name FROM employee_besar WHERE emp_id <= 20000;\nCREATE INDEX idx_icu ON pegawai_icu (name);\nANALYZE pegawai_icu;\n\n-- Kolasi bahasa (ICU; sama halnya dengan en_US.UTF-8): index biasa tidak dipakai LIKE\nEXPLAIN (COSTS OFF) SELECT emp_id FROM pegawai_icu WHERE name LIKE 'Pegawai 4242%';\n\nCREATE INDEX idx_icu_pola ON pegawai_icu (name text_pattern_ops);\n\n-- Obatnya: index dengan operator class text_pattern_ops\nEXPLAIN (COSTS OFF) SELECT emp_id FROM pegawai_icu WHERE name LIKE 'Pegawai 4242%';",
+   "hasil": [
+    {
+     "label": "Kolasi C (urutan byte): LIKE berawalan memakai index biasa",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Index Scan using idx_nama on employee_besar"
+      ],
+      [
+       "  Index Cond: ((name >= 'Pegawai 4242'::text) AND (name < 'Pegawai 4243'::text))"
+      ],
+      [
+       "  Filter: (name ~~ 'Pegawai 4242%'::text)"
+      ]
+     ]
+    },
+    {
+     "label": "Pola yang diawali % tidak punya titik awal pencarian",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Seq Scan on employee_besar"
+      ],
+      [
+       "  Filter: (name ~~ '%4242'::text)"
+      ]
+     ]
+    },
+    {
+     "label": "Kolasi bahasa (ICU; sama halnya dengan en_US.UTF-8): index biasa tidak dipakai LIKE",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Seq Scan on pegawai_icu"
+      ],
+      [
+       "  Filter: (name ~~ 'Pegawai 4242%'::text)"
+      ]
+     ]
+    },
+    {
+     "label": "Obatnya: index dengan operator class text_pattern_ops",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Index Scan using idx_icu_pola on pegawai_icu"
+      ],
+      [
+       "  Index Cond: ((name ~>=~ 'Pegawai 4242'::text) AND (name ~<~ 'Pegawai 4243'::text))"
+      ],
+      [
+       "  Filter: (name ~~ 'Pegawai 4242%'::text)"
+      ]
+     ]
+    }
+   ]
+  },
+  "index-tipe-tidak-cocok": {
+   "file": "labs/sql-practice/konsep/index/tipe-tidak-cocok.sql",
+   "kode": "-- Literal teks tanpa tipe menyesuaikan diri menjadi integer\nEXPLAIN (COSTS OFF) SELECT name FROM employee_besar WHERE emp_id = '4242';\n\n-- Nilai numeric (mis. BigDecimal dari Java): KOLOM-nya yang dikonversi, index tidak terpakai\nEXPLAIN (COSTS OFF) SELECT name FROM employee_besar WHERE emp_id = 4242.0;\n\n-- Kolom teks dibandingkan dengan angka: PostgreSQL menolak\nEXPLAIN (COSTS OFF) SELECT emp_id FROM employee_besar WHERE name = 4242;",
+   "hasil": [
+    {
+     "label": "Literal teks tanpa tipe menyesuaikan diri menjadi integer",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Index Scan using employee_besar_pkey on employee_besar"
+      ],
+      [
+       "  Index Cond: (emp_id = 4242)"
+      ]
+     ]
+    },
+    {
+     "label": "Nilai numeric (mis. BigDecimal dari Java): KOLOM-nya yang dikonversi, index tidak terpakai",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Seq Scan on employee_besar"
+      ],
+      [
+       "  Filter: ((emp_id)::numeric = 4242.0)"
+      ]
+     ]
+    },
+    {
+     "label": "Kolom teks dibandingkan dengan angka: PostgreSQL menolak",
+     "galat": "ERROR 42883: operator does not exist: text = integer\nDETAIL: No operator of that name accepts the given argument types.\nHINT: You might need to add explicit type casts."
+    }
+   ]
+  },
+  "index-biaya-tulis": {
+   "file": "labs/sql-practice/konsep/index/biaya-tulis.sql",
+   "kode": "CREATE TABLE mutasi (\n  id INT PRIMARY KEY, rekening INT, tanggal DATE, nominal NUMERIC, status TEXT\n) WITH (fillfactor = 80);                         -- 20% ruang per halaman untuk versi baru\nINSERT INTO mutasi\nSELECT i, i % 500, DATE '2026-01-01' + i % 365, i, 'BARU' FROM generate_series(1, 10000) i;\n\n-- 1.000 sisipan, tabel hanya punya primary key\nEXPLAIN (ANALYZE, WAL, BUFFERS OFF, COSTS OFF, TIMING OFF, SUMMARY OFF)\nINSERT INTO mutasi\nSELECT i, i % 500, DATE '2026-01-01' + i % 365, i, 'BARU' FROM generate_series(10001, 11000) i;\n\nCREATE INDEX ON mutasi (rekening);\nCREATE INDEX ON mutasi (tanggal);\nCREATE INDEX ON mutasi (status);\n\n-- 1.000 sisipan yang sama setelah ada tiga index tambahan\nEXPLAIN (ANALYZE, WAL, BUFFERS OFF, COSTS OFF, TIMING OFF, SUMMARY OFF)\nINSERT INTO mutasi\nSELECT i, i % 500, DATE '2026-01-01' + i % 365, i, 'BARU' FROM generate_series(11001, 12000) i;",
+   "hasil": [
+    {
+     "label": "1.000 sisipan, tabel hanya punya primary key",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Insert on mutasi (actual rows=0.00 loops=1)"
+      ],
+      [
+       "  WAL: records=2002 bytes=144520"
+      ],
+      [
+       "  ->  Function Scan on generate_series i (actual rows=1000.00 loops=1)"
+      ]
+     ]
+    },
+    {
+     "label": "1.000 sisipan yang sama setelah ada tiga index tambahan",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Insert on mutasi (actual rows=0.00 loops=1)"
+      ],
+      [
+       "  WAL: records=5073 bytes=347976"
+      ],
+      [
+       "  ->  Function Scan on generate_series i (actual rows=1000.00 loops=1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "index-hot-update": {
+   "file": "labs/sql-practice/konsep/index/hot-update.sql",
+   "kode": "CREATE TABLE mutasi (\n  id INT PRIMARY KEY, rekening INT, nominal NUMERIC, status TEXT\n) WITH (fillfactor = 80);\nINSERT INTO mutasi SELECT i, i % 500, i, 'BARU' FROM generate_series(1, 10000) i;\nCREATE INDEX ON mutasi (status);\n\nBEGIN;\nUPDATE mutasi SET nominal = nominal + 1 WHERE id % 10 = 0;\n\n-- Kolom tanpa index: versi baru ditaruh di halaman yang sama, index tidak disentuh (HOT)\nSELECT n_tup_upd AS diubah, n_tup_hot_upd AS hot\nFROM pg_stat_xact_user_tables WHERE relname = 'mutasi';\n\nUPDATE mutasi SET status = 'SELESAI' WHERE id % 10 = 5;\n\n-- Kolom ber-index: angka hot tidak bertambah, setiap versi baru butuh entri baru di SEMUA index\nSELECT n_tup_upd AS diubah, n_tup_hot_upd AS hot\nFROM pg_stat_xact_user_tables WHERE relname = 'mutasi';\nCOMMIT;",
+   "hasil": [
+    {
+     "label": "Kolom tanpa index: versi baru ditaruh di halaman yang sama, index tidak disentuh (HOT)",
+     "kolom": [
+      "diubah",
+      "hot"
+     ],
+     "baris": [
+      [
+       "1000",
+       "1000"
+      ]
+     ]
+    },
+    {
+     "label": "Kolom ber-index: angka hot tidak bertambah, setiap versi baru butuh entri baru di SEMUA index",
+     "kolom": [
+      "diubah",
+      "hot"
+     ],
+     "baris": [
+      [
+       "2000",
+       "1000"
+      ]
+     ]
+    }
+   ]
+  },
+  "explain-biaya-seq-scan": {
+   "file": "labs/sql-practice/konsep/explain/biaya-seq-scan.sql",
+   "kode": "-- Bahan rumus: halaman x seq_page_cost, baris x cpu_tuple_cost, baris x cpu_operator_cost (per kondisi)\nSELECT relpages AS halaman, reltuples::int AS baris,\n       ROUND(relpages * current_setting('seq_page_cost')::numeric, 0)               AS biaya_baca,\n       ROUND(reltuples::numeric * current_setting('cpu_tuple_cost')::numeric, 0)    AS biaya_baris,\n       ROUND(reltuples::numeric * current_setting('cpu_operator_cost')::numeric, 0) AS biaya_per_kondisi\nFROM pg_class\nWHERE relname = 'orders_besar';\n\n-- Tanpa filter: 3077 + 2000\nEXPLAIN SELECT * FROM orders_besar;\n\n-- Satu kondisi: 3077 + 2000 + 500\nEXPLAIN SELECT * FROM orders_besar WHERE amount > 9990;\n\n-- Dua kondisi: 3077 + 2000 + 2 x 500; hasil lebih sedikit, biaya scan tetap naik\nEXPLAIN SELECT * FROM orders_besar WHERE amount > 9990 AND status = 'Pending';",
+   "hasil": [
+    {
+     "label": "Bahan rumus: halaman x seq_page_cost, baris x cpu_tuple_cost, baris x cpu_operator_cost (per kondisi)",
+     "kolom": [
+      "halaman",
+      "baris",
+      "biaya_baca",
+      "biaya_baris",
+      "biaya_per_kondisi"
+     ],
+     "baris": [
+      [
+       "3077",
+       "200000",
+       "3077",
+       "2000",
+       "500"
+      ]
+     ]
+    },
+    {
+     "label": "Tanpa filter: 3077 + 2000",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Seq Scan on orders_besar  (cost=0.00..5077.00 rows=200000 width=92)"
+      ]
+     ]
+    },
+    {
+     "label": "Satu kondisi: 3077 + 2000 + 500",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Seq Scan on orders_besar  (cost=0.00..5577.00 rows=218 width=92)"
+      ],
+      [
+       "  Filter: (amount > '9990'::numeric)"
+      ]
+     ]
+    },
+    {
+     "label": "Dua kondisi: 3077 + 2000 + 2 x 500; hasil lebih sedikit, biaya scan tetap naik",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Seq Scan on orders_besar  (cost=0.00..6077.00 rows=17 width=92)"
+      ],
+      [
+       "  Filter: ((amount > '9990'::numeric) AND (status = 'Pending'::text))"
+      ]
+     ]
+    }
+   ]
+  },
+  "explain-startup-total": {
+   "file": "labs/sql-practice/konsep/explain/startup-total.sql",
+   "kode": "-- LIMIT hanya membayar sebagian dari total anaknya: 5077 x 100 / 200000 = 2,54\nEXPLAIN SELECT * FROM orders_besar LIMIT 100;\n\n-- Sort harus membaca SEMUA baris dulu: biaya awalnya sudah besar, LIMIT tidak menolong scan-nya\nEXPLAIN SELECT * FROM orders_besar ORDER BY amount LIMIT 100;",
+   "hasil": [
+    {
+     "label": "LIMIT hanya membayar sebagian dari total anaknya: 5077 x 100 / 200000 = 2,54",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Limit  (cost=0.00..2.54 rows=100 width=92)"
+      ],
+      [
+       "  ->  Seq Scan on orders_besar  (cost=0.00..5077.00 rows=200000 width=92)"
+      ]
+     ]
+    },
+    {
+     "label": "Sort harus membaca SEMUA baris dulu: biaya awalnya sudah besar, LIMIT tidak menolong scan-nya",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Limit  (cost=12720.86..12721.11 rows=100 width=92)"
+      ],
+      [
+       "  ->  Sort  (cost=12720.86..13220.86 rows=200000 width=92)"
+      ],
+      [
+       "        Sort Key: amount"
+      ],
+      [
+       "        ->  Seq Scan on orders_besar  (cost=0.00..5077.00 rows=200000 width=92)"
+      ]
+     ]
+    }
+   ]
+  },
+  "explain-anatomi": {
+   "file": "labs/sql-practice/konsep/explain/anatomi.sql",
+   "kode": "EXPLAIN (ANALYZE, BUFFERS OFF, TIMING OFF, SUMMARY OFF)\nSELECT c.city, COUNT(*) AS jumlah, SUM(o.amount) AS total\nFROM orders_besar o\nJOIN customers_besar c ON c.customer_id = o.customer_id\nWHERE o.order_date >= DATE '2024-12-01'\nGROUP BY c.city\nORDER BY total DESC\nLIMIT 3;",
+   "hasil": [
+    {
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Limit  (cost=6273.01..6273.02 rows=3 width=48) (actual rows=3.00 loops=1)"
+      ],
+      [
+       "  ->  Sort  (cost=6273.01..6273.02 rows=5 width=48) (actual rows=3.00 loops=1)"
+      ],
+      [
+       "        Sort Key: (sum(o.amount)) DESC"
+      ],
+      [
+       "        Sort Method: quicksort  Memory: 25kB"
+      ],
+      [
+       "        ->  HashAggregate  (cost=6272.89..6272.95 rows=5 width=48) (actual rows=5.00 loops=1)"
+      ],
+      [
+       "              Group Key: c.city"
+      ],
+      [
+       "              Batches: 1  Memory Usage: 32kB"
+      ],
+      [
+       "              ->  Hash Join  (cost=610.00..6209.27 rows=8483 width=14) (actual rows=8483.00 loops=1)"
+      ],
+      [
+       "                    Hash Cond: (o.customer_id = c.customer_id)"
+      ],
+      [
+       "                    ->  Seq Scan on orders_besar o  (cost=0.00..5577.00 rows=8483 width=10) (actual rows=8483.00 loops=1)"
+      ],
+      [
+       "                          Filter: (order_date >= '2024-12-01'::date)"
+      ],
+      [
+       "                          Rows Removed by Filter: 191517"
+      ],
+      [
+       "                    ->  Hash  (cost=360.00..360.00 rows=20000 width=12) (actual rows=20000.00 loops=1)"
+      ],
+      [
+       "                          Buckets: 32768  Batches: 1  Memory Usage: 863kB"
+      ],
+      [
+       "                          ->  Seq Scan on customers_besar c  (cost=0.00..360.00 rows=20000 width=12) (actual rows=20000.00 loops=1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "explain-loops": {
+   "file": "labs/sql-practice/konsep/explain/loops.sql",
+   "kode": "CREATE INDEX idx_orders_customer ON orders_besar (customer_id);\n\n-- actual rows di sisi dalam adalah RATA-RATA per loop: kalikan dengan loops\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT c.name, o.order_id\nFROM customers_besar c\nJOIN orders_besar o ON o.customer_id = c.customer_id\nWHERE c.customer_id BETWEEN 1 AND 20;",
+   "hasil": [
+    {
+     "label": "actual rows di sisi dalam adalah RATA-RATA per loop: kalikan dengan loops",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Nested Loop (actual rows=200.00 loops=1)"
+      ],
+      [
+       "  Buffers: shared hit=243"
+      ],
+      [
+       "  ->  Index Scan using customers_besar_pkey on customers_besar c (actual rows=20.00 loops=1)"
+      ],
+      [
+       "        Index Cond: ((customer_id >= 1) AND (customer_id <= 20))"
+      ],
+      [
+       "        Index Searches: 1"
+      ],
+      [
+       "        Buffers: shared hit=3"
+      ],
+      [
+       "  ->  Bitmap Heap Scan on orders_besar o (actual rows=10.00 loops=20)"
+      ],
+      [
+       "        Recheck Cond: (c.customer_id = customer_id)"
+      ],
+      [
+       "        Heap Blocks: exact=200"
+      ],
+      [
+       "        Buffers: shared hit=240"
+      ],
+      [
+       "        ->  Bitmap Index Scan on idx_orders_customer (actual rows=10.00 loops=20)"
+      ],
+      [
+       "              Index Cond: (customer_id = c.customer_id)"
+      ],
+      [
+       "              Index Searches: 20"
+      ],
+      [
+       "              Buffers: shared hit=40"
+      ]
+     ]
+    }
+   ]
+  },
+  "explain-statistik-basi": {
+   "file": "labs/sql-practice/konsep/explain/statistik-basi.sql",
+   "kode": "CREATE TABLE impor AS SELECT * FROM orders_besar WHERE order_id <= 1000;\nCREATE INDEX idx_impor_status ON impor (status);\nANALYZE impor;\n\n-- Muat 59.000 baris berstatus baru; statistik belum tahu\nINSERT INTO impor\nSELECT order_id, customer_id, order_date, 'Refund', amount, note\nFROM orders_besar WHERE order_id BETWEEN 1001 AND 60000;\n\n-- Sebelum ANALYZE: perkiraan 1 baris\nEXPLAIN (ANALYZE, BUFFERS OFF, TIMING OFF, SUMMARY OFF)\nSELECT i.order_id, c.name\nFROM impor i JOIN customers_besar c ON c.customer_id = i.customer_id\nWHERE i.status = 'Refund';\n\nSET LOCAL default_statistics_target = 1000;\nANALYZE impor;\n\n-- Sesudah ANALYZE: perkiraan tepat, bentuk join berubah\nEXPLAIN (ANALYZE, BUFFERS OFF, TIMING OFF, SUMMARY OFF)\nSELECT i.order_id, c.name\nFROM impor i JOIN customers_besar c ON c.customer_id = i.customer_id\nWHERE i.status = 'Refund';",
+   "hasil": [
+    {
+     "label": "Sebelum ANALYZE: perkiraan 1 baris",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Nested Loop  (cost=0.58..15.79 rows=1 width=21) (actual rows=59000.00 loops=1)"
+      ],
+      [
+       "  ->  Index Scan using idx_impor_status on impor i  (cost=0.29..7.48 rows=1 width=12) (actual rows=59000.00 loops=1)"
+      ],
+      [
+       "        Index Cond: (status = 'Refund'::text)"
+      ],
+      [
+       "        Index Searches: 1"
+      ],
+      [
+       "  ->  Index Scan using customers_besar_pkey on customers_besar c  (cost=0.29..8.30 rows=1 width=17) (actual rows=1.00 loops=59000)"
+      ],
+      [
+       "        Index Cond: (customer_id = i.customer_id)"
+      ],
+      [
+       "        Index Searches: 59000"
+      ]
+     ]
+    },
+    {
+     "label": "Sesudah ANALYZE: perkiraan tepat, bentuk join berubah",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Hash Join  (cost=610.00..2438.91 rows=59000 width=21) (actual rows=59000.00 loops=1)"
+      ],
+      [
+       "  Hash Cond: (i.customer_id = c.customer_id)"
+      ],
+      [
+       "  ->  Seq Scan on impor i  (cost=0.00..1674.00 rows=59000 width=12) (actual rows=59000.00 loops=1)"
+      ],
+      [
+       "        Filter: (status = 'Refund'::text)"
+      ],
+      [
+       "        Rows Removed by Filter: 1000"
+      ],
+      [
+       "  ->  Hash  (cost=360.00..360.00 rows=20000 width=17) (actual rows=20000.00 loops=1)"
+      ],
+      [
+       "        Buckets: 32768  Batches: 1  Memory Usage: 984kB"
+      ],
+      [
+       "        ->  Seq Scan on customers_besar c  (cost=0.00..360.00 rows=20000 width=17) (actual rows=20000.00 loops=1)"
+      ]
+     ]
+    }
+   ]
+  },
+  "explain-kolom-berkorelasi": {
+   "file": "labs/sql-practice/konsep/explain/kolom-berkorelasi.sql",
+   "kode": "SET LOCAL default_statistics_target = 1000;       -- statistik dari semua baris, supaya angkanya pasti\n\n-- Planner mengalikan peluang seolah kedua kolom bebas: 100.000 x 0,02 x 0,1 = 200\nEXPLAIN (ANALYZE, BUFFERS OFF, TIMING OFF, SUMMARY OFF)\nSELECT emp_id FROM employee_besar WHERE dept_id = 1 AND status = 'INACTIVE';\n\nCREATE STATISTICS st_dept_status (mcv) ON dept_id, status FROM employee_besar;\nANALYZE employee_besar;\n\n-- Dengan statistik gabungan\nEXPLAIN (ANALYZE, BUFFERS OFF, TIMING OFF, SUMMARY OFF)\nSELECT emp_id FROM employee_besar WHERE dept_id = 1 AND status = 'INACTIVE';",
+   "hasil": [
+    {
+     "label": "Planner mengalikan peluang seolah kedua kolom bebas: 100.000 x 0,02 x 0,1 = 200",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Seq Scan on employee_besar  (cost=0.00..2725.00 rows=200 width=4) (actual rows=2000.00 loops=1)"
+      ],
+      [
+       "  Filter: ((dept_id = 1) AND (status = 'INACTIVE'::text))"
+      ],
+      [
+       "  Rows Removed by Filter: 98000"
+      ]
+     ]
+    },
+    {
+     "label": "Dengan statistik gabungan",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Seq Scan on employee_besar  (cost=0.00..2725.00 rows=2000 width=4) (actual rows=2000.00 loops=1)"
+      ],
+      [
+       "  Filter: ((dept_id = 1) AND (status = 'INACTIVE'::text))"
+      ],
+      [
+       "  Rows Removed by Filter: 98000"
+      ]
+     ]
+    }
+   ]
+  },
+  "explain-work-mem": {
+   "file": "labs/sql-practice/konsep/explain/work-mem.sql",
+   "kode": "-- work_mem bawaan 4MB: sort tumpah ke disk\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT order_id, amount FROM orders_besar ORDER BY amount;\n\nSET LOCAL work_mem = '32MB';\n\n-- Cukup memori: sort selesai di RAM, tanpa temp read/written\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT order_id, amount FROM orders_besar ORDER BY amount;\n\n-- Hanya perlu 10 teratas: heap kecil, tidak menyimpan semua baris\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT order_id, amount FROM orders_besar ORDER BY amount LIMIT 10;",
+   "hasil": [
+    {
+     "label": "work_mem bawaan 4MB: sort tumpah ke disk",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Sort (actual rows=200000.00 loops=1)"
+      ],
+      [
+       "  Sort Key: amount"
+      ],
+      [
+       "  Sort Method: external merge  Disk: 4864kB"
+      ],
+      [
+       "  Buffers: shared hit=3077, temp read=608 written=610"
+      ],
+      [
+       "  ->  Seq Scan on orders_besar (actual rows=200000.00 loops=1)"
+      ],
+      [
+       "        Buffers: shared hit=3077"
+      ]
+     ]
+    },
+    {
+     "label": "Cukup memori: sort selesai di RAM, tanpa temp read/written",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Sort (actual rows=200000.00 loops=1)"
+      ],
+      [
+       "  Sort Key: amount"
+      ],
+      [
+       "  Sort Method: quicksort  Memory: 12395kB"
+      ],
+      [
+       "  Buffers: shared hit=3077"
+      ],
+      [
+       "  ->  Seq Scan on orders_besar (actual rows=200000.00 loops=1)"
+      ],
+      [
+       "        Buffers: shared hit=3077"
+      ]
+     ]
+    },
+    {
+     "label": "Hanya perlu 10 teratas: heap kecil, tidak menyimpan semua baris",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Limit (actual rows=10.00 loops=1)"
+      ],
+      [
+       "  Buffers: shared hit=3077"
+      ],
+      [
+       "  ->  Sort (actual rows=10.00 loops=1)"
+      ],
+      [
+       "        Sort Key: amount"
+      ],
+      [
+       "        Sort Method: top-N heapsort  Memory: 25kB"
+      ],
+      [
+       "        Buffers: shared hit=3077"
+      ],
+      [
+       "        ->  Seq Scan on orders_besar (actual rows=200000.00 loops=1)"
+      ],
+      [
+       "              Buffers: shared hit=3077"
+      ]
+     ]
+    }
+   ]
+  },
+  "explain-analyze-menjalankan-dml": {
+   "file": "labs/sql-practice/konsep/explain/analyze-menjalankan-dml.sql",
+   "kode": "CREATE TABLE uji AS SELECT order_id, status FROM orders_besar WHERE order_id <= 1000;\n\n-- EXPLAIN biasa hanya merencanakan\nEXPLAIN (COSTS OFF) DELETE FROM uji WHERE status = 'Pending';\n\n-- Jumlah baris belum berubah\nSELECT COUNT(*) AS sisa FROM uji;\n\nSAVEPOINT sebelum;\n\n-- EXPLAIN ANALYZE benar-benar menghapus 80 baris\nEXPLAIN (ANALYZE, BUFFERS OFF, COSTS OFF, TIMING OFF, SUMMARY OFF) DELETE FROM uji WHERE status = 'Pending';\n\n-- Buktinya\nSELECT COUNT(*) AS sisa FROM uji;\n\nROLLBACK TO SAVEPOINT sebelum;\n\n-- Aman hanya karena dibungkus transaksi yang dibatalkan\nSELECT COUNT(*) AS sisa FROM uji;",
+   "hasil": [
+    {
+     "label": "EXPLAIN biasa hanya merencanakan",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Delete on uji"
+      ],
+      [
+       "  ->  Seq Scan on uji"
+      ],
+      [
+       "        Filter: (status = 'Pending'::text)"
+      ]
+     ]
+    },
+    {
+     "label": "Jumlah baris belum berubah",
+     "kolom": [
+      "sisa"
+     ],
+     "baris": [
+      [
+       "1000"
+      ]
+     ]
+    },
+    {
+     "label": "EXPLAIN ANALYZE benar-benar menghapus 80 baris",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Delete on uji (actual rows=0.00 loops=1)"
+      ],
+      [
+       "  ->  Seq Scan on uji (actual rows=80.00 loops=1)"
+      ],
+      [
+       "        Filter: (status = 'Pending'::text)"
+      ],
+      [
+       "        Rows Removed by Filter: 920"
+      ]
+     ]
+    },
+    {
+     "label": "Buktinya",
+     "kolom": [
+      "sisa"
+     ],
+     "baris": [
+      [
+       "920"
+      ]
+     ]
+    },
+    {
+     "label": "Aman hanya karena dibungkus transaksi yang dibatalkan",
+     "kolom": [
+      "sisa"
+     ],
+     "baris": [
+      [
+       "1000"
+      ]
+     ]
+    }
+   ]
+  },
+  "explain-generic-plan": {
+   "file": "labs/sql-practice/konsep/explain/generic-plan.sql",
+   "kode": "CREATE INDEX idx_orders_status ON orders_besar (status);\n\n-- Query dari pg_stat_statements berisi $1: tetap bisa di-EXPLAIN (PostgreSQL 16+)\nEXPLAIN (GENERIC_PLAN) SELECT order_id FROM orders_besar WHERE status = $1;\n\n-- Dengan nilai nyata, planner memakai frekuensi nilai itu\nEXPLAIN SELECT order_id FROM orders_besar WHERE status = 'Cancelled';",
+   "hasil": [
+    {
+     "label": "Query dari pg_stat_statements berisi $1: tetap bisa di-EXPLAIN (PostgreSQL 16+)",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Bitmap Heap Scan on orders_besar  (cost=559.79..4261.80 rows=50000 width=8)"
+      ],
+      [
+       "  Recheck Cond: (status = $1)"
+      ],
+      [
+       "  ->  Bitmap Index Scan on idx_orders_status  (cost=0.00..547.29 rows=50000 width=0)"
+      ],
+      [
+       "        Index Cond: (status = $1)"
+      ]
+     ]
+    },
+    {
+     "label": "Dengan nilai nyata, planner memakai frekuensi nilai itu",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Bitmap Heap Scan on orders_besar  (cost=47.30..3338.89 rows=4000 width=8)"
+      ],
+      [
+       "  Recheck Cond: (status = 'Cancelled'::text)"
+      ],
+      [
+       "  ->  Bitmap Index Scan on idx_orders_status  (cost=0.00..46.30 rows=4000 width=0)"
+      ],
+      [
+       "        Index Cond: (status = 'Cancelled'::text)"
+      ]
+     ]
+    }
+   ]
+  },
+  "optimasi-tiga-algoritma": {
+   "file": "labs/sql-practice/konsep/optimasi/tiga-algoritma.sql",
+   "kode": "CREATE INDEX idx_orders_customer ON orders_besar (customer_id);\n\n-- Pilihan planner: hash join\nEXPLAIN SELECT c.name, o.amount\nFROM customers_besar c JOIN orders_besar o ON o.customer_id = c.customer_id\nWHERE c.city = 'Medan';\n\nSET LOCAL enable_hashjoin = off;\n\n-- Hash join dimatikan: nested loop\nEXPLAIN SELECT c.name, o.amount\nFROM customers_besar c JOIN orders_besar o ON o.customer_id = c.customer_id\nWHERE c.city = 'Medan';\n\nSET LOCAL enable_nestloop = off;\n\n-- Nested loop ikut dimatikan: merge join\nEXPLAIN SELECT c.name, o.amount\nFROM customers_besar c JOIN orders_besar o ON o.customer_id = c.customer_id\nWHERE c.city = 'Medan';",
+   "hasil": [
+    {
+     "label": "Pilihan planner: hash join",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Hash Join  (cost=460.00..6062.11 rows=40000 width=19)"
+      ],
+      [
+       "  Hash Cond: (o.customer_id = c.customer_id)"
+      ],
+      [
+       "  ->  Seq Scan on orders_besar o  (cost=0.00..5077.00 rows=200000 width=10)"
+      ],
+      [
+       "  ->  Hash  (cost=410.00..410.00 rows=4000 width=17)"
+      ],
+      [
+       "        ->  Seq Scan on customers_besar c  (cost=0.00..410.00 rows=4000 width=17)"
+      ],
+      [
+       "              Filter: (city = 'Medan'::text)"
+      ]
+     ]
+    },
+    {
+     "label": "Hash join dimatikan: nested loop",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Nested Loop  (cost=0.29..15926.00 rows=40000 width=19)"
+      ],
+      [
+       "  ->  Seq Scan on customers_besar c  (cost=0.00..410.00 rows=4000 width=17)"
+      ],
+      [
+       "        Filter: (city = 'Medan'::text)"
+      ],
+      [
+       "  ->  Index Scan using idx_orders_customer on orders_besar o  (cost=0.29..3.78 rows=10 width=10)"
+      ],
+      [
+       "        Index Cond: (customer_id = c.customer_id)"
+      ]
+     ]
+    },
+    {
+     "label": "Nested loop ikut dimatikan: merge join",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Merge Join  (cost=0.58..17879.58 rows=40000 width=19)"
+      ],
+      [
+       "  Merge Cond: (c.customer_id = o.customer_id)"
+      ],
+      [
+       "  ->  Index Scan using customers_besar_pkey on customers_besar c  (cost=0.29..737.29 rows=4000 width=17)"
+      ],
+      [
+       "        Filter: (city = 'Medan'::text)"
+      ],
+      [
+       "  ->  Index Scan using idx_orders_customer on orders_besar o  (cost=0.29..16232.29 rows=200000 width=10)"
+      ]
+     ]
+    }
+   ]
+  },
+  "optimasi-hash-batch": {
+   "file": "labs/sql-practice/konsep/optimasi/hash-batch.sql",
+   "kode": "-- work_mem 4MB (bawaan): hash table muat di memori, Batches 1\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT o.order_id, i.product_id\nFROM orders_besar o JOIN order_items_besar i ON i.order_id = o.order_id;\n\nSET LOCAL work_mem = '1MB';\n\n-- work_mem 1MB: data dibagi 4 batch dan ditulis ke berkas sementara\nEXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT o.order_id, i.product_id\nFROM orders_besar o JOIN order_items_besar i ON i.order_id = o.order_id;",
+   "hasil": [
+    {
+     "label": "work_mem 4MB (bawaan): hash table muat di memori, Batches 1",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Hash Join (actual rows=200000.00 loops=1)"
+      ],
+      [
+       "  Hash Cond: (i.order_id = o.order_id)"
+      ],
+      [
+       "  Buffers: shared hit=4159"
+      ],
+      [
+       "  ->  Seq Scan on order_items_besar i (actual rows=200000.00 loops=1)"
+      ],
+      [
+       "        Buffers: shared hit=1082"
+      ],
+      [
+       "  ->  Hash (actual rows=200000.00 loops=1)"
+      ],
+      [
+       "        Buckets: 262144  Batches: 1  Memory Usage: 7274kB"
+      ],
+      [
+       "        Buffers: shared hit=3077"
+      ],
+      [
+       "        ->  Seq Scan on orders_besar o (actual rows=200000.00 loops=1)"
+      ],
+      [
+       "              Buffers: shared hit=3077"
+      ]
+     ]
+    },
+    {
+     "label": "work_mem 1MB: data dibagi 4 batch dan ditulis ke berkas sementara",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Hash Join (actual rows=200000.00 loops=1)"
+      ],
+      [
+       "  Hash Cond: (i.order_id = o.order_id)"
+      ],
+      [
+       "  Buffers: shared hit=4159, temp read=1173 written=1173"
+      ],
+      [
+       "  ->  Seq Scan on order_items_besar i (actual rows=200000.00 loops=1)"
+      ],
+      [
+       "        Buffers: shared hit=1082"
+      ],
+      [
+       "  ->  Hash (actual rows=200000.00 loops=1)"
+      ],
+      [
+       "        Buckets: 65536  Batches: 4  Memory Usage: 1822kB"
+      ],
+      [
+       "        Buffers: shared hit=3077, temp written=510"
+      ],
+      [
+       "        ->  Seq Scan on orders_besar o (actual rows=200000.00 loops=1)"
+      ],
+      [
+       "              Buffers: shared hit=3077"
+      ]
+     ]
+    }
+   ]
+  },
+  "optimasi-or-lintas-kolom": {
+   "file": "labs/sql-practice/konsep/optimasi/or-lintas-kolom.sql",
+   "kode": "CREATE INDEX idx_orders_customer ON orders_besar (customer_id);\nCREATE INDEX idx_orders_amount   ON orders_besar (amount);\n\n-- OR antar kolom di SATU tabel: dua index digabung (BitmapOr)\nEXPLAIN (ANALYZE, BUFFERS OFF, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT order_id FROM orders_besar WHERE customer_id = 777 OR amount > 9995;\n\n-- OR antar DUA tabel: semua pasangan dibentuk dulu, baru disaring\nEXPLAIN (ANALYZE, BUFFERS OFF, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT o.order_id\nFROM orders_besar o JOIN customers_besar c ON c.customer_id = o.customer_id\nWHERE c.name = 'Nasabah 777' OR o.amount > 9995;\n\n-- Dipecah dengan UNION: setiap cabang memakai index-nya sendiri\nEXPLAIN (ANALYZE, BUFFERS OFF, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT o.order_id\nFROM orders_besar o JOIN customers_besar c ON c.customer_id = o.customer_id\nWHERE c.name = 'Nasabah 777'\nUNION\nSELECT o.order_id FROM orders_besar o WHERE o.amount > 9995;",
+   "hasil": [
+    {
+     "label": "OR antar kolom di SATU tabel: dua index digabung (BitmapOr)",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Bitmap Heap Scan on orders_besar (actual rows=128.00 loops=1)"
+      ],
+      [
+       "  Recheck Cond: ((customer_id = 777) OR (amount > '9995'::numeric))"
+      ],
+      [
+       "  Heap Blocks: exact=125"
+      ],
+      [
+       "  ->  BitmapOr (actual rows=0.00 loops=1)"
+      ],
+      [
+       "        ->  Bitmap Index Scan on idx_orders_customer (actual rows=10.00 loops=1)"
+      ],
+      [
+       "              Index Cond: (customer_id = 777)"
+      ],
+      [
+       "              Index Searches: 1"
+      ],
+      [
+       "        ->  Bitmap Index Scan on idx_orders_amount (actual rows=118.00 loops=1)"
+      ],
+      [
+       "              Index Cond: (amount > '9995'::numeric)"
+      ],
+      [
+       "              Index Searches: 1"
+      ]
+     ]
+    },
+    {
+     "label": "OR antar DUA tabel: semua pasangan dibentuk dulu, baru disaring",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Hash Join (actual rows=128.00 loops=1)"
+      ],
+      [
+       "  Hash Cond: (o.customer_id = c.customer_id)"
+      ],
+      [
+       "  Join Filter: ((c.name = 'Nasabah 777'::text) OR (o.amount > '9995'::numeric))"
+      ],
+      [
+       "  Rows Removed by Join Filter: 199872"
+      ],
+      [
+       "  ->  Seq Scan on orders_besar o (actual rows=200000.00 loops=1)"
+      ],
+      [
+       "  ->  Hash (actual rows=20000.00 loops=1)"
+      ],
+      [
+       "        Buckets: 32768  Batches: 1  Memory Usage: 938kB"
+      ],
+      [
+       "        ->  Seq Scan on customers_besar c (actual rows=20000.00 loops=1)"
+      ]
+     ]
+    },
+    {
+     "label": "Dipecah dengan UNION: setiap cabang memakai index-nya sendiri",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Unique (actual rows=128.00 loops=1)"
+      ],
+      [
+       "  ->  Sort (actual rows=128.00 loops=1)"
+      ],
+      [
+       "        Sort Key: o.order_id"
+      ],
+      [
+       "        Sort Method: quicksort  Memory: 25kB"
+      ],
+      [
+       "        ->  Append (actual rows=128.00 loops=1)"
+      ],
+      [
+       "              ->  Nested Loop (actual rows=10.00 loops=1)"
+      ],
+      [
+       "                    ->  Seq Scan on customers_besar c (actual rows=1.00 loops=1)"
+      ],
+      [
+       "                          Filter: (name = 'Nasabah 777'::text)"
+      ],
+      [
+       "                          Rows Removed by Filter: 19999"
+      ],
+      [
+       "                    ->  Bitmap Heap Scan on orders_besar o (actual rows=10.00 loops=1)"
+      ],
+      [
+       "                          Recheck Cond: (customer_id = c.customer_id)"
+      ],
+      [
+       "                          Heap Blocks: exact=10"
+      ],
+      [
+       "                          ->  Bitmap Index Scan on idx_orders_customer (actual rows=10.00 loops=1)"
+      ],
+      [
+       "                                Index Cond: (customer_id = c.customer_id)"
+      ],
+      [
+       "                                Index Searches: 1"
+      ],
+      [
+       "              ->  Bitmap Heap Scan on orders_besar o_1 (actual rows=118.00 loops=1)"
+      ],
+      [
+       "                    Recheck Cond: (amount > '9995'::numeric)"
+      ],
+      [
+       "                    Heap Blocks: exact=118"
+      ],
+      [
+       "                    ->  Bitmap Index Scan on idx_orders_amount (actual rows=118.00 loops=1)"
+      ],
+      [
+       "                          Index Cond: (amount > '9995'::numeric)"
+      ],
+      [
+       "                          Index Searches: 1"
+      ]
+     ]
+    }
+   ]
+  },
+  "optimasi-sargable-aritmetika": {
+   "file": "labs/sql-practice/konsep/optimasi/sargable-aritmetika.sql",
+   "kode": "CREATE TABLE gaji (nama TEXT, salary NUMERIC(12, 2));\nINSERT INTO gaji VALUES ('A', 54545.00), ('B', 54545.45), ('C', 54545.46), ('D', 54546.00);\n\n-- Pindahkan aritmetika ke sisi konstanta, tetapi jangan membulatkan konstantanya\nSELECT nama, salary,\n       salary * 1.1 > 60000 AS asli,\n       salary > 54545       AS dibulatkan_54545,\n       salary > 60000 / 1.1 AS konstanta_dihitung\nFROM gaji\nORDER BY salary;",
+   "hasil": [
+    {
+     "label": "Pindahkan aritmetika ke sisi konstanta, tetapi jangan membulatkan konstantanya",
+     "kolom": [
+      "nama",
+      "salary",
+      "asli",
+      "dibulatkan_54545",
+      "konstanta_dihitung"
+     ],
+     "baris": [
+      [
+       "A",
+       "54545.00",
+       "false",
+       "false",
+       "false"
+      ],
+      [
+       "B",
+       "54545.45",
+       "false",
+       "true",
+       "false"
+      ],
+      [
+       "C",
+       "54545.46",
+       "true",
+       "true",
+       "true"
+      ],
+      [
+       "D",
+       "54546.00",
+       "true",
+       "true",
+       "true"
+      ]
+     ]
+    }
+   ]
+  },
+  "optimasi-upper-mengubah-makna": {
+   "file": "labs/sql-practice/konsep/optimasi/upper-mengubah-makna.sql",
+   "kode": "CREATE TABLE karyawan (id INT, nama TEXT);\nINSERT INTO karyawan VALUES (1, 'Amit'), (2, 'AMIT'), (3, 'amit');\n\n-- Tidak peka huruf besar/kecil\nSELECT id FROM karyawan WHERE UPPER(nama) = 'AMIT' ORDER BY id;\n\n-- \"Versi cepat\" di buku: hasilnya berbeda\nSELECT id FROM karyawan WHERE nama = 'Amit' ORDER BY id;",
+   "hasil": [
+    {
+     "label": "Tidak peka huruf besar/kecil",
+     "kolom": [
+      "id"
+     ],
+     "baris": [
+      [
+       "1"
+      ],
+      [
+       "2"
+      ],
+      [
+       "3"
+      ]
+     ]
+    },
+    {
+     "label": "\"Versi cepat\" di buku: hasilnya berbeda",
+     "kolom": [
+      "id"
+     ],
+     "baris": [
+      [
+       "1"
+      ]
+     ]
+    }
+   ]
+  },
+  "optimasi-inner-join-menyaring": {
+   "file": "labs/sql-practice/konsep/optimasi/inner-join-menyaring.sql",
+   "kode": "-- Kolom department tidak dipakai, tetapi INNER JOIN ikut menyaring\nSELECT COUNT(*) AS dengan_join FROM employee e JOIN department d ON d.dept_id = e.dept_id;\n\n-- Tanpa join, jumlahnya berbeda\nSELECT COUNT(*) AS tanpa_join FROM employee;\n\n-- Yang hilang: dept_id NULL dan dept_id yang tidak ada di department\nSELECT e.name, e.dept_id\nFROM employee e\nWHERE NOT EXISTS (SELECT 1 FROM department d WHERE d.dept_id = e.dept_id)\nORDER BY e.name;",
+   "hasil": [
+    {
+     "label": "Kolom department tidak dipakai, tetapi INNER JOIN ikut menyaring",
+     "kolom": [
+      "dengan_join"
+     ],
+     "baris": [
+      [
+       "10"
+      ]
+     ]
+    },
+    {
+     "label": "Tanpa join, jumlahnya berbeda",
+     "kolom": [
+      "tanpa_join"
+     ],
+     "baris": [
+      [
+       "12"
+      ]
+     ]
+    },
+    {
+     "label": "Yang hilang: dept_id NULL dan dept_id yang tidak ada di department",
+     "kolom": [
+      "name",
+      "dept_id"
+     ],
+     "baris": [
+      [
+       "Joko",
+       "NULL"
+      ],
+      [
+       "Sari",
+       "99"
+      ]
+     ]
+    }
+   ]
+  },
+  "optimasi-order-by-limit": {
+   "file": "labs/sql-practice/konsep/optimasi/order-by-limit.sql",
+   "kode": "CREATE INDEX idx_orders_amount ON orders_besar (amount);\n\n-- Dengan LIMIT: berhenti setelah 10 entri index\nEXPLAIN SELECT order_id, amount FROM orders_besar ORDER BY amount LIMIT 10;\n\n-- Tanpa LIMIT, tabel dianggap muat di cache: index masih menang\nEXPLAIN SELECT order_id, amount FROM orders_besar ORDER BY amount;\n\nSET LOCAL effective_cache_size = '8MB';\n\n-- Tanpa LIMIT, cache dianggap kecil: Seq Scan + Sort lebih murah daripada 200 ribu baca acak\nEXPLAIN SELECT order_id, amount FROM orders_besar ORDER BY amount;",
+   "hasil": [
+    {
+     "label": "Dengan LIMIT: berhenti setelah 10 entri index",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Limit  (cost=0.42..1.30 rows=10 width=14)"
+      ],
+      [
+       "  ->  Index Scan using idx_orders_amount on orders_besar  (cost=0.42..17508.42 rows=200000 width=14)"
+      ]
+     ]
+    },
+    {
+     "label": "Tanpa LIMIT, tabel dianggap muat di cache: index masih menang",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Index Scan using idx_orders_amount on orders_besar  (cost=0.42..17508.42 rows=200000 width=14)"
+      ]
+     ]
+    },
+    {
+     "label": "Tanpa LIMIT, cache dianggap kecil: Seq Scan + Sort lebih murah daripada 200 ribu baca acak",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Sort  (cost=26106.14..26606.14 rows=200000 width=14)"
+      ],
+      [
+       "  Sort Key: amount"
+      ],
+      [
+       "  ->  Seq Scan on orders_besar  (cost=0.00..5077.00 rows=200000 width=14)"
+      ]
+     ]
+    }
+   ]
+  },
+  "optimasi-distinct-atau-exists": {
+   "file": "labs/sql-practice/konsep/optimasi/distinct-atau-exists.sql",
+   "kode": "CREATE INDEX idx_orders_customer ON orders_besar (customer_id);\n\n-- Join menggandakan nasabah, lalu DISTINCT membuang gandanya\nEXPLAIN (ANALYZE, BUFFERS OFF, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT DISTINCT c.customer_id\nFROM customers_besar c JOIN orders_besar o ON o.customer_id = c.customer_id\nWHERE c.city = 'Medan';\n\n-- EXISTS: berhenti di pesanan pertama setiap nasabah\nEXPLAIN (ANALYZE, BUFFERS OFF, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT c.customer_id\nFROM customers_besar c\nWHERE c.city = 'Medan'\n  AND EXISTS (SELECT 1 FROM orders_besar o WHERE o.customer_id = c.customer_id);",
+   "hasil": [
+    {
+     "label": "Join menggandakan nasabah, lalu DISTINCT membuang gandanya",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "HashAggregate (actual rows=4000.00 loops=1)"
+      ],
+      [
+       "  Group Key: c.customer_id"
+      ],
+      [
+       "  Batches: 1  Memory Usage: 249kB"
+      ],
+      [
+       "  ->  Nested Loop (actual rows=40000.00 loops=1)"
+      ],
+      [
+       "        ->  Seq Scan on customers_besar c (actual rows=4000.00 loops=1)"
+      ],
+      [
+       "              Filter: (city = 'Medan'::text)"
+      ],
+      [
+       "              Rows Removed by Filter: 16000"
+      ],
+      [
+       "        ->  Index Only Scan using idx_orders_customer on orders_besar o (actual rows=10.00 loops=4000)"
+      ],
+      [
+       "              Index Cond: (customer_id = c.customer_id)"
+      ],
+      [
+       "              Heap Fetches: 0"
+      ],
+      [
+       "              Index Searches: 4000"
+      ]
+     ]
+    },
+    {
+     "label": "EXISTS: berhenti di pesanan pertama setiap nasabah",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Nested Loop Semi Join (actual rows=4000.00 loops=1)"
+      ],
+      [
+       "  ->  Seq Scan on customers_besar c (actual rows=4000.00 loops=1)"
+      ],
+      [
+       "        Filter: (city = 'Medan'::text)"
+      ],
+      [
+       "        Rows Removed by Filter: 16000"
+      ],
+      [
+       "  ->  Index Only Scan using idx_orders_customer on orders_besar o (actual rows=1.00 loops=4000)"
+      ],
+      [
+       "        Index Cond: (customer_id = c.customer_id)"
+      ],
+      [
+       "        Heap Fetches: 0"
+      ],
+      [
+       "        Index Searches: 4000"
+      ]
+     ]
+    }
+   ]
+  },
+  "optimasi-group-by-wajib": {
+   "file": "labs/sql-practice/konsep/optimasi/group-by-wajib.sql",
+   "kode": "-- Contoh \"lambat\" di buku: tanpa GROUP BY, query ini bukan lambat melainkan salah\nSELECT dept_id, SUM(salary) FROM employee;\n\n-- Versi benar; menambah WHERE berarti menjawab pertanyaan lain, bukan mengoptimalkan\nSELECT dept_id, SUM(salary) AS total_gaji FROM employee GROUP BY dept_id ORDER BY dept_id;",
+   "hasil": [
+    {
+     "label": "Contoh \"lambat\" di buku: tanpa GROUP BY, query ini bukan lambat melainkan salah",
+     "galat": "ERROR 42803: column \"employee.dept_id\" must appear in the GROUP BY clause or be used in an aggregate function"
+    },
+    {
+     "label": "Versi benar; menambah WHERE berarti menjawab pertanyaan lain, bukan mengoptimalkan",
+     "kolom": [
+      "dept_id",
+      "total_gaji"
+     ],
+     "baris": [
+      [
+       "10",
+       "315000.00"
+      ],
+      [
+       "20",
+       "150000.00"
+      ],
+      [
+       "30",
+       "192000.00"
+      ],
+      [
+       "99",
+       "58000.00"
+      ],
+      [
+       "NULL",
+       "30000.00"
+      ]
+     ]
+    }
+   ]
+  },
+  "besar-kunci-partisi": {
+   "file": "labs/sql-practice/konsep/besar/kunci-partisi.sql",
+   "kode": "-- Primary key di tabel partisi wajib memuat kunci partisi\nCREATE TABLE mutasi (\n  id BIGINT PRIMARY KEY, tanggal DATE NOT NULL, nominal NUMERIC(14, 2) NOT NULL\n) PARTITION BY RANGE (tanggal);\n\nCREATE TABLE mutasi (\n  id BIGINT, tanggal DATE NOT NULL, nominal NUMERIC(14, 2) NOT NULL,\n  PRIMARY KEY (id, tanggal)\n) PARTITION BY RANGE (tanggal);\nCREATE TABLE mutasi_2026_h1 PARTITION OF mutasi FOR VALUES FROM ('2026-01-01') TO ('2026-07-01');\nCREATE TABLE mutasi_2026_h2 PARTITION OF mutasi FOR VALUES FROM ('2026-07-01') TO ('2027-01-01');\n\n-- Batas atas tidak ikut: 1 Juli masuk partisi kedua\nINSERT INTO mutasi VALUES (1, DATE '2026-06-30', 100), (2, DATE '2026-07-01', 200)\nRETURNING id, tanggal, tableoid::regclass AS partisi;\n\n-- Belum ada partisi untuk 2027\nINSERT INTO mutasi VALUES (3, DATE '2027-01-01', 300);\n\nCREATE TABLE mutasi_lain PARTITION OF mutasi DEFAULT;\n\n-- Partisi DEFAULT menampungnya\nINSERT INTO mutasi VALUES (3, DATE '2027-01-01', 300)\nRETURNING id, tanggal, tableoid::regclass AS partisi;\n\n-- Tetapi sekarang partisi 2027 tidak bisa dibuat sebelum baris itu dipindahkan\nCREATE TABLE mutasi_2027_h1 PARTITION OF mutasi FOR VALUES FROM ('2027-01-01') TO ('2027-07-01');",
+   "hasil": [
+    {
+     "label": "Primary key di tabel partisi wajib memuat kunci partisi",
+     "galat": "ERROR 0A000: PRIMARY KEY constraint on partitioned table must include all partitioning columns\nDETAIL: PRIMARY KEY constraint on table \"mutasi\" lacks column \"tanggal\" which is part of the partition key."
+    },
+    {
+     "label": "Batas atas tidak ikut: 1 Juli masuk partisi kedua",
+     "kolom": [
+      "id",
+      "tanggal",
+      "partisi"
+     ],
+     "baris": [
+      [
+       "1",
+       "2026-06-30",
+       "mutasi_2026_h1"
+      ],
+      [
+       "2",
+       "2026-07-01",
+       "mutasi_2026_h2"
+      ]
+     ]
+    },
+    {
+     "label": "Belum ada partisi untuk 2027",
+     "galat": "ERROR 23514: no partition of relation \"mutasi\" found for row\nDETAIL: Partition key of the failing row contains (tanggal) = (2027-01-01)."
+    },
+    {
+     "label": "Partisi DEFAULT menampungnya",
+     "kolom": [
+      "id",
+      "tanggal",
+      "partisi"
+     ],
+     "baris": [
+      [
+       "3",
+       "2027-01-01",
+       "mutasi_lain"
+      ]
+     ]
+    },
+    {
+     "label": "Tetapi sekarang partisi 2027 tidak bisa dibuat sebelum baris itu dipindahkan",
+     "galat": "ERROR 23514: updated partition constraint for default partition \"mutasi_lain\" would be violated by some row"
+    }
+   ]
+  },
+  "besar-jenis-partisi": {
+   "file": "labs/sql-practice/konsep/besar/jenis-partisi.sql",
+   "kode": "-- LIST: kelompok nilai yang jelas\nCREATE TABLE transaksi_kanal (id INT, kanal TEXT NOT NULL) PARTITION BY LIST (kanal);\nCREATE TABLE tk_digital PARTITION OF transaksi_kanal FOR VALUES IN ('mobile', 'web');\nCREATE TABLE tk_fisik   PARTITION OF transaksi_kanal FOR VALUES IN ('teller', 'atm');\n\n-- HASH: bagi rata tanpa makna bisnis\nCREATE TABLE rekening (id INT NOT NULL, saldo NUMERIC NOT NULL) PARTITION BY HASH (id);\nCREATE TABLE rekening_0 PARTITION OF rekening FOR VALUES WITH (MODULUS 4, REMAINDER 0);\nCREATE TABLE rekening_1 PARTITION OF rekening FOR VALUES WITH (MODULUS 4, REMAINDER 1);\nCREATE TABLE rekening_2 PARTITION OF rekening FOR VALUES WITH (MODULUS 4, REMAINDER 2);\nCREATE TABLE rekening_3 PARTITION OF rekening FOR VALUES WITH (MODULUS 4, REMAINDER 3);\nINSERT INTO rekening SELECT i, 0 FROM generate_series(1, 10000) i;\n\n-- 10.000 rekening tersebar hampir rata\nSELECT tableoid::regclass AS partisi, COUNT(*) AS baris FROM rekening GROUP BY 1 ORDER BY 1;\n\n-- Kesetaraan pada kunci hash: satu partisi\nEXPLAIN (COSTS OFF) SELECT saldo FROM rekening WHERE id = 42;\n\n-- Rentang pada kunci hash: semua partisi\nEXPLAIN (COSTS OFF) SELECT saldo FROM rekening WHERE id BETWEEN 40 AND 42;",
+   "hasil": [
+    {
+     "label": "10.000 rekening tersebar hampir rata",
+     "kolom": [
+      "partisi",
+      "baris"
+     ],
+     "baris": [
+      [
+       "rekening_0",
+       "2489"
+      ],
+      [
+       "rekening_1",
+       "2527"
+      ],
+      [
+       "rekening_2",
+       "2530"
+      ],
+      [
+       "rekening_3",
+       "2454"
+      ]
+     ]
+    },
+    {
+     "label": "Kesetaraan pada kunci hash: satu partisi",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Seq Scan on rekening_2 rekening"
+      ],
+      [
+       "  Filter: (id = 42)"
+      ]
+     ]
+    },
+    {
+     "label": "Rentang pada kunci hash: semua partisi",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Append"
+      ],
+      [
+       "  ->  Seq Scan on rekening_0 rekening_1"
+      ],
+      [
+       "        Filter: ((id >= 40) AND (id <= 42))"
+      ],
+      [
+       "  ->  Seq Scan on rekening_1 rekening_2"
+      ],
+      [
+       "        Filter: ((id >= 40) AND (id <= 42))"
+      ],
+      [
+       "  ->  Seq Scan on rekening_2 rekening_3"
+      ],
+      [
+       "        Filter: ((id >= 40) AND (id <= 42))"
+      ],
+      [
+       "  ->  Seq Scan on rekening_3 rekening_4"
+      ],
+      [
+       "        Filter: ((id >= 40) AND (id <= 42))"
+      ]
+     ]
+    }
+   ]
+  },
+  "besar-pruning-saat-jalan": {
+   "file": "labs/sql-practice/konsep/besar/pruning-saat-jalan.sql",
+   "kode": "CREATE TABLE mutasi (id BIGINT, tanggal DATE NOT NULL) PARTITION BY RANGE (tanggal);\nCREATE TABLE mutasi_q1 PARTITION OF mutasi FOR VALUES FROM ('2026-01-01') TO ('2026-04-01');\nCREATE TABLE mutasi_q2 PARTITION OF mutasi FOR VALUES FROM ('2026-04-01') TO ('2026-07-01');\nCREATE TABLE mutasi_q3 PARTITION OF mutasi FOR VALUES FROM ('2026-07-01') TO ('2026-10-01');\nCREATE TABLE mutasi_q4 PARTITION OF mutasi FOR VALUES FROM ('2026-10-01') TO ('2027-01-01');\nINSERT INTO mutasi SELECT i, DATE '2026-01-01' + i % 365 FROM generate_series(1, 3650) i;\n\nSET plan_cache_mode = force_generic_plan;\nPREPARE hitung (DATE) AS SELECT COUNT(*) FROM mutasi WHERE tanggal >= $1;\n\n-- Prepared statement dengan rencana generik: nilai $1 baru diketahui saat eksekusi, tiga partisi dibuang saat itu\nEXPLAIN (ANALYZE, BUFFERS OFF, COSTS OFF, TIMING OFF, SUMMARY OFF) EXECUTE hitung ('2026-10-15');",
+   "hasil": [
+    {
+     "label": "Prepared statement dengan rencana generik: nilai $1 baru diketahui saat eksekusi, tiga partisi dibuang saat itu",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Aggregate (actual rows=1.00 loops=1)"
+      ],
+      [
+       "  ->  Append (actual rows=780.00 loops=1)"
+      ],
+      [
+       "        Subplans Removed: 3"
+      ],
+      [
+       "        ->  Seq Scan on mutasi_q4 mutasi_1 (actual rows=780.00 loops=1)"
+      ],
+      [
+       "              Filter: (tanggal >= $1)"
+      ],
+      [
+       "              Rows Removed by Filter: 140"
+      ]
+     ]
+    }
+   ]
+  },
+  "besar-arsip-detach": {
+   "file": "labs/sql-practice/konsep/besar/arsip-detach.sql",
+   "kode": "CREATE TABLE riwayat (LIKE orders_besar) PARTITION BY RANGE (order_date);\nCREATE TABLE riwayat_2023 PARTITION OF riwayat FOR VALUES FROM ('2023-01-01') TO ('2024-01-01');\nCREATE TABLE riwayat_2024 PARTITION OF riwayat FOR VALUES FROM ('2024-01-01') TO ('2025-01-01');\nINSERT INTO riwayat SELECT * FROM orders_besar;\nCREATE TABLE riwayat_biasa AS SELECT * FROM orders_besar;\n\n-- Tabel biasa sebelum data 2023 dihapus\nSELECT COUNT(*) AS baris, pg_relation_size('riwayat_biasa') / 8192 AS halaman FROM riwayat_biasa;\n\n-- DELETE menulis catatan WAL untuk setiap baris\nEXPLAIN (ANALYZE, WAL, BUFFERS OFF, COSTS OFF, TIMING OFF, SUMMARY OFF)\nDELETE FROM riwayat_biasa WHERE order_date < DATE '2024-01-01';\n\n-- Sesudah DELETE: separuh baris hilang, ukuran berkas tetap\nSELECT COUNT(*) AS baris, pg_relation_size('riwayat_biasa') / 8192 AS halaman FROM riwayat_biasa;\n\nALTER TABLE riwayat DETACH PARTITION riwayat_2023;\n\n-- Tabel partisi: data 2023 dilepas utuh dalam satu operasi katalog, siap diarsipkan atau di-DROP\nSELECT (SELECT COUNT(*) FROM riwayat)      AS tersisa,\n       (SELECT COUNT(*) FROM riwayat_2023) AS dilepas;",
+   "hasil": [
+    {
+     "label": "Tabel biasa sebelum data 2023 dihapus",
+     "kolom": [
+      "baris",
+      "halaman"
+     ],
+     "baris": [
+      [
+       "200000",
+       "3136"
+      ]
+     ]
+    },
+    {
+     "label": "DELETE menulis catatan WAL untuk setiap baris",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Delete on riwayat_biasa (actual rows=0.00 loops=1)"
+      ],
+      [
+       "  WAL: records=99862 bytes=5392548 buffers full=685"
+      ],
+      [
+       "  ->  Seq Scan on riwayat_biasa (actual rows=99862.00 loops=1)"
+      ],
+      [
+       "        Filter: (order_date < '2024-01-01'::date)"
+      ],
+      [
+       "        Rows Removed by Filter: 100138"
+      ]
+     ]
+    },
+    {
+     "label": "Sesudah DELETE: separuh baris hilang, ukuran berkas tetap",
+     "kolom": [
+      "baris",
+      "halaman"
+     ],
+     "baris": [
+      [
+       "100138",
+       "3136"
+      ]
+     ]
+    },
+    {
+     "label": "Tabel partisi: data 2023 dilepas utuh dalam satu operasi katalog, siap diarsipkan atau di-DROP",
+     "kolom": [
+      "tersisa",
+      "dilepas"
+     ],
+     "baris": [
+      [
+       "100138",
+       "99862"
+      ]
+     ]
+    }
+   ]
+  },
+  "besar-brin": {
+   "file": "labs/sql-practice/konsep/besar/brin.sql",
+   "kode": "CREATE INDEX brin_id   ON orders_besar USING brin (order_id)   WITH (pages_per_range = 32);\nCREATE INDEX brin_date ON orders_besar USING brin (order_date) WITH (pages_per_range = 32);\n\n-- Ukuran: BRIN hanya menyimpan nilai minimum dan maksimum per 32 halaman\nSELECT relname AS index, pg_relation_size(oid) / 1024 AS kb\nFROM pg_class WHERE relname IN ('orders_besar_pkey', 'brin_id') ORDER BY kb DESC;\n\nSET LOCAL enable_indexscan = off;\nSET LOCAL enable_seqscan = off;\n\n-- Data searah urutan fisik: hanya 64 halaman yang diperiksa\nEXPLAIN (ANALYZE, BUFFERS OFF, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT SUM(amount) FROM orders_besar WHERE order_id BETWEEN 100001 AND 103828;\n\n-- Data tersebar: setiap rentang halaman memuat tanggal itu, jadi BRIN tidak menyaring apa pun\nEXPLAIN (ANALYZE, BUFFERS OFF, COSTS OFF, TIMING OFF, SUMMARY OFF)\nSELECT SUM(amount) FROM orders_besar WHERE order_date BETWEEN DATE '2024-03-01' AND DATE '2024-03-14';",
+   "hasil": [
+    {
+     "label": "Ukuran: BRIN hanya menyimpan nilai minimum dan maksimum per 32 halaman",
+     "kolom": [
+      "index",
+      "kb"
+     ],
+     "baris": [
+      [
+       "orders_besar_pkey",
+       "4408"
+      ],
+      [
+       "brin_id",
+       "24"
+      ]
+     ]
+    },
+    {
+     "label": "Data searah urutan fisik: hanya 64 halaman yang diperiksa",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Aggregate (actual rows=1.00 loops=1)"
+      ],
+      [
+       "  ->  Bitmap Heap Scan on orders_besar (actual rows=3828.00 loops=1)"
+      ],
+      [
+       "        Recheck Cond: ((order_id >= 100001) AND (order_id <= 103828))"
+      ],
+      [
+       "        Rows Removed by Index Recheck: 332"
+      ],
+      [
+       "        Heap Blocks: lossy=64"
+      ],
+      [
+       "        ->  Bitmap Index Scan on brin_id (actual rows=640.00 loops=1)"
+      ],
+      [
+       "              Index Cond: ((order_id >= 100001) AND (order_id <= 103828))"
+      ],
+      [
+       "              Index Searches: 1"
+      ]
+     ]
+    },
+    {
+     "label": "Data tersebar: setiap rentang halaman memuat tanggal itu, jadi BRIN tidak menyaring apa pun",
+     "kolom": [
+      "QUERY PLAN"
+     ],
+     "baris": [
+      [
+       "Aggregate (actual rows=1.00 loops=1)"
+      ],
+      [
+       "  ->  Bitmap Heap Scan on orders_besar (actual rows=3828.00 loops=1)"
+      ],
+      [
+       "        Recheck Cond: ((order_date >= '2024-03-01'::date) AND (order_date <= '2024-03-14'::date))"
+      ],
+      [
+       "        Rows Removed by Index Recheck: 196172"
+      ],
+      [
+       "        Heap Blocks: lossy=3077"
+      ],
+      [
+       "        ->  Bitmap Index Scan on brin_date (actual rows=30770.00 loops=1)"
+      ],
+      [
+       "              Index Cond: ((order_date >= '2024-03-01'::date) AND (order_date <= '2024-03-14'::date))"
+      ],
+      [
+       "              Index Searches: 1"
+      ]
+     ]
+    }
+   ]
+  },
+  "besar-ganti-jumlah-shard": {
+   "file": "labs/sql-practice/konsep/besar/ganti-jumlah-shard.sql",
+   "kode": "-- hash % jumlah_shard: menambah satu shard memindahkan hampir semua kunci\nWITH kunci AS (\n  SELECT ABS(hashint8(customer_id)::bigint) AS h FROM customers_besar\n)\nSELECT COUNT(*) AS nasabah,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE h % 4 <> h % 5) / COUNT(*), 1) AS persen_pindah\nFROM kunci;\n\n-- 256 slot tetap + tabel peta slot -> shard: hanya slot yang dipindah ke shard baru\nWITH kunci AS (\n  SELECT ABS(hashint8(customer_id)::bigint) % 256 AS slot FROM customers_besar\n), peta AS (\n  SELECT s AS slot, s % 4 AS shard_lama,\n         CASE WHEN s % 20 < 4 THEN 4 ELSE s % 4 END AS shard_baru   -- 1 dari 5 slot pindah ke shard 4\n  FROM generate_series(0, 255) s\n)\nSELECT ROUND(100.0 * COUNT(*) FILTER (WHERE shard_lama <> shard_baru) / COUNT(*), 1) AS persen_pindah\nFROM kunci JOIN peta USING (slot);",
+   "hasil": [
+    {
+     "label": "hash % jumlah_shard: menambah satu shard memindahkan hampir semua kunci",
+     "kolom": [
+      "nasabah",
+      "persen_pindah"
+     ],
+     "baris": [
+      [
+       "20000",
+       "79.6"
+      ]
+     ]
+    },
+    {
+     "label": "256 slot tetap + tabel peta slot -> shard: hanya slot yang dipindah ke shard baru",
+     "kolom": [
+      "persen_pindah"
+     ],
+     "baris": [
+      [
+       "20.0"
+      ]
+     ]
+    }
+   ]
+  },
+  "desain-anomali": {
+   "file": "labs/sql-practice/konsep/desain/anomali.sql",
+   "kode": "CREATE TABLE rekening_gabung (\n  no_rekening TEXT PRIMARY KEY,\n  cif TEXT NOT NULL, nama TEXT NOT NULL, hp TEXT NOT NULL,\n  kode_cabang TEXT NOT NULL, kota_cabang TEXT NOT NULL\n);\nINSERT INTO rekening_gabung VALUES\n  ('R-01', 'C1', 'Andi', '0811', 'JKT', 'Jakarta'),\n  ('R-02', 'C1', 'Andi', '0811', 'BDG', 'Bandung'),\n  ('R-03', 'C2', 'Budi', '0822', 'JKT', 'Jakarta'),\n  ('R-04', 'C3', 'Cici', '0833', 'SBY', 'Surabaya');\n\nUPDATE rekening_gabung SET hp = '0899' WHERE no_rekening = 'R-01';   -- lewat layar rekening R-01\n\n-- Anomali update: nasabah C1 sekarang punya dua nomor HP yang sama-sama \"benar\"\nSELECT cif, nama, no_rekening, hp FROM rekening_gabung WHERE cif = 'C1' ORDER BY no_rekening;\n\n-- Anomali insert: cabang baru tidak bisa dicatat sebelum ada rekening di sana\nINSERT INTO rekening_gabung (kode_cabang, kota_cabang) VALUES ('MDN', 'Medan');\n\nDELETE FROM rekening_gabung WHERE no_rekening = 'R-04';              -- nasabah menutup rekening\n\n-- Anomali delete: cabang Surabaya ikut hilang dari database\nSELECT DISTINCT kode_cabang, kota_cabang FROM rekening_gabung ORDER BY kode_cabang;",
+   "hasil": [
+    {
+     "label": "Anomali update: nasabah C1 sekarang punya dua nomor HP yang sama-sama \"benar\"",
+     "kolom": [
+      "cif",
+      "nama",
+      "no_rekening",
+      "hp"
+     ],
+     "baris": [
+      [
+       "C1",
+       "Andi",
+       "R-01",
+       "0899"
+      ],
+      [
+       "C1",
+       "Andi",
+       "R-02",
+       "0811"
+      ]
+     ]
+    },
+    {
+     "label": "Anomali insert: cabang baru tidak bisa dicatat sebelum ada rekening di sana",
+     "galat": "ERROR 23502: null value in column \"no_rekening\" of relation \"rekening_gabung\" violates not-null constraint\nDETAIL: Failing row contains (null, null, null, null, MDN, Medan)."
+    },
+    {
+     "label": "Anomali delete: cabang Surabaya ikut hilang dari database",
+     "kolom": [
+      "kode_cabang",
+      "kota_cabang"
+     ],
+     "baris": [
+      [
+       "BDG",
+       "Bandung"
+      ],
+      [
+       "JKT",
+       "Jakarta"
+      ]
+     ]
+    }
+   ]
+  },
+  "desain-unf-ke-3nf": {
+   "file": "labs/sql-practice/konsep/desain/unf-ke-3nf.sql",
+   "kode": "-- UNF: satu sel berisi daftar \"kode:nama:unit:harga\"\nCREATE TABLE slip_unf (\n  no_slip TEXT, tanggal DATE, cif TEXT, nama TEXT, kode_cabang TEXT, kota_cabang TEXT, pembelian TEXT\n);\nINSERT INTO slip_unf VALUES\n  ('S-1', '2026-03-02', 'C1', 'Andi', 'JKT', 'Jakarta', 'RD1:Reksa Dana Kas:10:1500;OB1:Obligasi Ritel:2:1000000'),\n  ('S-2', '2026-03-02', 'C2', 'Budi', 'BDG', 'Bandung', 'RD1:Reksa Dana Kas:5:1500'),\n  ('S-3', '2026-03-05', 'C1', 'Andi', 'JKT', 'Jakarta', 'RD1:Reksa Dana Kas:4:1520');\n\n-- 1NF: satu nilai per sel, kunci (no_slip, kode_produk)\nCREATE TABLE slip_1nf AS\nSELECT s.no_slip, s.tanggal, s.cif, s.nama, s.kode_cabang, s.kota_cabang,\n       split_part(item, ':', 1) AS kode_produk,\n       split_part(item, ':', 2) AS nama_produk,\n       split_part(item, ':', 3)::int     AS unit,\n       split_part(item, ':', 4)::numeric AS harga\nFROM slip_unf s\nCROSS JOIN LATERAL regexp_split_to_table(s.pembelian, ';') AS item;\n\n-- Hasil 1NF: sudah bisa di-query per produk, tetapi nama nasabah, kota, dan nama produk masih berulang\nSELECT no_slip, cif, nama, kota_cabang, kode_produk, nama_produk, unit, harga\nFROM slip_1nf ORDER BY no_slip, kode_produk;\n\n-- 2NF: keluarkan yang bergantung pada SEBAGIAN kunci\nCREATE TABLE slip_2nf  AS SELECT DISTINCT no_slip, tanggal, cif, nama, kode_cabang, kota_cabang FROM slip_1nf;\nCREATE TABLE produk    AS SELECT DISTINCT kode_produk, nama_produk FROM slip_1nf;\nCREATE TABLE slip_item AS SELECT no_slip, kode_produk, unit, harga FROM slip_1nf;\n\n-- 3NF: keluarkan rantai no_slip -> cif -> nama, kode_cabang -> kota_cabang\nCREATE TABLE slip    AS SELECT no_slip, tanggal, cif FROM slip_2nf;\nCREATE TABLE nasabah AS SELECT DISTINCT cif, nama, kode_cabang FROM slip_2nf;\nCREATE TABLE cabang  AS SELECT DISTINCT kode_cabang, kota_cabang FROM slip_2nf;\n\n-- Bukti lossless: gabungan lima tabel persis sama dengan tabel 1NF\nWITH gabung AS (\n  SELECT s.no_slip, s.tanggal, s.cif, n.nama, n.kode_cabang, c.kota_cabang, i.kode_produk, p.nama_produk, i.unit, i.harga\n  FROM slip s\n  JOIN nasabah   n USING (cif)\n  JOIN cabang    c USING (kode_cabang)\n  JOIN slip_item i USING (no_slip)\n  JOIN produk    p USING (kode_produk)\n)\nSELECT (SELECT COUNT(*) FROM gabung) AS baris,\n       (SELECT COUNT(*) FROM (TABLE gabung EXCEPT TABLE slip_1nf) a) AS tambahan,\n       (SELECT COUNT(*) FROM (TABLE slip_1nf EXCEPT TABLE gabung) b) AS hilang;",
+   "hasil": [
+    {
+     "label": "Hasil 1NF: sudah bisa di-query per produk, tetapi nama nasabah, kota, dan nama produk masih berulang",
+     "kolom": [
+      "no_slip",
+      "cif",
+      "nama",
+      "kota_cabang",
+      "kode_produk",
+      "nama_produk",
+      "unit",
+      "harga"
+     ],
+     "baris": [
+      [
+       "S-1",
+       "C1",
+       "Andi",
+       "Jakarta",
+       "OB1",
+       "Obligasi Ritel",
+       "2",
+       "1000000"
+      ],
+      [
+       "S-1",
+       "C1",
+       "Andi",
+       "Jakarta",
+       "RD1",
+       "Reksa Dana Kas",
+       "10",
+       "1500"
+      ],
+      [
+       "S-2",
+       "C2",
+       "Budi",
+       "Bandung",
+       "RD1",
+       "Reksa Dana Kas",
+       "5",
+       "1500"
+      ],
+      [
+       "S-3",
+       "C1",
+       "Andi",
+       "Jakarta",
+       "RD1",
+       "Reksa Dana Kas",
+       "4",
+       "1520"
+      ]
+     ]
+    },
+    {
+     "label": "Bukti lossless: gabungan lima tabel persis sama dengan tabel 1NF",
+     "kolom": [
+      "baris",
+      "tambahan",
+      "hilang"
+     ],
+     "baris": [
+      [
+       "4",
+       "0",
+       "0"
+      ]
+     ]
+    }
+   ]
+  },
+  "desain-relasi-ditegakkan": {
+   "file": "labs/sql-practice/konsep/desain/relasi-ditegakkan.sql",
+   "kode": "-- 1-1: foreign key yang juga UNIQUE\nCREATE TABLE nasabah (cif INT PRIMARY KEY, nama TEXT NOT NULL);\nCREATE TABLE profil_risiko (\n  cif INT PRIMARY KEY REFERENCES nasabah (cif),   -- PK sekaligus FK: paling banyak satu profil\n  skor INT NOT NULL CHECK (skor BETWEEN 1 AND 100)\n);\n-- N-N: tabel penghubung dengan kunci gabungan\nCREATE TABLE rekening (no_rekening TEXT PRIMARY KEY);\nCREATE TABLE pemilik_rekening (\n  cif INT REFERENCES nasabah (cif),\n  no_rekening TEXT REFERENCES rekening (no_rekening),\n  peran TEXT NOT NULL CHECK (peran IN ('utama', 'bersama')),\n  PRIMARY KEY (cif, no_rekening)\n);\nCREATE UNIQUE INDEX satu_pemilik_utama ON pemilik_rekening (no_rekening) WHERE peran = 'utama';\n\nINSERT INTO nasabah VALUES (1, 'Andi'), (2, 'Budi');\nINSERT INTO rekening VALUES ('R-01');\nINSERT INTO profil_risiko VALUES (1, 70);\nINSERT INTO pemilik_rekening VALUES (1, 'R-01', 'utama'), (2, 'R-01', 'bersama');\n\n-- Profil kedua untuk nasabah yang sama ditolak\nINSERT INTO profil_risiko VALUES (1, 80);\n-- Rekening yang tidak terdaftar ditolak\nINSERT INTO pemilik_rekening VALUES (2, 'R-99', 'bersama');\n-- Pemilik utama kedua ditolak oleh unique index parsial\nUPDATE pemilik_rekening SET peran = 'utama' WHERE cif = 2;",
+   "hasil": [
+    {
+     "label": "Profil kedua untuk nasabah yang sama ditolak",
+     "galat": "ERROR 23505: duplicate key value violates unique constraint \"profil_risiko_pkey\"\nDETAIL: Key (cif)=(1) already exists."
+    },
+    {
+     "label": "Rekening yang tidak terdaftar ditolak",
+     "galat": "ERROR 23503: insert or update on table \"pemilik_rekening\" violates foreign key constraint \"pemilik_rekening_no_rekening_fkey\"\nDETAIL: Key (no_rekening)=(R-99) is not present in table \"rekening\"."
+    },
+    {
+     "label": "Pemilik utama kedua ditolak oleh unique index parsial",
+     "galat": "ERROR 23505: duplicate key value violates unique constraint \"satu_pemilik_utama\"\nDETAIL: Key (no_rekening)=(R-01) already exists."
+    }
+   ]
+  },
+  "fd-uji-dengan-sql": {
+   "file": "labs/sql-practice/konsep/fd/uji-dengan-sql.sql",
+   "kode": "CREATE TABLE impor_nasabah (no_rekening TEXT, cif TEXT, nama TEXT, hp TEXT, kode_cabang TEXT, kota TEXT);\nINSERT INTO impor_nasabah VALUES\n  ('R-01', 'C1', 'Andi', '0811', 'JKT', 'Jakarta'),\n  ('R-02', 'C1', 'Andi', '0899', 'JKT', 'Jakarta'),\n  ('R-03', 'C2', 'Budi', '0822', 'BDG', 'Bandung'),\n  ('R-04', 'C3', 'Cici', NULL,   'BDG', 'bandung'),\n  ('R-05', 'C3', 'Cici', '0833', 'JKT', 'Jakarta');\n\n-- Uji X -> Y: kelompokkan menurut X, cari kelompok dengan lebih dari satu Y\nSELECT cif, COUNT(DISTINCT nama) AS nama, COUNT(DISTINCT hp) AS hp, COUNT(DISTINCT ROW(hp)) AS hp_dengan_null\nFROM impor_nasabah\nGROUP BY cif\nORDER BY cif;\n\n-- Uji kode_cabang -> kota: beda huruf besar/kecil pun melanggar\nSELECT kode_cabang, ARRAY_AGG(DISTINCT kota ORDER BY kota) AS kota\nFROM impor_nasabah\nGROUP BY kode_cabang\nHAVING COUNT(DISTINCT kota) > 1;\n\n-- Uji kunci: jumlah baris harus sama dengan jumlah kombinasi berbeda\nSELECT COUNT(*) AS baris,\n       COUNT(DISTINCT no_rekening)      AS no_rekening,\n       COUNT(DISTINCT (cif, hp))        AS cif_hp,\n       COUNT(DISTINCT (cif, kode_cabang)) AS cif_cabang\nFROM impor_nasabah;",
+   "hasil": [
+    {
+     "label": "Uji X -> Y: kelompokkan menurut X, cari kelompok dengan lebih dari satu Y",
+     "kolom": [
+      "cif",
+      "nama",
+      "hp",
+      "hp_dengan_null"
+     ],
+     "baris": [
+      [
+       "C1",
+       "1",
+       "2",
+       "2"
+      ],
+      [
+       "C2",
+       "1",
+       "1",
+       "1"
+      ],
+      [
+       "C3",
+       "1",
+       "1",
+       "2"
+      ]
+     ]
+    },
+    {
+     "label": "Uji kode_cabang -> kota: beda huruf besar/kecil pun melanggar",
+     "kolom": [
+      "kode_cabang",
+      "kota"
+     ],
+     "baris": [
+      [
+       "BDG",
+       "{Bandung,bandung}"
+      ]
+     ]
+    },
+    {
+     "label": "Uji kunci: jumlah baris harus sama dengan jumlah kombinasi berbeda",
+     "kolom": [
+      "baris",
+      "no_rekening",
+      "cif_hp",
+      "cif_cabang"
+     ],
+     "baris": [
+      [
+       "5",
+       "5",
+       "5",
+       "4"
+      ]
+     ]
+    }
+   ]
+  },
+  "nf-lossy-join": {
+   "file": "labs/sql-practice/konsep/nf/lossy-join.sql",
+   "kode": "CREATE TABLE rekening (no_rekening TEXT PRIMARY KEY, cif TEXT, kode_cabang TEXT);\nINSERT INTO rekening VALUES ('R-01', 'C1', 'JKT'), ('R-02', 'C2', 'JKT'), ('R-03', 'C3', 'BDG');\n\n-- Dipecah lewat kode_cabang, padahal kode_cabang bukan kunci di pecahan mana pun\nCREATE TABLE a AS SELECT DISTINCT no_rekening, kode_cabang FROM rekening;\nCREATE TABLE b AS SELECT DISTINCT cif, kode_cabang FROM rekening;\n\n-- Hasil gabungnya BERTAMBAH: tidak ada baris yang hilang, tetapi muncul pemilik palsu\nSELECT no_rekening, cif, kode_cabang,\n       CASE WHEN EXISTS (SELECT 1 FROM rekening r WHERE (r.no_rekening, r.cif) = (a.no_rekening, b.cif))\n            THEN 'asli' ELSE 'palsu' END AS status\nFROM a JOIN b USING (kode_cabang)\nORDER BY no_rekening, cif;",
+   "hasil": [
+    {
+     "label": "Hasil gabungnya BERTAMBAH: tidak ada baris yang hilang, tetapi muncul pemilik palsu",
+     "kolom": [
+      "no_rekening",
+      "cif",
+      "kode_cabang",
+      "status"
+     ],
+     "baris": [
+      [
+       "R-01",
+       "C1",
+       "JKT",
+       "asli"
+      ],
+      [
+       "R-01",
+       "C2",
+       "JKT",
+       "palsu"
+      ],
+      [
+       "R-02",
+       "C1",
+       "JKT",
+       "palsu"
+      ],
+      [
+       "R-02",
+       "C2",
+       "JKT",
+       "asli"
+      ],
+      [
+       "R-03",
+       "C3",
+       "BDG",
+       "asli"
+      ]
+     ]
+    }
+   ]
+  },
+  "nf-bcnf-petugas": {
+   "file": "labs/sql-practice/konsep/nf/bcnf-petugas.sql",
+   "kode": "-- Aturan: petugas -> layanan, dan (cif, layanan) -> petugas. Kunci kandidat: (cif, layanan) dan (cif, petugas).\nCREATE TABLE pendamping (cif TEXT, layanan TEXT, petugas TEXT, PRIMARY KEY (cif, layanan));\nINSERT INTO pendamping VALUES\n  ('C1', 'Kredit', 'Rani'), ('C2', 'Kredit', 'Rani'), ('C3', 'Kredit', 'Tono'), ('C1', 'Investasi', 'Sari');\n\n-- 3NF, tetapi fakta \"Rani menangani Kredit\" tersimpan berulang\nSELECT petugas, layanan, COUNT(*) AS kali_disimpan FROM pendamping GROUP BY petugas, layanan ORDER BY petugas;\n\n-- BCNF: setiap determinan menjadi kunci\nCREATE TABLE petugas_layanan (petugas TEXT PRIMARY KEY, layanan TEXT NOT NULL, UNIQUE (petugas, layanan));\nCREATE TABLE penugasan (cif TEXT, petugas TEXT REFERENCES petugas_layanan, PRIMARY KEY (cif, petugas));\nINSERT INTO petugas_layanan SELECT DISTINCT petugas, layanan FROM pendamping;\nINSERT INTO penugasan SELECT cif, petugas FROM pendamping;\nINSERT INTO penugasan VALUES ('C1', 'Tono');          -- petugas Kredit KEDUA untuk C1, tidak ada yang menolak\n\n-- Harga BCNF: aturan (cif, layanan) -> petugas tidak lagi dijaga constraint mana pun\nSELECT p.cif, l.layanan, STRING_AGG(p.petugas, ', ' ORDER BY p.petugas) AS petugas\nFROM penugasan p JOIN petugas_layanan l USING (petugas)\nGROUP BY p.cif, l.layanan\nHAVING COUNT(*) > 1;\n\n-- Jalan tengah: simpan layanan, jaga dengan foreign key gabungan + kunci (cif, layanan)\nCREATE TABLE penugasan_aman (\n  cif TEXT, layanan TEXT, petugas TEXT NOT NULL,\n  PRIMARY KEY (cif, layanan),\n  FOREIGN KEY (petugas, layanan) REFERENCES petugas_layanan (petugas, layanan)\n);\nINSERT INTO penugasan_aman SELECT cif, layanan, petugas FROM pendamping;\n\n-- Petugas Kredit kedua untuk C1: ditolak\nINSERT INTO penugasan_aman VALUES ('C1', 'Kredit', 'Tono');\n\n-- Layanan yang tidak cocok dengan petugasnya: ditolak\nINSERT INTO penugasan_aman VALUES ('C2', 'Investasi', 'Tono');",
+   "hasil": [
+    {
+     "label": "3NF, tetapi fakta \"Rani menangani Kredit\" tersimpan berulang",
+     "kolom": [
+      "petugas",
+      "layanan",
+      "kali_disimpan"
+     ],
+     "baris": [
+      [
+       "Rani",
+       "Kredit",
+       "2"
+      ],
+      [
+       "Sari",
+       "Investasi",
+       "1"
+      ],
+      [
+       "Tono",
+       "Kredit",
+       "1"
+      ]
+     ]
+    },
+    {
+     "label": "Harga BCNF: aturan (cif, layanan) -> petugas tidak lagi dijaga constraint mana pun",
+     "kolom": [
+      "cif",
+      "layanan",
+      "petugas"
+     ],
+     "baris": [
+      [
+       "C1",
+       "Kredit",
+       "Rani, Tono"
+      ]
+     ]
+    },
+    {
+     "label": "Petugas Kredit kedua untuk C1: ditolak",
+     "galat": "ERROR 23505: duplicate key value violates unique constraint \"penugasan_aman_pkey\"\nDETAIL: Key (cif, layanan)=(C1, Kredit) already exists."
+    },
+    {
+     "label": "Layanan yang tidak cocok dengan petugasnya: ditolak",
+     "galat": "ERROR 23503: insert or update on table \"penugasan_aman\" violates foreign key constraint \"penugasan_aman_petugas_layanan_fkey\"\nDETAIL: Key (petugas, layanan)=(Tono, Investasi) is not present in table \"petugas_layanan\"."
+    }
+   ]
+  },
+  "nf-4nf-mvd": {
+   "file": "labs/sql-practice/konsep/nf/4nf-mvd.sql",
+   "kode": "-- Dua daftar yang tidak saling terkait disimpan di satu tabel: kontak dan minat produk\nCREATE TABLE nasabah_multi (cif TEXT, kontak TEXT, minat TEXT, PRIMARY KEY (cif, kontak, minat));\nINSERT INTO nasabah_multi VALUES\n  ('C1', 'WA', 'KPR'), ('C1', 'WA', 'Emas'), ('C1', 'Email', 'KPR'), ('C1', 'Email', 'Emas'),\n  ('C2', 'WA', 'Emas');\n\nCREATE TABLE nasabah_kontak AS SELECT DISTINCT cif, kontak FROM nasabah_multi;\nCREATE TABLE nasabah_minat  AS SELECT DISTINCT cif, minat  FROM nasabah_multi;\n\n-- Uji cif ->> kontak: tabel harus sama dengan gabungan kedua proyeksinya\nSELECT COUNT(*) AS pasangan_yang_kurang\nFROM (SELECT cif, kontak, minat FROM nasabah_kontak JOIN nasabah_minat USING (cif)\n      EXCEPT TABLE nasabah_multi) x;\n\n-- Satu kontak baru untuk C1: berapa baris yang harus ditambah?\nSELECT COUNT(*) AS baris_di_tabel_gabungan, 1 AS baris_di_4nf FROM nasabah_minat WHERE cif = 'C1';\n\nDELETE FROM nasabah_multi WHERE (cif, kontak, minat) = ('C1', 'Email', 'Emas');\n\n-- Bila satu kombinasi memang tidak berlaku, MVD-nya tidak ada: memecah tabel menciptakan data palsu\nSELECT cif, kontak, minat FROM nasabah_kontak JOIN nasabah_minat USING (cif)\nEXCEPT TABLE nasabah_multi;",
+   "hasil": [
+    {
+     "label": "Uji cif ->> kontak: tabel harus sama dengan gabungan kedua proyeksinya",
+     "kolom": [
+      "pasangan_yang_kurang"
+     ],
+     "baris": [
+      [
+       "0"
+      ]
+     ]
+    },
+    {
+     "label": "Satu kontak baru untuk C1: berapa baris yang harus ditambah?",
+     "kolom": [
+      "baris_di_tabel_gabungan",
+      "baris_di_4nf"
+     ],
+     "baris": [
+      [
+       "2",
+       "1"
+      ]
+     ]
+    },
+    {
+     "label": "Bila satu kombinasi memang tidak berlaku, MVD-nya tidak ada: memecah tabel menciptakan data palsu",
+     "kolom": [
+      "cif",
+      "kontak",
+      "minat"
+     ],
+     "baris": [
+      [
+       "C1",
+       "Email",
+       "Emas"
+      ]
+     ]
+    }
+   ]
+  },
+  "nf-5nf-tiga-proyeksi": {
+   "file": "labs/sql-practice/konsep/nf/5nf-tiga-proyeksi.sql",
+   "kode": "-- Aturan bisnis: bila cabang bekerja sama dengan mitra, mitra itu punya produk X, dan cabang menjual produk X,\n-- maka cabang PASTI menjual produk X dari mitra tersebut.\nCREATE TABLE jual (cabang TEXT, mitra TEXT, produk TEXT, PRIMARY KEY (cabang, mitra, produk));\nINSERT INTO jual VALUES\n  ('JKT', 'Aman', 'Jiwa'), ('JKT', 'Aman', 'Mobil'), ('JKT', 'Bina', 'Jiwa'), ('BDG', 'Aman', 'Jiwa');\n\nCREATE TABLE cabang_mitra  AS SELECT DISTINCT cabang, mitra  FROM jual;\nCREATE TABLE mitra_produk  AS SELECT DISTINCT mitra, produk  FROM jual;\nCREATE TABLE cabang_produk AS SELECT DISTINCT cabang, produk FROM jual;\n\n-- Setiap pasangan dua proyeksi menghasilkan 1 baris palsu; tiga proyeksi kembali persis ke aslinya\nWITH dua_a AS (SELECT cabang, mitra, produk FROM cabang_mitra JOIN mitra_produk USING (mitra)),\n     dua_b AS (SELECT cabang, mitra, produk FROM cabang_mitra JOIN cabang_produk USING (cabang)),\n     dua_c AS (SELECT cabang, mitra, produk FROM mitra_produk JOIN cabang_produk USING (produk)),\n     tiga  AS (SELECT cabang, mitra, produk FROM dua_a JOIN cabang_produk USING (cabang, produk))\nSELECT (SELECT COUNT(*) FROM jual)  AS asli,\n       (SELECT COUNT(*) FROM dua_a) AS cm_mp,\n       (SELECT COUNT(*) FROM dua_b) AS cm_cp,\n       (SELECT COUNT(*) FROM dua_c) AS mp_cp,\n       (SELECT COUNT(*) FROM tiga)  AS tiga_proyeksi,\n       (SELECT COUNT(*) FROM (TABLE tiga EXCEPT TABLE jual) x) AS baris_palsu;",
+   "hasil": [
+    {
+     "label": "Setiap pasangan dua proyeksi menghasilkan 1 baris palsu; tiga proyeksi kembali persis ke aslinya",
+     "kolom": [
+      "asli",
+      "cm_mp",
+      "cm_cp",
+      "mp_cp",
+      "tiga_proyeksi",
+      "baris_palsu"
+     ],
+     "baris": [
+      [
+       "4",
+       "5",
+       "5",
+       "5",
+       "4",
+       "0"
+      ]
+     ]
+    }
+   ]
+  },
+  "produksi-pg-stat-statements": {
+   "file": "labs/sql-practice/konsep/produksi/pg-stat-statements.sql",
+   "kode": "CREATE EXTENSION pg_stat_statements;\nSET pg_stat_statements.track = 'all';                 -- hitung juga query di dalam blok DO di bawah\nCREATE TABLE nasabah  (cif INT PRIMARY KEY, nama TEXT);\nCREATE TABLE rekening (id INT PRIMARY KEY, cif INT, saldo NUMERIC);\nINSERT INTO nasabah  SELECT i, 'Nasabah ' || i FROM generate_series(1, 100) i;\nINSERT INTO rekening SELECT i, i, 1000 FROM generate_series(1, 100) i;\n\n-- Mulai menghitung dari nol\nSELECT pg_stat_statements_reset() IS NOT NULL AS direset;\n\n-- Pola N+1: satu query daftar, lalu satu query nama untuk setiap baris\nDO $$\nDECLARE r RECORD;\nBEGIN\n  FOR r IN SELECT cif FROM rekening WHERE id <= 50 LOOP\n    PERFORM nama FROM nasabah WHERE cif = r.cif;\n  END LOOP;\nEND $$;\n\n-- Jejak khas N+1: satu query mengembalikan 50 baris, lalu query lain dipanggil 50 kali\nSELECT calls, rows, query\nFROM pg_stat_statements\nWHERE query NOT LIKE '%pg_stat%' AND query NOT LIKE 'DO%'\nORDER BY calls DESC;",
+   "hasil": [
+    {
+     "label": "Mulai menghitung dari nol",
+     "kolom": [
+      "direset"
+     ],
+     "baris": [
+      [
+       "true"
+      ]
+     ]
+    },
+    {
+     "label": "Jejak khas N+1: satu query mengembalikan 50 baris, lalu query lain dipanggil 50 kali",
+     "kolom": [
+      "calls",
+      "rows",
+      "query"
+     ],
+     "baris": [
+      [
+       "50",
+       "50",
+       "SELECT nama FROM nasabah WHERE cif = r.cif"
+      ],
+      [
+       "1",
+       "50",
+       "SELECT cif FROM rekening WHERE id <= $1"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "duaSesi": {
+  "versi": "17.7",
+  "skenario": {
+   "lost-update": {
+    "langkah": [
+     {
+      "sesi": "A",
+      "sql": "BEGIN;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "SELECT saldo FROM rekening WHERE id = 1;",
+      "keluaran": "saldo\n1000.00"
+     },
+     {
+      "sesi": "B",
+      "sql": "BEGIN;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "SELECT saldo FROM rekening WHERE id = 1;",
+      "keluaran": "saldo\n1000.00"
+     },
+     {
+      "sesi": "A",
+      "sql": "UPDATE rekening SET saldo = 900 WHERE id = 1;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "UPDATE rekening SET saldo = 800 WHERE id = 1;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     }
+    ],
+    "akhir": "id | saldo\n1 | 800.00"
+   },
+   "update-atomik": {
+    "langkah": [
+     {
+      "sesi": "A",
+      "sql": "BEGIN;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "UPDATE rekening SET saldo = saldo - 100 WHERE id = 1 AND saldo >= 100 RETURNING saldo;",
+      "keluaran": "saldo\n900.00"
+     },
+     {
+      "sesi": "B",
+      "sql": "UPDATE rekening SET saldo = saldo - 200 WHERE id = 1 AND saldo >= 200 RETURNING saldo;",
+      "keluaran": "saldo\n700.00",
+      "lanjutSetelah": 4
+     },
+     {
+      "sesi": "A",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     }
+    ],
+    "akhir": "id | saldo\n1 | 700.00"
+   },
+   "select-for-update": {
+    "langkah": [
+     {
+      "sesi": "A",
+      "sql": "BEGIN;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "SELECT saldo FROM rekening WHERE id = 1 FOR UPDATE;",
+      "keluaran": "saldo\n1000.00"
+     },
+     {
+      "sesi": "B",
+      "sql": "BEGIN;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "SELECT saldo FROM rekening WHERE id = 1 FOR UPDATE;",
+      "keluaran": "saldo\n900.00",
+      "lanjutSetelah": 6
+     },
+     {
+      "sesi": "A",
+      "sql": "UPDATE rekening SET saldo = 900 WHERE id = 1;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "UPDATE rekening SET saldo = 700 WHERE id = 1;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     }
+    ],
+    "akhir": "id | saldo\n1 | 700.00"
+   },
+   "read-committed": {
+    "langkah": [
+     {
+      "sesi": "A",
+      "sql": "BEGIN ISOLATION LEVEL READ COMMITTED;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "SELECT saldo FROM rekening WHERE id = 1;",
+      "keluaran": "saldo\n1000.00"
+     },
+     {
+      "sesi": "B",
+      "sql": "UPDATE rekening SET saldo = 500 WHERE id = 1;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "SELECT saldo FROM rekening WHERE id = 1;",
+      "keluaran": "saldo\n500.00"
+     },
+     {
+      "sesi": "A",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     }
+    ]
+   },
+   "repeatable-read": {
+    "langkah": [
+     {
+      "sesi": "A",
+      "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "SELECT saldo FROM rekening WHERE id = 1;",
+      "keluaran": "saldo\n1000.00"
+     },
+     {
+      "sesi": "B",
+      "sql": "UPDATE rekening SET saldo = 500 WHERE id = 1;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "SELECT saldo FROM rekening WHERE id = 1;",
+      "keluaran": "saldo\n1000.00"
+     },
+     {
+      "sesi": "A",
+      "sql": "UPDATE rekening SET saldo = saldo - 100 WHERE id = 1;",
+      "keluaran": "ERROR:  40001: could not serialize access due to concurrent update"
+     },
+     {
+      "sesi": "A",
+      "sql": "ROLLBACK;",
+      "keluaran": ""
+     }
+    ],
+    "akhir": "id | saldo\n1 | 500.00"
+   },
+   "write-skew": {
+    "langkah": [
+     {
+      "sesi": "A",
+      "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "SELECT SUM(saldo) AS total FROM rekening;",
+      "keluaran": "total\n2000.00"
+     },
+     {
+      "sesi": "B",
+      "sql": "SELECT SUM(saldo) AS total FROM rekening;",
+      "keluaran": "total\n2000.00"
+     },
+     {
+      "sesi": "A",
+      "sql": "UPDATE rekening SET saldo = saldo - 1500 WHERE id = 1;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "UPDATE rekening SET saldo = saldo - 1500 WHERE id = 2;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     }
+    ],
+    "akhir": "total\n-1000.00"
+   },
+   "serializable": {
+    "langkah": [
+     {
+      "sesi": "A",
+      "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "SELECT SUM(saldo) AS total FROM rekening;",
+      "keluaran": "total\n2000.00"
+     },
+     {
+      "sesi": "B",
+      "sql": "SELECT SUM(saldo) AS total FROM rekening;",
+      "keluaran": "total\n2000.00"
+     },
+     {
+      "sesi": "A",
+      "sql": "UPDATE rekening SET saldo = saldo - 1500 WHERE id = 1;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "UPDATE rekening SET saldo = saldo - 1500 WHERE id = 2;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "COMMIT;",
+      "keluaran": "ERROR:  40001: could not serialize access due to read/write dependencies among transactions"
+     }
+    ],
+    "akhir": "total\n500.00"
+   },
+   "deadlock": {
+    "langkah": [
+     {
+      "sesi": "A",
+      "sql": "BEGIN;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "BEGIN;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "UPDATE rekening SET saldo = saldo - 100 WHERE id = 1;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "UPDATE rekening SET saldo = saldo - 50 WHERE id = 2;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "UPDATE rekening SET saldo = saldo + 100 WHERE id = 2;",
+      "keluaran": "",
+      "lanjutSetelah": 6
+     },
+     {
+      "sesi": "B",
+      "sql": "UPDATE rekening SET saldo = saldo + 50 WHERE id = 1;",
+      "keluaran": "ERROR:  40P01: deadlock detected"
+     },
+     {
+      "sesi": "B",
+      "sql": "ROLLBACK;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     }
+    ],
+    "akhir": "id | saldo\n1 | 900.00\n2 | 1100.00"
+   },
+   "urutan-kunci": {
+    "langkah": [
+     {
+      "sesi": "A",
+      "sql": "BEGIN;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "BEGIN;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "SELECT id FROM rekening WHERE id IN (1, 2) ORDER BY id FOR UPDATE;",
+      "keluaran": "id\n1\n2"
+     },
+     {
+      "sesi": "B",
+      "sql": "SELECT id FROM rekening WHERE id IN (2, 1) ORDER BY id FOR UPDATE;",
+      "keluaran": "id\n1\n2",
+      "lanjutSetelah": 6
+     },
+     {
+      "sesi": "A",
+      "sql": "UPDATE rekening SET saldo = saldo + CASE id WHEN 1 THEN -100 ELSE 100 END WHERE id IN (1, 2);",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "UPDATE rekening SET saldo = saldo + CASE id WHEN 2 THEN -50 ELSE 50 END WHERE id IN (1, 2);",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     }
+    ],
+    "akhir": "id | saldo\n1 | 950.00\n2 | 1050.00"
+   },
+   "skip-locked": {
+    "langkah": [
+     {
+      "sesi": "A",
+      "sql": "BEGIN;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "SELECT id FROM antrean WHERE status = 'baru' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED;",
+      "keluaran": "id\n1"
+     },
+     {
+      "sesi": "B",
+      "sql": "BEGIN;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "SELECT id FROM antrean WHERE status = 'baru' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED;",
+      "keluaran": "id\n2"
+     },
+     {
+      "sesi": "B",
+      "sql": "SELECT id FROM antrean WHERE id = 1 FOR UPDATE NOWAIT;",
+      "keluaran": "ERROR:  55P03: could not obtain lock on row in relation \"antrean\""
+     },
+     {
+      "sesi": "B",
+      "sql": "ROLLBACK;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "UPDATE antrean SET status = 'selesai' WHERE id = 1;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     }
+    ]
+   },
+   "lock-timeout": {
+    "langkah": [
+     {
+      "sesi": "A",
+      "sql": "BEGIN;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "UPDATE rekening SET saldo = saldo - 100 WHERE id = 1;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "SET lock_timeout = '200ms';",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "UPDATE rekening SET saldo = saldo - 200 WHERE id = 1;",
+      "keluaran": "ERROR:  55P03: canceling statement due to lock timeout"
+     },
+     {
+      "sesi": "A",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     }
+    ],
+    "akhir": "id | saldo\n1 | 900.00"
+   },
+   "idempotency": {
+    "langkah": [
+     {
+      "sesi": "A",
+      "sql": "BEGIN;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "INSERT INTO pembayaran VALUES ('PAY-77', 250000) ON CONFLICT DO NOTHING RETURNING kunci_idempotensi;",
+      "keluaran": "kunci_idempotensi\nPAY-77"
+     },
+     {
+      "sesi": "B",
+      "sql": "INSERT INTO pembayaran VALUES ('PAY-77', 250000) ON CONFLICT DO NOTHING RETURNING kunci_idempotensi;",
+      "keluaran": "kunci_idempotensi",
+      "lanjutSetelah": 4
+     },
+     {
+      "sesi": "A",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     }
+    ],
+    "akhir": "jumlah_pembayaran\n1"
+   },
+   "cari-pemblokir": {
+    "langkah": [
+     {
+      "sesi": "A",
+      "sql": "BEGIN;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "UPDATE rekening SET saldo = saldo - 100 WHERE id = 1;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "UPDATE rekening SET saldo = saldo - 200 WHERE id = 1;",
+      "keluaran": "",
+      "lanjutSetelah": 5
+     },
+     {
+      "sesi": "A",
+      "sql": "SELECT application_name AS sesi, wait_event_type, wait_event, pg_blocking_pids(pid) = ARRAY[pg_backend_pid()] AS diblokir_sesi_ini FROM pg_stat_activity WHERE datname = current_database() AND cardinality(pg_blocking_pids(pid)) > 0;",
+      "keluaran": "sesi | wait_event_type | wait_event | diblokir_sesi_ini\nB | Lock | transactionid | t"
+     },
+     {
+      "sesi": "A",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     }
+    ],
+    "akhir": "id | saldo\n1 | 700.00"
+   },
+   "batas-waktu": {
+    "langkah": [
+     {
+      "sesi": "A",
+      "sql": "SET statement_timeout = '300ms';",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "BEGIN;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "UPDATE rekening SET saldo = 0 WHERE id = 1;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "SELECT pg_sleep(5);",
+      "keluaran": "ERROR:  57014: canceling statement due to statement timeout"
+     },
+     {
+      "sesi": "A",
+      "sql": "SELECT saldo FROM rekening WHERE id = 1;",
+      "keluaran": "ERROR:  25P02: current transaction is aborted, commands ignored until end of transaction block"
+     },
+     {
+      "sesi": "A",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     }
+    ],
+    "akhir": "id | saldo\n1 | 1000.00"
+   },
+   "migrasi-antre": {
+    "langkah": [
+     {
+      "sesi": "A",
+      "sql": "BEGIN;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "A",
+      "sql": "SELECT COUNT(*) AS baris FROM rekening;",
+      "keluaran": "baris\n1"
+     },
+     {
+      "sesi": "B",
+      "sql": "SET lock_timeout = '300ms';",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "ALTER TABLE rekening ADD COLUMN catatan TEXT;",
+      "keluaran": "ERROR:  55P03: canceling statement due to lock timeout"
+     },
+     {
+      "sesi": "A",
+      "sql": "COMMIT;",
+      "keluaran": ""
+     },
+     {
+      "sesi": "B",
+      "sql": "ALTER TABLE rekening ADD COLUMN catatan TEXT;",
+      "keluaran": ""
+     }
+    ]
+   }
+  },
+  "siapkan": {
+   "lost-update": "CREATE TABLE rekening (id INT PRIMARY KEY, pemilik TEXT, saldo NUMERIC(14,2) NOT NULL);\nINSERT INTO rekening VALUES (1, 'Andi', 1000);",
+   "update-atomik": "CREATE TABLE rekening (id INT PRIMARY KEY, pemilik TEXT, saldo NUMERIC(14,2) NOT NULL);\nINSERT INTO rekening VALUES (1, 'Andi', 1000);",
+   "select-for-update": "CREATE TABLE rekening (id INT PRIMARY KEY, pemilik TEXT, saldo NUMERIC(14,2) NOT NULL);\nINSERT INTO rekening VALUES (1, 'Andi', 1000);",
+   "read-committed": "CREATE TABLE rekening (id INT PRIMARY KEY, pemilik TEXT, saldo NUMERIC(14,2) NOT NULL);\nINSERT INTO rekening VALUES (1, 'Andi', 1000);",
+   "repeatable-read": "CREATE TABLE rekening (id INT PRIMARY KEY, pemilik TEXT, saldo NUMERIC(14,2) NOT NULL);\nINSERT INTO rekening VALUES (1, 'Andi', 1000);",
+   "write-skew": "CREATE TABLE rekening (id INT PRIMARY KEY, pemilik TEXT, saldo NUMERIC(14,2) NOT NULL);\nINSERT INTO rekening VALUES (1, 'Andi', 1000), (2, 'Budi', 1000);",
+   "serializable": "CREATE TABLE rekening (id INT PRIMARY KEY, pemilik TEXT, saldo NUMERIC(14,2) NOT NULL);\nINSERT INTO rekening VALUES (1, 'Andi', 1000), (2, 'Budi', 1000);",
+   "deadlock": "CREATE TABLE rekening (id INT PRIMARY KEY, pemilik TEXT, saldo NUMERIC(14,2) NOT NULL);\nINSERT INTO rekening VALUES (1, 'Andi', 1000), (2, 'Budi', 1000);",
+   "urutan-kunci": "CREATE TABLE rekening (id INT PRIMARY KEY, pemilik TEXT, saldo NUMERIC(14,2) NOT NULL);\nINSERT INTO rekening VALUES (1, 'Andi', 1000), (2, 'Budi', 1000);",
+   "skip-locked": "CREATE TABLE antrean (id INT PRIMARY KEY, status TEXT NOT NULL DEFAULT 'baru');\nINSERT INTO antrean (id) VALUES (1), (2), (3);",
+   "lock-timeout": "CREATE TABLE rekening (id INT PRIMARY KEY, pemilik TEXT, saldo NUMERIC(14,2) NOT NULL);\nINSERT INTO rekening VALUES (1, 'Andi', 1000);",
+   "idempotency": "CREATE TABLE pembayaran (kunci_idempotensi TEXT PRIMARY KEY, nominal NUMERIC(14,2) NOT NULL);",
+   "cari-pemblokir": "CREATE TABLE rekening (id INT PRIMARY KEY, pemilik TEXT, saldo NUMERIC(14,2) NOT NULL);\nINSERT INTO rekening VALUES (1, 'Andi', 1000);",
+   "batas-waktu": "CREATE TABLE rekening (id INT PRIMARY KEY, pemilik TEXT, saldo NUMERIC(14,2) NOT NULL);\nINSERT INTO rekening VALUES (1, 'Andi', 1000);",
+   "migrasi-antre": "CREATE TABLE rekening (id INT PRIMARY KEY, pemilik TEXT, saldo NUMERIC(14,2) NOT NULL);\nINSERT INTO rekening VALUES (1, 'Andi', 1000);"
+  }
+ },
+ "normalisasi": {
+  "closure-rekening": [
+   "awal: {no_rek}",
+   "no_rek -> cif, kode_cabang, saldo => {cif, kode_cabang, no_rek, saldo}",
+   "cif -> nama => {cif, kode_cabang, nama, no_rek, saldo}",
+   "kode_cabang -> kota => {cif, kode_cabang, kota, nama, no_rek, saldo}"
+  ],
+  "closure-cif": [
+   "awal: {cif}",
+   "cif -> nama => {cif, nama}"
+  ],
+  "kunci-rekening": [
+   "wajib ada di setiap kunci : {no_rek}",
+   "tidak mungkin ada di kunci: {kota, nama, saldo}",
+   "perlu dicoba              : {cif, kode_cabang}",
+   "{no_rek}+ = {cif, kode_cabang, kota, nama, no_rek, saldo}  -> KUNCI"
+  ],
+  "kunci-kartu": [
+   "wajib ada di setiap kunci : {}",
+   "tidak mungkin ada di kunci: {limit}",
+   "perlu dicoba              : {cif, jenis, no_kartu}",
+   "{cif}+ = {cif}",
+   "{jenis}+ = {jenis}",
+   "{no_kartu}+ = {cif, jenis, limit, no_kartu}  -> KUNCI",
+   "{cif, jenis}+ = {cif, jenis, limit, no_kartu}  -> KUNCI"
+  ],
+  "prime-kartu": [
+   "kunci kandidat : {no_kartu} dan {cif, jenis}",
+   "atribut prime  : {cif, jenis, no_kartu}",
+   "atribut lain   : {limit}"
+  ],
+  "minimal-cover": [
+   "awal: no_rek -> cif, nama; cif -> nama; cif, no_rek -> kode_cabang; kode_cabang -> kota",
+   "1. kanan tunggal: no_rek -> cif; no_rek -> nama; cif -> nama; cif, no_rek -> kode_cabang; kode_cabang -> kota",
+   "2. atribut kiri berlebih: cif berlebih di \"cif, no_rek -> kode_cabang\" karena {no_rek}+ sudah memuat kode_cabang",
+   "3. FD yang masih bisa diturunkan dari sisanya: no_rek -> nama",
+   "hasil: cif -> nama; kode_cabang -> kota; no_rek -> cif; no_rek -> kode_cabang"
+  ],
+  "slip-bentuk": [
+   "kunci kandidat      : {kode_produk, no_slip}",
+   "melanggar 2NF       : kode_produk -> nama_produk; no_slip -> cif, nama, tanggal",
+   "melanggar 3NF       : cif -> nama; kode_produk -> nama_produk; no_slip -> cif; no_slip -> tanggal",
+   "bentuk normal kini  : 1NF",
+   "sintesis 3NF        : {cif, nama} {cif, no_slip, tanggal} {kode_produk, nama_produk} {kode_produk, no_slip, unit}"
+  ],
+  "chase-lossless": {
+   "kolom": [
+    "pecahan",
+    "no_rek",
+    "cif",
+    "nama",
+    "kode_cabang",
+    "kota",
+    "saldo"
+   ],
+   "tabel": [
+    [
+     "R1(no_rek, cif, kode_cabang, saldo)",
+     "a",
+     "a",
+     "b1",
+     "a",
+     "b1",
+     "a"
+    ],
+    [
+     "R2(cif, nama)",
+     "b2",
+     "a",
+     "a",
+     "b2",
+     "b2",
+     "b2"
+    ],
+    [
+     "R3(kode_cabang, kota)",
+     "b3",
+     "b3",
+     "b3",
+     "a",
+     "a",
+     "b3"
+    ]
+   ],
+   "langkah": [
+    "cif -> nama: R1 dan R2 sama di cif, jadi samakan nama menjadi a",
+    "kode_cabang -> kota: R1 dan R3 sama di kode_cabang, jadi samakan kota menjadi a",
+    "baris R1 seluruhnya \"a\": dekomposisi LOSSLESS"
+   ],
+   "lossless": true
+  },
+  "chase-lossy": {
+   "kolom": [
+    "pecahan",
+    "no_rek",
+    "cif",
+    "kode_cabang"
+   ],
+   "tabel": [
+    [
+     "R1(no_rek, kode_cabang)",
+     "a",
+     "b1",
+     "a"
+    ],
+    [
+     "R2(cif, kode_cabang)",
+     "b2",
+     "a",
+     "a"
+    ]
+   ],
+   "langkah": [
+    "tidak ada baris yang seluruhnya \"a\": dekomposisi LOSSY"
+   ],
+   "lossless": false
+  },
+  "bcnf-pendamping": [
+   "kunci kandidat   : {cif, layanan} dan {cif, petugas}",
+   "bentuk normal    : 3NF",
+   "melanggar BCNF   : petugas -> layanan",
+   "dekomposisi BCNF : {cif, petugas} {layanan, petugas}",
+   "lossless         : ya",
+   "FD yang hilang   : cif, layanan -> petugas"
+  ],
+  "minimal-cover-hasil": [
+   "cif -> nama",
+   "kode_cabang -> kota",
+   "no_rek -> cif",
+   "no_rek -> kode_cabang"
+  ]
+ },
+ "berkas": {
+  "data/bank.sql": "-- Dataset Practice 20 (fiktif): buku besar rekening, file rekonsiliasi switching, kurs, dan pinjaman.\nCREATE TABLE nasabah (\n  cif        INT PRIMARY KEY,\n  nama       TEXT NOT NULL,\n  segmen     TEXT NOT NULL CHECK (segmen IN ('retail', 'prioritas')),\n  bergabung  DATE NOT NULL\n);\nCREATE TABLE rekening (\n  no_rek  TEXT PRIMARY KEY,\n  cif     INT  NOT NULL REFERENCES nasabah (cif),\n  dibuka  DATE NOT NULL,\n  saldo   NUMERIC(14, 2) NOT NULL CHECK (saldo >= 0)     -- saldo hari ini; harus sama dengan jumlah mutasinya\n);\nCREATE TABLE mutasi (\n  id       INT PRIMARY KEY,\n  no_rek   TEXT NOT NULL REFERENCES rekening (no_rek),\n  waktu    TIMESTAMP NOT NULL,\n  arah     TEXT NOT NULL CHECK (arah IN ('K', 'D')),      -- K = kredit (uang masuk), D = debit (uang keluar)\n  nominal  NUMERIC(14, 2) NOT NULL CHECK (nominal > 0),\n  ref      TEXT NOT NULL,\n  kanal    TEXT NOT NULL CHECK (kanal IN ('TELLER', 'MOBILE', 'SISTEM'))\n);\nCREATE TABLE file_switching (                             -- file harian dari jaringan pembayaran, dimuat apa adanya\n  baris    INT PRIMARY KEY,\n  ref      TEXT NOT NULL,\n  nominal  NUMERIC(14, 2) NOT NULL\n);\nCREATE TABLE kurs (\n  mata_uang     CHAR(3) NOT NULL,\n  berlaku_mulai DATE NOT NULL,\n  ke_idr        NUMERIC(14, 2) NOT NULL,\n  PRIMARY KEY (mata_uang, berlaku_mulai)\n);\nCREATE TABLE transaksi_valas (\n  id INT PRIMARY KEY, no_rek TEXT NOT NULL REFERENCES rekening (no_rek),\n  tanggal DATE NOT NULL, mata_uang CHAR(3) NOT NULL, jumlah NUMERIC(14, 2) NOT NULL\n);\nCREATE TABLE pinjaman (\n  id INT PRIMARY KEY, cif INT NOT NULL REFERENCES nasabah (cif), pokok NUMERIC(14, 2) NOT NULL,\n  bunga_tahunan NUMERIC(6, 4) NOT NULL, tenor_bulan INT NOT NULL, cair DATE NOT NULL\n);\n\nINSERT INTO nasabah VALUES\n  (1, 'Andi',  'retail',    '2026-01-10'), (2, 'Budi',  'retail',    '2026-01-20'),\n  (3, 'Citra', 'prioritas', '2026-02-05'), (4, 'Dewi',  'retail',    '2026-02-18'),\n  (5, 'Eka',   'prioritas', '2026-03-03'), (6, 'Farid', 'retail',    '2026-03-15');\n\nINSERT INTO rekening VALUES\n  ('R-001', 1, '2026-01-10', 4512500), ('R-002', 2, '2026-01-20', 2700000),\n  ('R-003', 3, '2026-02-05', 32000000), ('R-004', 4, '2026-02-18', 960000),\n  ('R-005', 5, '2026-03-03', 9000000), ('R-006', 6, '2026-03-15', 0);\n\nINSERT INTO mutasi VALUES\n  ( 1, 'R-001', '2026-01-10 09:00', 'K',  5000000, 'SET-01', 'TELLER'),\n  ( 2, 'R-002', '2026-01-20 10:30', 'K',  3000000, 'SET-02', 'TELLER'),\n  ( 3, 'R-003', '2026-02-05 13:00', 'K', 50000000, 'SET-03', 'TELLER'),\n  ( 4, 'R-001', '2026-02-14 10:00', 'D',  1000000, 'TRF-01', 'MOBILE'),\n  ( 5, 'R-004', '2026-02-18 11:15', 'K',  1000000, 'SET-04', 'TELLER'),\n  ( 6, 'R-004', '2026-02-28 23:59', 'D',    10000, 'ADM-01', 'SISTEM'),\n  ( 7, 'R-001', '2026-03-02 08:15', 'K',  2500000, 'TRF-02', 'MOBILE'),\n  ( 8, 'R-005', '2026-03-03 09:40', 'K', 10000000, 'SET-05', 'TELLER'),\n  ( 9, 'R-002', '2026-03-05 16:20', 'D',   500000, 'TRF-03', 'MOBILE'),\n  (10, 'R-001', '2026-03-10 19:20', 'D',   750000, 'QR-01',  'MOBILE'),\n  (11, 'R-001', '2026-03-10 19:20', 'D',   250000, 'QR-02',  'MOBILE'),\n  (12, 'R-003', '2026-03-12 01:02', 'D',  4900000, 'TRF-04', 'MOBILE'),\n  (13, 'R-003', '2026-03-12 01:05', 'D',  4900000, 'TRF-05', 'MOBILE'),\n  (14, 'R-003', '2026-03-12 01:09', 'D',  4900000, 'TRF-06', 'MOBILE'),\n  (15, 'R-003', '2026-03-12 01:30', 'D',  2900000, 'TRF-07', 'MOBILE'),\n  (16, 'R-001', '2026-03-31 23:59', 'K',    12500, 'BNG-01', 'SISTEM'),\n  (17, 'R-004', '2026-03-31 23:59', 'D',    10000, 'ADM-02', 'SISTEM'),\n  (18, 'R-005', '2026-04-08 14:00', 'D',  1000000, 'TRF-08', 'MOBILE'),\n  (19, 'R-001', '2026-04-15 12:00', 'D',  1000000, 'TRF-09', 'MOBILE'),\n  (20, 'R-004', '2026-04-30 23:59', 'D',    10000, 'ADM-03', 'SISTEM'),\n  (21, 'R-004', '2026-05-31 23:59', 'D',    10000, 'ADM-04', 'SISTEM'),\n  (22, 'R-002', '2026-06-10 10:00', 'K',   200000, 'TRF-10', 'MOBILE'),\n  (23, 'R-003', '2026-06-20 15:30', 'D',   400000, 'TRF-11', 'MOBILE');\n\nINSERT INTO file_switching VALUES                          -- transaksi MOBILE 10-12 Maret 2026 menurut switching\n  (1, 'QR-01',  750000), (2, 'QR-02', 255000), (3, 'TRF-04', 4900000),\n  (4, 'TRF-05', 4900000), (5, 'TRF-05', 4900000), (6, 'TRF-07', 2900000), (7, 'TRF-99', 100000);\n\nINSERT INTO kurs VALUES\n  ('USD', '2026-01-01', 16000), ('USD', '2026-03-01', 16250), ('USD', '2026-03-16', 16400),\n  ('SGD', '2026-03-10', 12100);\nINSERT INTO transaksi_valas VALUES\n  (1, 'R-003', '2026-02-27', 'USD', 100), (2, 'R-003', '2026-03-15', 'USD', 200),\n  (3, 'R-005', '2026-03-16', 'USD',  50), (4, 'R-005', '2026-03-05', 'SGD', 300);\nINSERT INTO pinjaman VALUES (1, 2, 12000000, 0.12, 6, '2026-01-31');"
+ }
+}

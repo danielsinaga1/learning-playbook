@@ -1,0 +1,4675 @@
+{
+ "select-distinct-null": [
+  {
+   "label": "DISTINCT menganggap semua NULL sama, jadi dua NULL menjadi satu baris",
+   "kolom": [
+    "kode"
+   ],
+   "baris": [
+    [
+     "A"
+    ],
+    [
+     "NULL"
+    ]
+   ]
+  },
+  {
+   "label": "COUNT(DISTINCT kode) mengabaikan NULL: hasilnya 1, bukan 2",
+   "kolom": [
+    "nilai_berbeda",
+    "semua_baris"
+   ],
+   "baris": [
+    [
+     "1",
+     "4"
+    ]
+   ]
+  }
+ ],
+ "select-distinct-on": [
+  {
+   "label": "PostgreSQL: pesanan terbaru setiap pelanggan",
+   "kolom": [
+    "pelanggan_id",
+    "pesanan_id",
+    "tanggal",
+    "status"
+   ],
+   "baris": [
+    [
+     "1",
+     "106",
+     "2025-06-25",
+     "baru"
+    ],
+    [
+     "2",
+     "102",
+     "2025-03-05",
+     "selesai"
+    ],
+    [
+     "3",
+     "104",
+     "2025-05-21",
+     "dikirim"
+    ],
+    [
+     "4",
+     "105",
+     "2025-06-02",
+     "batal"
+    ],
+    [
+     "5",
+     "107",
+     "2025-07-09",
+     "selesai"
+    ]
+   ]
+  },
+  {
+   "label": "Versi portabel dengan ROW_NUMBER: hasilnya sama",
+   "kolom": [
+    "pelanggan_id",
+    "pesanan_id",
+    "tanggal",
+    "status"
+   ],
+   "baris": [
+    [
+     "1",
+     "106",
+     "2025-06-25",
+     "baru"
+    ],
+    [
+     "2",
+     "102",
+     "2025-03-05",
+     "selesai"
+    ],
+    [
+     "3",
+     "104",
+     "2025-05-21",
+     "dikirim"
+    ],
+    [
+     "4",
+     "105",
+     "2025-06-02",
+     "batal"
+    ],
+    [
+     "5",
+     "107",
+     "2025-07-09",
+     "selesai"
+    ]
+   ]
+  }
+ ],
+ "select-urutan-logis": [
+  {
+   "label": "Alias belum ada saat WHERE diproses",
+   "galat": "ERROR 42703: column \"nilai\" does not exist"
+  },
+  {
+   "label": "Agregat belum dihitung saat WHERE diproses",
+   "galat": "ERROR 42803: aggregate functions are not allowed in WHERE"
+  },
+  {
+   "label": "Alias sudah ada saat ORDER BY diproses",
+   "kolom": [
+    "nama",
+    "nilai"
+   ],
+   "baris": [
+    [
+     "Keripik Singkong",
+     "3600000.00"
+    ],
+    [
+     "Kopi Arabika 250g",
+     "3400000.00"
+    ],
+    [
+     "Teh Hijau 100g",
+     "3375000.00"
+    ]
+   ]
+  }
+ ],
+ "where-tabel-kebenaran": [
+  {
+   "kolom": [
+    "a",
+    "b",
+    "a AND b",
+    "a OR b",
+    "NOT a"
+   ],
+   "baris": [
+    [
+     "true",
+     "true",
+     "true",
+     "true",
+     "false"
+    ],
+    [
+     "true",
+     "false",
+     "false",
+     "true",
+     "false"
+    ],
+    [
+     "true",
+     "NULL",
+     "NULL",
+     "true",
+     "false"
+    ],
+    [
+     "false",
+     "true",
+     "false",
+     "true",
+     "true"
+    ],
+    [
+     "false",
+     "false",
+     "false",
+     "false",
+     "true"
+    ],
+    [
+     "false",
+     "NULL",
+     "false",
+     "NULL",
+     "true"
+    ],
+    [
+     "NULL",
+     "true",
+     "NULL",
+     "true",
+     "NULL"
+    ],
+    [
+     "NULL",
+     "false",
+     "false",
+     "NULL",
+     "NULL"
+    ],
+    [
+     "NULL",
+     "NULL",
+     "NULL",
+     "NULL",
+     "NULL"
+    ]
+   ]
+  }
+ ],
+ "where-null-hilang": [
+  {
+   "label": "6 pelanggan, satu bernama Andi: harapannya 5, hasilnya 4 karena email Fajar NULL",
+   "kolom": [
+    "jumlah"
+   ],
+   "baris": [
+    [
+     "4"
+    ]
+   ]
+  },
+  {
+   "label": "IS DISTINCT FROM memperlakukan NULL sebagai nilai biasa",
+   "kolom": [
+    "jumlah"
+   ],
+   "baris": [
+    [
+     "5"
+    ]
+   ]
+  },
+  {
+   "label": "NULL di dalam daftar IN dan NOT IN",
+   "kolom": [
+    "1 IN (1, NULL)",
+    "5 IN (1, NULL)",
+    "5 NOT IN (1, NULL)"
+   ],
+   "baris": [
+    [
+     "true",
+     "NULL",
+     "NULL"
+    ]
+   ]
+  }
+ ],
+ "where-between-waktu": [
+  {
+   "label": "'2025-03-31' dibaca sebagai pukul 00:00, jadi transfer 3 dan 4 hilang",
+   "kolom": [
+    "id",
+    "waktu"
+   ],
+   "baris": [
+    [
+     "1",
+     "2025-03-01 00:00:00"
+    ],
+    [
+     "2",
+     "2025-03-31 00:00:00"
+    ]
+   ]
+  },
+  {
+   "label": "Menambal dengan 23:59:59 masih melewatkan transfer 4",
+   "kolom": [
+    "id",
+    "waktu"
+   ],
+   "baris": [
+    [
+     "1",
+     "2025-03-01 00:00:00"
+    ],
+    [
+     "2",
+     "2025-03-31 00:00:00"
+    ],
+    [
+     "3",
+     "2025-03-31 09:15:00"
+    ]
+   ]
+  },
+  {
+   "label": "Rentang setengah terbuka: benar untuk DATE maupun TIMESTAMP",
+   "kolom": [
+    "id",
+    "waktu"
+   ],
+   "baris": [
+    [
+     "1",
+     "2025-03-01 00:00:00"
+    ],
+    [
+     "2",
+     "2025-03-31 00:00:00"
+    ],
+    [
+     "3",
+     "2025-03-31 09:15:00"
+    ],
+    [
+     "4",
+     "2025-03-31 23:59:59.7"
+    ]
+   ]
+  },
+  {
+   "label": "Batas terbalik tidak galat, hanya kosong",
+   "kolom": [
+    "jumlah"
+   ],
+   "baris": [
+    [
+     "0"
+    ]
+   ]
+  }
+ ],
+ "where-kurung-and-or": [
+  {
+   "label": "Tanpa kurung: AND lebih dulu, sehingga SEMUA produk kategori 1 ikut",
+   "kolom": [
+    "nama",
+    "kategori_id",
+    "harga",
+    "stok"
+   ],
+   "baris": [
+    [
+     "Kopi Arabika 250g",
+     "1",
+     "85000.00",
+     "40"
+    ],
+    [
+     "Teh Hijau 100g",
+     "1",
+     "45000.00",
+     "75"
+    ],
+    [
+     "Cokelat Bubuk 500g",
+     "1",
+     "120000.00",
+     "12"
+    ],
+    [
+     "Gelas Keramik",
+     "3",
+     "55000.00",
+     "60"
+    ]
+   ]
+  },
+  {
+   "label": "Dengan kurung: ketiga syarat berlaku untuk kedua kategori",
+   "kolom": [
+    "nama",
+    "kategori_id",
+    "harga",
+    "stok"
+   ],
+   "baris": [
+    [
+     "Kopi Arabika 250g",
+     "1",
+     "85000.00",
+     "40"
+    ],
+    [
+     "Cokelat Bubuk 500g",
+     "1",
+     "120000.00",
+     "12"
+    ],
+    [
+     "Gelas Keramik",
+     "3",
+     "55000.00",
+     "60"
+    ]
+   ]
+  }
+ ],
+ "where-like-regex": [
+  {
+   "label": "Garis bawah adalah wildcard satu karakter, jadi DISKONX10 ikut cocok",
+   "kolom": [
+    "kode"
+   ],
+   "baris": [
+    [
+     "DISKON_10"
+    ],
+    [
+     "DISKONX10"
+    ]
+   ]
+  },
+  {
+   "label": "Dengan ESCAPE, garis bawah dibaca harfiah",
+   "kolom": [
+    "kode"
+   ],
+   "baris": [
+    [
+     "DISKON_10"
+    ]
+   ]
+  },
+  {
+   "label": "Regex PostgreSQL untuk aturan yang tidak bisa ditulis dengan LIKE",
+   "kolom": [
+    "nomor",
+    "sah"
+   ],
+   "baris": [
+    [
+     "081234567890",
+     "true"
+    ],
+    [
+     "0812-3456",
+     "false"
+    ],
+    [
+     "628123456789",
+     "false"
+    ]
+   ]
+  }
+ ],
+ "urut-rumus-offset": [
+  {
+   "label": "Halaman 3 dengan 5 baris per halaman: OFFSET (3 - 1) * 5 = 10, yaitu baris 11 sampai 15",
+   "kolom": [
+    "dari",
+    "sampai",
+    "jumlah"
+   ],
+   "baris": [
+    [
+     "11",
+     "15",
+     "5"
+    ]
+   ]
+  },
+  {
+   "label": "Halaman terakhir boleh kurang dari 5 baris",
+   "kolom": [
+    "jumlah_halaman",
+    "dari",
+    "sampai"
+   ],
+   "baris": [
+    [
+     "5",
+     "21",
+     "23"
+    ]
+   ]
+  }
+ ],
+ "urut-with-ties": [
+  {
+   "label": "ROWS ONLY memotong di tengah nilai seri: salah satu harga 95000 hilang tanpa peringatan",
+   "kolom": [
+    "harga_satuan"
+   ],
+   "baris": [
+    [
+     "150000.00"
+    ],
+    [
+     "120000.00"
+    ],
+    [
+     "95000.00"
+    ]
+   ]
+  },
+  {
+   "label": "WITH TIES menyertakan semua baris yang seri dengan baris terakhir",
+   "kolom": [
+    "harga_satuan"
+   ],
+   "baris": [
+    [
+     "150000.00"
+    ],
+    [
+     "120000.00"
+    ],
+    [
+     "95000.00"
+    ],
+    [
+     "95000.00"
+    ]
+   ]
+  }
+ ],
+ "urut-posisi-null": [
+  {
+   "label": "PostgreSQL menganggap NULL paling besar, jadi muncul PERTAMA pada DESC",
+   "kolom": [
+    "nama",
+    "email"
+   ],
+   "baris": [
+    [
+     "Fajar Nugroho",
+     "NULL"
+    ],
+    [
+     "Eka Wijaya",
+     "eka@mail.com"
+    ]
+   ]
+  },
+  {
+   "label": "NULLS LAST memindahkannya ke belakang",
+   "kolom": [
+    "nama",
+    "email"
+   ],
+   "baris": [
+    [
+     "Eka Wijaya",
+     "eka@mail.com"
+    ],
+    [
+     "Dian Kusuma",
+     "dian@mail.com"
+    ]
+   ]
+  },
+  {
+   "label": "Versi portabel untuk MySQL dan SQL Server",
+   "kolom": [
+    "nama",
+    "email"
+   ],
+   "baris": [
+    [
+     "Eka Wijaya",
+     "eka@mail.com"
+    ],
+    [
+     "Dian Kusuma",
+     "dian@mail.com"
+    ]
+   ]
+  }
+ ],
+ "urut-keyset-dua-kolom": [
+  {
+   "label": "Halaman 1, berakhir di (Jakarta, 2)",
+   "kolom": [
+    "kota",
+    "id",
+    "nama"
+   ],
+   "baris": [
+    [
+     "Bandung",
+     "3",
+     "Citra Dewi"
+    ],
+    [
+     "Jakarta",
+     "2",
+     "Budi Santoso"
+    ]
+   ]
+  },
+  {
+   "label": "SALAH: kunci halaman hanya kota, sehingga Fajar (juga Jakarta) terlewat",
+   "kolom": [
+    "kota",
+    "id",
+    "nama"
+   ],
+   "baris": [
+    [
+     "Surabaya",
+     "1",
+     "Andi Pratama"
+    ],
+    [
+     "Surabaya",
+     "4",
+     "Dian Kusuma"
+    ]
+   ]
+  },
+  {
+   "label": "BENAR: bandingkan pasangan (kota, id) dengan baris terakhir halaman sebelumnya",
+   "kolom": [
+    "kota",
+    "id",
+    "nama"
+   ],
+   "baris": [
+    [
+     "Jakarta",
+     "6",
+     "Fajar Nugroho"
+    ],
+    [
+     "Surabaya",
+     "1",
+     "Andi Pratama"
+    ]
+   ]
+  }
+ ],
+ "urut-keyset-bukan-offset": [
+  {
+   "label": "OFFSET 3 berarti lewati 3 baris",
+   "kolom": [
+    "id"
+   ],
+   "baris": [
+    [
+     "104"
+    ],
+    [
+     "105"
+    ]
+   ]
+  },
+  {
+   "label": "id > 3 berarti NILAI id di atas 3: di tabel ini semua baris lolos",
+   "kolom": [
+    "id"
+   ],
+   "baris": [
+    [
+     "101"
+    ],
+    [
+     "102"
+    ]
+   ]
+  },
+  {
+   "label": "Keyset memakai id terakhir yang sudah tampil (103)",
+   "kolom": [
+    "id"
+   ],
+   "baris": [
+    [
+     "104"
+    ],
+    [
+     "105"
+    ]
+   ]
+  }
+ ],
+ "fungsi-concat-null": [
+  {
+   "kolom": [
+    "operator ||",
+    "CONCAT",
+    "CONCAT_WS"
+   ],
+   "baris": [
+    [
+     "NULL",
+     "Andi",
+     "Andi, Jakarta"
+    ]
+   ]
+  }
+ ],
+ "fungsi-pembagian": [
+  {
+   "kolom": [
+    "10 / 3",
+    "10 / 3.0",
+    "dibulatkan",
+    "sisa"
+   ],
+   "baris": [
+    [
+     "3",
+     "3.3333333333333333",
+     "3.33",
+     "1"
+    ]
+   ]
+  },
+  {
+   "label": "Persentase: kalikan 100.0 lebih dulu dan lindungi pembagi dengan NULLIF",
+   "kolom": [
+    "salah",
+    "benar",
+    "pembagi_nol"
+   ],
+   "baris": [
+    [
+     "0",
+     "14.29",
+     "NULL"
+    ]
+   ]
+  }
+ ],
+ "fungsi-case-null-dan-urutan": [
+  {
+   "label": "CASE email WHEN NULL membandingkan dengan =, jadi cabangnya tidak pernah cocok",
+   "kolom": [
+    "nama",
+    "salah",
+    "benar"
+   ],
+   "baris": [
+    [
+     "Eka Wijaya",
+     "terisi",
+     "terisi"
+    ],
+    [
+     "Fajar Nugroho",
+     "terisi",
+     "kosong"
+    ]
+   ]
+  },
+  {
+   "label": "Batas terendah di depan menelan cabang di bawahnya",
+   "kolom": [
+    "nama",
+    "harga",
+    "salah",
+    "benar"
+   ],
+   "baris": [
+    [
+     "Kopi Arabika 250g",
+     "85000.00",
+     "Medium",
+     "High"
+    ],
+    [
+     "Gelas Keramik",
+     "55000.00",
+     "Medium",
+     "Medium"
+    ],
+    [
+     "Keripik Singkong",
+     "18000.00",
+     "Low",
+     "Low"
+    ]
+   ]
+  }
+ ],
+ "agregat-himpunan-kosong": [
+  {
+   "label": "Tidak ada produk di atas 1 juta: COUNT = 0, agregat lain NULL",
+   "kolom": [
+    "COUNT(*)",
+    "SUM",
+    "AVG",
+    "MAX",
+    "SUM aman"
+   ],
+   "baris": [
+    [
+     "0",
+     "NULL",
+     "NULL",
+     "NULL",
+     "0"
+    ]
+   ]
+  },
+  {
+   "label": "Dengan GROUP BY tidak ada grup sama sekali, jadi 0 baris",
+   "kolom": [
+    "kategori_id",
+    "jumlah"
+   ],
+   "baris": []
+  }
+ ],
+ "agregat-tiga-count": [
+  {
+   "kolom": [
+    "semua_baris",
+    "email_terisi",
+    "kota_berbeda"
+   ],
+   "baris": [
+    [
+     "6",
+     "5",
+     "4"
+    ]
+   ]
+  }
+ ],
+ "agregat-bersyarat": [
+  {
+   "label": "COUNT menghitung semua yang bukan NULL, termasuk angka 0",
+   "kolom": [
+    "FILTER",
+    "COUNT CASE",
+    "SUM CASE",
+    "salah: COUNT + ELSE 0"
+   ],
+   "baris": [
+    [
+     "4",
+     "4",
+     "4",
+     "7"
+    ]
+   ]
+  },
+  {
+   "label": "AVG bersyarat: ELSE 0 ikut menjadi pembagi",
+   "kolom": [
+    "benar",
+    "salah"
+   ],
+   "baris": [
+    [
+     "83333.33",
+     "31250.00"
+    ]
+   ]
+  }
+ ],
+ "agregat-teks-dan-array": [
+  {
+   "kolom": [
+    "kota",
+    "jumlah",
+    "daftar_nama",
+    "daftar_id"
+   ],
+   "baris": [
+    [
+     "Bandung",
+     "1",
+     "Citra Dewi",
+     "{3}"
+    ],
+    [
+     "Jakarta",
+     "2",
+     "Budi Santoso, Fajar Nugroho",
+     "{2,6}"
+    ],
+    [
+     "Surabaya",
+     "2",
+     "Andi Pratama, Dian Kusuma",
+     "{1,4}"
+    ],
+    [
+     "Yogyakarta",
+     "1",
+     "Eka Wijaya",
+     "{5}"
+    ]
+   ]
+  }
+ ],
+ "agregat-median-modus": [
+  {
+   "label": "Satu gaji direktur menarik rata-rata jauh dari gaji \"umumnya\"",
+   "kolom": [
+    "rata_rata",
+    "median",
+    "modus",
+    "p90"
+   ],
+   "baris": [
+    [
+     "22400000",
+     "5500000",
+     "5500000",
+     "90000000"
+    ]
+   ]
+  }
+ ],
+ "agregat-rollup-grouping": [
+  {
+   "kolom": [
+    "kota",
+    "status",
+    "jumlah"
+   ],
+   "baris": [
+    [
+     "Bandung",
+     "dikirim",
+     "1"
+    ],
+    [
+     "Bandung",
+     "semua status",
+     "1"
+    ],
+    [
+     "Jakarta",
+     "selesai",
+     "1"
+    ],
+    [
+     "Jakarta",
+     "semua status",
+     "1"
+    ],
+    [
+     "Surabaya",
+     "baru",
+     "1"
+    ],
+    [
+     "Surabaya",
+     "batal",
+     "1"
+    ],
+    [
+     "Surabaya",
+     "selesai",
+     "2"
+    ],
+    [
+     "Surabaya",
+     "semua status",
+     "4"
+    ],
+    [
+     "Yogyakarta",
+     "selesai",
+     "1"
+    ],
+    [
+     "Yogyakarta",
+     "semua status",
+     "1"
+    ],
+    [
+     "SEMUA KOTA",
+     "semua status",
+     "7"
+    ]
+   ]
+  }
+ ],
+ "agregat-having": [
+  {
+   "label": "HAVING tanpa GROUP BY: seluruh tabel dianggap satu grup",
+   "kolom": [
+    "total_stok"
+   ],
+   "baris": [
+    [
+     "425"
+    ]
+   ]
+  },
+  {
+   "label": "Syarat baris di WHERE: Sendok Kayu (stok 0) tidak ikut dirata-rata",
+   "kolom": [
+    "kategori_id",
+    "jumlah",
+    "rata"
+   ],
+   "baris": [
+    [
+     "1",
+     "3",
+     "83333"
+    ],
+    [
+     "3",
+     "2",
+     "102500"
+    ]
+   ]
+  },
+  {
+   "label": "Tanpa WHERE: rata-rata kategori 3 turun, sehingga grupnya hilang",
+   "kolom": [
+    "kategori_id",
+    "jumlah",
+    "rata"
+   ],
+   "baris": [
+    [
+     "1",
+     "3",
+     "83333"
+    ]
+   ]
+  }
+ ],
+ "agregat-kolom-di-luar-group": [
+  {
+   "label": "nama bukan agregat dan tidak disebut di GROUP BY",
+   "galat": "ERROR 42803: column \"produk.nama\" must appear in the GROUP BY clause or be used in an aggregate function"
+  },
+  {
+   "label": "Boleh: k.id adalah primary key, jadi k.nama pasti tunggal per grup",
+   "kolom": [
+    "id",
+    "nama",
+    "jumlah"
+   ],
+   "baris": [
+    [
+     "1",
+     "Minuman",
+     "3"
+    ],
+    [
+     "2",
+     "Makanan",
+     "2"
+    ],
+    [
+     "3",
+     "Peralatan",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "join-jumlah-baris": [
+  {
+   "kolom": [
+    "jenis",
+    "baris"
+   ],
+   "baris": [
+    [
+     "INNER",
+     "6"
+    ],
+    [
+     "LEFT",
+     "7"
+    ],
+    [
+     "RIGHT",
+     "7"
+    ],
+    [
+     "FULL",
+     "8"
+    ],
+    [
+     "CROSS",
+     "12"
+    ]
+   ]
+  }
+ ],
+ "join-fan-out": [
+  {
+   "label": "SALAH: dua tabel anak digabung sekaligus, sehingga barisnya saling mengalikan",
+   "kolom": [
+    "id",
+    "baris",
+    "total_barang",
+    "total_bayar"
+   ],
+   "baris": [
+    [
+     "101",
+     "2",
+     "224000.00",
+     "448000"
+    ],
+    [
+     "103",
+     "6",
+     "800000.00",
+     "1200000"
+    ]
+   ]
+  },
+  {
+   "label": "BENAR: ringkas setiap tabel anak menjadi satu baris per pesanan, baru digabung",
+   "kolom": [
+    "id",
+    "total_barang",
+    "total_bayar",
+    "sisa"
+   ],
+   "baris": [
+    [
+     "101",
+     "224000.00",
+     "224000",
+     "0.00"
+    ],
+    [
+     "103",
+     "400000.00",
+     "400000",
+     "0.00"
+    ]
+   ]
+  }
+ ],
+ "join-left-lalu-inner": [
+  {
+   "label": "INNER JOIN terakhir membuang lagi pelanggan tanpa pesanan: 5 dari 6 yang tersisa",
+   "kolom": [
+    "pelanggan_tampil"
+   ],
+   "baris": [
+    [
+     "5"
+    ]
+   ]
+  },
+  {
+   "label": "LEFT JOIN sampai ujung rantai",
+   "kolom": [
+    "pelanggan_tampil"
+   ],
+   "baris": [
+    [
+     "6"
+    ]
+   ]
+  },
+  {
+   "label": "Atau kelompokkan INNER JOIN di dalam kurung",
+   "kolom": [
+    "pelanggan_tampil"
+   ],
+   "baris": [
+    [
+     "6"
+    ]
+   ]
+  }
+ ],
+ "join-using-natural": [
+  {
+   "label": "USING: kolom kunci muncul sekali di SELECT *",
+   "kolom": [
+    "id",
+    "nama",
+    "kota"
+   ],
+   "baris": [
+    [
+     "1",
+     "Andi",
+     "Jakarta"
+    ]
+   ]
+  },
+  {
+   "label": "NATURAL JOIN mencocokkan SEMUA kolom bernama sama, di sini id dan nama sekaligus",
+   "kolom": [
+    "baris"
+   ],
+   "baris": [
+    [
+     "0"
+    ]
+   ]
+  }
+ ],
+ "join-rentang": [
+  {
+   "kolom": [
+    "pesanan_id",
+    "nilai",
+    "tingkat",
+    "potongan"
+   ],
+   "baris": [
+    [
+     "103",
+     "400000.00",
+     "Gold",
+     "40000.00"
+    ],
+    [
+     "107",
+     "275000.00",
+     "Silver",
+     "13750.00"
+    ],
+    [
+     "104",
+     "260000.00",
+     "Silver",
+     "13000.00"
+    ],
+    [
+     "105",
+     "240000.00",
+     "Silver",
+     "12000.00"
+    ],
+    [
+     "101",
+     "224000.00",
+     "Silver",
+     "11200.00"
+    ],
+    [
+     "106",
+     "180000.00",
+     "Reguler",
+     "0.00"
+    ],
+    [
+     "102",
+     "45000.00",
+     "Reguler",
+     "0.00"
+    ]
+   ]
+  }
+ ],
+ "join-lateral": [
+  {
+   "label": "Untuk SETIAP kategori, subquery kanan dijalankan dengan k.id milik baris itu",
+   "kolom": [
+    "kategori",
+    "produk",
+    "harga"
+   ],
+   "baris": [
+    [
+     "Minuman",
+     "Cokelat Bubuk 500g",
+     "120000.00"
+    ],
+    [
+     "Minuman",
+     "Kopi Arabika 250g",
+     "85000.00"
+    ],
+    [
+     "Makanan",
+     "Madu Hutan 500ml",
+     "95000.00"
+    ],
+    [
+     "Makanan",
+     "Keripik Singkong",
+     "18000.00"
+    ],
+    [
+     "Peralatan",
+     "Teko Kaca 1L",
+     "150000.00"
+    ],
+    [
+     "Peralatan",
+     "Gelas Keramik",
+     "55000.00"
+    ]
+   ]
+  }
+ ],
+ "join-rekonsiliasi": [
+  {
+   "kolom": [
+    "ref",
+    "internal",
+    "bank",
+    "status"
+   ],
+   "baris": [
+    [
+     "TRF-01",
+     "500000",
+     "500000",
+     "cocok"
+    ],
+    [
+     "TRF-02",
+     "250000",
+     "275000",
+     "nominal berbeda"
+    ],
+    [
+     "TRF-03",
+     "100000",
+     "NULL",
+     "hanya di internal"
+    ],
+    [
+     "TRF-04",
+     "NULL",
+     "90000",
+     "hanya di bank"
+    ]
+   ]
+  }
+ ],
+ "set-all-multiset": [
+  {
+   "label": "a berisi 1, 1, 1, 2 dan b berisi 1, 1, 3",
+   "kolom": [
+    "operator",
+    "isi",
+    "baris"
+   ],
+   "baris": [
+    [
+     "UNION",
+     "1, 2, 3",
+     "3"
+    ],
+    [
+     "UNION ALL",
+     "1, 1, 1, 1, 1, 2, 3",
+     "7"
+    ],
+    [
+     "INTERSECT",
+     "1",
+     "1"
+    ],
+    [
+     "INTERSECT ALL",
+     "1, 1",
+     "2"
+    ],
+    [
+     "EXCEPT",
+     "2",
+     "1"
+    ],
+    [
+     "EXCEPT ALL",
+     "1, 2",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "set-prioritas": [
+  {
+   "label": "INTERSECT dikerjakan lebih dulu: 1 UNION (2 INTERSECT 2)",
+   "kolom": [
+    "n"
+   ],
+   "baris": [
+    [
+     "1"
+    ],
+    [
+     "2"
+    ]
+   ]
+  },
+  {
+   "label": "Dengan kurung: (1 UNION 2) INTERSECT 2",
+   "kolom": [
+    "n"
+   ],
+   "baris": [
+    [
+     "2"
+    ]
+   ]
+  }
+ ],
+ "set-null-sama": [
+  {
+   "label": "Set operator menganggap dua NULL sama; operator = di JOIN tidak",
+   "kolom": [
+    "baris UNION",
+    "baris INTERSECT",
+    "baris JOIN"
+   ],
+   "baris": [
+    [
+     "1",
+     "1",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "set-bandingkan-query": [
+  {
+   "label": "Selisih dua arah 0 baris berarti kedua query menghasilkan data yang sama persis",
+   "kolom": [
+    "baris_berbeda"
+   ],
+   "baris": [
+    [
+     "0"
+    ]
+   ]
+  }
+ ],
+ "subquery-skalar": [
+  {
+   "label": "0 baris menjadi NULL, bukan galat",
+   "kolom": [
+    "nama",
+    "pesanan_batal"
+   ],
+   "baris": [
+    [
+     "Citra Dewi",
+     "NULL"
+    ],
+    [
+     "Dian Kusuma",
+     "105"
+    ]
+   ]
+  },
+  {
+   "label": "Lebih dari 1 baris: galat, dan baru muncul saat datanya sudah lebih dari satu",
+   "galat": "ERROR 21000: more than one row returned by a subquery used as an expression"
+  }
+ ],
+ "subquery-any-all": [
+  {
+   "label": "Harga kategori 2 adalah 18000 dan 95000",
+   "kolom": [
+    "nama",
+    "harga",
+    "> ANY",
+    "> ALL"
+   ],
+   "baris": [
+    [
+     "Sendok Kayu",
+     "12000.00",
+     "false",
+     "false"
+    ],
+    [
+     "Gelas Keramik",
+     "55000.00",
+     "true",
+     "false"
+    ],
+    [
+     "Teko Kaca 1L",
+     "150000.00",
+     "true",
+     "true"
+    ]
+   ]
+  },
+  {
+   "label": "Subquery kosong: ALL bernilai TRUE, ANY bernilai FALSE",
+   "kolom": [
+    "ALL kosong",
+    "ANY kosong"
+   ],
+   "baris": [
+    [
+     "true",
+     "false"
+    ]
+   ]
+  }
+ ],
+ "subquery-not-in-null": [
+  {
+   "kolom": [
+    "NOT IN",
+    "NOT EXISTS",
+    "NOT IN tanpa NULL"
+   ],
+   "baris": [
+    [
+     "0",
+     "4",
+     "4"
+    ]
+   ]
+  }
+ ],
+ "subquery-update-terkorelasi": [
+  {
+   "label": "Sendok Kayu tidak pernah terjual: subquery-nya kosong, jadi harganya diisi NULL",
+   "galat": "ERROR 23502: null value in column \"harga\" of relation \"produk\" violates not-null constraint\nDETAIL: Failing row contains (8, Sendok Kayu, 3, null, 0)."
+  },
+  {
+   "label": "Harga produk 8 tidak berubah",
+   "kolom": [
+    "id",
+    "nama",
+    "harga"
+   ],
+   "baris": [
+    [
+     "1",
+     "Kopi Arabika 250g",
+     "85000.00"
+    ],
+    [
+     "8",
+     "Sendok Kayu",
+     "12000.00"
+    ]
+   ]
+  }
+ ],
+ "cte-deret-tanggal": [
+  {
+   "label": "GAGAL di PostgreSQL: DATE + INTERVAL menghasilkan TIMESTAMP",
+   "galat": "ERROR 42804: recursive query \"deret\" column 1 has type date in non-recursive term but type timestamp without time zone overall\nHINT: Cast the output of the non-recursive term to the correct type."
+  },
+  {
+   "label": "BENAR: kembalikan hasilnya ke DATE",
+   "kolom": [
+    "tgl",
+    "jumlah_pesanan"
+   ],
+   "baris": [
+    [
+     "2025-07-07",
+     "0"
+    ],
+    [
+     "2025-07-08",
+     "0"
+    ],
+    [
+     "2025-07-09",
+     "1"
+    ],
+    [
+     "2025-07-10",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "cte-hierarki-jalur": [
+  {
+   "label": "Kolom jalur membuat bawahan tampil tepat di bawah atasannya",
+   "kolom": [
+    "struktur",
+    "level",
+    "jalur"
+   ],
+   "baris": [
+    [
+     "Rina",
+     "1",
+     "Rina"
+    ],
+    [
+     "— Sandi",
+     "2",
+     "Rina > Sandi"
+    ],
+    [
+     "— — Umi",
+     "3",
+     "Rina > Sandi > Umi"
+    ],
+    [
+     "— — — Vera",
+     "4",
+     "Rina > Sandi > Umi > Vera"
+    ],
+    [
+     "— Tono",
+     "2",
+     "Rina > Tono"
+    ]
+   ]
+  },
+  {
+   "label": "Jumlah seluruh bawahan (langsung dan tidak langsung) tiap orang",
+   "kolom": [
+    "nama",
+    "jumlah_bawahan"
+   ],
+   "baris": [
+    [
+     "Rina",
+     "4"
+    ],
+    [
+     "Sandi",
+     "2"
+    ],
+    [
+     "Umi",
+     "1"
+    ],
+    [
+     "Tono",
+     "0"
+    ],
+    [
+     "Vera",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "cte-siklus": [
+  {
+   "label": "Tanpa CYCLE query ini tidak pernah selesai",
+   "kolom": [
+    "id",
+    "nama",
+    "berputar",
+    "jalur"
+   ],
+   "baris": [
+    [
+     "4",
+     "Umi",
+     "false",
+     "{(4)}"
+    ],
+    [
+     "2",
+     "Sandi",
+     "false",
+     "{(4),(2)}"
+    ],
+    [
+     "1",
+     "Rina",
+     "false",
+     "{(4),(2),(1)}"
+    ],
+    [
+     "5",
+     "Vera",
+     "false",
+     "{(4),(2),(1),(5)}"
+    ],
+    [
+     "4",
+     "Umi",
+     "true",
+     "{(4),(2),(1),(5),(4)}"
+    ]
+   ]
+  }
+ ],
+ "cte-pindah-arsip": [
+  {
+   "label": "Hapus detail, hapus pesanan, dan simpan ke arsip dalam SATU perintah atomik",
+   "kolom": [
+    "id",
+    "tanggal",
+    "status"
+   ],
+   "baris": [
+    [
+     "105",
+     "2025-06-02",
+     "batal"
+    ]
+   ]
+  },
+  {
+   "label": "Tabel asal tidak lagi memuatnya",
+   "kolom": [
+    "sisa_batal",
+    "di_arsip"
+   ],
+   "baris": [
+    [
+     "0",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "cte-materialized": [
+  {
+   "label": "CTE yang dirujuk sekali digabung ke query luar: filter sampai ke index",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Index Scan using orders_besar_pkey on orders_besar"
+    ],
+    [
+     "  Index Cond: (order_id = 10)"
+    ]
+   ]
+  },
+  {
+   "label": "MATERIALIZED memaksa CTE dihitung utuh dulu, baru disaring",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "CTE Scan on p"
+    ],
+    [
+     "  Filter: (order_id = 10)"
+    ],
+    [
+     "  CTE p"
+    ],
+    [
+     "    ->  Seq Scan on orders_besar"
+    ]
+   ]
+  }
+ ],
+ "window-saldo-frame-seri": [
+  {
+   "kolom": [
+    "id",
+    "tanggal",
+    "nominal",
+    "frame_bawaan",
+    "saldo_berjalan"
+   ],
+   "baris": [
+    [
+     "1",
+     "2025-03-01",
+     "100",
+     "100",
+     "100"
+    ],
+    [
+     "2",
+     "2025-03-02",
+     "50",
+     "120",
+     "150"
+    ],
+    [
+     "3",
+     "2025-03-02",
+     "-30",
+     "120",
+     "120"
+    ],
+    [
+     "4",
+     "2025-03-03",
+     "20",
+     "140",
+     "140"
+    ]
+   ]
+  }
+ ],
+ "window-rows-range-groups": [
+  {
+   "kolom": [
+    "hari",
+    "nominal",
+    "ROWS 1",
+    "GROUPS 1",
+    "RANGE 1"
+   ],
+   "baris": [
+    [
+     "1",
+     "10",
+     "10",
+     "10",
+     "10"
+    ],
+    [
+     "2",
+     "20",
+     "30",
+     "60",
+     "60"
+    ],
+    [
+     "2",
+     "30",
+     "50",
+     "60",
+     "60"
+    ],
+    [
+     "4",
+     "40",
+     "70",
+     "90",
+     "40"
+    ]
+   ]
+  }
+ ],
+ "window-ntile-persentil": [
+  {
+   "kolom": [
+    "nama",
+    "harga",
+    "ntile_3",
+    "percent_rank",
+    "cume_dist"
+   ],
+   "baris": [
+    [
+     "Teko Kaca 1L",
+     "150000.00",
+     "1",
+     "0.00",
+     "0.13"
+    ],
+    [
+     "Cokelat Bubuk 500g",
+     "120000.00",
+     "1",
+     "0.14",
+     "0.25"
+    ],
+    [
+     "Madu Hutan 500ml",
+     "95000.00",
+     "1",
+     "0.29",
+     "0.38"
+    ],
+    [
+     "Kopi Arabika 250g",
+     "85000.00",
+     "2",
+     "0.43",
+     "0.50"
+    ],
+    [
+     "Gelas Keramik",
+     "55000.00",
+     "2",
+     "0.57",
+     "0.63"
+    ],
+    [
+     "Teh Hijau 100g",
+     "45000.00",
+     "2",
+     "0.71",
+     "0.75"
+    ],
+    [
+     "Keripik Singkong",
+     "18000.00",
+     "3",
+     "0.86",
+     "0.88"
+    ],
+    [
+     "Sendok Kayu",
+     "12000.00",
+     "3",
+     "1.00",
+     "1.00"
+    ]
+   ]
+  }
+ ],
+ "window-nth-value": [
+  {
+   "kolom": [
+    "kategori_id",
+    "nama",
+    "harga",
+    "termahal",
+    "termahal_kedua",
+    "termurah"
+   ],
+   "baris": [
+    [
+     "1",
+     "Cokelat Bubuk 500g",
+     "120000.00",
+     "Cokelat Bubuk 500g",
+     "Kopi Arabika 250g",
+     "Teh Hijau 100g"
+    ],
+    [
+     "1",
+     "Kopi Arabika 250g",
+     "85000.00",
+     "Cokelat Bubuk 500g",
+     "Kopi Arabika 250g",
+     "Teh Hijau 100g"
+    ],
+    [
+     "1",
+     "Teh Hijau 100g",
+     "45000.00",
+     "Cokelat Bubuk 500g",
+     "Kopi Arabika 250g",
+     "Teh Hijau 100g"
+    ],
+    [
+     "2",
+     "Madu Hutan 500ml",
+     "95000.00",
+     "Madu Hutan 500ml",
+     "Keripik Singkong",
+     "Keripik Singkong"
+    ],
+    [
+     "2",
+     "Keripik Singkong",
+     "18000.00",
+     "Madu Hutan 500ml",
+     "Keripik Singkong",
+     "Keripik Singkong"
+    ],
+    [
+     "3",
+     "Teko Kaca 1L",
+     "150000.00",
+     "Teko Kaca 1L",
+     "Gelas Keramik",
+     "Sendok Kayu"
+    ],
+    [
+     "3",
+     "Gelas Keramik",
+     "55000.00",
+     "Teko Kaca 1L",
+     "Gelas Keramik",
+     "Sendok Kayu"
+    ],
+    [
+     "3",
+     "Sendok Kayu",
+     "12000.00",
+     "Teko Kaca 1L",
+     "Gelas Keramik",
+     "Sendok Kayu"
+    ]
+   ]
+  }
+ ],
+ "window-lag-offset": [
+  {
+   "kolom": [
+    "kuartal",
+    "nilai",
+    "sebelumnya",
+    "dengan_bawaan_0",
+    "kuartal_sama_tahun_lalu",
+    "yoy_persen"
+   ],
+   "baris": [
+    [
+     "2024-Q1",
+     "100",
+     "NULL",
+     "0",
+     "NULL",
+     "NULL"
+    ],
+    [
+     "2024-Q2",
+     "120",
+     "100",
+     "100",
+     "NULL",
+     "NULL"
+    ],
+    [
+     "2024-Q3",
+     "90",
+     "120",
+     "120",
+     "NULL",
+     "NULL"
+    ],
+    [
+     "2024-Q4",
+     "150",
+     "90",
+     "90",
+     "NULL",
+     "NULL"
+    ],
+    [
+     "2025-Q1",
+     "130",
+     "150",
+     "150",
+     "100",
+     "30.0"
+    ],
+    [
+     "2025-Q2",
+     "180",
+     "130",
+     "130",
+     "120",
+     "50.0"
+    ]
+   ]
+  }
+ ],
+ "window-isi-nilai-kosong": [
+  {
+   "label": "PostgreSQL 19: IGNORE NULLS melanjutkan kurs terakhir yang diketahui",
+   "kolom": [
+    "tanggal",
+    "nilai",
+    "kurs_berlaku"
+   ],
+   "baris": [
+    [
+     "2025-06-02",
+     "16300",
+     "16300"
+    ],
+    [
+     "2025-06-03",
+     "NULL",
+     "16300"
+    ],
+    [
+     "2025-06-04",
+     "NULL",
+     "16300"
+    ],
+    [
+     "2025-06-05",
+     "16250",
+     "16250"
+    ]
+   ]
+  },
+  {
+   "label": "PostgreSQL 18 ke bawah: COUNT(nilai) menjadi nomor kelompok, lalu ambil nilainya",
+   "kolom": [
+    "tanggal",
+    "nilai",
+    "kurs_berlaku"
+   ],
+   "baris": [
+    [
+     "2025-06-02",
+     "16300",
+     "16300"
+    ],
+    [
+     "2025-06-03",
+     "NULL",
+     "16300"
+    ],
+    [
+     "2025-06-04",
+     "NULL",
+     "16300"
+    ],
+    [
+     "2025-06-05",
+     "16250",
+     "16250"
+    ]
+   ]
+  }
+ ],
+ "window-bulan-bolong": [
+  {
+   "label": "LAG membandingkan Juli dengan April, karena Mei dan Juni tidak punya baris",
+   "kolom": [
+    "bulan",
+    "total",
+    "baris_sebelumnya"
+   ],
+   "baris": [
+    [
+     "2025-03-01",
+     "269000.00",
+     "NULL"
+    ],
+    [
+     "2025-04-01",
+     "400000.00",
+     "269000.00"
+    ],
+    [
+     "2025-07-01",
+     "275000.00",
+     "400000.00"
+    ]
+   ]
+  },
+  {
+   "label": "Buat kalender lengkap dulu, baru LAG berarti \"bulan sebelumnya\"",
+   "kolom": [
+    "bulan",
+    "total",
+    "bulan_sebelumnya"
+   ],
+   "baris": [
+    [
+     "2025-03-01",
+     "269000.00",
+     "NULL"
+    ],
+    [
+     "2025-04-01",
+     "400000.00",
+     "269000.00"
+    ],
+    [
+     "2025-05-01",
+     "0",
+     "400000.00"
+    ],
+    [
+     "2025-06-01",
+     "0",
+     "0"
+    ],
+    [
+     "2025-07-01",
+     "275000.00",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "window-rata-bergerak-hari-bolong": [
+  {
+   "label": "Tanggal 4 sampai 7 tidak punya data",
+   "kolom": [
+    "tanggal",
+    "nilai",
+    "3 baris",
+    "3 hari"
+   ],
+   "baris": [
+    [
+     "2025-03-01",
+     "10",
+     "10.0",
+     "10.0"
+    ],
+    [
+     "2025-03-02",
+     "20",
+     "15.0",
+     "15.0"
+    ],
+    [
+     "2025-03-03",
+     "30",
+     "20.0",
+     "20.0"
+    ],
+    [
+     "2025-03-08",
+     "40",
+     "30.0",
+     "40.0"
+    ],
+    [
+     "2025-03-09",
+     "50",
+     "40.0",
+     "45.0"
+    ]
+   ]
+  }
+ ],
+ "window-sesi": [
+  {
+   "kolom": [
+    "nasabah",
+    "sesi",
+    "mulai",
+    "selesai",
+    "akses"
+   ],
+   "baris": [
+    [
+     "1",
+     "1",
+     "2025-03-01 09:00:00",
+     "2025-03-01 09:10:00",
+     "2"
+    ],
+    [
+     "1",
+     "2",
+     "2025-03-01 09:50:00",
+     "2025-03-01 10:05:00",
+     "2"
+    ],
+    [
+     "2",
+     "1",
+     "2025-03-01 09:05:00",
+     "2025-03-01 09:05:00",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "window-hapus-duplikat": [
+  {
+   "label": "Sisakan baris terbaru per email; ctid adalah alamat fisik baris di PostgreSQL",
+   "kolom": [
+    "email",
+    "nama",
+    "diterima"
+   ],
+   "baris": [
+    [
+     "andi@mail.com",
+     "Andi",
+     "2025-01-01"
+    ],
+    [
+     "andi@mail.com",
+     "Andi",
+     "2025-01-01"
+    ]
+   ]
+  },
+  {
+   "label": "Sisa tabel",
+   "kolom": [
+    "email",
+    "nama",
+    "diterima"
+   ],
+   "baris": [
+    [
+     "andi@mail.com",
+     "Andi P.",
+     "2025-02-01"
+    ],
+    [
+     "budi@mail.com",
+     "Budi",
+     "2025-01-05"
+    ]
+   ]
+  }
+ ],
+ "window-ditolak": [
+  {
+   "label": "Window function dihitung setelah WHERE",
+   "galat": "ERROR 42P20: window functions are not allowed in WHERE"
+  },
+  {
+   "label": "COUNT(DISTINCT ...) tidak didukung sebagai window function",
+   "galat": "ERROR 0A000: DISTINCT is not implemented for window functions"
+  },
+  {
+   "label": "Penggantinya: nilai DENSE_RANK terbesar sama dengan jumlah nilai berbeda",
+   "kolom": [
+    "nama",
+    "kota",
+    "jumlah_kota"
+   ],
+   "baris": [
+    [
+     "Andi Pratama",
+     "Surabaya",
+     "4"
+    ],
+    [
+     "Budi Santoso",
+     "Jakarta",
+     "4"
+    ],
+    [
+     "Citra Dewi",
+     "Bandung",
+     "4"
+    ]
+   ]
+  }
+ ],
+ "view-refresh-concurrently": [
+  {
+   "label": "Tanpa unique index, CONCURRENTLY ditolak",
+   "galat": "ERROR 55000: cannot refresh materialized view \"public.mv_penjualan_bulanan\" concurrently\nHINT: Create a unique index with no WHERE clause on one or more columns of the materialized view."
+  },
+  {
+   "label": "Data baru belum terlihat: isinya masih hasil refresh terakhir",
+   "kolom": [
+    "bulan",
+    "total"
+   ],
+   "baris": [
+    [
+     "2025-03-01",
+     "269000.00"
+    ],
+    [
+     "2025-04-01",
+     "400000.00"
+    ],
+    [
+     "2025-07-01",
+     "275000.00"
+    ]
+   ]
+  },
+  {
+   "label": "Setelah refresh, bulan Mei muncul",
+   "kolom": [
+    "bulan",
+    "total"
+   ],
+   "baris": [
+    [
+     "2025-03-01",
+     "269000.00"
+    ],
+    [
+     "2025-04-01",
+     "400000.00"
+    ],
+    [
+     "2025-05-01",
+     "260000.00"
+    ],
+    [
+     "2025-07-01",
+     "275000.00"
+    ]
+   ]
+  }
+ ],
+ "index-empat-halaman": [
+  {
+   "label": "Lewat index: akar, cabang, daun, lalu satu halaman tabel",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Index Scan using orders_besar_pkey on orders_besar (actual rows=1.00 loops=1)"
+    ],
+    [
+     "  Index Cond: (order_id = 123456)"
+    ],
+    [
+     "  Index Searches: 1"
+    ],
+    [
+     "  Buffers: shared hit=4"
+    ]
+   ]
+  },
+  {
+   "label": "Tanpa index pada kolom filter: semua halaman tabel dibaca",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on orders_besar (actual rows=2.00 loops=1)"
+    ],
+    [
+     "  Filter: (amount = 7.5)"
+    ],
+    [
+     "  Rows Removed by Filter: 199998"
+    ],
+    [
+     "  Buffers: shared hit=3077"
+    ]
+   ]
+  }
+ ],
+ "index-selektivitas": [
+  {
+   "label": "Sebaran nilai: inilah yang dipakai planner, bukan sekadar jumlah nilai berbeda",
+   "kolom": [
+    "status",
+    "baris",
+    "persen"
+   ],
+   "baris": [
+    [
+     "Cancelled",
+     "4000",
+     "2"
+    ],
+    [
+     "Pending",
+     "16000",
+     "8"
+    ],
+    [
+     "Shipped",
+     "60000",
+     "30"
+    ],
+    [
+     "Delivered",
+     "120000",
+     "60"
+    ]
+   ]
+  },
+  {
+   "label": "2% baris: index dipakai",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Bitmap Heap Scan on orders_besar (actual rows=4000.00 loops=1)"
+    ],
+    [
+     "  Recheck Cond: (status = 'Cancelled'::text)"
+    ],
+    [
+     "  Heap Blocks: exact=3077"
+    ],
+    [
+     "  Buffers: shared hit=3082"
+    ],
+    [
+     "  ->  Bitmap Index Scan on idx_orders_status (actual rows=4000.00 loops=1)"
+    ],
+    [
+     "        Index Cond: (status = 'Cancelled'::text)"
+    ],
+    [
+     "        Index Searches: 1"
+    ],
+    [
+     "        Buffers: shared hit=5"
+    ]
+   ]
+  },
+  {
+   "label": "60% baris: planner memilih Seq Scan",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on orders_besar (actual rows=120000.00 loops=1)"
+    ],
+    [
+     "  Filter: (status = 'Delivered'::text)"
+    ],
+    [
+     "  Rows Removed by Filter: 80000"
+    ],
+    [
+     "  Buffers: shared hit=3077"
+    ]
+   ]
+  }
+ ],
+ "index-korelasi": [
+  {
+   "label": "Kedekatan urutan fisik tabel dengan urutan kolom: 1 = searah, 0 = acak",
+   "kolom": [
+    "kolom",
+    "correlation"
+   ],
+   "baris": [
+    [
+     "order_id",
+     "1.00"
+    ],
+    [
+     "order_date",
+     "0.00"
+    ]
+   ]
+  },
+  {
+   "label": "3.828 baris menurut order_id: barisnya bersebelahan",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Index Scan using orders_besar_pkey on orders_besar (actual rows=3828.00 loops=1)"
+    ],
+    [
+     "  Index Cond: ((order_id >= 100001) AND (order_id <= 103828))"
+    ],
+    [
+     "  Index Searches: 1"
+    ],
+    [
+     "  Buffers: shared hit=73"
+    ]
+   ]
+  },
+  {
+   "label": "3.828 baris menurut order_date: barisnya tersebar di hampir semua halaman",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Bitmap Heap Scan on orders_besar (actual rows=3828.00 loops=1)"
+    ],
+    [
+     "  Recheck Cond: ((order_date >= '2024-03-01'::date) AND (order_date <= '2024-03-14'::date))"
+    ],
+    [
+     "  Heap Blocks: exact=2783"
+    ],
+    [
+     "  Buffers: shared hit=2788"
+    ],
+    [
+     "  ->  Bitmap Index Scan on idx_orders_date (actual rows=3828.00 loops=1)"
+    ],
+    [
+     "        Index Cond: ((order_date >= '2024-03-01'::date) AND (order_date <= '2024-03-14'::date))"
+    ],
+    [
+     "        Index Searches: 1"
+    ],
+    [
+     "        Buffers: shared hit=5"
+    ]
+   ]
+  },
+  {
+   "label": "Query yang sama setelah tabel diurutkan ulang menurut order_date",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Index Scan using idx_orders_date on orders_besar (actual rows=3828.00 loops=1)"
+    ],
+    [
+     "  Index Cond: ((order_date >= '2024-03-01'::date) AND (order_date <= '2024-03-14'::date))"
+    ],
+    [
+     "  Index Searches: 1"
+    ],
+    [
+     "  Buffers: shared hit=65"
+    ]
+   ]
+  }
+ ],
+ "index-gabungan-dan-urutan": [
+  {
+   "label": "A. Dua index terpisah: hasilnya digabung di memori, lalu tabel tetap dibaca",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Aggregate (actual rows=1.00 loops=1)"
+    ],
+    [
+     "  Buffers: shared hit=1059"
+    ],
+    [
+     "  ->  Bitmap Heap Scan on orders_besar (actual rows=1006.00 loops=1)"
+    ],
+    [
+     "        Recheck Cond: ((status = 'Cancelled'::text) AND (order_date >= '2024-07-01'::date))"
+    ],
+    [
+     "        Heap Blocks: exact=1006"
+    ],
+    [
+     "        Buffers: shared hit=1059"
+    ],
+    [
+     "        ->  BitmapAnd (actual rows=0.00 loops=1)"
+    ],
+    [
+     "              Buffers: shared hit=53"
+    ],
+    [
+     "              ->  Bitmap Index Scan on idx_status (actual rows=4000.00 loops=1)"
+    ],
+    [
+     "                    Index Cond: (status = 'Cancelled'::text)"
+    ],
+    [
+     "                    Index Searches: 1"
+    ],
+    [
+     "                    Buffers: shared hit=5"
+    ],
+    [
+     "              ->  Bitmap Index Scan on idx_date (actual rows=50342.00 loops=1)"
+    ],
+    [
+     "                    Index Cond: (order_date >= '2024-07-01'::date)"
+    ],
+    [
+     "                    Index Searches: 1"
+    ],
+    [
+     "                    Buffers: shared hit=48"
+    ]
+   ]
+  },
+  {
+   "label": "B. Satu index gabungan, kolom rentang di depan: semua entri setengah tahun itu dilewati",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Aggregate (actual rows=1.00 loops=1)"
+    ],
+    [
+     "  Buffers: shared hit=50"
+    ],
+    [
+     "  ->  Index Only Scan using idx_date_status on orders_besar (actual rows=1006.00 loops=1)"
+    ],
+    [
+     "        Index Cond: ((order_date >= '2024-07-01'::date) AND (status = 'Cancelled'::text))"
+    ],
+    [
+     "        Heap Fetches: 0"
+    ],
+    [
+     "        Index Searches: 2"
+    ],
+    [
+     "        Buffers: shared hit=50"
+    ]
+   ]
+  },
+  {
+   "label": "C. Satu index gabungan, kolom kesetaraan di depan: hanya entri yang cocok yang dibaca",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Aggregate (actual rows=1.00 loops=1)"
+    ],
+    [
+     "  Buffers: shared hit=6"
+    ],
+    [
+     "  ->  Index Only Scan using idx_status_date on orders_besar (actual rows=1006.00 loops=1)"
+    ],
+    [
+     "        Index Cond: ((status = 'Cancelled'::text) AND (order_date >= '2024-07-01'::date))"
+    ],
+    [
+     "        Heap Fetches: 0"
+    ],
+    [
+     "        Index Searches: 1"
+    ],
+    [
+     "        Buffers: shared hit=6"
+    ]
+   ]
+  }
+ ],
+ "index-skip-scan": [
+  {
+   "label": "Kolom depan hanya punya 4 nilai berbeda: PostgreSQL 18+ melompat per nilai (skip scan)",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Index Scan using idx_status_customer on orders_besar (actual rows=10.00 loops=1)"
+    ],
+    [
+     "  Index Cond: (customer_id = 777)"
+    ],
+    [
+     "  Index Searches: 8"
+    ],
+    [
+     "  Buffers: shared hit=35"
+    ]
+   ]
+  },
+  {
+   "label": "Kolom depan punya 100.000 nilai berbeda: seluruh index tetap dibaca",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Index Scan using idx_amount_customer on orders_besar (actual rows=10.00 loops=1)"
+    ],
+    [
+     "  Index Cond: (customer_id = 777)"
+    ],
+    [
+     "  Index Searches: 1"
+    ],
+    [
+     "  Buffers: shared hit=779"
+    ]
+   ]
+  }
+ ],
+ "index-like-dan-kolasi": [
+  {
+   "label": "Kolasi C (urutan byte): LIKE berawalan memakai index biasa",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Index Scan using idx_nama on employee_besar"
+    ],
+    [
+     "  Index Cond: ((name >= 'Pegawai 4242'::text) AND (name < 'Pegawai 4243'::text))"
+    ],
+    [
+     "  Filter: (name ~~ 'Pegawai 4242%'::text)"
+    ]
+   ]
+  },
+  {
+   "label": "Pola yang diawali % tidak punya titik awal pencarian",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on employee_besar"
+    ],
+    [
+     "  Filter: (name ~~ '%4242'::text)"
+    ]
+   ]
+  },
+  {
+   "label": "Kolasi bahasa (ICU; sama halnya dengan en_US.UTF-8): index biasa tidak dipakai LIKE",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on pegawai_icu"
+    ],
+    [
+     "  Filter: (name ~~ 'Pegawai 4242%'::text)"
+    ]
+   ]
+  },
+  {
+   "label": "Obatnya: index dengan operator class text_pattern_ops",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Index Scan using idx_icu_pola on pegawai_icu"
+    ],
+    [
+     "  Index Cond: ((name ~>=~ 'Pegawai 4242'::text) AND (name ~<~ 'Pegawai 4243'::text))"
+    ],
+    [
+     "  Filter: (name ~~ 'Pegawai 4242%'::text)"
+    ]
+   ]
+  }
+ ],
+ "index-tipe-tidak-cocok": [
+  {
+   "label": "Literal teks tanpa tipe menyesuaikan diri menjadi integer",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Index Scan using employee_besar_pkey on employee_besar"
+    ],
+    [
+     "  Index Cond: (emp_id = 4242)"
+    ]
+   ]
+  },
+  {
+   "label": "Nilai numeric (mis. BigDecimal dari Java): KOLOM-nya yang dikonversi, index tidak terpakai",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on employee_besar"
+    ],
+    [
+     "  Filter: ((emp_id)::numeric = 4242.0)"
+    ]
+   ]
+  },
+  {
+   "label": "Kolom teks dibandingkan dengan angka: PostgreSQL menolak",
+   "galat": "ERROR 42883: operator does not exist: text = integer\nDETAIL: No operator of that name accepts the given argument types.\nHINT: You might need to add explicit type casts."
+  }
+ ],
+ "index-biaya-tulis": [
+  {
+   "label": "1.000 sisipan, tabel hanya punya primary key",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Insert on mutasi (actual rows=0.00 loops=1)"
+    ],
+    [
+     "  WAL: records=2002 bytes=144520"
+    ],
+    [
+     "  ->  Function Scan on generate_series i (actual rows=1000.00 loops=1)"
+    ]
+   ]
+  },
+  {
+   "label": "1.000 sisipan yang sama setelah ada tiga index tambahan",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Insert on mutasi (actual rows=0.00 loops=1)"
+    ],
+    [
+     "  WAL: records=5073 bytes=347976"
+    ],
+    [
+     "  ->  Function Scan on generate_series i (actual rows=1000.00 loops=1)"
+    ]
+   ]
+  }
+ ],
+ "index-hot-update": [
+  {
+   "label": "Kolom tanpa index: versi baru ditaruh di halaman yang sama, index tidak disentuh (HOT)",
+   "kolom": [
+    "diubah",
+    "hot"
+   ],
+   "baris": [
+    [
+     "1000",
+     "1000"
+    ]
+   ]
+  },
+  {
+   "label": "Kolom ber-index: angka hot tidak bertambah, setiap versi baru butuh entri baru di SEMUA index",
+   "kolom": [
+    "diubah",
+    "hot"
+   ],
+   "baris": [
+    [
+     "2000",
+     "1000"
+    ]
+   ]
+  }
+ ],
+ "explain-biaya-seq-scan": [
+  {
+   "label": "Bahan rumus: halaman x seq_page_cost, baris x cpu_tuple_cost, baris x cpu_operator_cost (per kondisi)",
+   "kolom": [
+    "halaman",
+    "baris",
+    "biaya_baca",
+    "biaya_baris",
+    "biaya_per_kondisi"
+   ],
+   "baris": [
+    [
+     "3077",
+     "200000",
+     "3077",
+     "2000",
+     "500"
+    ]
+   ]
+  },
+  {
+   "label": "Tanpa filter: 3077 + 2000",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on orders_besar  (cost=0.00..5077.00 rows=200000 width=92)"
+    ]
+   ]
+  },
+  {
+   "label": "Satu kondisi: 3077 + 2000 + 500",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on orders_besar  (cost=0.00..5577.00 rows=218 width=92)"
+    ],
+    [
+     "  Filter: (amount > '9990'::numeric)"
+    ]
+   ]
+  },
+  {
+   "label": "Dua kondisi: 3077 + 2000 + 2 x 500; hasil lebih sedikit, biaya scan tetap naik",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on orders_besar  (cost=0.00..6077.00 rows=17 width=92)"
+    ],
+    [
+     "  Filter: ((amount > '9990'::numeric) AND (status = 'Pending'::text))"
+    ]
+   ]
+  }
+ ],
+ "explain-startup-total": [
+  {
+   "label": "LIMIT hanya membayar sebagian dari total anaknya: 5077 x 100 / 200000 = 2,54",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit  (cost=0.00..2.54 rows=100 width=92)"
+    ],
+    [
+     "  ->  Seq Scan on orders_besar  (cost=0.00..5077.00 rows=200000 width=92)"
+    ]
+   ]
+  },
+  {
+   "label": "Sort harus membaca SEMUA baris dulu: biaya awalnya sudah besar, LIMIT tidak menolong scan-nya",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit  (cost=12720.86..12721.11 rows=100 width=92)"
+    ],
+    [
+     "  ->  Sort  (cost=12720.86..13220.86 rows=200000 width=92)"
+    ],
+    [
+     "        Sort Key: amount"
+    ],
+    [
+     "        ->  Seq Scan on orders_besar  (cost=0.00..5077.00 rows=200000 width=92)"
+    ]
+   ]
+  }
+ ],
+ "explain-anatomi": [
+  {
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit  (cost=6273.01..6273.02 rows=3 width=48) (actual rows=3.00 loops=1)"
+    ],
+    [
+     "  ->  Sort  (cost=6273.01..6273.02 rows=5 width=48) (actual rows=3.00 loops=1)"
+    ],
+    [
+     "        Sort Key: (sum(o.amount)) DESC"
+    ],
+    [
+     "        Sort Method: quicksort  Memory: 25kB"
+    ],
+    [
+     "        ->  HashAggregate  (cost=6272.89..6272.95 rows=5 width=48) (actual rows=5.00 loops=1)"
+    ],
+    [
+     "              Group Key: c.city"
+    ],
+    [
+     "              Batches: 1  Memory Usage: 32kB"
+    ],
+    [
+     "              ->  Hash Join  (cost=610.00..6209.27 rows=8483 width=14) (actual rows=8483.00 loops=1)"
+    ],
+    [
+     "                    Hash Cond: (o.customer_id = c.customer_id)"
+    ],
+    [
+     "                    ->  Seq Scan on orders_besar o  (cost=0.00..5577.00 rows=8483 width=10) (actual rows=8483.00 loops=1)"
+    ],
+    [
+     "                          Filter: (order_date >= '2024-12-01'::date)"
+    ],
+    [
+     "                          Rows Removed by Filter: 191517"
+    ],
+    [
+     "                    ->  Hash  (cost=360.00..360.00 rows=20000 width=12) (actual rows=20000.00 loops=1)"
+    ],
+    [
+     "                          Buckets: 32768  Batches: 1  Memory Usage: 863kB"
+    ],
+    [
+     "                          ->  Seq Scan on customers_besar c  (cost=0.00..360.00 rows=20000 width=12) (actual rows=20000.00 loops=1)"
+    ]
+   ]
+  }
+ ],
+ "explain-loops": [
+  {
+   "label": "actual rows di sisi dalam adalah RATA-RATA per loop: kalikan dengan loops",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Nested Loop (actual rows=200.00 loops=1)"
+    ],
+    [
+     "  Buffers: shared hit=243"
+    ],
+    [
+     "  ->  Index Scan using customers_besar_pkey on customers_besar c (actual rows=20.00 loops=1)"
+    ],
+    [
+     "        Index Cond: ((customer_id >= 1) AND (customer_id <= 20))"
+    ],
+    [
+     "        Index Searches: 1"
+    ],
+    [
+     "        Buffers: shared hit=3"
+    ],
+    [
+     "  ->  Bitmap Heap Scan on orders_besar o (actual rows=10.00 loops=20)"
+    ],
+    [
+     "        Recheck Cond: (c.customer_id = customer_id)"
+    ],
+    [
+     "        Heap Blocks: exact=200"
+    ],
+    [
+     "        Buffers: shared hit=240"
+    ],
+    [
+     "        ->  Bitmap Index Scan on idx_orders_customer (actual rows=10.00 loops=20)"
+    ],
+    [
+     "              Index Cond: (customer_id = c.customer_id)"
+    ],
+    [
+     "              Index Searches: 20"
+    ],
+    [
+     "              Buffers: shared hit=40"
+    ]
+   ]
+  }
+ ],
+ "explain-statistik-basi": [
+  {
+   "label": "Sebelum ANALYZE: perkiraan 1 baris",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Nested Loop  (cost=0.58..15.79 rows=1 width=21) (actual rows=59000.00 loops=1)"
+    ],
+    [
+     "  ->  Index Scan using idx_impor_status on impor i  (cost=0.29..7.48 rows=1 width=12) (actual rows=59000.00 loops=1)"
+    ],
+    [
+     "        Index Cond: (status = 'Refund'::text)"
+    ],
+    [
+     "        Index Searches: 1"
+    ],
+    [
+     "  ->  Index Scan using customers_besar_pkey on customers_besar c  (cost=0.29..8.30 rows=1 width=17) (actual rows=1.00 loops=59000)"
+    ],
+    [
+     "        Index Cond: (customer_id = i.customer_id)"
+    ],
+    [
+     "        Index Searches: 59000"
+    ]
+   ]
+  },
+  {
+   "label": "Sesudah ANALYZE: perkiraan tepat, bentuk join berubah",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Join  (cost=610.00..2438.91 rows=59000 width=21) (actual rows=59000.00 loops=1)"
+    ],
+    [
+     "  Hash Cond: (i.customer_id = c.customer_id)"
+    ],
+    [
+     "  ->  Seq Scan on impor i  (cost=0.00..1674.00 rows=59000 width=12) (actual rows=59000.00 loops=1)"
+    ],
+    [
+     "        Filter: (status = 'Refund'::text)"
+    ],
+    [
+     "        Rows Removed by Filter: 1000"
+    ],
+    [
+     "  ->  Hash  (cost=360.00..360.00 rows=20000 width=17) (actual rows=20000.00 loops=1)"
+    ],
+    [
+     "        Buckets: 32768  Batches: 1  Memory Usage: 984kB"
+    ],
+    [
+     "        ->  Seq Scan on customers_besar c  (cost=0.00..360.00 rows=20000 width=17) (actual rows=20000.00 loops=1)"
+    ]
+   ]
+  }
+ ],
+ "explain-kolom-berkorelasi": [
+  {
+   "label": "Planner mengalikan peluang seolah kedua kolom bebas: 100.000 x 0,02 x 0,1 = 200",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on employee_besar  (cost=0.00..2725.00 rows=200 width=4) (actual rows=2000.00 loops=1)"
+    ],
+    [
+     "  Filter: ((dept_id = 1) AND (status = 'INACTIVE'::text))"
+    ],
+    [
+     "  Rows Removed by Filter: 98000"
+    ]
+   ]
+  },
+  {
+   "label": "Dengan statistik gabungan",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on employee_besar  (cost=0.00..2725.00 rows=2000 width=4) (actual rows=2000.00 loops=1)"
+    ],
+    [
+     "  Filter: ((dept_id = 1) AND (status = 'INACTIVE'::text))"
+    ],
+    [
+     "  Rows Removed by Filter: 98000"
+    ]
+   ]
+  }
+ ],
+ "explain-work-mem": [
+  {
+   "label": "work_mem bawaan 4MB: sort tumpah ke disk",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Sort (actual rows=200000.00 loops=1)"
+    ],
+    [
+     "  Sort Key: amount"
+    ],
+    [
+     "  Sort Method: external merge  Disk: 4864kB"
+    ],
+    [
+     "  Buffers: shared hit=3077, temp read=608 written=610"
+    ],
+    [
+     "  ->  Seq Scan on orders_besar (actual rows=200000.00 loops=1)"
+    ],
+    [
+     "        Buffers: shared hit=3077"
+    ]
+   ]
+  },
+  {
+   "label": "Cukup memori: sort selesai di RAM, tanpa temp read/written",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Sort (actual rows=200000.00 loops=1)"
+    ],
+    [
+     "  Sort Key: amount"
+    ],
+    [
+     "  Sort Method: quicksort  Memory: 12395kB"
+    ],
+    [
+     "  Buffers: shared hit=3077"
+    ],
+    [
+     "  ->  Seq Scan on orders_besar (actual rows=200000.00 loops=1)"
+    ],
+    [
+     "        Buffers: shared hit=3077"
+    ]
+   ]
+  },
+  {
+   "label": "Hanya perlu 10 teratas: heap kecil, tidak menyimpan semua baris",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit (actual rows=10.00 loops=1)"
+    ],
+    [
+     "  Buffers: shared hit=3077"
+    ],
+    [
+     "  ->  Sort (actual rows=10.00 loops=1)"
+    ],
+    [
+     "        Sort Key: amount"
+    ],
+    [
+     "        Sort Method: top-N heapsort  Memory: 25kB"
+    ],
+    [
+     "        Buffers: shared hit=3077"
+    ],
+    [
+     "        ->  Seq Scan on orders_besar (actual rows=200000.00 loops=1)"
+    ],
+    [
+     "              Buffers: shared hit=3077"
+    ]
+   ]
+  }
+ ],
+ "explain-analyze-menjalankan-dml": [
+  {
+   "label": "EXPLAIN biasa hanya merencanakan",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Delete on uji"
+    ],
+    [
+     "  ->  Seq Scan on uji"
+    ],
+    [
+     "        Filter: (status = 'Pending'::text)"
+    ]
+   ]
+  },
+  {
+   "label": "Jumlah baris belum berubah",
+   "kolom": [
+    "sisa"
+   ],
+   "baris": [
+    [
+     "1000"
+    ]
+   ]
+  },
+  {
+   "label": "EXPLAIN ANALYZE benar-benar menghapus 80 baris",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Delete on uji (actual rows=0.00 loops=1)"
+    ],
+    [
+     "  ->  Seq Scan on uji (actual rows=80.00 loops=1)"
+    ],
+    [
+     "        Filter: (status = 'Pending'::text)"
+    ],
+    [
+     "        Rows Removed by Filter: 920"
+    ]
+   ]
+  },
+  {
+   "label": "Buktinya",
+   "kolom": [
+    "sisa"
+   ],
+   "baris": [
+    [
+     "920"
+    ]
+   ]
+  },
+  {
+   "label": "Aman hanya karena dibungkus transaksi yang dibatalkan",
+   "kolom": [
+    "sisa"
+   ],
+   "baris": [
+    [
+     "1000"
+    ]
+   ]
+  }
+ ],
+ "explain-generic-plan": [
+  {
+   "label": "Query dari pg_stat_statements berisi $1: tetap bisa di-EXPLAIN (PostgreSQL 16+)",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Bitmap Heap Scan on orders_besar  (cost=559.79..4261.80 rows=50000 width=8)"
+    ],
+    [
+     "  Recheck Cond: (status = $1)"
+    ],
+    [
+     "  ->  Bitmap Index Scan on idx_orders_status  (cost=0.00..547.29 rows=50000 width=0)"
+    ],
+    [
+     "        Index Cond: (status = $1)"
+    ]
+   ]
+  },
+  {
+   "label": "Dengan nilai nyata, planner memakai frekuensi nilai itu",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Bitmap Heap Scan on orders_besar  (cost=47.30..3338.89 rows=4000 width=8)"
+    ],
+    [
+     "  Recheck Cond: (status = 'Cancelled'::text)"
+    ],
+    [
+     "  ->  Bitmap Index Scan on idx_orders_status  (cost=0.00..46.30 rows=4000 width=0)"
+    ],
+    [
+     "        Index Cond: (status = 'Cancelled'::text)"
+    ]
+   ]
+  }
+ ],
+ "optimasi-tiga-algoritma": [
+  {
+   "label": "Pilihan planner: hash join",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Join  (cost=460.00..6062.11 rows=40000 width=19)"
+    ],
+    [
+     "  Hash Cond: (o.customer_id = c.customer_id)"
+    ],
+    [
+     "  ->  Seq Scan on orders_besar o  (cost=0.00..5077.00 rows=200000 width=10)"
+    ],
+    [
+     "  ->  Hash  (cost=410.00..410.00 rows=4000 width=17)"
+    ],
+    [
+     "        ->  Seq Scan on customers_besar c  (cost=0.00..410.00 rows=4000 width=17)"
+    ],
+    [
+     "              Filter: (city = 'Medan'::text)"
+    ]
+   ]
+  },
+  {
+   "label": "Hash join dimatikan: nested loop",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Nested Loop  (cost=0.29..15926.00 rows=40000 width=19)"
+    ],
+    [
+     "  ->  Seq Scan on customers_besar c  (cost=0.00..410.00 rows=4000 width=17)"
+    ],
+    [
+     "        Filter: (city = 'Medan'::text)"
+    ],
+    [
+     "  ->  Index Scan using idx_orders_customer on orders_besar o  (cost=0.29..3.78 rows=10 width=10)"
+    ],
+    [
+     "        Index Cond: (customer_id = c.customer_id)"
+    ]
+   ]
+  },
+  {
+   "label": "Nested loop ikut dimatikan: merge join",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Merge Join  (cost=0.58..17879.58 rows=40000 width=19)"
+    ],
+    [
+     "  Merge Cond: (c.customer_id = o.customer_id)"
+    ],
+    [
+     "  ->  Index Scan using customers_besar_pkey on customers_besar c  (cost=0.29..737.29 rows=4000 width=17)"
+    ],
+    [
+     "        Filter: (city = 'Medan'::text)"
+    ],
+    [
+     "  ->  Index Scan using idx_orders_customer on orders_besar o  (cost=0.29..16232.29 rows=200000 width=10)"
+    ]
+   ]
+  }
+ ],
+ "optimasi-hash-batch": [
+  {
+   "label": "work_mem 4MB (bawaan): hash table muat di memori, Batches 1",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Join (actual rows=200000.00 loops=1)"
+    ],
+    [
+     "  Hash Cond: (i.order_id = o.order_id)"
+    ],
+    [
+     "  Buffers: shared hit=4159"
+    ],
+    [
+     "  ->  Seq Scan on order_items_besar i (actual rows=200000.00 loops=1)"
+    ],
+    [
+     "        Buffers: shared hit=1082"
+    ],
+    [
+     "  ->  Hash (actual rows=200000.00 loops=1)"
+    ],
+    [
+     "        Buckets: 262144  Batches: 1  Memory Usage: 7274kB"
+    ],
+    [
+     "        Buffers: shared hit=3077"
+    ],
+    [
+     "        ->  Seq Scan on orders_besar o (actual rows=200000.00 loops=1)"
+    ],
+    [
+     "              Buffers: shared hit=3077"
+    ]
+   ]
+  },
+  {
+   "label": "work_mem 1MB: data dibagi 4 batch dan ditulis ke berkas sementara",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Join (actual rows=200000.00 loops=1)"
+    ],
+    [
+     "  Hash Cond: (i.order_id = o.order_id)"
+    ],
+    [
+     "  Buffers: shared hit=4159, temp read=1173 written=1173"
+    ],
+    [
+     "  ->  Seq Scan on order_items_besar i (actual rows=200000.00 loops=1)"
+    ],
+    [
+     "        Buffers: shared hit=1082"
+    ],
+    [
+     "  ->  Hash (actual rows=200000.00 loops=1)"
+    ],
+    [
+     "        Buckets: 65536  Batches: 4  Memory Usage: 1822kB"
+    ],
+    [
+     "        Buffers: shared hit=3077, temp written=510"
+    ],
+    [
+     "        ->  Seq Scan on orders_besar o (actual rows=200000.00 loops=1)"
+    ],
+    [
+     "              Buffers: shared hit=3077"
+    ]
+   ]
+  }
+ ],
+ "optimasi-or-lintas-kolom": [
+  {
+   "label": "OR antar kolom di SATU tabel: dua index digabung (BitmapOr)",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Bitmap Heap Scan on orders_besar (actual rows=128.00 loops=1)"
+    ],
+    [
+     "  Recheck Cond: ((customer_id = 777) OR (amount > '9995'::numeric))"
+    ],
+    [
+     "  Heap Blocks: exact=125"
+    ],
+    [
+     "  ->  BitmapOr (actual rows=0.00 loops=1)"
+    ],
+    [
+     "        ->  Bitmap Index Scan on idx_orders_customer (actual rows=10.00 loops=1)"
+    ],
+    [
+     "              Index Cond: (customer_id = 777)"
+    ],
+    [
+     "              Index Searches: 1"
+    ],
+    [
+     "        ->  Bitmap Index Scan on idx_orders_amount (actual rows=118.00 loops=1)"
+    ],
+    [
+     "              Index Cond: (amount > '9995'::numeric)"
+    ],
+    [
+     "              Index Searches: 1"
+    ]
+   ]
+  },
+  {
+   "label": "OR antar DUA tabel: semua pasangan dibentuk dulu, baru disaring",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Hash Join (actual rows=128.00 loops=1)"
+    ],
+    [
+     "  Hash Cond: (o.customer_id = c.customer_id)"
+    ],
+    [
+     "  Join Filter: ((c.name = 'Nasabah 777'::text) OR (o.amount > '9995'::numeric))"
+    ],
+    [
+     "  Rows Removed by Join Filter: 199872"
+    ],
+    [
+     "  ->  Seq Scan on orders_besar o (actual rows=200000.00 loops=1)"
+    ],
+    [
+     "  ->  Hash (actual rows=20000.00 loops=1)"
+    ],
+    [
+     "        Buckets: 32768  Batches: 1  Memory Usage: 938kB"
+    ],
+    [
+     "        ->  Seq Scan on customers_besar c (actual rows=20000.00 loops=1)"
+    ]
+   ]
+  },
+  {
+   "label": "Dipecah dengan UNION: setiap cabang memakai index-nya sendiri",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Unique (actual rows=128.00 loops=1)"
+    ],
+    [
+     "  ->  Sort (actual rows=128.00 loops=1)"
+    ],
+    [
+     "        Sort Key: o.order_id"
+    ],
+    [
+     "        Sort Method: quicksort  Memory: 25kB"
+    ],
+    [
+     "        ->  Append (actual rows=128.00 loops=1)"
+    ],
+    [
+     "              ->  Nested Loop (actual rows=10.00 loops=1)"
+    ],
+    [
+     "                    ->  Seq Scan on customers_besar c (actual rows=1.00 loops=1)"
+    ],
+    [
+     "                          Filter: (name = 'Nasabah 777'::text)"
+    ],
+    [
+     "                          Rows Removed by Filter: 19999"
+    ],
+    [
+     "                    ->  Bitmap Heap Scan on orders_besar o (actual rows=10.00 loops=1)"
+    ],
+    [
+     "                          Recheck Cond: (customer_id = c.customer_id)"
+    ],
+    [
+     "                          Heap Blocks: exact=10"
+    ],
+    [
+     "                          ->  Bitmap Index Scan on idx_orders_customer (actual rows=10.00 loops=1)"
+    ],
+    [
+     "                                Index Cond: (customer_id = c.customer_id)"
+    ],
+    [
+     "                                Index Searches: 1"
+    ],
+    [
+     "              ->  Bitmap Heap Scan on orders_besar o_1 (actual rows=118.00 loops=1)"
+    ],
+    [
+     "                    Recheck Cond: (amount > '9995'::numeric)"
+    ],
+    [
+     "                    Heap Blocks: exact=118"
+    ],
+    [
+     "                    ->  Bitmap Index Scan on idx_orders_amount (actual rows=118.00 loops=1)"
+    ],
+    [
+     "                          Index Cond: (amount > '9995'::numeric)"
+    ],
+    [
+     "                          Index Searches: 1"
+    ]
+   ]
+  }
+ ],
+ "optimasi-sargable-aritmetika": [
+  {
+   "label": "Pindahkan aritmetika ke sisi konstanta, tetapi jangan membulatkan konstantanya",
+   "kolom": [
+    "nama",
+    "salary",
+    "asli",
+    "dibulatkan_54545",
+    "konstanta_dihitung"
+   ],
+   "baris": [
+    [
+     "A",
+     "54545.00",
+     "false",
+     "false",
+     "false"
+    ],
+    [
+     "B",
+     "54545.45",
+     "false",
+     "true",
+     "false"
+    ],
+    [
+     "C",
+     "54545.46",
+     "true",
+     "true",
+     "true"
+    ],
+    [
+     "D",
+     "54546.00",
+     "true",
+     "true",
+     "true"
+    ]
+   ]
+  }
+ ],
+ "optimasi-upper-mengubah-makna": [
+  {
+   "label": "Tidak peka huruf besar/kecil",
+   "kolom": [
+    "id"
+   ],
+   "baris": [
+    [
+     "1"
+    ],
+    [
+     "2"
+    ],
+    [
+     "3"
+    ]
+   ]
+  },
+  {
+   "label": "\"Versi cepat\" di buku: hasilnya berbeda",
+   "kolom": [
+    "id"
+   ],
+   "baris": [
+    [
+     "1"
+    ]
+   ]
+  }
+ ],
+ "optimasi-inner-join-menyaring": [
+  {
+   "label": "Kolom department tidak dipakai, tetapi INNER JOIN ikut menyaring",
+   "kolom": [
+    "dengan_join"
+   ],
+   "baris": [
+    [
+     "10"
+    ]
+   ]
+  },
+  {
+   "label": "Tanpa join, jumlahnya berbeda",
+   "kolom": [
+    "tanpa_join"
+   ],
+   "baris": [
+    [
+     "12"
+    ]
+   ]
+  },
+  {
+   "label": "Yang hilang: dept_id NULL dan dept_id yang tidak ada di department",
+   "kolom": [
+    "name",
+    "dept_id"
+   ],
+   "baris": [
+    [
+     "Joko",
+     "NULL"
+    ],
+    [
+     "Sari",
+     "99"
+    ]
+   ]
+  }
+ ],
+ "optimasi-order-by-limit": [
+  {
+   "label": "Dengan LIMIT: berhenti setelah 10 entri index",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Limit  (cost=0.42..1.30 rows=10 width=14)"
+    ],
+    [
+     "  ->  Index Scan using idx_orders_amount on orders_besar  (cost=0.42..17508.42 rows=200000 width=14)"
+    ]
+   ]
+  },
+  {
+   "label": "Tanpa LIMIT, tabel dianggap muat di cache: index masih menang",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Index Scan using idx_orders_amount on orders_besar  (cost=0.42..17508.42 rows=200000 width=14)"
+    ]
+   ]
+  },
+  {
+   "label": "Tanpa LIMIT, cache dianggap kecil: Seq Scan + Sort lebih murah daripada 200 ribu baca acak",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Sort  (cost=26106.14..26606.14 rows=200000 width=14)"
+    ],
+    [
+     "  Sort Key: amount"
+    ],
+    [
+     "  ->  Seq Scan on orders_besar  (cost=0.00..5077.00 rows=200000 width=14)"
+    ]
+   ]
+  }
+ ],
+ "optimasi-distinct-atau-exists": [
+  {
+   "label": "Join menggandakan nasabah, lalu DISTINCT membuang gandanya",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "HashAggregate (actual rows=4000.00 loops=1)"
+    ],
+    [
+     "  Group Key: c.customer_id"
+    ],
+    [
+     "  Batches: 1  Memory Usage: 249kB"
+    ],
+    [
+     "  ->  Nested Loop (actual rows=40000.00 loops=1)"
+    ],
+    [
+     "        ->  Seq Scan on customers_besar c (actual rows=4000.00 loops=1)"
+    ],
+    [
+     "              Filter: (city = 'Medan'::text)"
+    ],
+    [
+     "              Rows Removed by Filter: 16000"
+    ],
+    [
+     "        ->  Index Only Scan using idx_orders_customer on orders_besar o (actual rows=10.00 loops=4000)"
+    ],
+    [
+     "              Index Cond: (customer_id = c.customer_id)"
+    ],
+    [
+     "              Heap Fetches: 0"
+    ],
+    [
+     "              Index Searches: 4000"
+    ]
+   ]
+  },
+  {
+   "label": "EXISTS: berhenti di pesanan pertama setiap nasabah",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Nested Loop Semi Join (actual rows=4000.00 loops=1)"
+    ],
+    [
+     "  ->  Seq Scan on customers_besar c (actual rows=4000.00 loops=1)"
+    ],
+    [
+     "        Filter: (city = 'Medan'::text)"
+    ],
+    [
+     "        Rows Removed by Filter: 16000"
+    ],
+    [
+     "  ->  Index Only Scan using idx_orders_customer on orders_besar o (actual rows=1.00 loops=4000)"
+    ],
+    [
+     "        Index Cond: (customer_id = c.customer_id)"
+    ],
+    [
+     "        Heap Fetches: 0"
+    ],
+    [
+     "        Index Searches: 4000"
+    ]
+   ]
+  }
+ ],
+ "optimasi-group-by-wajib": [
+  {
+   "label": "Contoh \"lambat\" di buku: tanpa GROUP BY, query ini bukan lambat melainkan salah",
+   "galat": "ERROR 42803: column \"employee.dept_id\" must appear in the GROUP BY clause or be used in an aggregate function"
+  },
+  {
+   "label": "Versi benar; menambah WHERE berarti menjawab pertanyaan lain, bukan mengoptimalkan",
+   "kolom": [
+    "dept_id",
+    "total_gaji"
+   ],
+   "baris": [
+    [
+     "10",
+     "315000.00"
+    ],
+    [
+     "20",
+     "150000.00"
+    ],
+    [
+     "30",
+     "192000.00"
+    ],
+    [
+     "99",
+     "58000.00"
+    ],
+    [
+     "NULL",
+     "30000.00"
+    ]
+   ]
+  }
+ ],
+ "besar-kunci-partisi": [
+  {
+   "label": "Primary key di tabel partisi wajib memuat kunci partisi",
+   "galat": "ERROR 0A000: PRIMARY KEY constraint on partitioned table must include all partitioning columns\nDETAIL: PRIMARY KEY constraint on table \"mutasi\" lacks column \"tanggal\" which is part of the partition key."
+  },
+  {
+   "label": "Batas atas tidak ikut: 1 Juli masuk partisi kedua",
+   "kolom": [
+    "id",
+    "tanggal",
+    "partisi"
+   ],
+   "baris": [
+    [
+     "1",
+     "2026-06-30",
+     "mutasi_2026_h1"
+    ],
+    [
+     "2",
+     "2026-07-01",
+     "mutasi_2026_h2"
+    ]
+   ]
+  },
+  {
+   "label": "Belum ada partisi untuk 2027",
+   "galat": "ERROR 23514: no partition of relation \"mutasi\" found for row\nDETAIL: Partition key of the failing row contains (tanggal) = (2027-01-01)."
+  },
+  {
+   "label": "Partisi DEFAULT menampungnya",
+   "kolom": [
+    "id",
+    "tanggal",
+    "partisi"
+   ],
+   "baris": [
+    [
+     "3",
+     "2027-01-01",
+     "mutasi_lain"
+    ]
+   ]
+  },
+  {
+   "label": "Tetapi sekarang partisi 2027 tidak bisa dibuat sebelum baris itu dipindahkan",
+   "galat": "ERROR 23514: updated partition constraint for default partition \"mutasi_lain\" would be violated by some row"
+  }
+ ],
+ "besar-jenis-partisi": [
+  {
+   "label": "10.000 rekening tersebar hampir rata",
+   "kolom": [
+    "partisi",
+    "baris"
+   ],
+   "baris": [
+    [
+     "rekening_0",
+     "2489"
+    ],
+    [
+     "rekening_1",
+     "2527"
+    ],
+    [
+     "rekening_2",
+     "2530"
+    ],
+    [
+     "rekening_3",
+     "2454"
+    ]
+   ]
+  },
+  {
+   "label": "Kesetaraan pada kunci hash: satu partisi",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Seq Scan on rekening_2 rekening"
+    ],
+    [
+     "  Filter: (id = 42)"
+    ]
+   ]
+  },
+  {
+   "label": "Rentang pada kunci hash: semua partisi",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Append"
+    ],
+    [
+     "  ->  Seq Scan on rekening_0 rekening_1"
+    ],
+    [
+     "        Filter: ((id >= 40) AND (id <= 42))"
+    ],
+    [
+     "  ->  Seq Scan on rekening_1 rekening_2"
+    ],
+    [
+     "        Filter: ((id >= 40) AND (id <= 42))"
+    ],
+    [
+     "  ->  Seq Scan on rekening_2 rekening_3"
+    ],
+    [
+     "        Filter: ((id >= 40) AND (id <= 42))"
+    ],
+    [
+     "  ->  Seq Scan on rekening_3 rekening_4"
+    ],
+    [
+     "        Filter: ((id >= 40) AND (id <= 42))"
+    ]
+   ]
+  }
+ ],
+ "besar-pruning-saat-jalan": [
+  {
+   "label": "Prepared statement dengan rencana generik: nilai $1 baru diketahui saat eksekusi, tiga partisi dibuang saat itu",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Aggregate (actual rows=1.00 loops=1)"
+    ],
+    [
+     "  ->  Append (actual rows=780.00 loops=1)"
+    ],
+    [
+     "        Subplans Removed: 3"
+    ],
+    [
+     "        ->  Seq Scan on mutasi_q4 mutasi_1 (actual rows=780.00 loops=1)"
+    ],
+    [
+     "              Filter: (tanggal >= $1)"
+    ],
+    [
+     "              Rows Removed by Filter: 140"
+    ]
+   ]
+  }
+ ],
+ "besar-arsip-detach": [
+  {
+   "label": "Tabel biasa sebelum data 2023 dihapus",
+   "kolom": [
+    "baris",
+    "halaman"
+   ],
+   "baris": [
+    [
+     "200000",
+     "3136"
+    ]
+   ]
+  },
+  {
+   "label": "DELETE menulis catatan WAL untuk setiap baris",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Delete on riwayat_biasa (actual rows=0.00 loops=1)"
+    ],
+    [
+     "  WAL: records=99862 bytes=5392548 buffers full=685"
+    ],
+    [
+     "  ->  Seq Scan on riwayat_biasa (actual rows=99862.00 loops=1)"
+    ],
+    [
+     "        Filter: (order_date < '2024-01-01'::date)"
+    ],
+    [
+     "        Rows Removed by Filter: 100138"
+    ]
+   ]
+  },
+  {
+   "label": "Sesudah DELETE: separuh baris hilang, ukuran berkas tetap",
+   "kolom": [
+    "baris",
+    "halaman"
+   ],
+   "baris": [
+    [
+     "100138",
+     "3136"
+    ]
+   ]
+  },
+  {
+   "label": "Tabel partisi: data 2023 dilepas utuh dalam satu operasi katalog, siap diarsipkan atau di-DROP",
+   "kolom": [
+    "tersisa",
+    "dilepas"
+   ],
+   "baris": [
+    [
+     "100138",
+     "99862"
+    ]
+   ]
+  }
+ ],
+ "besar-brin": [
+  {
+   "label": "Ukuran: BRIN hanya menyimpan nilai minimum dan maksimum per 32 halaman",
+   "kolom": [
+    "index",
+    "kb"
+   ],
+   "baris": [
+    [
+     "orders_besar_pkey",
+     "4408"
+    ],
+    [
+     "brin_id",
+     "24"
+    ]
+   ]
+  },
+  {
+   "label": "Data searah urutan fisik: hanya 64 halaman yang diperiksa",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Aggregate (actual rows=1.00 loops=1)"
+    ],
+    [
+     "  ->  Bitmap Heap Scan on orders_besar (actual rows=3828.00 loops=1)"
+    ],
+    [
+     "        Recheck Cond: ((order_id >= 100001) AND (order_id <= 103828))"
+    ],
+    [
+     "        Rows Removed by Index Recheck: 332"
+    ],
+    [
+     "        Heap Blocks: lossy=64"
+    ],
+    [
+     "        ->  Bitmap Index Scan on brin_id (actual rows=640.00 loops=1)"
+    ],
+    [
+     "              Index Cond: ((order_id >= 100001) AND (order_id <= 103828))"
+    ],
+    [
+     "              Index Searches: 1"
+    ]
+   ]
+  },
+  {
+   "label": "Data tersebar: setiap rentang halaman memuat tanggal itu, jadi BRIN tidak menyaring apa pun",
+   "kolom": [
+    "QUERY PLAN"
+   ],
+   "baris": [
+    [
+     "Aggregate (actual rows=1.00 loops=1)"
+    ],
+    [
+     "  ->  Bitmap Heap Scan on orders_besar (actual rows=3828.00 loops=1)"
+    ],
+    [
+     "        Recheck Cond: ((order_date >= '2024-03-01'::date) AND (order_date <= '2024-03-14'::date))"
+    ],
+    [
+     "        Rows Removed by Index Recheck: 196172"
+    ],
+    [
+     "        Heap Blocks: lossy=3077"
+    ],
+    [
+     "        ->  Bitmap Index Scan on brin_date (actual rows=30770.00 loops=1)"
+    ],
+    [
+     "              Index Cond: ((order_date >= '2024-03-01'::date) AND (order_date <= '2024-03-14'::date))"
+    ],
+    [
+     "              Index Searches: 1"
+    ]
+   ]
+  }
+ ],
+ "besar-ganti-jumlah-shard": [
+  {
+   "label": "hash % jumlah_shard: menambah satu shard memindahkan hampir semua kunci",
+   "kolom": [
+    "nasabah",
+    "persen_pindah"
+   ],
+   "baris": [
+    [
+     "20000",
+     "79.6"
+    ]
+   ]
+  },
+  {
+   "label": "256 slot tetap + tabel peta slot -> shard: hanya slot yang dipindah ke shard baru",
+   "kolom": [
+    "persen_pindah"
+   ],
+   "baris": [
+    [
+     "20.0"
+    ]
+   ]
+  }
+ ],
+ "desain-anomali": [
+  {
+   "label": "Anomali update: nasabah C1 sekarang punya dua nomor HP yang sama-sama \"benar\"",
+   "kolom": [
+    "cif",
+    "nama",
+    "no_rekening",
+    "hp"
+   ],
+   "baris": [
+    [
+     "C1",
+     "Andi",
+     "R-01",
+     "0899"
+    ],
+    [
+     "C1",
+     "Andi",
+     "R-02",
+     "0811"
+    ]
+   ]
+  },
+  {
+   "label": "Anomali insert: cabang baru tidak bisa dicatat sebelum ada rekening di sana",
+   "galat": "ERROR 23502: null value in column \"no_rekening\" of relation \"rekening_gabung\" violates not-null constraint\nDETAIL: Failing row contains (null, null, null, null, MDN, Medan)."
+  },
+  {
+   "label": "Anomali delete: cabang Surabaya ikut hilang dari database",
+   "kolom": [
+    "kode_cabang",
+    "kota_cabang"
+   ],
+   "baris": [
+    [
+     "BDG",
+     "Bandung"
+    ],
+    [
+     "JKT",
+     "Jakarta"
+    ]
+   ]
+  }
+ ],
+ "desain-unf-ke-3nf": [
+  {
+   "label": "Hasil 1NF: sudah bisa di-query per produk, tetapi nama nasabah, kota, dan nama produk masih berulang",
+   "kolom": [
+    "no_slip",
+    "cif",
+    "nama",
+    "kota_cabang",
+    "kode_produk",
+    "nama_produk",
+    "unit",
+    "harga"
+   ],
+   "baris": [
+    [
+     "S-1",
+     "C1",
+     "Andi",
+     "Jakarta",
+     "OB1",
+     "Obligasi Ritel",
+     "2",
+     "1000000"
+    ],
+    [
+     "S-1",
+     "C1",
+     "Andi",
+     "Jakarta",
+     "RD1",
+     "Reksa Dana Kas",
+     "10",
+     "1500"
+    ],
+    [
+     "S-2",
+     "C2",
+     "Budi",
+     "Bandung",
+     "RD1",
+     "Reksa Dana Kas",
+     "5",
+     "1500"
+    ],
+    [
+     "S-3",
+     "C1",
+     "Andi",
+     "Jakarta",
+     "RD1",
+     "Reksa Dana Kas",
+     "4",
+     "1520"
+    ]
+   ]
+  },
+  {
+   "label": "Bukti lossless: gabungan lima tabel persis sama dengan tabel 1NF",
+   "kolom": [
+    "baris",
+    "tambahan",
+    "hilang"
+   ],
+   "baris": [
+    [
+     "4",
+     "0",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "desain-relasi-ditegakkan": [
+  {
+   "label": "Profil kedua untuk nasabah yang sama ditolak",
+   "galat": "ERROR 23505: duplicate key value violates unique constraint \"profil_risiko_pkey\"\nDETAIL: Key (cif)=(1) already exists."
+  },
+  {
+   "label": "Rekening yang tidak terdaftar ditolak",
+   "galat": "ERROR 23503: insert or update on table \"pemilik_rekening\" violates foreign key constraint \"pemilik_rekening_no_rekening_fkey\"\nDETAIL: Key (no_rekening)=(R-99) is not present in table \"rekening\"."
+  },
+  {
+   "label": "Pemilik utama kedua ditolak oleh unique index parsial",
+   "galat": "ERROR 23505: duplicate key value violates unique constraint \"satu_pemilik_utama\"\nDETAIL: Key (no_rekening)=(R-01) already exists."
+  }
+ ],
+ "fd-uji-dengan-sql": [
+  {
+   "label": "Uji X -> Y: kelompokkan menurut X, cari kelompok dengan lebih dari satu Y",
+   "kolom": [
+    "cif",
+    "nama",
+    "hp",
+    "hp_dengan_null"
+   ],
+   "baris": [
+    [
+     "C1",
+     "1",
+     "2",
+     "2"
+    ],
+    [
+     "C2",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "C3",
+     "1",
+     "1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "label": "Uji kode_cabang -> kota: beda huruf besar/kecil pun melanggar",
+   "kolom": [
+    "kode_cabang",
+    "kota"
+   ],
+   "baris": [
+    [
+     "BDG",
+     "{Bandung,bandung}"
+    ]
+   ]
+  },
+  {
+   "label": "Uji kunci: jumlah baris harus sama dengan jumlah kombinasi berbeda",
+   "kolom": [
+    "baris",
+    "no_rekening",
+    "cif_hp",
+    "cif_cabang"
+   ],
+   "baris": [
+    [
+     "5",
+     "5",
+     "5",
+     "4"
+    ]
+   ]
+  }
+ ],
+ "nf-lossy-join": [
+  {
+   "label": "Hasil gabungnya BERTAMBAH: tidak ada baris yang hilang, tetapi muncul pemilik palsu",
+   "kolom": [
+    "no_rekening",
+    "cif",
+    "kode_cabang",
+    "status"
+   ],
+   "baris": [
+    [
+     "R-01",
+     "C1",
+     "JKT",
+     "asli"
+    ],
+    [
+     "R-01",
+     "C2",
+     "JKT",
+     "palsu"
+    ],
+    [
+     "R-02",
+     "C1",
+     "JKT",
+     "palsu"
+    ],
+    [
+     "R-02",
+     "C2",
+     "JKT",
+     "asli"
+    ],
+    [
+     "R-03",
+     "C3",
+     "BDG",
+     "asli"
+    ]
+   ]
+  }
+ ],
+ "nf-bcnf-petugas": [
+  {
+   "label": "3NF, tetapi fakta \"Rani menangani Kredit\" tersimpan berulang",
+   "kolom": [
+    "petugas",
+    "layanan",
+    "kali_disimpan"
+   ],
+   "baris": [
+    [
+     "Rani",
+     "Kredit",
+     "2"
+    ],
+    [
+     "Sari",
+     "Investasi",
+     "1"
+    ],
+    [
+     "Tono",
+     "Kredit",
+     "1"
+    ]
+   ]
+  },
+  {
+   "label": "Harga BCNF: aturan (cif, layanan) -> petugas tidak lagi dijaga constraint mana pun",
+   "kolom": [
+    "cif",
+    "layanan",
+    "petugas"
+   ],
+   "baris": [
+    [
+     "C1",
+     "Kredit",
+     "Rani, Tono"
+    ]
+   ]
+  },
+  {
+   "label": "Petugas Kredit kedua untuk C1: ditolak",
+   "galat": "ERROR 23505: duplicate key value violates unique constraint \"penugasan_aman_pkey\"\nDETAIL: Key (cif, layanan)=(C1, Kredit) already exists."
+  },
+  {
+   "label": "Layanan yang tidak cocok dengan petugasnya: ditolak",
+   "galat": "ERROR 23503: insert or update on table \"penugasan_aman\" violates foreign key constraint \"penugasan_aman_petugas_layanan_fkey\"\nDETAIL: Key (petugas, layanan)=(Tono, Investasi) is not present in table \"petugas_layanan\"."
+  }
+ ],
+ "nf-4nf-mvd": [
+  {
+   "label": "Uji cif ->> kontak: tabel harus sama dengan gabungan kedua proyeksinya",
+   "kolom": [
+    "pasangan_yang_kurang"
+   ],
+   "baris": [
+    [
+     "0"
+    ]
+   ]
+  },
+  {
+   "label": "Satu kontak baru untuk C1: berapa baris yang harus ditambah?",
+   "kolom": [
+    "baris_di_tabel_gabungan",
+    "baris_di_4nf"
+   ],
+   "baris": [
+    [
+     "2",
+     "1"
+    ]
+   ]
+  },
+  {
+   "label": "Bila satu kombinasi memang tidak berlaku, MVD-nya tidak ada: memecah tabel menciptakan data palsu",
+   "kolom": [
+    "cif",
+    "kontak",
+    "minat"
+   ],
+   "baris": [
+    [
+     "C1",
+     "Email",
+     "Emas"
+    ]
+   ]
+  }
+ ],
+ "nf-5nf-tiga-proyeksi": [
+  {
+   "label": "Setiap pasangan dua proyeksi menghasilkan 1 baris palsu; tiga proyeksi kembali persis ke aslinya",
+   "kolom": [
+    "asli",
+    "cm_mp",
+    "cm_cp",
+    "mp_cp",
+    "tiga_proyeksi",
+    "baris_palsu"
+   ],
+   "baris": [
+    [
+     "4",
+     "5",
+     "5",
+     "5",
+     "4",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "produksi-pg-stat-statements": [
+  {
+   "label": "Mulai menghitung dari nol",
+   "kolom": [
+    "direset"
+   ],
+   "baris": [
+    [
+     "true"
+    ]
+   ]
+  },
+  {
+   "label": "Jejak khas N+1: satu query mengembalikan 50 baris, lalu query lain dipanggil 50 kali",
+   "kolom": [
+    "calls",
+    "rows",
+    "query"
+   ],
+   "baris": [
+    [
+     "50",
+     "50",
+     "SELECT nama FROM nasabah WHERE cif = r.cif"
+    ],
+    [
+     "1",
+     "50",
+     "SELECT cif FROM rekening WHERE id <= $1"
+    ]
+   ]
+  }
+ ]
+}
