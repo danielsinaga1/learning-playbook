@@ -1,0 +1,19 @@
+[project]
+name = "asisten-vertex"
+version = "0.1.0"
+description = "Lab Vertex AI dengan Python: Gemini, function calling, dan pengisian indeks RAG (data fiktif)"
+requires-python = ">=3.13"
+dependencies = [
+    "google-auth>=2.63.7",
+    "google-genai>=3.12.0",
+    "psycopg[binary]>=3.3.11",
+    "pydantic>=2.14.4",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# "." supaya `uv run pytest` menemukan paket bank_vertex, sama seperti `python -m pytest`.
+pythonpath = [".", "tests"]

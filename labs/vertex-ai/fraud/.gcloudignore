@@ -1,0 +1,9 @@
+# Tanpa berkas ini gcloud mengikuti .gitignore, dan folder model/ tidak ikut dikirim ke Cloud Build.
+.git
+.gitignore
+.gcloudignore
+.venv/
+.pytest_cache/
+__pycache__/
+tests/
+deploy.py

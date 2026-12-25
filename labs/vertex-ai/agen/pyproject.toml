@@ -1,0 +1,18 @@
+[project]
+name = "agen-kartu"
+version = "0.1.0"
+description = "Lab agen nasabah dengan Google ADK di Vertex AI (data fiktif)"
+requires-python = ">=3.13"
+dependencies = [
+    "google-adk>=2.17.1",
+    "google-auth>=2.63.7",
+    "google-genai>=3.12.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Server tiruannya sama dengan yang dipakai lab python.
+pythonpath = [".", "../python/tests"]

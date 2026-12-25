@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.1</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>id.playbook</groupId>
+    <artifactId>asisten-vertex</artifactId>
+    <version>1.0.0</version>
+    <name>asisten-vertex</name>
+    <description>Lab Vertex AI dengan Spring AI: Gemini, RAG pgvector, dan model fraud sendiri (data fiktif)</description>
+
+    <properties>
+        <java.version>21</java.version>
+        <spring-ai.version>2.1.1</spring-ai.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.ai</groupId>
+                <artifactId>spring-ai-bom</artifactId>
+                <version>${spring-ai.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <!-- RestClient untuk memanggil endpoint model sendiri -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-restclient</artifactId>
+        </dependency>
+
+        <!-- Gemini lewat SDK com.google.genai -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-model-google-genai</artifactId>
+        </dependency>
+
+        <!-- RAG di PostgreSQL + pgvector; tabelnya diisi oleh Python -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-vector-store-pgvector</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-rag</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- Hanya untuk membuktikan perilaku starter embedding; aplikasi memakai EmbeddingPertanyaan -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-model-google-genai-embedding</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!-- Test tidak boleh memakai kredensial gcloud milik orang yang menjalankannya. -->
+                    <environmentVariables>
+                        <CLOUDSDK_CONFIG>${project.build.directory}/tanpa-gcloud</CLOUDSDK_CONFIG>
+                        <NO_GCE_CHECK>true</NO_GCE_CHECK>
+                    </environmentVariables>
+                    <excludedEnvironmentVariables>
+                        <excludedEnvironmentVariable>GOOGLE_APPLICATION_CREDENTIALS</excludedEnvironmentVariable>
+                        <excludedEnvironmentVariable>GOOGLE_API_KEY</excludedEnvironmentVariable>
+                        <excludedEnvironmentVariable>GEMINI_API_KEY</excludedEnvironmentVariable>
+                    </excludedEnvironmentVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

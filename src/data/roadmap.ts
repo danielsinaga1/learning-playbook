@@ -127,6 +127,7 @@ const modules: Omit<Module, 'code'>[] = [
         ['Bulan 3: Spring Boot', '[Spring Dasar](#java.spring-dasar) → [Spring Web MVC](#java.spring-web-mvc) → [Spring Data JPA](#java.spring-data-jpa) → [JPA Mendalam](#java.jc-jpa-mendalam) → [Testcontainers & Resilience4j](#java.spring-testcontainers-resilience).'],
         ['Bulan 3–4 (opsional): Elasticsearch', '[Konsep, Koneksi & Mapping](#java.es-konsep-koneksi-mapping) → [Query DSL Dinamis](#java.es-query-dsl-dinamis) → [Penyimpanan & Migrasi](#java.es-penyimpanan-migrasi) → [Pagination & API](#java.es-pagination-api) → [Fuzzy & Autocomplete](#java.es-fuzzy-autocomplete); ambil bila proyek butuh pencarian teks.'],
         ['Bulan 4: Proyek & testing', '[Proyek Spring RESTful API](#java.proyek-spring-restful-api-contact-management) + [Fondasi Testing](#testing.pendahuluan) → [TDD](#testing.tdd-untuk-vibe-coding-red-green-refactor).'],
+        ['Setelah proyek (opsional): Spring AI', '[ChatClient & Streaming](#java.sai-chatclient) → [Structured Output & Tool](#java.sai-terstruktur-tool) → [Advisor & Sesi](#java.sai-advisor-sesi) → [RAG dengan Hak Akses](#java.sai-rag) → [MCP & Produksi](#java.sai-mcp-produksi); bila istilah token dan embedding masih asing, baca [Dasar LLM](#llm.ai8-llm-basics) dulu.'],
       ]),
       ...checklist('jalur-fase-1', [
         'Bisa membuat branch, commit rapi, dan menyelesaikan konflik merge sendiri.',
@@ -173,6 +174,7 @@ const modules: Omit<Module, 'code'>[] = [
         ['Bulan 8: Python Praktik', '[pytest Mendalam](#python.py-pytest-mendalam) → [Packaging & pyproject](#python.py-packaging-pyproject) → [Proyek CLI & Otomasi](#python.py-proyek-cli-otomasi) → [pandas Mendalam](#python.pyf-pandas-mendalam).'],
         ['Bulan 9: FastAPI & RAG', '[Mengenal FastAPI](#python.mengenal-fastapi) → [Peta Kurikulum Data/AI](#llm.peta-kurikulum-data-ai) → [Apa itu RAG](#llm.apa-itu-rag-manfaatnya); uji pemahaman dengan [RAG Interview: 300 Soal](#llm.ragi-fondasi-token-embedding) (8 modul).'],
         ['Bulan 10: AI Engineer', '[Peta Stack](#llm.aie-roadmap-stack) → [Claude API & Tool Calling](#llm.aie-llm-api-tool-calling) → [LangGraph Dasar](#llm.aie-langgraph-dasar) → [Langfuse Tracing](#llm.aie-langfuse-tracing) → [Proyek Akhir](#llm.aie-proyek-akhir).'],
+        ['Bulan 10 (opsional): Vertex AI', '[Peta, Akses & Biaya](#llm.vai-peta-fondasi) → [Gemini dengan Python](#llm.vai-python-genai) → [Gemini dengan Spring AI](#llm.vai-spring-gemini) → [RAG Lintas Bahasa](#llm.vai-rag-lintas-bahasa) → [Model Fraud Sendiri](#llm.vai-model-sendiri) → [Agen ADK & Produksi](#llm.vai-agen-produksi); ambil bila tempat kerjamu memakai Google Cloud.'],
       ]),
       ...checklist('jalur-fase-3', [
         'Paket Python sendiri bisa di-install dan dijalankan sebagai perintah CLI, dengan test pytest.',
@@ -246,6 +248,7 @@ const modules: Omit<Module, 'code'>[] = [
             ['Python', '[Python Dasar](#python.pyf-setup-variabel-string) → [Fondasi Bahasa](#python.py-fondasi-bahasa) → [asyncio](#python.py-asyncio) → [pytest Mendalam](#python.py-pytest-mendalam) → [NumPy](#python.pyf-numpy) → [pandas](#python.pyf-pandas-mendalam).'],
             ['LLM', '[Prompt Engineering](#llm.prompt-engineering-sistematis) → [RAG](#llm.apa-itu-rag-manfaatnya) → [AI Engineer: Peta Stack](#llm.aie-roadmap-stack).'],
             ['Produksi', '[Evaluasi dengan Langfuse](#llm.aie-evaluasi-langfuse) → [Full Stack & Deploy](#llm.aie-fullstack-deploy) → [Proyek Akhir](#llm.aie-proyek-akhir).'],
+            ['Google Cloud (opsional)', '[Vertex AI: Peta & Biaya](#llm.vai-peta-fondasi) → [Gemini dengan Python](#llm.vai-python-genai) → [Model Fraud Sendiri](#llm.vai-model-sendiri) → [Agen ADK & Produksi](#llm.vai-agen-produksi).'],
             ['Interview', '[Interview Python & AI Engineer](#interview.iv-python-ai) → [RAG Interview: 300 Soal](#llm.ragi-fondasi-token-embedding).'],
           ]),
         ] },

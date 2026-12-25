@@ -1,0 +1,14 @@
+{
+  "name": "vertex-db-lokal",
+  "private": true,
+  "type": "module",
+  "description": "PostgreSQL + pgvector di dalam proses Node (PGlite), untuk menjalankan lab tanpa Docker",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@electric-sql/pglite-pgvector": "0.2.0",
+    "@electric-sql/pglite-socket": "0.3.5"
+  }
+}

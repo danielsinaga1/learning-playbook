@@ -265,6 +265,49 @@ test('materi SQL yang diperdalam dan track latihannya tampil tanpa error', async
   expect(errors).toEqual([]);
 });
 
+test('track Spring AI dan Vertex AI tampil tanpa error dan tanpa luapan', async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  const lessons: [string, string][] = [
+    ['#java.sai-chatclient', 'Spring AI (1/5): ChatClient, Prompt & Streaming'],
+    ['#java.sai-terstruktur-tool', 'Spring AI (2/5): Structured Output & Tool Calling'],
+    ['#java.sai-advisor-sesi', 'Spring AI (3/5): Advisor & Sesi Percakapan'],
+    ['#java.sai-rag', 'Spring AI (4/5): RAG dengan Hak Akses'],
+    ['#java.sai-mcp-produksi', 'Spring AI (5/5): MCP, Produksi & Migrasi'],
+    ['#llm.vai-peta-fondasi', 'Vertex AI (1/6): Peta Layanan, Akses & Biaya'],
+    ['#llm.vai-python-genai', 'Vertex AI (2/6): Gemini dengan Python'],
+    ['#llm.vai-spring-gemini', 'Vertex AI (3/6): Gemini dengan Spring AI'],
+    ['#llm.vai-rag-lintas-bahasa', 'Vertex AI (4/6): RAG Lintas Bahasa, Python Mengisi & Spring Menjawab'],
+    ['#llm.vai-model-sendiri', 'Vertex AI (5/6): Model Fraud Sendiri, dari Latih sampai Endpoint'],
+    ['#llm.vai-agen-produksi', 'Vertex AI (6/6): Agen dengan ADK & Siap Produksi'],
+  ];
+  for (const [hash, title] of lessons) {
+    await page.goto('/' + hash);
+    await expect(page.locator('.reader-sheet h1')).toHaveText(title);
+    await expect(page.locator('.reading-content pre').first()).toBeVisible();
+    await expect(page.locator('.reading-content table').first()).toBeVisible();
+    await expect(page.locator('.practice-card').first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `luapan di ${hash}`).toBe(true);
+  }
+  // modul lama menautkan ke bagian khas Spring AI
+  await page.goto('/#llm.agent-human-approval');
+  await page.locator('.reading-content').getByRole('link', { name: 'Persetujuan tool di Spring AI' }).click();
+  await expect(page).toHaveURL(/#java\.sai-terstruktur-tool$/);
+  // semua soal punya pilihan ganda, jadi kuisnya bisa dimulai
+  await page.goto('/#llm.vai-peta-fondasi');
+  await expect(page.locator('.practice-card')).toContainText('8 soal latihan · 8 pilihan ganda');
+  await page.locator('.practice-card').getByRole('link', { name: 'Kerjakan kuis' }).click();
+  await page.getByRole('button', { name: 'Mulai kuis (8 soal)' }).click();
+  await page.locator('.quiz-opt').first().click();
+  await expect(page.locator('.quiz-feedback')).toBeVisible();
+  await page.goto('/#java');
+  await expect(page.getByText('Spring AI', { exact: true }).first()).toBeVisible();
+  await page.goto('/#llm');
+  await expect(page.getByText('Vertex AI di Google Cloud (Python & Spring AI)', { exact: true }).first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('jalur AI Engineer dan pelajaran tambahan per bahasa tampil tanpa error', async ({ page }) => {
   test.setTimeout(120_000); // membuka banyak halaman berurutan; default 30 detik terlalu mepet
   const errors: string[] = [];

@@ -8,7 +8,7 @@ dan tiap dokumen sumber menjadi **track** (submodul) di dalam kurikulumnya.
 | **Jalur Belajar** | Mulai di Sini · Fondasi Pemrograman & Ilmu Komputer · Jalur Utama 12 Bulan · Jalur per Tujuan | Rekomendasi tulisan tangan yang menautkan modul di semua kurikulum |
 | **Git & Shell** | Git · Shell & Terminal | Pro Git, dokumentasi git-scm.com, GNU Bash Manual, GitHub Docs |
 | **Web & Keamanan** | Internet & HTTP · Keamanan Aplikasi | MDN, OWASP Top 10:2025 & Cheat Sheet Series, RFC HTTP, web.dev |
-| **Java & Spring Boot** | Java Fundamentals · Java Inti: Bahasa & Platform · Java Functional & Lambda · Java Modern (17–25) · Struktur Data (+ Big-O, Heap, Trie, Union-Find) · Strategi Algoritma (+ graf, binary search, bit manipulation) · Soal Struktur Data · Soal Algoritma · Coding Interview (Program Creek, 120 soal) · Greedy (6 track: Konsep & Graf, Penjadwalan, Koin/Knapsack/Huffman, Array & Angka, String, Sistem Operasi) · Design Patterns · Spring Boot: Inti · Data & Persistence (+ JPA mendalam, Elasticsearch) · Lanjutan & Produksi (+ Testcontainers, Resilience4j, cache, messaging, GraalVM) · Proyek & Studi Kasus · Karier & Sertifikasi | Java Algorithm Mastery (HTML), Materi-Java-SpringBoot, SpringBoot_Panduan_Lengkap, Struktur_Data_Java_Interview, Algoritma_Java, Design_Patterns_Java, Greedy_Algo.pdf (145 artikel), 100 Lambda Code Snippets.pdf, Java Functional Interfaces.pdf, Data Structure.pdf (tulisan tangan), Spring Dependency Injection.pdf, Coding Interview in Java.pdf, 60 days Java.pdf, Exploring the Java Ecosystem.pdf, Multithreading in Java.pdf (5 modul pelengkap), Elastic Search + Spring Boot.pdf (5 modul) |
+| **Java & Spring Boot** | Java Fundamentals · Java Inti: Bahasa & Platform · Java Functional & Lambda · Java Modern (17–25) · Struktur Data (+ Big-O, Heap, Trie, Union-Find) · Strategi Algoritma (+ graf, binary search, bit manipulation) · Soal Struktur Data · Soal Algoritma · Coding Interview (Program Creek, 120 soal) · Greedy (6 track: Konsep & Graf, Penjadwalan, Koin/Knapsack/Huffman, Array & Angka, String, Sistem Operasi) · Design Patterns · Spring Boot: Inti · Data & Persistence (+ JPA mendalam, Elasticsearch) · Lanjutan & Produksi (+ Testcontainers, Resilience4j, cache, messaging, GraalVM) · Spring AI (5 modul) · Proyek & Studi Kasus · Karier & Sertifikasi | Java Algorithm Mastery (HTML), Materi-Java-SpringBoot, SpringBoot_Panduan_Lengkap, Struktur_Data_Java_Interview, Algoritma_Java, Design_Patterns_Java, Greedy_Algo.pdf (145 artikel), 100 Lambda Code Snippets.pdf, Java Functional Interfaces.pdf, Data Structure.pdf (tulisan tangan), Spring Dependency Injection.pdf, Coding Interview in Java.pdf, 60 days Java.pdf, Exploring the Java Ecosystem.pdf, Multithreading in Java.pdf (5 modul pelengkap), Elastic Search + Spring Boot.pdf (5 modul), Spring AI – Complete Study Notes.pdf (5 modul) |
 | **Go** | Dasar (+ rune & time) · Concurrency (+ pola concurrency) · Idiom & Arsitektur (+ reflection, cobra) · Web API & DB (+ pgx, sqlc & goose, WebSocket/SSE) · Testing & Produksi (+ fuzzing, benchmark, govulncheck, GC tuning) · gRPC & GraphQL · Message Queue · Proyek Pencatat Keuangan · Proyek E-Commerce · Karier | Belajar_GoLang_Pemula_ke_Mahir, Golang_Masterclass_Lengkap, 05_GraphQL, Backend_Go_PencatatKeuangan_API |
 | **JavaScript & TypeScript** | HTML & CSS Dasar · JavaScript Dasar · JavaScript Lanjutan · TypeScript Dasar · React: Fondasi · Hooks, State & Performa · Ekosistem & Produksi (+ TanStack Query, React Hook Form) · Proyek React · React: Notes for Professionals · React Native · TypeScript Lanjutan · TypeScript Tingkat Mahir · Next.js: Fondasi · Next.js: Data & Full Stack · Next.js: Produksi & Proyek · Vue & Nuxt · Angular · Node.js: Inti Runtime (+ realtime, BullMQ, upload) · Node.js: Express · Node.js: NestJS · Roadmap Senior Web (12 Bulan) | Belajar-React-TypeScript-Lengkap, React_Panduan_Konsolidasi, React_Masterclass, Proyek_React v1 & v2, ReactNative_PencatatKeuangan_Mobile, 01_TypeScript_Penuh, dokumentasi resmi Next.js App Router, Angular, Express 1 & 2, Nest 1 & 2, 01-Web-Fase1…4, Lazy Loading React.pdf, React JS.pdf (GoalKicker), MDN, web.dev, TypeScript Handbook |
 | **Python** | Python Dasar · Python Inti · Python Praktik · Python Mahir · Python untuk Data · Kontrak API · FastAPI · Django | FastAPI 1 & 2, Django 1 & 2, dokumentasi resmi Python, pytest, Python Packaging User Guide, uv |
@@ -24,7 +24,7 @@ dan tiap dokumen sumber menjadi **track** (submodul) di dalam kurikulumnya.
 | **Low Level Design** | Peta Roadmap · Low-Level & Systems Programming · Database Internals & Search · Concurrency & Distributed Lanjutan · Green & Sustainable Computing | 00-Roadmap-Teknis-Lanjutan-Overview, 05-LowLevel-Fase1…4, 06-DBInternals-Fase1…4, 00-Roadmap-ConcDist-Green-Overview, 07-ConcDist-Fase1…4, 08-GreenComputing-Fase1…4 |
 | **Cloud & DevOps** | AWS untuk Java Developer · Docker · Kubernetes · Platform Engineering & SRE | AWS Roadmap (HTML), Docker-Kubernetes + Modul DevOps V2.pdf (bagian baru), Panduan_Backend_Platform_Engineering |
 | **Software Testing & QA** | Fondasi (+ FSD vs TSD) · Praktik · Automation · API Testing & TDD · Lanjutan & Snippet | Software_Testing_Lengkap, API Testing.pdf, End to End API Testing.pdf, TDD.pdf, FSD dan TSD.pdf |
-| **LLM** | Peta Belajar (termasuk program Hacktiv8) · AI Engineer: Roadmap 8 Tahap · Fase 0 · Fase 1 · RAG: Panduan Lengkap · RAG Interview: 300 Soal · AI Engineer: Fondasi · Pola Agent AI · LangChain & LangGraph · Observability & Produksi · Fase 2–4 · Proyek Akhir Terpadu · Referensi: Cheatsheet ML, DL & AI | 03-DataAI-Roadmap-Komprehensif, 03-DataAI-Fase1…4, Belajar_Hacktiv8, Retrieval Augmented Generation.pdf, RAG Interview Handbook (300 soal), All Cheatsheet ML DL AI (Stanford & MIT).pdf |
+| **LLM** | Peta Belajar (termasuk program Hacktiv8) · AI Engineer: Roadmap 8 Tahap · Fase 0 · Fase 1 · RAG: Panduan Lengkap · RAG Interview: 300 Soal · AI Engineer: Fondasi · Pola Agent AI · LangChain & LangGraph · Observability & Produksi · Fase 2–3 · Vertex AI di Google Cloud (Python & Spring AI) · Fase 4 · Proyek Akhir Terpadu · Referensi: Cheatsheet ML, DL & AI | 03-DataAI-Roadmap-Komprehensif, 03-DataAI-Fase1…4, Belajar_Hacktiv8, Retrieval Augmented Generation.pdf, RAG Interview Handbook (300 soal), All Cheatsheet ML DL AI (Stanford & MIT).pdf, dokumentasi resmi Google Cloud, Google Gen AI SDK & ADK |
 | **Interview Prep** | Cara Menjawab · Tes HackerRank DANA: SDE Lead (Backend) · Java, Spring Boot & AWS · Go · Python & AI Engineer · TypeScript & Node.js · Kotlin & C#/.NET · React & Spring Boot Advanced · Apache Kafka (Java) · System Design Interview | Interview Prep (HTML), 50_Soal_Advanced_React_SpringBoot, Apache Kafka.pdf, dokumentasi resmi tiap bahasa |
 | **English Learning** | Mulai di Sini (peta CEFR) · Vocabulary (4 track) · Vocabulary Lanjutan · Grammar Dasar · Struktur Kalimat · Adjectives & Numbers · Pengucapan & Listening · 16 Tenses · Grammar Menengah · English Profesional · Grammar & Strategi TOEFL · IELTS (5 track) · IELTS Vocabulary Booster | English_Vocabulary_and_Phrasal_Verbs_v3, English_Komprehensif v2 (dua file identik), Panduan_Master_IELTS.pdf, Ringkasan_IELTS_Vocabulary_Booster.pdf, Materi 1-4 (Parts of Speech, Phrase/Clause/Sentence, Sentence Structure, Superlative & Ordinal) |
 
@@ -544,6 +544,104 @@ Koreksi terhadap handbook (ditulis sebagai callout di modul):
 
 Materi ada di [`src/data/rag-interview.ts`](src/data/rag-interview.ts).
 
+### Spring AI: lima modul teruji (25 Desember 2026)
+
+Masukan: catatan "Spring AI – Complete Study Notes: Concepts, Code, Interview Prep" (Govinda Ekbote, 27 halaman,
+13 bagian, 30 soal interview). Contoh bot toko online diganti asisten nasabah Bank Nusantara (data fiktif). Hasilnya
+track baru **Spring AI** di kurikulum Java & Spring Boot, setelah "Spring Boot: Lanjutan & Produksi".
+
+Cek duplikat: dari 1.301 modul sebelumnya, tidak ada yang membahas API Spring AI. Konsep umumnya (token, embedding, RAG,
+chunking, prompt injection, MCP, evaluasi) sudah ada di kurikulum LLM, jadi hanya ditautkan lewat tabel di modul pertama.
+
+| Modul | Bagian catatan | Isi |
+|---|---|---|
+| ChatClient, Prompt & Streaming | 1–5, 6.1–6.5, 6.10, 7–10 | Starter dan nama properti, system prompt bawaan, opsi mana yang menang, kurung kurawal di template, streaming SSE sampai ke browser, timeout dan retry |
+| Structured Output & Tool Calling | 6.6, 6.8 | Jawaban menjadi record Java, field opsional di mode strict, biaya `validateSchema`, identitas dari `ToolContext`, batas panggilan tool, transfer yang menunggu persetujuan |
+| Advisor & Sesi Percakapan | 4.3, 6.7 | Urutan advisor, audit tanpa isi percakapan, Session API sebagai pengganti `ChatMemory`, id percakapan sebagai hak akses, sesi di database |
+| RAG dengan Hak Akses | 6.9, 6.11 | Memuat dan memotong dokumen, hak akses sebelum pencarian, dua advisor RAG, `topK` dan ambang, biaya setiap komponen modular |
+| MCP, Produksi & Migrasi | 6.12, 11, 13 | Server MCP yang terkunci, tool yang terbit tanpa disadari, metrik token, menguji tanpa memanggil model, pindah dari 1.x, cheat sheet yang dikoreksi |
+
+Bagian 12 (30 soal interview) dipetakan satu per satu di modul kelima: ke soal SAI-01 sampai SAI-40, atau ke modul LLM
+yang sudah membahasnya.
+
+Verifikasi di [`labs/spring-ai`](labs/spring-ai) (Spring AI 2.1.1, Spring Boot 4.2.1, OpenJDK 21.0.2):
+- 72 test Java di 10 kelas dan 4 test Node. Model diganti server HTTP lokal, jadi yang diperiksa adalah request yang
+  benar-benar dikirim Spring AI dan reaksinya terhadap setiap balasan.
+- Semua endpoint dicoba dengan curl terhadap server yang meniru OpenAI, tanpa API key. Perintah dan hasilnya ada di README
+  lab.
+- 39 blok kode di modul cocok dengan file lab, dan 40 soal baru punya pilihan ganda.
+
+Koreksi terhadap catatan (ditulis di modul):
+- Contoh 6.3 gagal dikompilasi di 2.1.1: `defaultOptions` menerima builder, jadi `.build()` harus dihapus. `maxTokens` juga
+  perlu diganti `maxCompletionTokens` untuk model OpenAI saat ini.
+- `spring.ai.retry.*` (bagian 11.4, soal 26, cheat sheet) tidak berpengaruh ke OpenAI. Yang berlaku
+  `spring.ai.openai.max-retries`.
+- `ChatMemory` usang sejak 2.1.0 dan diganti Session API. `spring.ai.openai.chat.options.*` dan `spring-boot-starter-web`
+  juga usang, dan artefak `spring-ai-advisors-vector-store` sudah berganti nama.
+- Loop tool dikendalikan `ToolCallingAdvisor`, bukan `ChatModel` seperti di gambar 4.2.
+- Pertanyaan yang dikirim lewat `GET ?q=...` (6.2, 6.5) tersimpan di URL, dan jawaban `String` di 6.2 dirender browser
+  sebagai HTML.
+- `orderStatus` (6.8) tidak memeriksa pemilik data. `userId` dari parameter URL (6.11) membuka riwayat orang lain.
+- Perintah "Never reveal internal policies marked CONFIDENTIAL" di system prompt (6.11) bukan kontrol akses. Dokumen
+  harus disaring sebelum sampai ke model.
+- Bean `ToolCallbackProvider` (6.12) menerbitkan semua tool ke klien MCP dan melewati konfirmasi.
+- `Document` tanpa id mendapat UUID acak, jadi pemuatan ulang terjadwal (bagian 10) dengan kode 6.9 menggandakan isi indeks.
+- RAG tidak menjamin jawaban hanya berasal dari dokumen.
+
+Temuan saat verifikasi:
+- `TokenTextSplitter` menganggap titik di `Rp200.000` sebagai akhir kalimat, sehingga angka tarif bisa terbelah.
+- `SimpleVectorStore` yang dibuat sendiri tidak mengirim metrik sampai `observationRegistry(...)` dipasang.
+- `EventSource` di browser mengirim ulang pertanyaan setiap kali jawaban selesai. Modul memakai `fetch`.
+
+Belum dibuktikan: tidak ada panggilan ke OpenAI sungguhan, jadi mutu jawaban, kecepatan, dan tagihan tidak diuji. Ambang
+kemiripan 0,3 di lab harus diukur ulang dengan model embedding yang dipakai.
+
+Materi ada di [`src/data/spring-ai.ts`](src/data/spring-ai.ts).
+
+### Vertex AI dengan Python dan Spring AI: enam modul teruji (25 Desember 2026)
+
+Rancangan sendiri dari dokumentasi resmi Google Cloud, Google Gen AI SDK, Agent Development Kit (ADK), dan Spring AI.
+Hasilnya track baru **Vertex AI di Google Cloud (Python & Spring AI)** di kurikulum LLM, setelah "Fase 3 · MLOps &
+Automation". Satu contoh bank dipakai dari awal sampai akhir: Python mengolah dokumen dan melatih model, Spring AI
+menjalankan aplikasinya.
+
+| Modul | Bahasa | Isi |
+|---|---|---|
+| Peta Layanan, Akses & Biaya | gcloud | Nama yang berganti pada 2026, Vertex AI vs Gemini Developer API, kredensial tanpa file kunci, lokasi model dan residensi data, biaya token dan mesin |
+| Gemini dengan Python | Python | Paket yang masih dipakai, timeout dan ulangan, jawaban yang diblokir atau terpotong, keluaran terstruktur, function calling yang memeriksa pemilik rekening |
+| Gemini dengan Spring AI | Java | Starter yang benar, model bawaan yang sudah pensiun, API key yang mengalahkan project, ulangan milik SDK, batas waktu, token berpikir |
+| RAG Lintas Bahasa | Python & Java | Satu tabel pgvector yang diisi Python dan dibaca Spring AI, memilih model embedding, batas HNSW, saringan akses, mengganti model tanpa mematikan aplikasi |
+| Model Fraud Sendiri | Python & Java | Melatih model dengan scikit-learn, akurasi yang menipu, memilih ambang, kontrak container, endpoint, canary, dan Spring yang tidak menganggap endpoint mati sebagai transaksi aman |
+| Agen dengan ADK & Siap Produksi | Python | Agen yang menunggu persetujuan nasabah, tempat menjalankan agen, izin per aplikasi, tanggal pensiun model, log tanpa data nasabah, perintah pembersihan |
+
+Verifikasi di [`labs/vertex-ai`](labs/vertex-ai) (Python 3.14.4, google-genai 3.12.0, google-adk 2.17.1, scikit-learn
+1.10.0, Spring AI 2.1.1, Spring Boot 4.2.1):
+- 95 test terhadap server tiruan: 43 di `python`, 11 di `fraud`, 15 di `agen`, dan 26 di `spring`.
+- `uji-lintas-bahasa.mjs` menjalankan 3 test pgvector di Python dan 4 test integrasi Spring tanpa Docker. Python
+  mengisi indeks dan menguji pgvector di tabel sementara. Spring membaca indeks asli dan menilai transaksi lewat
+  server model fraud.
+- 36 blok kode di modul cocok dengan file lab, dan 45 soal baru (VAI-01 sampai VAI-45) punya pilihan ganda.
+
+Temuan yang dibahas di modul:
+- Starter Google GenAI di Spring AI 2.1.1 memakai `gemini-2.5-flash` bila model tidak diisi, padahal model itu sudah
+  dipensiunkan 20 Oktober 2026. `spring.ai.retry.*` tidak berlaku, dan tidak ada batas waktu.
+- `google-genai` 3.12.0 tidak punya batas waktu dan tidak mengulang 429 sampai keduanya diatur. Setelah ulangan diatur,
+  SDK Python juga mengulang permintaan yang habis waktu, sedangkan SDK Java tidak.
+- Jawaban yang diblokir datang tanpa error: `None` di Python, `null` di Spring AI.
+- `google-cloud-aiplatform` 2.13.0 menolak `google-genai` versi 3, jadi keduanya butuh lingkungan terpisah.
+- Vektor bawaan `gemini-embedding-001` berdimensi 3.072, sedangkan indeks HNSW di pgvector berhenti di 2.000.
+- ADK 2.17.1 menjalankan tool dua kali bila dua persetujuan datang bersamaan. Sistem inti tetap harus menolak yang kedua.
+- Model sendiri ditagih selama terpasang di endpoint, walaupun tidak ada permintaan.
+
+Belum dibuktikan: tidak ada panggilan ke Google Cloud, image Docker belum pernah dibangun, dan `deploy.py` serta perintah
+`gcloud` yang butuh proyek belum pernah dijalankan. Harga, lokasi, dan tanggal pensiun model dibaca dari dokumentasi Google
+pada 25 Desember 2026.
+
+Folder `labs/` kini dikecualikan dari pengawasan Vite di `vite.config.ts`. Lab ini membawa puluhan ribu file dependensi,
+dan memuat data untuk `npm run audit:mcq` sempat memakan 165 detik. Setelah dikecualikan, 9 detik.
+
+Materi ada di [`src/data/vertex-ai.ts`](src/data/vertex-ai.ts).
+
 ### Tes HackerRank DANA: SDE Lead (Backend) (27 & 30 November 2026)
 
 Dokumen persiapan tes online (PDF 22 halaman: 20 pilihan ganda dalam 4 section + 2 soal coding bertahap, 120 menit)
@@ -601,8 +699,10 @@ Topik yang belum tercakup dokumen sumber ditulis tangan dan digabung lewat `src/
 | Java & Spring Boot | Pelengkap roadmap Java Backend: 16 modul dasar bahasa sampai JVM, refleksi, JPMS, jaringan, dan kriptografi (lihat bagian di atas) | `java-roadmap-bahasa.ts`, `java-roadmap-platform.ts` |
 | Java & Spring Boot | Thread Pool di Sistem Pembayaran · Multithreading in Java: JMM terukur, monitor & synchronized, wait/notify & lock eksplisit, CAS & ABA, executor & konteks thread (lihat bagian di atas) | `java-thread-pool.ts`, `java-multithreading.ts` |
 | Java & Spring Boot | Elasticsearch + Spring Boot: koneksi HTTPS & mapping, Query DSL & pencarian dinamis, penyimpanan & migrasi index, pagination & kontrak API, fuzzy & autocomplete (lihat bagian di atas) | `spring-elasticsearch.ts` |
+| Java & Spring Boot | Spring AI: ChatClient & streaming, structured output & tool, advisor & sesi, RAG dengan hak akses, MCP & migrasi dari 1.x (lihat bagian di atas) | `spring-ai.ts` |
 | LLM | Tool Calling Mendalam: LangChain v1 & LangGraph (ToolRuntime, ToolNode, middleware error/retry/limit/approval, test dengan model tiruan) | `ai-langgraph-tools.ts` |
 | LLM | RAG Interview: 300 soal handbook dalam 8 modul, dari fondasi sampai produksi & keamanan (lihat bagian di atas) | `rag-interview.ts` |
+| LLM | Vertex AI di Google Cloud: akses & biaya, Gemini dengan Python dan Spring AI, RAG lintas bahasa, model fraud sendiri, agen ADK (lihat bagian di atas) | `vertex-ai.ts` |
 | Go | String/rune & time, pola concurrency, reflection & struct tag, CLI dengan cobra, WebSocket & SSE, runtime & GC tuning | `go-extra.ts` |
 | JavaScript & TypeScript | JavaScript Lanjutan: error & debugging, regex & Intl, iterator/generator/Proxy, DOM & Web API, tooling, proyek vanilla JS · TypeScript Tingkat Mahir: conditional types & infer, mapped & template literal types, declaration files, decorators & API client type-safe | `js-advanced.ts` |
 | JavaScript & TypeScript | TanStack Query mendalam, React Hook Form + Zod, Node realtime, BullMQ & Redis, upload & object storage · Vue & Nuxt: Vue 3 dasar, komponen, Pinia & Router, Nuxt, proyek Pencatat Keuangan | `js-ecosystem.ts` |
@@ -629,6 +729,8 @@ Blok dibuat dengan helper bersama di `src/data/lesson-kit.ts`.
   konsepnya memperkaya modul teori yang sudah ada. Modul baru hanya untuk topik yang belum punya tempat.
 - Buku konsep yang sebagian besar babnya sudah tercakup (Multithreading in Java) tidak dijadikan track sendiri. Modul
   pertamanya memuat peta bab ke modul lama, dan hanya celahnya yang ditulis sebagai modul baru.
+- Catatan tentang sebuah pustaka yang konsepnya sudah ada (Spring AI) hanya menambah bagian khas pustakanya. Konsep umumnya
+  ditautkan ke modul lama lewat tabel di modul pertama.
 
 ## Arsip Sumber: tidak ada isi yang hilang
 
@@ -667,7 +769,7 @@ tujuannya dalam URL, sehingga tetap bekerja saat dimuat ulang dan menggunakan to
 Soal tidak lagi ditampilkan di halaman materi. Setiap blok soal di modul diganti kartu ringkas (jumlah soal, status
 Paham/Ulangi, hasil kuis) yang membuka halaman latihan `#latihan.<kurikulum>[.<modul>|.track-<slug>]`:
 
-- **Flashcard** untuk semua soal (1.982 per 23 Desember 2026): balik kartu (`Spasi`), pindah (`←`/`→`), nilai **Ulangi** (`1`) atau **Paham** (`2`),
+- **Flashcard** untuk semua soal (2.067 per 25 Desember 2026): balik kartu (`Spasi`), pindah (`←`/`→`), nilai **Ulangi** (`1`) atau **Paham** (`2`),
   filter Semua/Belum dinilai/Ulangi/Paham, dan urutan acak.
 - **Kuis pilihan ganda berskor** untuk semua soal (lihat bagian berikut): pilih sumber soal (semua, belum dijawab, salah terakhir),
   jumlah (10/20/semua), dan urutan. Jawaban langsung dinilai dengan pembahasan, ada timer, dan hasil akhir menampilkan skor,
@@ -691,9 +793,9 @@ Soal Q&A terbuka di 20 kurikulum lain kini punya opsi pilihan ganda, jadi kuis b
 - `npm run audit:mcq` memeriksa ID soal, 3–5 opsi unik yang tidak kosong, panjang maks. 260 karakter, tanpa label huruf,
   markup seimbang, serta bias panjang: per kurikulum jawaban benar menjadi opsi terpanjang di maks. 40% soal dan rata-rata
   panjangnya maks. 1,25× pengecoh; per soal jawaban benar tidak boleh lebih dari 1,6× pengecoh terpanjang (bila selisihnya
-  ≥ 20 karakter). `--strict` mewajibkan semua soal punya opsi. Hasil saat ini: 13–37% dan 1,08–1,24× per kurikulum.
+  ≥ 20 karakter). `--strict` mewajibkan semua soal punya opsi. Hasil saat ini: 13–37% dan 0,98–1,24× per kurikulum.
 - Pengacakan opsi (`src/data/acak.ts`) memakai hash FNV-1a + mulberry32. Versi sebelumnya memakai bit rendah LCG yang
-  membuat kunci menumpuk di A; sebaran kunci sekarang A 388 · B 385 · C 380 · D 385.
+  membuat kunci menumpuk di A; sebaran kunci sekarang A 515 · B 499 · C 529 · D 524.
 
 Catatan sumber per modul tidak lagi ditampilkan di bawah materi (sumber kurikulum tetap ada di halaman kurikulum). Di track
 Tes HackerRank DANA, catatan meta (asal PDF, status lowongan, tanggal baca) dan daftar sumber di akhir modul dihapus.
@@ -730,6 +832,7 @@ Pemeriksaan:
 ```bash
 npm run audit:links              # semua modul, tautan internal, gambar, dan renderer URL
 npm run audit:links -- --external # tambah pemeriksaan HTTP referensi eksternal
+npm run audit:mcq -- --strict    # wajibkan pilihan ganda untuk semua soal
 npm test                         # alur membaca/navigasi di Chrome desktop dan ponsel
 npm run test:standalone           # build dan periksa dua versi HTML tanpa internet
 ```
@@ -762,6 +865,7 @@ src/
     sql-pendalaman.ts, sql-pendalaman-2.ts, sql-pendalaman-kit.ts   Pengayaan dan koreksi modul teori di gen/sql.json
     sql-normalisasi.ts, sql-lanjutan.ts    Enam modul teori SQL baru
     sql-practice-soal.json, sql-konsep.json   Diekspor dari labs/sql-practice (jangan diedit manual)
+    spring-ai.ts, vertex-ai.ts   Track Spring AI (Java) dan Vertex AI (LLM); blok kodenya sama dengan labs/spring-ai dan labs/vertex-ai
   assets/                 Dua slide asli Belajar_Hacktiv8 (WebP)
 public/media/             Gambar halaman & ilustrasi (greedy/, rag/, stanford/, coding-interview/, reactjs/, sql-notes/,
                           api-testing-ci/, api-testing-bdd/, microservices-patterns/), dirujuk sebagai media/...

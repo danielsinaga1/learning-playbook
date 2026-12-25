@@ -1216,5 +1216,275 @@
   "LLM langsung terhubung ke database inti dengan akun admin agar bisa membaca dan mengubah data tanpa perantara apa pun",
   "Ekspor data API ke PDF setiap hari lalu ingest ke index RAG, sehingga function calling tidak diperlukan sama sekali",
   "Tool dipanggil oleh retriever sebelum LLM melihat kueri, tanpa otorisasi pengguna, agar proses berjalan lebih cepat"
+ ],
+ "VAI-01": [
+  "Produk yang sama dengan nama baru; alamat API, peran IAM, dan paket lama tetap dipakai",
+  "Produk yang berbeda: Vertex AI khusus Python, sedangkan Gemini platform khusus aplikasi Java",
+  "Vertex AI sudah dimatikan pada April 2026, jadi seluruh kode lama harus ditulis ulang dari awal",
+  "Gemini platform adalah nama untuk tingkat gratis, sedangkan Vertex AI adalah tingkat berbayarnya"
+ ],
+ "VAI-02": [
+  "Itu Developer API, tanpa izin per aplikasi dan residensi; pindah ke Vertex AI dengan akun layanan, SDK-nya sama",
+  "Itu aman selama API key disimpan terenkripsi, karena isi prompt tidak pernah dipakai Google sama sekali",
+  "Itu perlu ditulis ulang seluruhnya, karena Vertex AI memakai SDK, model, dan format permintaan yang berbeda",
+  "Itu cukup dipindah ke tingkat berbayar, karena residensi dan izin per aplikasi otomatis ikut aktif di sana"
+ ],
+ "VAI-03": [
+  "Dari Application Default Credentials: token sementara milik akun layanan yang dipasang di Cloud Run",
+  "Dari API key bawaan proyek, yang disuntikkan otomatis ke setiap container saat pertama kali menyala",
+  "Dari login developer yang terakhir melakukan deploy, selama sesi `gcloud` di laptopnya masih aktif",
+  "Tidak butuh kredensial, karena permintaan dari dalam Google Cloud ke Gemini selalu dianggap tepercaya"
+ ],
+ "VAI-04": [
+  "Cabut kuncinya; developer memakai login ADC, produksi memakai akun layanan yang dipasang ke resource-nya",
+  "Pindahkan file kunci ke repositori privat, lalu ganti isinya setiap enam bulan supaya auditor tidak menemukannya",
+  "Enkripsi file kunci dengan kata sandi bersama, lalu kirim kata sandinya lewat kanal yang berbeda dari filenya",
+  "Ganti dengan satu API key yang dipakai semua developer, karena API key lebih mudah dicabut daripada akun layanan"
+ ],
+ "VAI-05": [
+  "Tidak; Jakarta tidak melayani model Gemini. Kirim data tersamarkan bila disetujui, atau pakai model sendiri di sana",
+  "Bisa, dengan mengisi lokasi `asia-southeast2`; semua model Gemini tersedia di setiap region milik Google Cloud",
+  "Bisa, lewat endpoint `global`, karena Google selalu memilih pusat data yang paling dekat dengan pengirimnya",
+  "Tidak perlu, karena teks yang dikirim ke model tidak dianggap sebagai pemrosesan data menurut Google Cloud"
+ ],
+ "VAI-06": [
+  "Harga perkenalan berakhir 31 Desember 2026; mulai 1 Januari harga masukan dan keluaran naik dua kali lipat",
+  "Cache otomatis dimatikan setiap awal tahun, sehingga semua token masukan ditagih penuh sepanjang bulan Januari",
+  "Model mulai menghitung spasi dan tanda baca sebagai token tersendiri sejak pembaruan di awal bulan Januari",
+  "Pajak layanan digital digabung ke harga token, dan besarnya sama dengan harga model sebelum kena pajak itu"
+ ],
+ "VAI-07": [
+  "Budget biasa hanya mengirim peringatan; batas sebenarnya dipasang di aplikasi atau lewat spend cap budget",
+  "Budget berhenti bekerja setelah 30 hari, jadi harus dibuat ulang setiap awal bulan oleh pemiliknya",
+  "Budget hanya menghitung panggilan yang gagal, sedangkan panggilan yang berhasil masuk tagihan terpisah",
+  "Budget berlaku per model, jadi memakai sembilan model berarti batasnya menjadi sembilan kali lipat juga"
+ ],
+ "VAI-08": [
+  "Jumlah pertanyaan × token masuk dan keluar × harga; token diukur dari contoh nyata, termasuk token berpikir",
+  "Jumlah pertanyaan × panjang jawaban dalam kata × harga, karena token masukan tidak ditagih untuk model kelas flash",
+  "Jumlah nasabah aktif × harga langganan bulanan, karena Gemini di Vertex AI dijual per pengguna seperti aplikasi kantor",
+  "Jumlah jam aplikasi menyala × harga mesin, karena model Gemini berjalan di mesin yang dipesan khusus untuk proyekmu"
+ ],
+ "VAI-09": [
+  "Modul generatifnya dihapus di versi 2; kunci versi di bawah 2 dulu, lalu pindahkan Gemini ke `google-genai`",
+  "Nama modulnya berganti huruf besar; ubah menjadi `vertexai.GenerativeModels`, sisanya tetap sama seperti dulu",
+  "Python-nya terlalu baru; turunkan ke 3.9, karena paket `vertexai` tidak mendukung versi Python yang lebih baru",
+  "Layanannya belum diaktifkan; jalankan `gcloud services enable` untuk proyek itu, lalu impor modulnya sekali lagi"
+ ],
+ "VAI-10": [
+  "Klien tidak diberi batas waktu, jadi setiap panggilan yang macet menahan satu worker selamanya; isi `timeout`",
+  "Kuota CPU di Google habis, jadi panggilannya mengantre; naikkan ukuran mesin yang menjalankan layanan Python-nya",
+  "Terlalu banyak worker membuat SDK mengunci diri sendiri; turunkan jumlah worker menjadi satu supaya kuncinya hilang",
+  "Token login kedaluwarsa, lalu SDK menunggu login ulang; perpanjang umur token menjadi satu tahun di pengaturan IAM"
+ ],
+ "VAI-11": [
+  "`respons.text` bernilai `None` saat pertanyaan atau jawaban diblokir, tanpa exception; periksa alasan selesai dulu",
+  "Model menjawab dalam bahasa Inggris dan \"None\" berarti tidak ada; tambahkan perintah berbahasa Indonesia",
+  "Koneksi terputus sebelum jawaban lengkap; pasang ulangan sampai teksnya tidak lagi berisi kata \"None\" itu",
+  "Kolom jawaban di database boleh kosong; ubah skemanya menjadi `NOT NULL` supaya kesalahannya langsung terlihat"
+ ],
+ "VAI-12": [
+  "Batas itu mencakup token berpikir, jadi jatahnya habis sebelum jawaban ditulis; turunkan `thinking_level`",
+  "Batas itu menghitung karakter, bukan token, jadi jawabannya terpotong lebih cepat daripada yang dihitung",
+  "Jawaban pendek tidak pernah dikirim Gemini; batas terkecil yang didukung adalah seribu token per jawaban",
+  "Token masukan ikut dihitung di batas itu, jadi prompt panjang tidak menyisakan tempat untuk jawabannya"
+ ],
+ "VAI-13": [
+  "`parsed` bernilai `None` tanpa error saat JSON terpotong atau di luar skema; validasi sendiri sebelum menyimpan",
+  "Database menolak huruf kapital dari enum, lalu menyimpan baris kosong; ubah semua nilainya menjadi huruf kecil",
+  "Dua permintaan memakai klien yang sama, jadi hasilnya tertukar; buat klien baru untuk setiap keluhan nasabah",
+  "Skema Pydantic terlalu ketat, jadi SDK mengosongkan semua field; ubah semua tipenya menjadi `Any` supaya longgar"
+ ],
+ "VAI-14": [
+  "Fungsi langsung dijalankan SDK begitu model memintanya; deklarasi hanya memberi tahu, dan kode kita yang memutuskan",
+  "Fungsi hanya bisa dipakai di Developer API, sedangkan deklarasi dibutuhkan untuk Vertex AI di semua bahasa pemrograman",
+  "Keduanya sama; deklarasi hanya dipakai supaya nama dan penjelasan fungsinya bisa ditulis dalam bahasa Indonesia",
+  "Fungsi dijalankan di server milik Google, sedangkan deklarasi membuat fungsinya berjalan di server milik kita sendiri"
+ ],
+ "VAI-15": [
+  "Thought signature dari Gemini 3; simpan dan kirim kembali balasan model secara utuh, bukan potongan pilihan",
+  "Id sesi dari Google; setiap putaran harus menyertakan id yang diterima di header balasan putaran pertama",
+  "Deskripsi tool; daftar tool hanya perlu dikirim di putaran kedua, setelah model memilih salah satu di antaranya",
+  "Nilai `temperature`; angkanya harus sama persis di semua putaran, kalau tidak, riwayatnya akan ditolak server"
+ ],
+ "VAI-16": [
+  "Kode memeriksa pemilik rekening dengan identitas dari login, jadi saldo orang lain tidak pernah sampai ke model",
+  "System prompt melarang membacakan saldo orang lain, lalu diulang di akhir pertanyaan supaya model patuh",
+  "Model kedua memeriksa jawaban pertama dan menghapus angka yang mirip saldo sebelum sampai ke nasabah",
+  "Nomor rekening disamarkan di prompt, sehingga model tidak tahu rekening mana yang sedang dibicarakan"
+ ],
+ "VAI-17": [
+  "Model bawaan starter, `gemini-2.5-flash`, sudah dipensiunkan; tulis nama model yang masih berlaku di konfigurasi",
+  "Starter memanggil semua model sekaligus untuk memilih yang tercepat; batasi pilihannya di konfigurasi",
+  "Spring AI menunggu nama model dari prompt; tulis nama modelnya di kalimat pertama system prompt",
+  "Akun layanan harus didaftarkan per model; minta admin menambahkan model bawaan itu ke daftar akses"
+ ],
+ "VAI-18": [
+  "Ada API key di konfigurasi, dan API key mengalahkan project; setel `vertex-ai=true` dan hapus kuncinya",
+  "Itu alamat cadangan Vertex AI saat region-nya penuh; trafiknya tetap diproses dengan aturan yang sama",
+  "Spring AI selalu memanggil alamat itu untuk memeriksa daftar model ketika aplikasi pertama kali menyala",
+  "Nilai `location` salah ketik, jadi SDK memilih alamat bawaan; ganti dengan nama region yang lebih lengkap"
+ ],
+ "VAI-19": [
+  "Ulangan dikerjakan SDK Java Google; buat bean `Client` sendiri dengan `HttpRetryOptions` dan batas waktu",
+  "Properti itu hanya dibaca di profil `prod`; aktifkan profilnya, lalu ulangi pengujian saat ada gangguan lagi",
+  "Lima panggilan itu berasal dari lima pengguna berbeda; pisahkan log per pengguna supaya terlihat jelas",
+  "Nilainya harus 0, karena angka 1 di Spring berarti satu percobaan ditambah empat ulangan bawaan library-nya"
+ ],
+ "VAI-20": [
+  "Token berpikir tidak masuk `getCompletionTokens()`; hitung keluaran dari total dikurangi token masukan",
+  "Token masukan ditagih dua kali oleh Google, yaitu saat dikirim dan saat disimpan di cache otomatisnya",
+  "`getCompletionTokens()` menghitung kata, bukan token, jadi hasilnya perlu dikali dua untuk bahasa Indonesia",
+  "Tagihan Google termasuk biaya jaringan keluar, yang besarnya kira-kira sama dengan biaya token jawabannya"
+ ],
+ "VAI-21": [
+  "Starter tidak punya properti batas waktu; bean sendiri mengatur batas waktu, ulangan, dan kredensial bersama",
+  "Starter hanya mendukung satu model, jadi aplikasi dengan beberapa model harus membuat bean sendiri",
+  "Bean bawaan starter memakai koneksi tanpa TLS; bean sendiri diperlukan supaya datanya terkirim terenkripsi",
+  "Starter membuat klien baru untuk setiap permintaan; bean sendiri diperlukan supaya koneksinya dipakai ulang"
+ ],
+ "VAI-22": [
+  "SDK Python ikut mengulang permintaan yang habis waktu; SDK Java hanya mengulang balasan seperti 429",
+  "Python lebih lambat mengurai JSON, jadi waktu tunggu yang dirasakan pengguna bertambah tiga kali lipat",
+  "SDK Java mengirim tiga percobaan bersamaan dan memakai yang tercepat, sedangkan SDK Python berurutan",
+  "Batas waktu di Python ditulis dalam detik dan di Java dalam milidetik, jadi nilainya tidak sama besar"
+ ],
+ "VAI-23": [
+  "Saat butuh parameter yang belum diteruskan Spring AI, misalnya `taskType`, lalu bungkus di `EmbeddingModel`",
+  "Saat aplikasi sudah produksi, karena lapisan Spring AI hanya ditujukan untuk membuat prototipe",
+  "Saat jumlah pengguna melewati seribu, karena Spring AI memproses semua permintaan satu per satu berurutan",
+  "Saat memakai streaming, karena Spring AI hanya bisa mengembalikan jawaban yang sudah selesai seluruhnya"
+ ],
+ "VAI-24": [
+  "Vektor dari dua model tidak bisa dibandingkan; catat nama model di indeks dan pindahkan lewat tabel baru",
+  "Model baru butuh waktu belajar dari pertanyaan; tunggu beberapa hari sampai hasil pencariannya stabil lagi",
+  "Dimensinya harus berbeda untuk setiap model; pilih angka selain 768 supaya indeksnya dibuat ulang otomatis",
+  "Ambang kemiripan terlalu rendah; naikkan angkanya sampai jawaban yang tidak nyambung berhenti bermunculan"
+ ],
+ "VAI-25": [
+  "Pertanyaan dan jawabannya sering tidak mirip; pasangan jenis tugas itu membuat vektornya lebih berdekatan",
+  "`RETRIEVAL_DOCUMENT` lebih murah, jadi dipakai untuk dokumen yang jumlahnya jauh lebih banyak dari pertanyaan",
+  "`RETRIEVAL_QUERY` menghasilkan vektor yang lebih pendek, sehingga pertanyaan bisa dihitung dengan lebih cepat",
+  "Keduanya harus berbeda supaya pgvector bisa membedakan baris dokumen dan baris pertanyaan di tabel yang sama"
+ ],
+ "VAI-26": [
+  "Periksa isi request dengan server tiruan; di Spring AI 2.1.1 properti itu diterima tetapi tidak dikirim",
+  "Lihat log saat aplikasi menyala; kalau propertinya tidak dikenal, Spring Boot pasti menolak untuk menyala",
+  "Bandingkan panjang vektornya; jenis tugas yang berbeda selalu menghasilkan jumlah dimensi yang berbeda",
+  "Baca dokumentasinya; properti yang tercantum di halaman Spring AI dijamin diteruskan ke semua penyedia"
+ ],
+ "VAI-27": [
+  "Daftar teks dianggap satu isi dengan banyak bagian, jadi vektornya satu; bungkus tiap teks dalam `Content`",
+  "Kuota embedding habis setelah teks pertama, lalu sisanya dibuang; kirim satu teks saja di setiap menitnya",
+  "Model baru menolak teks berbahasa Indonesia selain yang pertama; terjemahkan dulu semuanya ke bahasa Inggris",
+  "Tabelnya punya kunci unik pada isi, jadi potongan yang mirip dianggap sama; hapus kunci itu lalu isi ulang"
+ ],
+ "VAI-28": [
+  "Minta `output_dimensionality` yang lebih kecil, misalnya 768, di kedua sisi, lalu isi ulang tabelnya",
+  "Naikkan `maintenance_work_mem` di PostgreSQL, karena batas itu berasal dari memori yang terlalu kecil",
+  "Potong dokumen menjadi lebih pendek, karena jumlah dimensi mengikuti panjang teks yang di-embedding",
+  "Simpan vektor sebagai teks JSON, karena indeks HNSW tidak membatasi panjang kolom yang bertipe teks"
+ ],
+ "VAI-29": [
+  "Hapus dan isi ulang tidak dalam satu transaksi; hitung vektor dulu, lalu ganti isinya sekaligus",
+  "Google menurunkan mutu model pada malam hari; jadwalkan ulang pekerjaannya ke jam kerja kantor biasa",
+  "Cache jawaban dikosongkan pukul 01.00; perpanjang umur cache sampai pekerjaan malamnya sudah selesai",
+  "Koneksi database dipakai habis oleh ingest; tambah jumlah koneksi maksimum di aplikasi Spring-nya dulu"
+ ],
+ "VAI-30": [
+  "Lokasi dan residensi, biaya Spanner yang berjalan terus, saringan per pengguna, dan isi dokumennya",
+  "Versi Python tim, karena RAG Engine hanya bisa dipanggil dari notebook yang berjalan di Google Cloud",
+  "Jumlah dokumennya saja, karena RAG Engine gratis untuk indeks yang isinya kurang dari sejuta potongan",
+  "Dukungan bahasa Indonesia, karena RAG Engine hanya bisa memotong dokumen yang ditulis berbahasa Inggris"
+ ],
+ "VAI-31": [
+  "Berapa porsi fraud di datanya, lalu presisi dan recall pada ambang yang dipakai di data bulan terbaru",
+  "Berapa lama model dilatih, karena akurasi di atas 98% membutuhkan pelatihan paling sedikit satu bulan",
+  "Berapa banyak parameter modelnya, karena model yang lebih besar selalu lebih baik menangkap pola fraud",
+  "Apakah akurasinya bisa dinaikkan ke 99,9%, karena sisa 1,5% berarti semua fraud masih lolos setiap hari"
+ ],
+ "VAI-32": [
+  "Fitur dihitung berbeda di Java, misalnya jam memakai UTC; pakai kode fitur yang sama dengan saat melatih",
+  "Model lupa pola lama setelah dipasang; latih ulang setiap malam dengan transaksi dari hari sebelumnya saja",
+  "Penipu hanya aktif siang hari, jadi skor rendah pada malam hari itu sebenarnya sudah menggambarkan keadaan",
+  "Endpoint memakai ambang lebih tinggi pada malam hari untuk menghemat biaya mesin ketika trafiknya menurun"
+ ],
+ "VAI-33": [
+  "Port baru terbuka setelah model dimuat, melewati batas pemeriksaan koneksi; buka port dulu dan balas 503",
+  "Health check membalas 503 selama memuat, dan itu membuat container di-restart; balas saja 200 sejak awal",
+  "Memori container kurang, karena Vertex AI memuat dua salinan model; pilih mesin yang memorinya dua kali lipat",
+  "Image terlalu besar untuk ditarik dalam 90 detik; simpan modelnya di Cloud Storage dan kecilkan image-nya"
+ ],
+ "VAI-34": [
+  "Ada; mesin ditagih selama model terpasang di endpoint, jadi modelnya harus dilepas dengan undeploy",
+  "Tidak ada; endpoint hanya ditagih per prediksi, sama seperti panggilan ke model Gemini pada umumnya",
+  "Tidak ada; mesin otomatis dimatikan setelah tujuh hari tanpa permintaan, dan tagihannya ikut berhenti",
+  "Ada, tetapi hanya biaya menyimpan image di Artifact Registry, yang besarnya beberapa sen setiap bulannya"
+ ],
+ "VAI-35": [
+  "Skor 0 berarti pasti aman, padahal belum dinilai; teruskan error-nya dan jalankan aturan cadangan",
+  "Setuju, karena gangguan dua menit terlalu singkat untuk dimanfaatkan penipu dan nasabah tidak terganggu",
+  "Kembalikan skor 1, karena menahan semua transaksi adalah satu-satunya pilihan yang aman untuk sebuah bank",
+  "Kembalikan skor acak, supaya penipu tidak bisa menebak bahwa sistem penilaiannya sedang tidak berjalan"
+ ],
+ "VAI-36": [
+  "Versi baru mendapat 0% trafik bila endpoint sudah berisi model; isi `traffic_percentage` saat memasang",
+  "Versi baru butuh sehari untuk dipanaskan sebelum menerima permintaan; tunggu saja sampai statusnya berubah",
+  "Dashboard hanya menampilkan versi pertama di setiap endpoint; buat endpoint baru untuk setiap versi model",
+  "Alias `default` masih menunjuk versi lama; endpoint selalu mengikuti alias itu ketika membagi trafiknya"
+ ],
+ "VAI-37": [
+  "Keputusannya harus konsisten, terukur, dan tidak bisa dibujuk lewat teks; Gemini cukup menjelaskan hasilnya",
+  "Gemini tidak bisa membaca angka, jadi kolom nominal dan jam harus diubah menjadi kalimat terlebih dahulu",
+  "Gemini lebih mahal untuk teks pendek, jadi lebih hemat dipakai hanya untuk menulis penjelasan panjang",
+  "Gemini lebih lambat daripada petugas, jadi keputusannya selalu datang setelah transaksinya selesai"
+ ],
+ "VAI-38": [
+  "Sesi disimpan di memori satu instance; pindahkan ke database bersama atau ke sesi terkelola",
+  "Persetujuan ADK hanya berlaku lima detik; perpanjang batas waktunya di pengaturan agen itu",
+  "Dua instance memakai akun layanan yang sama; beri setiap instance akun layanan sendiri-sendiri",
+  "Cloud Run menghapus isi permintaan POST yang kedua; ganti persetujuannya menjadi permintaan GET"
+ ],
+ "VAI-39": [
+  "Dua permintaan yang datang bersamaan; pakai `function_call_id` sebagai kunci unik di sistem inti",
+  "Satu permintaan yang diulang browser setelah seminggu; tambahkan tanggal kedaluwarsa di tombolnya",
+  "Nasabah dengan dua kartu aktif sekaligus; batasi setiap nasabah hanya boleh mempunyai satu kartu saja",
+  "Model yang meminta tool dengan ejaan berbeda; seragamkan nama tool menjadi huruf kecil seluruhnya"
+ ],
+ "VAI-40": [
+  "Yang kembali tetap kartu nasabah yang login, karena identitas diambil dari `ToolContext`, bukan argumen",
+  "Yang kembali kartu Siti, karena ADK meneruskan semua argumen dari model ke tool apa adanya tanpa dicek",
+  "Permintaannya gagal dengan error skema, karena ADK menolak setiap argumen yang tidak tertulis di sana",
+  "Agen meminta persetujuan Siti lebih dulu, karena datanya dimiliki nasabah yang sedang tidak login di sana"
+ ],
+ "VAI-41": [
+  "Spring AI mengubah exception menjadi pesan untuk model, ADK meneruskannya ke pemanggil; tangkap di dalam tool",
+  "ADK tidak mendukung koneksi database, jadi toolnya harus dipindahkan ke layanan REST yang terpisah",
+  "Python menutup koneksi setelah error pertama, sedangkan Java membukanya lagi otomatis lewat connection pool",
+  "Model yang dipakai ADK lebih kaku, jadi tidak bisa menyusun kalimat maaf; ganti dengan yang lebih besar"
+ ],
+ "VAI-42": [
+  "Batas `max_llm_calls`, yang bawaannya 500 per pertanyaan; isi dengan angka kecil dan tangani error-nya",
+  "Batas `max_output_tokens`, karena jawaban yang panjang dipecah ADK menjadi ratusan panggilan yang pendek",
+  "Batas waktu HTTP, karena setiap panggilan yang lambat dihitung ADK sebagai panggilan baru setiap detiknya",
+  "Jumlah worker Python, karena setiap worker memanggil model sendiri untuk pertanyaan nasabah yang sama"
+ ],
+ "VAI-43": [
+  "Persetujuan juga berupa `Content`, jadi bisa dikirim lewat API chat tanpa PIN; terima teks saja di sana",
+  "Browser bisa mengubah system prompt lewat `Content`; enkripsi prompt-nya sebelum dikirim ke browser pengguna",
+  "PIN ikut tersimpan di riwayat percakapan; ganti PIN dengan OTP supaya nilainya berubah setiap kali dipakai",
+  "Objek `Content` terlalu besar untuk dikirim berkali-kali; kompres isinya supaya server tidak kehabisan memori"
+ ],
+ "VAI-44": [
+  "Uji penggantinya dengan pertanyaan yang sama, lalu rilis bertahap sebelum model itu pensiun 28 Januari 2027",
+  "Tidak ada, karena nama model lama akan terus dilayani selama masih ada pelanggan berbayar yang memanggilnya",
+  "Naikkan jumlah ulangan di klien, karena model yang mendekati masa pensiun lebih sering membalas dengan 429",
+  "Turun ke `gemini-2.5-flash`, karena versi yang lebih lama biasanya didukung lebih panjang daripada versi baru"
+ ],
+ "VAI-45": [
+  "Yang ditagih selama menyala: model di endpoint, indeks Vector Search, Spanner RAG Engine, dan Cloud SQL",
+  "Sisa token Gemini yang belum terpakai, karena token yang sudah dibeli ditagih terus sampai jatahnya habis",
+  "Riwayat prompt di Google, karena penyimpanannya ditagih per bulan sampai proyeknya dihapus seluruhnya",
+  "Peran IAM yang masih tersisa, karena setiap peran di proyek ditagih walaupun akun layanannya sudah dihapus"
  ]
 }

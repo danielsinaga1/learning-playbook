@@ -1311,6 +1311,8 @@ def test_cache_semantik_ambang_dan_lingkup():
       ['Claude API: Citations', 'https://platform.claude.com/docs/en/build-with-claude/citations'],
       ['Claude API: Search results', 'https://platform.claude.com/docs/en/build-with-claude/search-results'],
       ['Claude: Reduce hallucinations', 'https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations'],
+      ['RAG dengan hak akses di Spring AI', '#java.sai-rag'],
+      ['RAG lintas bahasa: Python mengisi, Spring menjawab', '#llm.vai-rag-lintas-bahasa'],
     ),
   ],
 };

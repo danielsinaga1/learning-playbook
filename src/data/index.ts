@@ -20,6 +20,8 @@ import { javaThreadPoolModule, javaThreadPoolSource } from './java-thread-pool';
 import { javaMultithreadingModules, javaMultithreadingSource } from './java-multithreading';
 import { springElasticsearchModules, springElasticsearchSource } from './spring-elasticsearch';
 import { ragInterviewModules, ragInterviewSource, ragInterviewTracks } from './rag-interview';
+import { springAiModules, springAiSource, springAiTracks } from './spring-ai';
+import { vertexAiModules, vertexAiSource, vertexAiTracks } from './vertex-ai';
 import { sqlPracticeSource, sqlPracticeTracks } from './sql-practice-kit';
 import { sqlPracticeModulesA } from './sql-practice';
 import { sqlPracticeModulesB } from './sql-practice-2';
@@ -148,14 +150,18 @@ function insertModulesAfter<T extends { id: string }>(list: T[], add: { after: s
 /**
  * Java Inti (OOP sampai JVM & GC) menyusul Java Fundamentals; Java Modern disisipkan setelah Functional & Lambda.
  * Modul Spring tambahan (JPA mendalam, cache, messaging, native image, Testcontainers) masuk track Spring yang sudah ada.
+ * Track Spring AI menutup rangkaian Spring Boot, sebelum Proyek & Studi Kasus.
  */
 const java = numbered({
   ...gen(javaGen),
+  description: 'Dari Java fundamentals, struktur data, algoritma, dan design patterns sampai Spring Boot produksi, Spring AI, proyek, dan sertifikasi.',
   tracks: insertTracks(
-    insertTracks(gen(javaGen).tracks, javaModernTracks, 'Java Functional & Lambda', 'after'),
-    javaCoreTracks, 'Java Fundamentals', 'after',
+    insertTracks(
+      insertTracks(gen(javaGen).tracks, javaModernTracks, 'Java Functional & Lambda', 'after'),
+      javaCoreTracks, 'Java Fundamentals', 'after'),
+    springAiTracks, 'Spring Boot: Lanjutan & Produksi', 'after',
   ),
-  sources: [...(gen(javaGen).sources ?? []), javaCoreSource, javaModernSource, dsaExtraSource, javaReviewSource, javaRoadmapSource, javaThreadPoolSource, javaMultithreadingSource, springElasticsearchSource],
+  sources: [...(gen(javaGen).sources ?? []), javaCoreSource, javaModernSource, dsaExtraSource, javaReviewSource, javaRoadmapSource, javaThreadPoolSource, javaMultithreadingSource, springElasticsearchSource, springAiSource],
   // Pelengkap roadmap disisipkan setelah modul review (beberapa jangkarnya, mis. jc-concurrenthashmap, berasal dari sana).
   // Lima modul buku "Multithreading in Java" menyusul Concurrency Lanjutan secara berantai, mengikuti urutan bab.
   // Lima modul "Elastic Search + Spring Boot" menutup track Spring Boot: Data & Persistence, juga berantai.
@@ -166,6 +172,7 @@ const java = numbered({
     ...javaModernModules,
     ...javaCoreModules,
     ...dsaExtraModules.filter((m) => m.id !== BIG_O),
+    ...springAiModules,
   ], [...javaReviewModules, ...javaRoadmapBahasaModules, ...javaRoadmapPlatformModules,
     { after: 'jc-concurrency-klasik', module: javaThreadPoolModule },
     ...javaMultithreadingModules.map((module, i, semua) => ({ after: i === 0 ? 'jr-concurrency-lanjutan' : semua[i - 1].id, module })),
@@ -266,15 +273,18 @@ const ragIndex = llmTracks.findIndex((track) => track.title === 'RAG: Panduan Le
 const aiEngineerIndex = ragIndex < 0 ? llmTracks.length : ragIndex + 1;
 const llm = numbered({
   ...llmBase,
-  description: `${llmBase.description} Plus roadmap AI Engineer 8 tahap bertema perbankan (kurs, triase keluhan, RAG SOP dengan sitasi, MCP, eval, red team) dan jalur praktik: Claude API, pola agent tanpa framework (tool calling, planning, memory, multi-agent, human approval, evaluasi), LangChain v1, LangGraph, Langfuse, eval, dan full stack.`,
+  description: `${llmBase.description} Plus roadmap AI Engineer 8 tahap bertema perbankan (kurs, triase keluhan, RAG SOP dengan sitasi, MCP, eval, red team) dan jalur praktik: Claude API, pola agent tanpa framework (tool calling, planning, memory, multi-agent, human approval, evaluasi), LangChain v1, LangGraph, Langfuse, eval, dan full stack, serta Vertex AI di Google Cloud dengan Python dan Spring AI.`,
   tracks: insertTracks(
     insertTracks(
       insertTracks(
-        [...llmTracks.slice(0, aiEngineerIndex), ...aiEngineerTracks, ...llmTracks.slice(aiEngineerIndex)],
-        agentPatternTracks, aiEngineerTracks[0].title, 'after'),
-      aiRoadmapTracks, 'Peta Belajar', 'after'),
-    ragInterviewTracks, 'RAG: Panduan Lengkap', 'after'),
-  sources: [...(llmBase.sources ?? []), aiEngineerSource, agentPatternSource, aiRoadmapSource, aiLanggraphToolsSource, ragInterviewSource],
+        insertTracks(
+          [...llmTracks.slice(0, aiEngineerIndex), ...aiEngineerTracks, ...llmTracks.slice(aiEngineerIndex)],
+          agentPatternTracks, aiEngineerTracks[0].title, 'after'),
+        aiRoadmapTracks, 'Peta Belajar', 'after'),
+      ragInterviewTracks, 'RAG: Panduan Lengkap', 'after'),
+    // Memakai konsep RAG, agen, dan MLOps, jadi menyusul Fase 3.
+    vertexAiTracks, 'Fase 3 · MLOps & Automation', 'after'),
+  sources: [...(llmBase.sources ?? []), aiEngineerSource, agentPatternSource, aiRoadmapSource, aiLanggraphToolsSource, ragInterviewSource, vertexAiSource],
   intro: [
     { type: 'callout', tone: 'tip', title: 'Jalur praktik AI Engineer', text: 'Baru mulai? Ikuti [Roadmap 8 Tahap](#llm.ai8-peta-8-tahap): dari fondasi Python sampai red team, dengan proyek perbankan yang teruji. Ingin langsung membangun agent? Ikuti modul mulai dari [Peta Stack & Jalur Belajar](#llm.aie-roadmap-stack): Python modern dan Claude API, lalu track Pola Agent AI ([Peta Pola Agent](#llm.agent-peta-pola): tool calling, planning, memory, multi-agent, human approval, evaluasi) tanpa framework, kemudian LangChain v1, LangGraph, Langfuse, full stack FastAPI + Next.js, dan proyek akhir.' },
     ...(llmBase.intro ?? []),
@@ -292,6 +302,7 @@ const llm = numbered({
     })),
     ...gen(llmGen).modules,
     ...ragInterviewModules,
+    ...vertexAiModules,
   ], [{ after: 'aie-langgraph-dasar', module: aieToolCallingModule }]),
 });
 

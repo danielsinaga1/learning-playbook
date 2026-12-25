@@ -1214,6 +1214,8 @@ assistant : "A-100 tiba sekitar 2 hari lagi. Z-9 tidak ditemukan, bisa cek lagi 
         ['Claude API: Tool use overview', 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview'],
         ['OWASP Top 10 for LLM Applications', 'https://genai.owasp.org/llm-top-10/'],
         ['Stripe: Idempotent requests', 'https://docs.stripe.com/api/idempotent_requests'],
+        ['Persetujuan tool di Spring AI', '#java.sai-terstruktur-tool'],
+        ['Persetujuan tool di Google ADK', '#llm.vai-agen-produksi'],
       ),
     ],
   },

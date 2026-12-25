@@ -2596,5 +2596,245 @@
   "Kirim request di setiap ketukan, tetapi tampilkan respons yang paling lambat datang karena isinya paling lengkap dan paling baru",
   "Muat semua merchant sekali ke frontend lalu filter di browser, sehingga validasi panjang input di backend tidak diperlukan lagi sama sekali",
   "Naikkan ukuran saran menjadi 50 per request agar frontend jarang perlu meminta data baru selama pengguna masih terus mengetik"
+ ],
+ "SAI-01": [
+  "Satu panggilan cukup dengan REST; Spring AI berguna saat perlu tool, streaming, RAG, dan metrik lewat antarmuka yang sama di Spring Boot",
+  "Spring AI memberi jawaban yang lebih akurat, karena model dilatih ulang memakai konfigurasi Spring Boot milik aplikasi kita sendiri",
+  "REST API OpenAI tidak mendukung streaming dan tool, jadi aplikasi Java memang tidak punya pilihan lain selain memakai Spring AI",
+  "Spring AI selalu lebih murah, karena permintaan dari beberapa pengguna digabung menjadi satu panggilan ke penyedia model yang dipakai"
+ ],
+ "SAI-02": [
+  "Loop tool ada di `ToolCallingAdvisor` milik ChatClient; ChatModel hanya mengembalikan permintaan tool tanpa menjalankannya",
+  "Tool hanya dijalankan bila method-nya static, sedangkan method di bean Spring diabaikan ketika dipanggil lewat ChatModel",
+  "ChatModel menjalankan tool di thread lain, jadi hasilnya baru terlihat setelah method `flush()` dipanggil oleh aplikasi",
+  "Modelnya pasti tidak mendukung tool calling, karena ChatModel dan ChatClient menjalankan tool dengan cara yang sama persis"
+ ],
+ "SAI-03": [
+  "`options()` menggantikan seluruh `defaultOptions`, jadi batas 500 token ikut hilang dan harus ditulis ulang di sana",
+  "Model baru tidak mengenal batas token, sehingga angka 500 dari `defaultOptions` dikirim tetapi diabaikan penyedianya",
+  "`defaultOptions` hanya berlaku untuk panggilan pertama setelah aplikasi menyala, lalu kembali ke bawaan penyedia",
+  "Batas 500 token dihitung untuk pertanyaan, bukan jawaban, jadi panjang jawabannya memang tidak pernah dibatasi"
+ ],
+ "SAI-04": [
+  "Masukan disambung ke teks template, jadi kurung kurawalnya dianggap placeholder; kirim masukan sebagai nilai parameter",
+  "JSON tidak boleh dikirim ke model bahasa, jadi aplikasi harus mengubahnya menjadi XML sebelum menyusun prompt-nya",
+  "Tanda kutip ganda di JSON merusak HTTP body, jadi seluruh masukan pengguna harus diubah menjadi Base64 terlebih dahulu",
+  "Template hanya menerima karakter ASCII, jadi masukan pengguna perlu dibersihkan dari semua tanda baca sebelum dikirim"
+ ],
+ "SAI-05": [
+  "EventSource menyambung ulang setelah aliran ditutup dan mengirim pertanyaan yang sama, sehingga model dipanggil lagi",
+  "EventSource membuka satu koneksi untuk setiap token, dan penyedia menagih berdasarkan jumlah koneksi yang terbuka",
+  "EventSource mengirim seluruh riwayat percakapan di setiap potongan, sehingga token masukan dihitung berkali-kali",
+  "EventSource memakai POST tanpa cache, sedangkan `fetch` menyimpan jawaban di browser sehingga tagihannya lebih kecil"
+ ],
+ "SAI-06": [
+  "Starter OpenAI memakai ulangan milik SDK-nya; atur `spring.ai.openai.max-retries`, yang menghitung ulangan, bukan total",
+  "Properti itu baru dibaca setelah `@EnableRetry` dipasang di kelas konfigurasi, jadi sekarang masih memakai nilai bawaan",
+  "Nilai 1 berarti satu ulangan untuk setiap jenis error, jadi beberapa error berbeda tetap menghasilkan beberapa panggilan",
+  "Penyedia mengulang permintaan di sisi mereka ketika server penuh, dan setiap ulangan itu ikut tercatat di log penyedia"
+ ],
+ "SAI-07": [
+  "`stream()` untuk teks yang langsung dibaca orang; `call()` untuk hasil yang diproses kode dan harus divalidasi utuh",
+  "`stream()` untuk jawaban pendek karena lebih murah; `call()` untuk jawaban panjang supaya tidak melewati batas token",
+  "`stream()` untuk semua kebutuhan, karena waktu totalnya selalu lebih singkat dan hasilnya tetap bisa divalidasi per kata",
+  "`stream()` hanya untuk pengguna yang sudah login, sedangkan `call()` dipakai untuk endpoint publik yang tidak punya sesi"
+ ],
+ "SAI-08": [
+  "Kode ChatClient tetap; starter, properti, opsi, dan prompt berubah, dan dokumen diindeks ulang bila embedding berganti",
+  "Semua tetap jalan tanpa perubahan, termasuk indeks vektor, karena Spring AI menyeragamkan keluaran semua penyedia model",
+  "Seluruh kode ChatClient harus ditulis ulang, karena setiap penyedia mempunyai kelas klien sendiri yang tidak seragam",
+  "Cukup mengganti nama model di properti; starter OpenAI bisa memanggil model apa pun tanpa mengubah alamat tujuannya"
+ ],
+ "SAI-09": [
+  "Pasang `useProviderStructuredOutput()`, karena bawaannya hanya menitipkan skema di prompt dan model bebas menambah teks",
+  "Turunkan `temperature` menjadi 0, karena error parsing hanya terjadi ketika model memilih kata secara acak dan kreatif",
+  "Ganti record menjadi `Map<String, Object>`, karena Spring AI hanya bisa mengurai JSON yang tipenya tidak ditentukan",
+  "Tangkap exception lalu kembalikan objek kosong, karena JSON yang rusak berarti model tidak menemukan datanya di teks"
+ ],
+ "SAI-10": [
+  "Mode strict mewajibkan semua field ada di `required`; tulis `@Schema(nullable = true, requiredMode = REQUIRED)`",
+  "Tipe `Long` tidak dikenal di JSON Schema, jadi semua field angka harus diganti menjadi `String` atau `Double`",
+  "Nama field `nominal` bentrok dengan kata kunci skema OpenAI, jadi ganti namanya lewat anotasi `@JsonProperty`",
+  "Record tidak didukung keluaran terstruktur, jadi pakai kelas biasa dengan setter dan konstruktor tanpa argumen"
+ ],
+ "SAI-11": [
+  "JSON dibungkus pagar markdown, dianggap salah oleh `validateSchema()`, lalu diulang sampai empat panggilan",
+  "`validateSchema()` mengirim skema sebagai panggilan terpisah, jadi setiap pertanyaan selalu butuh empat panggilan",
+  "`validateSchema()` mematikan cache prompt di sisi penyedia, sehingga seluruh token masukan ditagih penuh",
+  "Validasi dikerjakan model yang lebih mahal, dan harganya empat kali lipat dari model untuk klasifikasinya"
+ ],
+ "SAI-12": [
+  "Model memilih tool dan mengisi argumen; aplikasi memeriksa izin, menjalankan, dan mengirim hasilnya ke model",
+  "Model menjalankan tool di server penyedia, lalu aplikasi hanya menerima jawaban akhir beserta catatan auditnya saja",
+  "Aplikasi memilih tool berdasarkan kata kunci, lalu model menjalankannya dan memeriksa izin pengguna di database",
+  "Model dan aplikasi menjalankan tool bersamaan, lalu hasilnya dibandingkan untuk memastikan argumennya sudah benar"
+ ],
+ "SAI-13": [
+  "Parameter diisi model dari teks pengguna, jadi bisa dipalsukan; identitas harus dari login lewat `ToolContext`",
+  "Parameter tambahan membuat skema tool terlalu panjang, sehingga model sering salah memilih tool yang harus dipakai",
+  "Nama parameter berbahasa Inggris membuat model bingung, jadi sebaiknya identitasnya cukup ditulis di system prompt",
+  "`customerId` sudah otomatis dikirim Spring Security ke model, jadi menambahkannya lagi akan membuat nilainya ganda"
+ ],
+ "SAI-14": [
+  "Pesan `RuntimeException` dari tool dikirim ke model sebagai hasil tool, lalu model mengutipnya dalam jawaban",
+  "Stack trace ikut tercetak ke HTTP response karena `server.error.include-stacktrace` bernilai `always` di produksi",
+  "Model bisa membaca `application.properties`, sehingga alamat database muncul ketika koneksinya sedang bermasalah",
+  "Advisor log menulis exception ke riwayat percakapan, dan riwayat itu ditampilkan lagi ke nasabah apa adanya"
+ ],
+ "SAI-15": [
+  "Simpan permintaan di server berstatus MENUNGGU, lalu ambil secara atomik; klik kedua tidak menemukan apa pun",
+  "Nonaktifkan tombolnya dengan JavaScript setelah klik pertama, karena server tidak bisa membedakan dua klik itu",
+  "Serahkan ke Spring AI, karena `requiresConfirmation` sudah menjamin setiap persetujuan dijalankan tepat satu kali",
+  "Tambahkan `@Transactional` di controller, sehingga klik kedua menunggu klik pertama lalu dibatalkan otomatis"
+ ],
+ "SAI-16": [
+  "Tool memakai `requiresConfirmation`, jadi loop dijeda dan `content()` kosong; periksa keputusan tertunda di `chatResponse()`",
+  "Model menolak membahas uang, jadi jawabannya dikosongkan filter keamanan; ganti dengan model yang filternya lebih longgar",
+  "Transfer melewati batas waktu tool, jadi hasilnya dibuang tanpa log; naikkan `read-timeout` di konfigurasi server",
+  "Method transfer mengembalikan `void`, jadi model tidak punya bahan untuk menjawab; ubah agar mengembalikan sebuah teks"
+ ],
+ "SAI-17": [
+  "Urutannya lebih besar dari `ToolCallingAdvisor`, jadi ada di dalam loop dan berjalan sekali per putaran tool",
+  "Advisor terdaftar dua kali, yaitu lewat `@Component` dan `defaultAdvisors`, sehingga selalu mencatat dua baris",
+  "Tool berjalan di thread lain, dan setiap thread mempunyai salinan rantai advisor yang mencatat sendiri-sendiri",
+  "Satu baris untuk pertanyaan dan satu baris untuk jawaban; itu perilaku normal semua advisor yang mencatat log"
+ ],
+ "SAI-18": [
+  "`after()` tidak dipanggil ketika model gagal; tulis `CallAdvisor` dan bungkus panggilannya dengan try/catch",
+  "`BaseAdvisor` hanya mencatat contoh 1% permintaan, jadi gangguan bisa terlewat; naikkan porsi contohnya dulu",
+  "Kegagalan tercatat sebagai sukses, karena penyedia selalu membalas HTTP 200 walaupun modelnya tidak berjalan",
+  "Dashboard memakai jam server yang berbeda zona waktu, jadi gangguannya tercatat pada hari yang sebelumnya"
+ ],
+ "SAI-19": [
+  "Advisor hanya mengimplementasikan `CallAdvisor`; untuk `stream()`, Spring AI melewatinya tanpa peringatan",
+  "Streaming memotong nomor kartu menjadi beberapa token, jadi penyamaran mustahil dilakukan di jalur streaming",
+  "Advisor tidak berjalan di controller reaktif, jadi penyamaran harus dipindahkan ke JavaScript di sisi browser",
+  "Endpoint streaming memakai `ChatModel` bawaan yang tidak mengenal advisor, jadi harus diganti dengan `call()`"
+ ],
+ "SAI-20": [
+  "Aplikasi mengirim ulang riwayat di setiap permintaan, sehingga token masukan bertambah setiap giliran",
+  "Penyedia menyimpan riwayat berdasarkan API key, lalu menggabungkannya otomatis dengan setiap pertanyaan baru",
+  "Model dilatih ulang sedikit demi sedikit dari percakapan, sehingga jawaban berikutnya menyesuaikan pengguna",
+  "Koneksi HTTP ke penyedia dibiarkan terbuka selama sesi, dan riwayatnya tersimpan di memori koneksi tersebut"
+ ],
+ "SAI-21": [
+  "Bentuk id percakapan dari identitas login dan id obrolan, lalu uji bahwa nasabah lain mendapat riwayat kosong",
+  "Enkripsi parameter `userId` di browser, sehingga nasabah lain tidak bisa menebak id milik orang lain di URL",
+  "Pindahkan memori dari database ke RAM setiap server, sehingga riwayat nasabah tidak pernah tersimpan bersama",
+  "Tulis di system prompt bahwa riwayat hanya boleh dibacakan kepada pemiliknya, lalu perkecil jumlah pesannya"
+ ],
+ "SAI-22": [
+  "Pakai Session API: log peristiwa hanya bertambah, sedangkan pemendekan hanya mengubah yang dikirim ke model",
+  "Pakai ChatMemory dengan jendela 10 pesan, karena pesan yang keluar dari jendela tetap tersimpan di tabelnya",
+  "Kirim seluruh riwayat setiap kali, karena penyimpanan tidak bisa dipisahkan dari isi yang dikirim ke model",
+  "Simpan riwayat di log aplikasi saja, karena Session API menghapus peristiwa lama ketika riwayat dipendekkan"
+ ],
+ "SAI-23": [
+  "`initialize-schema` bawaannya `embedded`, jadi tabel hanya dibuat untuk H2; di PostgreSQL pakai alat migrasi",
+  "PostgreSQL mengubah nama tabel menjadi huruf kecil, jadi `AI_SESSION` harus ditulis dengan tanda kutip ganda",
+  "Starter sesi hanya mendukung H2 dan MySQL, jadi untuk PostgreSQL harus menulis repository sendiri dari awal",
+  "Skrip skema dijalankan sebelum koneksi siap, jadi tambahkan `depends_on` di Docker Compose untuk databasenya"
+ ],
+ "SAI-24": [
+  "Advisor itu hanya mencocokkan kata dan mudah dilewati; batasi akibatnya lewat hak akses dan persetujuan",
+  "Cukup efektif bila daftar katanya panjang; tambahkan ribuan kata dalam beberapa bahasa, lalu perbarui setiap minggu",
+  "Advisor itu memakai model khusus pendeteksi serangan, jadi sudah cukup selama dipasang di urutan yang paling luar",
+  "Tidak perlu apa pun, karena model modern sudah membedakan perintah pengembang dari isi dokumen dengan sempurna"
+ ],
+ "SAI-25": [
+  "Pemotong bawaan menganggap titik sebagai akhir kalimat, jadi \"Rp7.\" dan \"500\" berada di dua potongan berbeda",
+  "Model embedding membuang angka di belakang titik, jadi vektor untuk Rp7 dan Rp7.500 dianggap sama persis",
+  "Model membaca titik sebagai tanda desimal gaya Inggris, jadi 7.500 dibulatkan menjadi 7 ketika menjawab",
+  "`topK` terlalu kecil, jadi hanya baris pertama dari setiap potongan yang dikirim ke model sebagai konteks"
+ ],
+ "SAI-26": [
+  "`add()` berjalan setiap aplikasi menyala dengan UUID acak; hapus dulu per sumber, atau pakai id tetap dan `upsert`",
+  "Pencarian mengembalikan potongan yang sama bila `topK` lebih besar dari jumlah dokumen; turunkan nilai `topK`-nya",
+  "Cache vektor tidak dibersihkan saat deploy; kosongkan cache browser dan server setiap selesai merilis versi baru",
+  "Model embedding memberi vektor berbeda untuk teks yang sama; kunci `temperature` embedding di angka nol lebih dulu"
+ ],
+ "SAI-27": [
+  "Teksnya sudah terkirim ke penyedia dan bisa dipancing keluar; saring dengan metadata akses saat pencarian",
+  "Kalimatnya kurang tegas; tulis dengan huruf besar dan ulangi di akhir prompt supaya model benar-benar patuh",
+  "Model tidak membaca system prompt saat RAG aktif; pindahkan kalimat itu ke setiap potongan dokumen rahasia",
+  "Dokumen rahasia membuat prompt terlalu panjang; ringkas dulu dokumennya dengan model lain sebelum diindeks"
+ ],
+ "SAI-28": [
+  "Injeksi filter: nilai bisa mengubah arti ekspresi; pakai `FilterExpressionBuilder`, ambil cabang dari login",
+  "Hanya masalah performa: ekspresi teks diurai ulang di setiap permintaan; simpan hasil urainya di sebuah cache",
+  "Tidak ada risiko, karena vector store bukan SQL dan operator `||` tidak dikenal di bahasa filter Spring AI",
+  "Nama cabang yang mengandung spasi gagal diurai; ganti semua spasi dengan garis bawah sebelum disambungkan"
+ ],
+ "SAI-29": [
+  "`QuestionAnswerAdvisor` tetap mengirim pertanyaan dengan konteks kosong, jadi model menjawab dari ingatannya",
+  "Resep masakan ternyata ikut terindeks bersama dokumen kebijakan; hapus dokumen yang tidak relevan dari indeks",
+  "Model mencari jawabannya di internet ketika potongan tidak ditemukan; matikan akses jaringan dari sisi model",
+  "`topK` bernilai 0 berarti semua dokumen dikirim, jadi model bebas memilih; isi `topK` dengan angka tertentu"
+ ],
+ "SAI-30": [
+  "Skala skor berbeda untuk setiap model embedding; ukur dengan pertanyaan nyata, lalu pilih angka yang memisahkan",
+  "Ambang 0,75 hanya berlaku untuk bahasa Inggris; untuk bahasa Indonesia angkanya selalu tepat separuhnya saja",
+  "Ambang harus selalu 0 di produksi, karena nilai lain membuang potongan yang mungkin masih berguna untuk model",
+  "Ambang bergantung pada jumlah dokumen; makin banyak dokumen, makin tinggi angka yang harus dipasang di kode"
+ ],
+ "SAI-31": [
+  "Advisor RAG berurutan 0, di dalam loop tool, jadi pencarian diulang setiap putaran; pindahkan ke luar loop",
+  "Setiap tool membuat embedding dari deskripsinya sendiri; pendekkan deskripsi tool supaya tagihannya berkurang",
+  "Embedding dihitung untuk pertanyaan dan untuk jawaban; matikan embedding jawaban lewat properti vector store",
+  "Tool dan RAG memakai dua model embedding berbeda; samakan modelnya supaya vektornya bisa dipakai bersama"
+ ],
+ "SAI-32": [
+  "Ukur RAG sederhana dulu, tambahkan satu per satu, dan buang yang tidak menaikkan recall pencarian",
+  "Pasang ketiganya sekaligus, lalu matikan satu per satu setelah nasabah mengeluh jawabannya terlalu lambat",
+  "Pasang reranking saja, karena query rewriting dan multi-query sudah otomatis dikerjakan oleh vector store",
+  "Jangan pasang satu pun, karena model dengan context window besar tidak membutuhkan pencarian dokumen lagi"
+ ],
+ "SAI-33": [
+  "MCP adalah colokan standar untuk tool AI; buat server bila tool yang sama dipakai beberapa aplikasi atau mitra",
+  "MCP adalah model bahasa khusus perbankan; buat servernya bila bank tidak boleh memakai model dari luar negeri",
+  "MCP menggantikan REST API; semua layanan bank perlu dipindahkan ke sana sebelum bisa dipakai aplikasi AI",
+  "MCP adalah format prompt milik OpenAI; buat servernya hanya bila aplikasi berlangganan paket untuk perusahaan"
+ ],
+ "SAI-34": [
+  "Semua bean `ToolCallbackProvider` diterbitkan otomatis, dan jalur MCP tidak memeriksa konfirmasi",
+  "Server MCP membaca semua method publik lewat refleksi; ubah method berbahaya menjadi `private` di kelasnya",
+  "Konfirmasi hanya berlaku untuk bahasa Inggris, jadi permintaan berbahasa Indonesia dari luar selalu lolos",
+  "Klien luar memakai sesi chatbot internal yang masih aktif; perpendek umur sesi supaya tidak bisa dipakai"
+ ],
+ "SAI-35": [
+  "Klien MCP meneruskan seluruh isi `ToolContext` sebagai metadata; pasang konverter yang membatasi isinya",
+  "Model menebak nama nasabah dari gaya bahasa pertanyaan, lalu menuliskannya di argumen tool milik vendor",
+  "Vendor membaca header `Authorization` dari aplikasi, lalu mencari nama nasabah lewat token tersebut",
+  "Riwayat percakapan otomatis disinkronkan ke semua server MCP yang terdaftar di konfigurasi aplikasi kita"
+ ],
+ "SAI-36": [
+  "Di 2.0.0 `Usage` hanya memuat panggilan model terakhir; sejak 2.0.1 semua putaran tool dijumlahkan",
+  "Versi 2.1 menghitung token dengan tokenizer baru yang memecah kata lebih pendek, jadi angkanya lebih besar",
+  "Versi 2.1 mengirim setiap pertanyaan dua kali untuk memeriksa hasil, dan panggilan keduanya tidak ditagih",
+  "Versi 2.1 ikut menghitung token dari semua pengguna lain yang sedang aktif saat pertanyaan itu diproses"
+ ],
+ "SAI-37": [
+  "Arahkan `base-url` ke server lokal dengan balasan tetap; mutu jawaban diuji terpisah dengan model sungguhan",
+  "Pakai model termurah di pipeline dengan `temperature` 0, sehingga jawabannya dijamin selalu sama persis",
+  "Lewati endpoint AI di pipeline, karena hasil model tidak bisa diuji otomatis; serahkan ke penguji manual",
+  "Rekam satu jawaban dari produksi, lalu bandingkan teksnya kata per kata dengan jawaban model di setiap build"
+ ],
+ "SAI-38": [
+  "Bereskan API usang, naikkan Boot 4.2 dan Spring AI 2.1 bersamaan, lalu evaluasi mutu dan rilis bertahap",
+  "Naikkan Spring AI ke 2.1 dulu di atas Boot 3.5, biarkan seminggu di produksi, baru menaikkan Spring Boot-nya",
+  "Naikkan Spring Boot ke 4.2 dulu dengan Spring AI 1.1, karena keduanya dirancang agar bisa dinaikkan terpisah",
+  "Tulis ulang layanannya dari awal dengan 2.1, karena tidak ada jalur migrasi resmi untuk aplikasi versi 1.1"
+ ],
+ "SAI-39": [
+  "Lihat token per endpoint dan jumlah panggilan per pertanyaan; sering karena riwayat panjang atau putaran berlebih",
+  "Lihat jumlah pengguna aktif, karena biaya hampir selalu sebanding dengan pengguna dan tidak dengan isi prompt",
+  "Lihat pemakaian CPU server aplikasi, karena waktu tunggu model dihitung sebagai bagian dari tagihan penyedia",
+  "Lihat panjang jawaban saja, karena token masukan tidak ditagih selama percakapan berada dalam satu sesi"
+ ],
+ "SAI-40": [
+  "Teks mentahnya: evaluator hanya lulus bila isinya persis yes, sedangkan model baru mungkin menjawab \"Yes.\"",
+  "Ambang nilainya: model penilai yang baru memakai skala 0 sampai 10, jadi ambang 0,5 harus dikali sepuluh",
+  "Bahasa jawabannya: evaluator bawaan hanya bisa menilai jawaban yang ditulis dalam bahasa Inggris baku",
+  "Indeks vektornya: mengganti model penilai mengubah embedding dokumen, sehingga semua konteks jadi kosong"
  ]
 }
