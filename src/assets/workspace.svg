@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none">
+  <defs>
+    <linearGradient id="rim" x2=".62" y2="1">
+      <stop stop-color="#fff"/><stop offset=".46" stop-color="#e3e1ff"/><stop offset="1" stop-color="#a89cf9"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".9" y2=".3">
+      <stop stop-color="#8880eb"/><stop offset=".1" stop-color="#c8c5ff"/><stop offset=".83" stop-color="#aaa0ff"/><stop offset=".88" stop-color="#e9deff"/><stop offset="1" stop-color="#8a7be8"/>
+    </linearGradient>
+    <linearGradient id="screen" x2="1" y2=".85">
+      <stop stop-color="#33277a"/><stop offset="1" stop-color="#181652"/>
+    </linearGradient>
+    <linearGradient id="keys" x2=".1" y2="1">
+      <stop stop-color="#3d348e"/><stop offset="1" stop-color="#6860cb"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#b7aaff"/><stop offset=".5" stop-color="#967eff"/><stop offset="1" stop-color="#7252f6"/>
+    </linearGradient>
+    <linearGradient id="aqua" x2=".2" y2="1">
+      <stop stop-color="#cefffa"/><stop offset=".5" stop-color="#58f4e7"/><stop offset="1" stop-color="#35bde6"/>
+    </linearGradient>
+    <linearGradient id="db">
+      <stop stop-color="#9888ef"/><stop offset=".23" stop-color="#dcd1ff"/><stop offset=".6" stop-color="#bdb0ff"/><stop offset="1" stop-color="#8274e3"/>
+    </linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#27138a" stop-opacity=".7"/><stop offset="1" stop-color="#311896" stop-opacity="0"/></radialGradient>
+    <pattern id="key-row" width="12" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10.4" height="8.3" rx="1.6" fill="#f7f3ff"/>
+    </pattern>
+    <g id="disk">
+      <path d="M-30 0v14a30 11 0 0 0 60 0V0" fill="url(#db)"/>
+      <ellipse rx="30" ry="11" fill="#ddd6ff" stroke="#f3ecff"/>
+      <path d="M-29 15a29 10 0 0 0 58 0" stroke="#fff" opacity=".44"/>
+      <circle cx="19" cy="14" r="1.8" fill="#4738b1"/><circle cx="13" cy="16" r="1.8" fill="#2c9aab"/>
+    </g>
+    <path id="star" d="M0-10Q1 0 10 0 1 1 0 10-1 1-10 0-1 0 0-10" fill="#fff"/>
+    <g id="cube">
+      <path d="m0-12 15 8-15 8-15-8z" fill="#c8fffe"/>
+      <path d="m-15-4 15 8v17l-15-8z" fill="url(#aqua)"/>
+      <path d="m15-4-15 8v17l15-8z" fill="#3dbce4"/>
+      <path d="M-14-4 0 4l14-8M0 4v16" stroke="#d7fffa" opacity=".8"/>
+    </g>
+  </defs>
+  <!-- Trajectories -->
+  <g stroke="#e2dcff" opacity=".32" stroke-width="1">
+    <ellipse cx="222" cy="139" rx="233" ry="74" transform="rotate(-14 222 139)"/>
+    <ellipse cx="222" cy="139" rx="236" ry="87" transform="rotate(-14 222 139)" stroke-dasharray="3 6"/>
+    <path d="m0 177 51-31h84M330 199h80l70-42M357 121h43l80-45" stroke-linecap="round" stroke-dasharray="4 5"/>
+  </g>
+  <circle cx="24" cy="149" r="3" fill="#dfd9ff"/><circle cx="426" cy="62" r="4" fill="#a4f7ff"/>
+  <circle cx="370" cy="189" r="2.5" fill="white"/>
+  <use href="#star" x="89" y="41"/><use href="#star" x="428" y="127"/>
+  <use href="#star" transform="translate(36 112) scale(.6)"/><use href="#star" transform="translate(306 28) scale(.6)"/>
+  <use href="#star" transform="translate(317 226) scale(.7)"/>
+  <use href="#cube" transform="translate(83 98) rotate(-9) scale(1.2)"/>
+  <use href="#cube" transform="translate(390 40) rotate(9) scale(.56)"/>
+  <ellipse cx="191" cy="205" rx="167" ry="50" fill="url(#shadow)"/>
+  <!-- Display -->
+  <g transform="matrix(1 .255 -.15 1 154 19)">
+    <rect x="4" y="-3" width="190" height="127" rx="10" fill="url(#metal)"/>
+    <rect width="190" height="128" rx="10" fill="url(#rim)" stroke="#fff" stroke-width="1.3"/>
+    <rect x="5" y="5" width="180" height="117" rx="6" fill="url(#screen)"/>
+    <path d="M5 20h180M26 20v102" stroke="#8886e3" stroke-opacity=".35"/>
+    <circle cx="14" cy="12.5" r="2" fill="#ff9395"/><circle cx="21" cy="12.5" r="2" fill="#ffd187"/><circle cx="28" cy="12.5" r="2" fill="#6decd9"/>
+    <g stroke-linecap="round" stroke-width="3">
+      <path d="M14 30h4m-4 10h4m-4 10h4m-4 10h4m-4 10h4m-4 10h4m-4 10h4m-4 10h4m-4 10h4" stroke="#7266bf" stroke-width="2"/>
+      <path d="M36 30h20m7 0h8m-24 20h25m16 10h18m-60 20h15m-4 10h13m14 10h18" stroke="#fda2d6"/>
+      <path d="M78 30h32m-76 10h12m32 10h36M57 60h24M69 80h33m-24 10h13m-55 20h8" stroke="#72ecf4"/>
+      <path d="M53 40h21m46 10h14M45 70h10m54 10h17m-29 10h46m-96 10h31" stroke="#a59aff"/>
+      <path d="M81 40h41m-9 20h25m-76 10h24m25 30h9" stroke="#ffcb82"/>
+    </g>
+    <path d="M109 5h69q7 0 7 6v105q0 6-6 6H56Z" fill="#afbcff" opacity=".045"/>
+  </g>
+  <!-- Aluminum case and keyboard -->
+  <g transform="matrix(1 .255 -.96 .55 135 145)">
+    <rect x="8" y="9" width="192" height="96" rx="7" fill="url(#metal)"/>
+    <path d="M-1 89v3l9 10 3-9zm189-86 10 9-8 4z" fill="#afabfa"/>
+    <rect x="-1" width="192" height="96" rx="6" fill="url(#rim)" stroke="#f8f7ff" stroke-width="1.6"/>
+    <rect x="10" y="7" width="170" height="57" rx="4" fill="url(#keys)"/>
+    <g transform="translate(12 10)">
+      <rect width="166" height="40" fill="url(#key-row)"/>
+      <rect y="40" width="43" height="10" fill="url(#key-row)"/>
+      <rect x="46" y="40" width="74" height="8" rx="2" fill="#f8f5ff"/>
+      <rect x="122" y="40" width="44" height="10" fill="url(#key-row)"/>
+    </g>
+    <rect x="66" y="69" width="60" height="22" rx="3" fill="#c8c2ff" stroke="#ada3f9"/>
+    <path d="M80 99h40" stroke="#8f81ed" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Code tile -->
+  <g transform="translate(300 76) rotate(12)">
+    <rect x="4" y="4" width="72" height="60" rx="14" fill="#4329ad"/>
+    <rect x="3" y="2" width="72" height="60" rx="14" fill="#6852ce"/>
+    <rect width="72" height="60" rx="14" fill="url(#glass)" stroke="#cec6ff" stroke-width="1.6"/>
+    <path d="m23 21-10 9 10 9m26-18 10 9-10 9M40 15l-9 30" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.8"/>
+  </g>
+  <!-- Storage -->
+  <ellipse cx="377" cy="218" rx="52" ry="17" fill="url(#shadow)"/>
+  <g transform="translate(377 160)">
+    <rect x="-26" y="5" width="52" height="39" fill="#5846c6"/>
+    <use href="#disk" y="36"/><use href="#disk" y="18"/><use href="#disk"/>
+    <ellipse rx="25" ry="8.5" fill="url(#rim)"/>
+  </g>
+</svg>

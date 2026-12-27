@@ -1,22 +1,17 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { curricula, findCurriculum, findModule, groupByTrack, learning } from '../data';
 import { focusContent, href } from '../lib/router';
-import { setReadingSize, toggleDone, toggleFocusMode, usePlaybook, visit, type ReadingSize } from '../lib/store';
-import { countCode, countQuestions, countVocab, curriculumDone, moduleMeta } from '../lib/stats';
+import { rememberSection, setReadingSize, toggleDone, toggleFocusMode, usePlaybook, visit, type ReadingSize } from '../lib/store';
+import { useStudyTarget } from '../lib/study';
+import { descriptions, studyTracks, subjects } from '../lib/learning-map';
+import { Archive, ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronDown, Circle, ClipboardList, Layers, List, Maximize, Minimize, Search, X } from 'lucide-react';
+import { BookmarkButton, CourseIcon } from './CourseTools';
+import { curriculumDone, moduleMeta } from '../lib/stats';
 import type { Curriculum } from '../types';
 import { Badge, Blocks } from './Blocks';
 import { CurriculumCtx, ModuleCtx } from './context';
 import { collectQA, trackScope } from '../lib/practice';
 import { plain } from '../lib/inline';
-
-const ALL_MODULES = curricula.flatMap((c) => learning(c));
-const STATS = {
-  curricula: curricula.length,
-  modules: ALL_MODULES.length,
-  questions: ALL_MODULES.reduce((n, m) => n + countQuestions(m.blocks), 0),
-  code: ALL_MODULES.reduce((n, m) => n + countCode(m.blocks), 0),
-  vocab: ALL_MODULES.reduce((n, m) => n + countVocab(m.blocks), 0),
-};
 
 function Progress({ value, total, label }: { value: number; total: number; label?: string }) {
   return (
@@ -31,211 +26,166 @@ function Progress({ value, total, label }: { value: number; total: number; label
   );
 }
 
-/* ───────────── Beranda ───────────── */
-
-export function Home() {
-  const done = usePlaybook((s) => s.done);
-  const last = usePlaybook((s) => s.last);
-  const lastHit = last ? findModule(last.cid, last.mid) : undefined;
-  const [filter, setFilter] = useState<'all' | 'started' | 'new' | 'done'>('all');
-  const [query, setQuery] = useState('');
-  const completed = curricula.reduce((n, c) => n + curriculumDone(c, done), 0);
-  const featured = lastHit ?? { curriculum: curricula[0], module: learning(curricula[0])[0] };
-  const filters = [
-    { id: 'all', label: 'Semua kurikulum' },
-    { id: 'started', label: 'Sedang dipelajari' },
-    { id: 'new', label: 'Belum dimulai' },
-    { id: 'done', label: 'Selesai' },
-  ] as const;
-  const visible = curricula.filter((c) => {
-    const n = curriculumDone(c, done);
-    const status = filter === 'all' || (filter === 'started' && n > 0 && n < learning(c).length) || (filter === 'new' && n === 0) || (filter === 'done' && n === learning(c).length);
-    return status && `${c.title} ${c.description} ${(c.tracks ?? []).map((t) => t.title).join(' ')}`.toLowerCase().includes(query.trim().toLowerCase());
-  });
-
-  return (
-    <div className="page page-home">
-      <div className="home-greeting"><span>Ruang belajar Daniel</span><span className="home-status"><span /> Selangkah lebih paham, setiap hari</span></div>
-      <header className="hero">
-        <div className="hero-copy">
-        <p className="eyebrow"><span className="hero-dot" /> PERPUSTAKAAN PRIBADIMU</p>
-        <h1>Belajar lebih terarah.<br /><span>Pahami lebih dalam.</span></h1>
-        <p className="lede">
-          Dari baris kode pertama hingga arsitektur sistem. Semua materi,
-          contoh kode, dan latihanmu tersusun rapi dalam satu ruang belajar.
-        </p>
-        <a className="primary-link" href={href.module(featured.curriculum.id, featured.module.id)}>{lastHit ? 'Lanjutkan belajar' : 'Mulai belajar'} <span aria-hidden="true">↗</span></a>
-        </div>
-        <StudyIllustration />
-        <dl className="hero-stats">
-          <div>
-            <dt>Kurikulum</dt>
-            <dd className="tnum">{STATS.curricula}</dd>
-          </div>
-          <div>
-            <dt>Modul</dt>
-            <dd className="tnum">{STATS.modules.toLocaleString('id-ID')}</dd>
-          </div>
-          <div>
-            <dt>Soal latihan</dt>
-            <dd className="tnum">{STATS.questions}</dd>
-          </div>
-          <div>
-            <dt>Contoh kode</dt>
-            <dd className="tnum">{STATS.code.toLocaleString('id-ID')}</dd>
-          </div>
-          <div>
-            <dt>Kosakata</dt>
-            <dd className="tnum">{STATS.vocab.toLocaleString('id-ID')}</dd>
-          </div>
-        </dl>
-      </header>
-
-      <div className="learning-overview">
-        <a className={`resume hue-${featured.curriculum.hue}`} href={href.module(featured.curriculum.id, featured.module.id)}>
-          <span className="eyebrow">{lastHit ? 'LANJUTKAN DARI SINI' : 'LANGKAH PERTAMA'}</span>
-          <span className="resume-title">
-            {featured.module.title}
-          </span>
-          <span className="resume-ctx">
-            <span className="mono-chip">{featured.curriculum.monogram}</span> {featured.curriculum.short} · Modul {featured.module.code}
-          </span>
-          <span className="resume-go" aria-hidden="true">
-            →
-          </span>
-        </a>
-        <div className="learning-progress">
-          <span className="eyebrow">PERJALANAN BELAJARMU</span>
-          <p><strong className="tnum">{completed}</strong><span> dari {STATS.modules} modul selesai</span></p>
-          <Progress value={completed} total={STATS.modules} label="Progres seluruh materi" />
-        </div>
-      </div>
-
-      <div className="library-head"><div><h2>Jelajahi kurikulum</h2><p>Pilih bidang yang ingin kamu kuasai, lalu pelajari satu per satu.</p></div><span className="library-count">{visible.length} kurikulum</span></div>
-      <div className="library-toolbar">
-        <div className="library-filters" role="group" aria-label="Filter kurikulum">
-          {filters.map((f) => <button type="button" key={f.id} aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>{f.label}</button>)}
-        </div>
-        <label className="library-search"><span className="search-icon" aria-hidden="true" /><input type="search" placeholder="Cari kurikulum…" aria-label="Cari kurikulum" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
-      </div>
-      {visible.length === 0 && <div className="library-empty"><h3>Belum ada kurikulum di sini</h3><p>{query ? 'Coba kata kunci lain untuk menemukan materi.' : 'Pilih filter lain atau mulai belajar dan tandai modul yang sudah kamu pahami.'}</p><button type="button" className="btn-ghost" onClick={() => { setFilter('all'); setQuery(''); }}>Tampilkan semua kurikulum</button></div>}
-      <div className="c-grid">
-        {visible.map((c) => {
-          const d = curriculumDone(c, done);
-          const mods = learning(c);
-          const next = mods.find((m) => !done[`${c.id}.${m.id}`]) ?? mods[0];
-          return (
-            <article key={c.id} className={`c-card hue-${c.hue}`}>
-              <div className="c-card-top">
-                <span className="mono-chip lg">{c.monogram}</span>
-                <span className={`c-card-n tnum ${d === mods.length ? 'all-done' : ''}`}>{d === mods.length ? '✓ Selesai' : `${mods.length} modul`}</span>
-              </div>
-              <h3>
-                <a href={href.curriculum(c.id)}>{c.title}</a>
-              </h3>
-              <p>{c.description}</p>
-              {tracksOf(c).length > 1 && (
-                <ul className="c-card-tracks" aria-label="Track">
-                  {tracksOf(c).slice(0, 3).map((t) => (
-                    <li key={t.title}>{t.title}</li>
-                  ))}
-                  {tracksOf(c).length > 3 && <li>+{tracksOf(c).length - 3} track</li>}
-                </ul>
-              )}
-              <Progress value={d} total={mods.length} label={`Progres ${c.short}`} />
-              <div className="c-card-footer"><a className="c-card-browse" href={href.curriculum(c.id)}>Lihat kurikulum <span aria-hidden="true">↗</span></a><a className="c-card-cta" href={href.module(c.id, next.id)} title={next.title}>{d === 0 ? 'Mulai' : d === mods.length ? 'Ulas lagi' : 'Lanjut'}</a></div>
-            </article>
-          );
-        })}
-      </div>
-      <p className="home-foot">Dibuat untuk belajar dengan tenang. Satu modul, satu pemahaman baru.</p>
-    </div>
-  );
-}
-
-function StudyIllustration() {
-  return <div className="study-art" aria-hidden="true">
-    <svg viewBox="0 0 300 230" fill="none">
-      <circle cx="159" cy="118" r="96" fill="currentColor" opacity=".055" />
-      <circle cx="159" cy="118" r="77" stroke="currentColor" strokeDasharray="3 7" opacity=".16" />
-      <path d="M57 162 164 193 263 155 158 126Z" fill="#b4d5c5" stroke="#457e69" strokeWidth="1.5" />
-      <path d="m57 162 1 17 106 31 99-38v-17l-99 38Z" fill="#e8efe8" stroke="#457e69" strokeWidth="1.5" />
-      <path d="m69 139 107 31 86-33-107-31Z" fill="#f1d9a5" stroke="#998558" strokeWidth="1.5" />
-      <path d="m69 139 1 16 106 31 86-33v-16l-86 33Z" fill="#fcf6e6" stroke="#998558" strokeWidth="1.5" />
-      <path d="m56 110 105 31 99-38-105-31Z" fill="#2d7963" stroke="#235a4b" strokeWidth="1.5" />
-      <path d="m56 110 1 17 104 31 99-38v-17l-99 38Z" fill="#f2f6ef" stroke="#235a4b" strokeWidth="1.5" />
-      <path d="m57 110 104 31v17L57 127Z" fill="#235a4b" />
-      <path d="m115 112 26 8 54-20-26-8Z" stroke="#bce4d1" strokeWidth="1.5" />
-      <path d="m130 105 11 3m6 2 10 3" stroke="#bce4d1" strokeWidth="1.5" />
-      <path d="m216 43 2 9 9 2-9 2-2 9-2-9-9-2 9-2Z" fill="#9eb5a2" />
-      <path d="m80 68 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#c5a968" />
-      <circle cx="241" cy="191" r="4" fill="#c5a968" />
-      <rect x="88" y="34" width="66" height="27" rx="13.5" fill="#fffaf0" stroke="#d9d9c9" />
-      <text x="121" y="51.5" textAnchor="middle" fill="#42725f" fontFamily="monospace" fontSize="12">&lt;/&gt;</text>
-    </svg>
-    <span>MATERI RAPI. PIKIRAN JERNIH.</span>
-  </div>;
-}
-
 /* ───────────── Ringkasan kurikulum ───────────── */
 
 export function CurriculumView({ cid }: { cid: string }) {
   const c = findCurriculum(cid);
+  return c ? <CoursePage c={c} /> : <NotFound />;
+}
+
+function CoursePage({ c }: { c: Curriculum }) {
   const done = usePlaybook((s) => s.done);
-  useEffect(() => { window.scrollTo(0, 0); }, [cid]);
-  if (!c) return <NotFound />;
+  const place = usePlaybook((s) => s.recent[c.id]);
+  const tracks = studyTracks(c);
+  const current = tracks.find((g) => !g.archive && g.modules.some(({ module }) => module.id === place?.mid));
+  const [expanded, setExpanded] = useState<number[]>([current?.position ?? 0]);
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState('all');
+  useEffect(() => { window.scrollTo(0, 0); }, [c.id]);
   const d = curriculumDone(c, done);
   const total = learning(c).length;
-  const nTracks = tracksOf(c).length;
+  const study = tracks.filter((t) => !t.archive);
+  const nTracks = study.length;
+  const allOpen = study.every((t) => expanded.includes(t.position));
+  const term = query.trim().toLowerCase();
+  const visibleTracks = tracks.map((group) => ({ ...group,
+    finished: group.modules.filter(({ module }) => done[`${c.id}.${module.id}`]).length,
+    visibleModules: group.modules.filter(({ module: m }) => {
+    const isDone = !!done[`${c.id}.${m.id}`];
+    return `${m.title} ${m.summary} ${m.track ?? ''} ${m.code} ${group.phase}`.toLowerCase().includes(term)
+      && (status === 'all' || (!m.archive && (status === 'done' ? isDone : !isDone)));
+  }) })).filter((group) => group.visibleModules.length);
+  const matchCount = visibleTracks.reduce((count, group) => count + group.visibleModules.length, 0);
+  const filtered = !!term || status !== 'all';
+  const phases = new Map<string, typeof visibleTracks>();
+  for (const track of visibleTracks) {
+    if (!phases.has(track.phase)) phases.set(track.phase, []);
+    phases.get(track.phase)!.push(track);
+  }
+  function jumpTo(position: number) {
+    if (!filtered && !expanded.includes(position)) setExpanded([...expanded, position]);
+    requestAnimationFrame(() => {
+      const heading = document.getElementById(`track-${position}`);
+      heading?.scrollIntoView({ block: 'start' });
+      heading?.querySelector('button')?.focus({ preventScroll: true });
+    });
+  }
   const allQ = learning(c).flatMap((m) => collectQA(m.blocks));
   const qTotal = allQ.length;
   const mcqTotal = allQ.filter((q) => q.mcq).length;
 
   return (
     <CurriculumCtx.Provider value={c.id}>
-      <div className={`page hue-${c.hue}`}>
+      <div className={`page course-page hue-${c.hue}`}>
         <header className="page-head">
-          <p className="eyebrow">
-            <span className="mono-chip">{c.monogram}</span> Kurikulum
-            {nTracks > 1 ? ` · ${nTracks} track` : ''} · {total} modul
-          </p>
+          <div className="course-heading">
+            <p className="eyebrow">
+              <CourseIcon course={c} />
+              {subjects.find((s) => s.courses.includes(c))?.label}
+            </p>
+            <BookmarkButton course={c} />
+          </div>
           <h1>{c.title}</h1>
-          <p className="lede">{c.description}</p>
+          <p className="lede">{descriptions[c.id] ?? c.description}</p>
+          <div className="course-facts"><span><BookOpen size={15} />{total} modul belajar</span><span><Layers size={15} />{nTracks} track</span>{qTotal > 0 && <span><ClipboardList size={15} />{qTotal.toLocaleString('id-ID')} soal latihan</span>}</div>
+          <div className="course-completion"><span>{d} dari {total} modul selesai</span><strong>{Math.round(100 * d / Math.max(1, total))}%</strong></div>
           <Progress value={d} total={total} label="Progres kurikulum" />
-          {qTotal > 0 && (
-            <a className="practice-link" href={href.practice(c.id)}>
-              Latihan soal <span className="tnum">{qTotal}</span>
-              {mcqTotal > 0 && <span className="practice-link-sub">· {mcqTotal} pilihan ganda berskor</span>}
-              <span aria-hidden="true"> →</span>
-            </a>
-          )}
+          <div className="course-actions">
+            <CourseStart course={c} />
+            {qTotal > 0 && (
+              <a className="practice-link" href={href.practice(c.id)} title={`${mcqTotal} soal pilihan ganda`}>
+                <ClipboardList size={16} /> Latihan soal ({qTotal})
+              </a>
+            )}
+            {tracks.length > 1 && (
+              <label className="jump-track">
+                <List size={16} /> Pilih track
+                <select aria-label="Pilih track" value="" onChange={(e) => jumpTo(Number(e.target.value))}>
+                  <option value="" disabled>Pilih track</option>
+                  {Array.from(phases, ([phase, groups]) => {
+                    const options = groups.map((g) => <option key={g.position} value={g.position}>{g.title || 'Daftar modul'}</option>);
+                    return phase ? <optgroup key={phase} label={phase}>{options}</optgroup> : options;
+                  })}
+                </select>
+              </label>
+            )}
+          </div>
         </header>
 
-        {c.intro && <Blocks blocks={c.intro} />}
+        <details className="course-overview">
+          <summary>Tentang kurikulum{c.intro && ' & panduan belajar'}</summary>
+          <p>{c.description}</p>
+          {c.intro && <Blocks blocks={c.intro} />}
+        </details>
 
         {c.sources && c.sources.length > 0 && (
-          <p className="sources">
-            <span className="eyebrow">Sumber</span> {c.sources.join(' · ')}
-          </p>
+          <details className="course-sources">
+            <summary>Sumber materi ({c.sources.length})</summary>
+            <ul>{c.sources.map((source, i) => <li key={i}>{source}</li>)}</ul>
+          </details>
         )}
 
-        {groupByTrack(c).map((g) => {
-          const gd = g.modules.filter(({ module: m }) => done[`${c.id}.${m.id}`]).length;
-          const isArch = g.modules.every(({ module: m }) => m.archive);
+        <div className="course-layout">
+          <aside className="course-outline">
+            <h2>Peta belajar</h2>
+            <nav aria-label="Daftar track kurikulum">
+              {Array.from(phases, ([phase, groups]) => <Fragment key={phase}>
+                {phase && <strong className="outline-phase">{phase}</strong>}
+                {groups.map(({ position, title, modules, archive, finished }) => {
+                  const complete = !archive && finished === modules.length;
+                  return <button key={position} type="button" onClick={() => jumpTo(position)} aria-controls={`track-${position}`}>
+                    <span className={`outline-step${complete ? ' is-complete' : ''}`}>
+                      {archive ? <Archive size={14} /> : complete ? <CheckCircle2 size={14} /> : String(position + 1).padStart(2, '0')}
+                    </span>
+                    <span>{title || 'Daftar modul'}<small>{archive ? `${modules.length} dokumen` : `${finished}/${modules.length} modul selesai`}</small></span>
+                  </button>;
+                })}
+              </Fragment>)}
+            </nav>
+          </aside>
+          <div className="course-tracks">
+          <div className="course-section-title">
+            <h2>Materi pembelajaran</h2>
+            {!filtered && nTracks > 1 && <button type="button" onClick={() => setExpanded(allOpen ? [] : study.map((t) => t.position))}>
+              {allOpen ? 'Tutup semua' : 'Buka semua'}
+            </button>}
+          </div>
+          <div className="module-filters">
+            <label className="module-search"><Search size={17} aria-hidden="true" /><input type="search" aria-label="Cari modul dalam kurikulum" placeholder="Cari judul modul atau track..." value={query} onChange={(e) => setQuery(e.target.value)} />{query && <button type="button" aria-label="Hapus pencarian modul" onClick={() => setQuery('')}><X size={15} /></button>}</label>
+            <label className="module-status">Status belajar<select aria-label="Status modul" value={status} onChange={(e) => setStatus(e.target.value)}><option value="all">Semua modul</option><option value="pending">Belum selesai</option><option value="done">Selesai</option></select></label>
+          </div>
+          {filtered && <div className="module-results"><p role="status">{matchCount} modul ditemukan</p><button type="button" onClick={() => { setQuery(''); setStatus('all'); }}>Reset filter</button></div>}
+          {!visibleTracks.length && <div className="module-empty"><Search size={28} aria-hidden="true" /><h3>Belum ada modul yang cocok</h3><p>Coba kata kunci lain atau pilih status belajar yang berbeda.</p></div>}
+        {visibleTracks.map((g, index) => {
+          const i = g.position;
+          const open = filtered || expanded.includes(i);
+          const showPhase = g.phase && g.phase !== visibleTracks[index - 1]?.phase;
+          const questionCount = !g.archive && g.title && nTracks > 1 ? trackQ(g.modules) : 0;
           return (
-            <section key={g.title || 'modul'} className={`track ${isArch ? 'track-archive' : ''}`}>
+            <Fragment key={i}>
+            {showPhase && <div className="phase-label">{g.phase}</div>}
+            <section className={`track${g.archive ? ' track-archive' : ''}${open ? ' is-open' : ''}`}>
               <header className="track-head">
-                <h2>{g.title || 'Daftar modul'}</h2>
-                {g.summary && <p>{g.summary}</p>}
+                <span className="track-step">{g.archive ? <Archive size={16} /> : String(i + 1).padStart(2, '0')}</span>
+                <h2 id={`track-${i}`}>
+                  <button type="button" aria-controls={`lessons-${i}`} aria-expanded={open} aria-disabled={filtered}
+                    onClick={() => {
+                      if (!filtered) setExpanded(open ? expanded.filter((id) => id !== i) : [...expanded, i]);
+                    }}>
+                    {g.title || 'Daftar modul'}
+                    {!filtered && <ChevronDown size={18} aria-hidden="true" />}
+                  </button>
+                </h2>
                 <span className="track-n tnum">
-                  {isArch ? `${g.modules.length} dokumen` : `${gd}/${g.modules.length} selesai`}
+                  {g.archive ? `${g.modules.length} dokumen` : `${g.finished}/${g.modules.length} selesai`}
                 </span>
-                {!isArch && g.title && nTracks > 1 && trackQ(g.modules) > 0 && (
-                  <a className="track-practice" href={href.practice(c.id, trackScope(g.title))}>Latihan track ({trackQ(g.modules)} soal) →</a>
+                {open && g.summary && <p>{g.summary}</p>}
+                {open && questionCount > 0 && (
+                  <a className="track-practice" href={href.practice(c.id, trackScope(g.title))}>Latihan track ({questionCount} soal) →</a>
                 )}
               </header>
-              <ol className="m-list">
-                {g.modules.map(({ module: m }) => {
+              <ol className="m-list" hidden={!open} id={`lessons-${i}`}>
+                {g.visibleModules.map(({ module: m }) => {
                   const isDone = !!done[`${c.id}.${m.id}`];
                   const meta = moduleMeta(m);
                   return (
@@ -254,30 +204,36 @@ export function CurriculumView({ cid }: { cid: string }) {
                             </span>
                           ))}
                         </span>
-                        <span className="m-state">{isDone ? 'Selesai' : ''}</span>
+                        {!g.archive && <span className="m-state">{isDone ? <CheckCircle2 size={19} aria-label="Selesai" /> : <Circle size={19} aria-label="Belum selesai" />}</span>}
                       </a>
                     </li>
                   );
                 })}
               </ol>
             </section>
+            </Fragment>
           );
         })}
+          </div>
+        </div>
       </div>
     </CurriculumCtx.Provider>
   );
 }
 
-const trackQ = (mods: { module: import('../types').Module }[]) => mods.reduce((n, { module: m }) => n + collectQA(m.blocks).length, 0);
-
-/** Track belajar (tanpa track arsip). */
-function tracksOf(c: Curriculum) {
-  return (c.tracks ?? []).filter((t) => t.title !== 'Arsip Sumber');
+function CourseStart({ course }: { course: Curriculum }) {
+  const { complete, started, lesson, link } = useStudyTarget(course);
+  return <a className="btn-primary" href={link} title={lesson.title}>
+    {complete ? 'Ulas lagi' : started || lesson !== course.modules[0] ? 'Lanjutkan belajar' : 'Mulai belajar'}
+    <ArrowRight size={16} />
+  </a>;
 }
+
+const trackQ = (mods: { module: import('../types').Module }[]) => mods.reduce((n, { module: m }) => n + collectQA(m.blocks).length, 0);
 
 function LevelBadge({ level }: { level: 'Easy' | 'Med' | 'Hard' }) {
   const tone = level === 'Easy' ? 'low' : level === 'Med' ? 'mid' : 'high';
-  return <Badge tone={tone}>{level}</Badge>;
+  return <Badge tone={tone}>{{ Easy: 'Pemula', Med: 'Menengah', Hard: 'Lanjutan' }[level]}</Badge>;
 }
 
 /* ───────────── Modul ───────────── */
@@ -293,15 +249,14 @@ export function ModuleView({ cid, mid, focusId }: { cid: string; mid: string; fo
 
   useEffect(() => {
     if (!exists) return;
-    visit(realCid, realMid);
+    visit(realCid, realMid, hit?.module.archive);
     if (focusId) {
-      // beri waktu render, lalu minta blok Q&A membuka pertanyaan tujuan
       const frame = requestAnimationFrame(() => focusContent(focusId));
       return () => cancelAnimationFrame(frame);
     } else {
       window.scrollTo(0, 0);
     }
-  }, [realCid, realMid, exists, focusId]);
+  }, [realCid, realMid, exists, focusId, hit?.module.archive]);
 
   if (!hit) return <NotFound />;
   const { curriculum: c, module: m, index } = hit;
@@ -321,12 +276,14 @@ export function ModuleView({ cid, mid, focusId }: { cid: string; mid: string; fo
       <ModuleCtx.Provider value={m.id}>
       <article className={`page reader-page reading-${readingSize} hue-${c.hue}`}>
         <div className="reader-toolbar">
-          <a className="reader-back" href={href.curriculum(c.id)}><span aria-hidden="true">←</span> {c.short}</a>
+          <a className="reader-back" aria-label={`Kembali ke ${c.short}`} href={href.curriculum(c.id)}><ArrowLeft size={16} aria-hidden="true" /> <span>{c.short}</span></a>
           <div className="reader-controls">
+            <BookmarkButton course={c} lesson={m} />
             <label className="reading-select"><span aria-hidden="true">Aa</span><select aria-label="Ukuran teks materi" value={readingSize} onChange={(e) => setReadingSize(e.target.value as ReadingSize)}><option value="compact">Ringkas</option><option value="comfortable">Nyaman</option><option value="large">Besar</option></select></label>
-            <button type="button" className="focus-btn" aria-pressed={focusMode} onClick={toggleFocusMode}><span aria-hidden="true">{focusMode ? '⊞' : '⌗'}</span> {focusMode ? 'Keluar fokus' : 'Mode fokus'}</button>
+            <button type="button" className="focus-btn" aria-pressed={focusMode} onClick={toggleFocusMode}>{focusMode ? <Minimize size={15} /> : <Maximize size={15} />} {focusMode ? 'Keluar fokus' : 'Mode fokus'}</button>
           </div>
         </div>
+        <LessonSwitcher course={c} currentId={m.id} />
         <div className="reader-layout">
         <div className="reader-sheet">
         <header className="page-head">
@@ -335,7 +292,7 @@ export function ModuleView({ cid, mid, focusId }: { cid: string; mid: string; fo
               {c.monogram}
             </a>{' '}
             {c.short}
-            {m.track ? ` · ${m.track}` : ''} · {m.archive ? m.code : `Modul ${m.code} dari ${total}`}
+            {m.track ? ` · ${m.track}` : ''} · {m.archive ? m.code : `Modul ${index + 1} dari ${total}`}
           </p>
           <h1>{m.title}</h1>
           {lede && <p className="lede">{lede}</p>}
@@ -396,6 +353,56 @@ export function ModuleView({ cid, mid, focusId }: { cid: string; mid: string; fo
   );
 }
 
+function LessonSwitcher({ course, currentId }: { course: Curriculum; currentId: string }) {
+  const done = usePlaybook((s) => s.done);
+  const [query, setQuery] = useState('');
+  const current = course.modules.find((m) => m.id === currentId)!;
+  const group = course.modules.filter((m) => !!m.archive === !!current.archive);
+  const completed = group.filter((m) => done[`${course.id}.${m.id}`]).length;
+  const term = query.trim().toLowerCase();
+  const tracks = groupByTrack(course).filter((g) => !!g.modules[0]?.module.archive === !!current.archive);
+  const [selection, setSelection] = useState('');
+  const matches = tracks.filter((t) => !selection || t.title === selection).map((t) => ({
+    title: t.title,
+    lessons: t.modules.filter(({ module: m }) => `${m.title} ${t.title} ${m.code}`.toLowerCase().includes(term)),
+  })).filter((t) => t.lessons.length);
+  return <details className="lesson-switcher" onToggle={(e) => {
+    if (!e.currentTarget.open) return;
+    const list = e.currentTarget.querySelector('nav');
+    const active = list?.querySelector('a[aria-current]');
+    if (list && active) list.scrollTop += active.getBoundingClientRect().top - list.getBoundingClientRect().top - 54;
+  }}>
+    <summary><span className="lesson-switcher-icon"><List size={19} aria-hidden="true" /></span><span><strong>{current.archive ? 'Daftar dokumen sumber' : 'Daftar pelajaran'}</strong><small>{current.track || course.short} · {current.archive ? `${group.length} dokumen` : `${completed}/${group.length} modul selesai`}</small></span><span className="lesson-switcher-hint">Pindah materi</span><span className="chev" aria-hidden="true" /></summary>
+    <div className="lesson-switcher-body">
+      <div className="lesson-filters">
+        <label className="module-search">
+          <Search size={17} aria-hidden="true" />
+          <input type="search" aria-label="Cari pelajaran" placeholder="Cari pelajaran..." value={query} onChange={(e) => setQuery(e.target.value)} />
+          {query && <button type="button" aria-label="Hapus pencarian pelajaran" onClick={() => setQuery('')}><X size={15} /></button>}
+        </label>
+        {tracks.length > 1 && <select aria-label="Filter track pelajaran" value={selection} onChange={(e) => setSelection(e.target.value)}>
+          <option value="">Semua track</option>
+          {tracks.map((t) => <option key={t.title} value={t.title}>{t.title}</option>)}
+        </select>}
+      </div>
+      <nav key={`${selection}/${term}`} aria-label="Daftar pelajaran kurikulum">
+        {matches.map(({ title, lessons }) => <div key={title}>
+          <h3>{title}</h3>
+          <ol>{lessons.map(({ module: m }) => <li key={m.id}>
+            <a href={href.module(course.id, m.id)} aria-current={m.id === currentId ? 'page' : undefined}
+              onClick={(e) => { if (m.id === currentId) e.currentTarget.closest('details')?.removeAttribute('open'); }}>
+              <span className="lesson-number">{m.code}</span><span><strong>{m.title}</strong></span>
+              {m.id === currentId ? <span className="current-lesson">Sedang dibaca</span>
+                : done[`${course.id}.${m.id}`] ? <CheckCircle2 size={17} aria-label="Selesai" /> : <ArrowRight size={16} aria-hidden="true" />}
+            </a>
+          </li>)}</ol>
+        </div>)}
+      </nav>
+      {!matches.length && <p className="lesson-empty" role="status">Tidak ada pelajaran yang cocok. Coba kata kunci lain.</p>}
+    </div>
+  </details>;
+}
+
 function TableOfContents({ cid, mid, blocks }: { cid: string; mid: string; blocks: import('../types').Block[] }) {
   const sections = blocks.flatMap((b, i) => b.type === 'h' ? [{ id: `section-${i}`, title: plain(b.text), sub: b.level === 4 }] : []);
   const [active, setActive] = useState(sections[0]?.id ?? '');
@@ -410,9 +417,13 @@ function TableOfContents({ cid, mid, blocks }: { cid: string; mid: string; block
       const distance = Math.max(1, bounds.height - window.innerHeight + 90);
       setProgress(Math.min(100, Math.max(0, Math.round((90 - bounds.top) / distance * 100))));
       const headings = sheet.querySelectorAll<HTMLElement>('[id^="section-"]');
-      let current = headings[0]?.id ?? '';
-      headings.forEach((h) => { if (h.getBoundingClientRect().top <= 180) current = h.id; });
-      setActive(current);
+      let current: string | undefined;
+      for (const h of headings) {
+        if (h.getBoundingClientRect().top > 180) break;
+        current = h.id;
+      }
+      setActive(current ?? headings[0]?.id ?? '');
+      if (frame) rememberSection(cid, mid, current);
     };
     const onScroll = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); };
     window.addEventListener('scroll', onScroll, { passive: true });

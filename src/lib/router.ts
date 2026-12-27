@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react';
  * Routing berbasis hash, hanya memakai karakter aman (huruf, angka, titik, minus)
  * sehingga link langsung tetap bekerja di file lokal maupun saat di-hosting.
  *   ""               → beranda
+ *   "#kurikulum", "#latihan", "#tersimpan" → daftar kurikulum, pilihan latihan, dan materi tersimpan
  *   "#aws"           → ringkasan kurikulum
  *   "#aws.fondasi"   → modul
  *   "#latihan.java"                    → latihan semua soal kurikulum
@@ -11,9 +12,11 @@ import { useSyncExternalStore } from 'react';
  *   ".../kuis", ".../kartu", ".../q-<id>" → mode kuis, mode flashcard, atau flashcard di soal tertentu
  */
 export type PracticeMode = 'kuis' | 'kartu';
+export type LibraryView = 'kurikulum' | 'latihan' | 'tersimpan';
 
 export type Route =
   | { name: 'home' }
+  | { name: 'library'; view: LibraryView }
   | { name: 'curriculum'; cid: string }
   | { name: 'module'; cid: string; mid: string; focusId?: string }
   | { name: 'practice'; cid: string; scope: string; mode?: PracticeMode; focusId?: string };
@@ -26,6 +29,9 @@ export function parseRoute(hash: string): Route {
   catch { h = hash.replace(/^#/, ''); }
   if (!h) return { name: 'home' };
   const [target, focusId] = h.split('/');
+  if (target === 'kurikulum' || target === 'latihan' || target === 'tersimpan') {
+    return { name: 'library', view: target };
+  }
   if (target.startsWith(`${PRACTICE}.`)) {
     const [, cid = '', ...rest] = target.split('.');
     const scope = rest.join('.');
@@ -79,6 +85,7 @@ export function focusContent(id: string) {
 
 export const href = {
   home: () => '#',
+  library: (view: LibraryView) => `#${view}`,
   curriculum: (cid: string) => `#${cid}`,
   module: (cid: string, mid: string) => `#${cid}.${mid}`,
   section: (cid: string, mid: string, id: string) => `#${cid}.${mid}/${id}`,

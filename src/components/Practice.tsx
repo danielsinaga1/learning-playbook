@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { CourseIcon } from './CourseTools';
 import { findCurriculum } from '../data';
 import { Inline, plain } from '../lib/inline';
 import { practiceScope, scopeOptions, shuffled, type PracticeItem } from '../lib/practice';
@@ -48,12 +49,11 @@ export function PracticeView({ cid, scope, mode, focusId }: { cid: string; scope
       <div className={`page practice-page hue-${c.hue}`}>
         <header className="page-head practice-head">
           <p className="eyebrow">
-            <a href={href.curriculum(c.id)} className="mono-chip">{c.monogram}</a> {c.short} · Latihan
+            <a href={href.curriculum(c.id)} aria-label={c.short}><CourseIcon course={c} /></a> {c.short} · Latihan
           </p>
           <h1>{data.label}</h1>
           <p className="lede">
-            {items.length} soal{mcqItems.length ? ` · ${mcqItems.length} pilihan ganda` : ''}.{' '}
-            {mcqItems.length ? 'Kuis memberi skor; flashcard untuk mengulang jawaban.' : 'Balik kartu, lalu nilai: Paham atau Ulangi.'}
+            {mcqItems.length ? 'Kerjakan kuis untuk melihat skor atau gunakan flashcard untuk mengulang materi.' : 'Balik kartu, lalu pilih Paham atau Ulangi.'}
           </p>
           <div className="practice-bar">
             <div className="seg-control" role="group" aria-label="Mode latihan">

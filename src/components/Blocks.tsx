@@ -1,4 +1,5 @@
 import { useContext, useEffect, useId, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 import type { Block, BadgeTone, Cell, CodeLang, QAItem, Tone, VocabItem } from '../types';
 import { Inline } from '../lib/inline';
 import { highlight } from '../lib/highlight';
@@ -162,7 +163,7 @@ function ImageBlock({ src, alt, caption }: { src: string; alt: string; caption?:
     </button>
     {caption && <figcaption><Inline text={caption} /></figcaption>}
     <dialog ref={dialog} className="image-dialog" aria-label={alt} onClose={() => setOpen(false)} onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
-      {open && <><div className="image-dialog-head"><span>{alt}</span><button type="button" className="icon-btn" aria-label="Tutup gambar" onClick={() => dialog.current?.close()}>×</button></div><div className="image-dialog-body"><img src={src} alt={alt} /></div><a className="image-download" href={src} download>Unduh gambar ↓</a></>}
+      {open && <><div className="image-dialog-head"><span>{alt}</span><button type="button" className="icon-btn" aria-label="Tutup gambar" onClick={() => dialog.current?.close()}><X size={19} aria-hidden="true" /></button></div><div className="image-dialog-body"><img src={src} alt={alt} /></div><a className="image-download" href={src} download>Unduh gambar ↓</a></>}
     </dialog>
   </figure>;
 }

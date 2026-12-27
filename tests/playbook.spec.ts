@@ -447,6 +447,23 @@ test('ukuran teks, mode fokus, tema, dan tata letak tanpa luapan', async ({ page
   expect(errors).toEqual([]);
 });
 
+test('kode panjang di tabel patah di tempat wajar, tidak di tengah nama', async ({ page }) => {
+  await page.goto('/#java.spring-anotasi-boot4');
+  // Titik putus (<wbr>) tidak boleh mengubah teks yang terbaca atau tersalin.
+  const name = 'org.springframework.boot.persistence.autoconfigure.EntityScan';
+  await expect(page.locator('.b-table .ic').filter({ hasText: name })).toHaveText(name);
+  const cut = await page.locator('.b-table .ic').evaluateAll((codes) => codes.flatMap((code) => [...code.childNodes].flatMap((node) => {
+    if (node.nodeType !== Node.TEXT_NODE) return [];
+    return [...node.textContent!.matchAll(/\w+/g)].filter((word) => {
+      const range = document.createRange();
+      range.setStart(node, word.index);
+      range.setEnd(node, word.index + word[0].length);
+      return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1;
+    }).map((word) => word[0]);
+  })));
+  expect(cut).toEqual([]);
+});
+
 test('pencarian menuju pertanyaan, dapat dimuat ulang, dan ditutup dengan keyboard', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Cari materi', exact: true }).click();
@@ -495,6 +512,12 @@ test('sidebar ponsel membuka dan menutup setelah memilih materi', async ({ page 
   await expect(page.locator('.app')).toHaveClass(/drawer-open/);
   await page.locator('.rail-c-head a').filter({ hasText: 'Go' }).click();
   await expect(page).toHaveURL(/#go$/);
+  await expect(page.locator('.app')).not.toHaveClass(/drawer-open/);
+  // Tombol Kembali mengganti halaman; laci yang masih terbuka tidak boleh menutupinya.
+  await page.getByRole('button', { name: 'Buka menu', exact: true }).click();
+  await expect(page.locator('.app')).toHaveClass(/drawer-open/);
+  await page.goBack();
+  await expect(page.locator('.hero')).toBeVisible();
   await expect(page.locator('.app')).not.toHaveClass(/drawer-open/);
   await expect(page.getByRole('button', { name: 'Buka menu', exact: true })).toBeVisible();
 });

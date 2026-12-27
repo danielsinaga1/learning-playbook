@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Search, X } from 'lucide-react';
 import { curricula } from '../data';
 import { buildIndex, search, snippet, type SearchEntry } from '../lib/search';
 import { goTo, href, navigate } from '../lib/router';
@@ -61,7 +62,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
         onKeyDown={onKey}
       >
         <div className="search-field">
-          <span className="search-icon" aria-hidden="true" />
+          <Search size={19} aria-hidden="true" />
           <input
             ref={input}
             id="search-input"
@@ -79,7 +80,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
             aria-controls="search-results"
             aria-activedescendant={results[sel] ? `search-result-${sel}` : undefined}
           />
-          <button type="button" className="search-close" aria-label="Tutup pencarian" onClick={onClose}>×</button>
+          <button type="button" className="search-close" aria-label="Tutup pencarian" onClick={onClose}><X size={17} aria-hidden="true" /></button>
         </div>
         <ul className="search-results" id="search-results" role="listbox">
           {q && results.length === 0 && <li className="search-empty">Tidak ada hasil untuk “{q}”.</li>}

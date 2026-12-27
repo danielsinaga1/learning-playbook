@@ -18,7 +18,7 @@ try {
 
   function checkTarget(target, context) {
     const route = parseRoute(target);
-    if (route.name === 'home') return;
+    if (route.name === 'home' || route.name === 'library') return;
     const hit = route.name === 'module' ? findModule(route.cid, route.mid) : findCurriculum(route.cid);
     if (route.name === 'practice' && hit && route.scope && !route.scope.startsWith('track-') && !hit.modules.some((m) => m.id === route.scope)) {
       errors.push(`${context}: ${target}`);

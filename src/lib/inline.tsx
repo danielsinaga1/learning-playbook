@@ -10,6 +10,22 @@ export function Inline({ text }: { text: string }) {
   return <>{renderInline(text)}</>;
 }
 
+/**
+ * Kode panjang tanpa spasi diberi titik putus wajar: sebelum `.nama` dan `::`, sesudah `/ ( , = _`.
+ * Tanpa ini kolom tabel yang sempit memotongnya di tengah nama. <wbr> tidak ikut tersalin.
+ */
+function renderCode(code: string): ReactNode {
+  if (!/\S{25}/.test(code)) return code;
+  // Kode sebaris tidak pernah memuat baris baru (lihat TOKEN), jadi aman sebagai pemisah.
+  const parts = code.replace(/([/(,=_])(?=["'{$\w])|(?=\.[a-z_]|::\w)/gi, '$1\n').split('\n');
+  return parts.map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && <wbr />}
+      {part}
+    </Fragment>
+  ));
+}
+
 export function renderInline(text: string, linkify = true): ReactNode[] {
   const out: ReactNode[] = [];
   let last = 0;
@@ -38,7 +54,7 @@ export function renderInline(text: string, linkify = true): ReactNode[] {
     } else if (tok.startsWith('`')) {
       out.push(
         <code key={i++} className="ic">
-          {tok.slice(1, -1)}
+          {renderCode(tok.slice(1, -1))}
         </code>,
       );
     } else if (tok.startsWith('[')) {

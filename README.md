@@ -757,12 +757,46 @@ checklist yang bisa dicentang, mode hafalan
 kosakata, pencarian global (`Ctrl+K` / `/`, termasuk isi arsip), salin kode, highlight sintaks (Java, Go, TS/JS, Python,
 Dart, Rust, SQL, YAML, Docker, Terraform, GraphQL, dll.), tema terang/gelap, tampilan mobile. Progres disimpan di
 `localStorage` browser; tombol **Ekspor** / **Impor** di sidebar mengunduh dan memulihkan cadangan progres (modul selesai,
-status latihan, skor kuis, checklist) sebagai file JSON. Impor menggabungkan cadangan dengan progres yang ada, tanpa menghapus apa pun.
+status latihan, skor kuis, checklist, materi tersimpan, posisi baca terakhir) sebagai file JSON. Impor menggabungkan cadangan
+dengan progres yang ada, tanpa menghapus apa pun. **Reset progres** membiarkan materi tersimpan tetap ada.
 
-Tampilan ruang belajar menggunakan warna hijau tenang, kartu kurikulum, filter status belajar, dan pencarian kurikulum.
 Halaman materi memiliki daftar isi, penanda posisi membaca, ukuran teks Ringkas/Nyaman/Besar, mode fokus, serta pembesaran
 gambar. Ukuran teks dan mode fokus ikut disimpan di browser. Tautan daftar isi dan hasil pencarian soal menyimpan bagian
 tujuannya dalam URL, sehingga tetap bekerja saat dimuat ulang dan menggunakan tombol kembali/maju browser.
+
+### Tampilan LMS: Learning Workspace (27 Desember 2026)
+
+| Halaman | Alamat | Isi |
+|---|---|---|
+| **Beranda** | `#` | Tombol lanjut belajar, ringkasan progres pribadi, materi terakhir dibuka, statistik katalog, dan semua kurikulum |
+| **Kurikulum** | `#kurikulum` | Filter bidang dan status (semua, sedang dipelajari, belum dimulai, selesai), pencarian, tampilan kartu atau daftar |
+| **Latihan soal** | `#latihan` | Per kurikulum: jumlah soal, yang sudah dikerjakan, dan yang perlu diulang |
+| **Tersimpan** | `#tersimpan` | Kurikulum dan modul yang ditandai dengan ikon penanda |
+
+- Posisi baca diingat **per kurikulum**, sampai ke bagiannya. Setelah modul ditandai selesai, tombol lanjut mengarah ke modul
+  berikutnya yang belum selesai. Beranda, kartu, dan halaman kurikulum memakai aturan yang sama (`useStudyTarget` di
+  `src/lib/study.ts`). Halaman arsip tidak menggeser posisi baca.
+- Katalog, menu samping dan latihan memakai lima bidang yang sama, yaitu **Fondasi**, **Bahasa & backend**,
+  **Web & mobile**, **Sistem & infrastruktur**, serta **Karier & komunikasi**. Pencarian di katalog juga
+  menampilkan tautan langsung ke judul modul yang sesuai dengan bidang dan status kurikulum pilihan.
+- Ringkasan pribadi menghitung modul selesai, kurikulum aktif (belum tuntas), dan kurikulum tuntas dari progres perangkat.
+  Riwayat menampilkan posisi terakhir per kurikulum, dengan kurikulum terakhir dibuka di urutan pertama.
+- Halaman kurikulum membuka track terakhir yang dipelajari atau track pertama untuk pembaca baru.
+  Pilih judul track untuk membuka atau menutupnya. **Buka semua** menampilkan seluruh track belajar tanpa membuka arsip.
+  Peta belajar di desktop dan **Pilih track** di ponsel menuju bagian yang sama.
+- Tujuh kurikulum panjang dibagi menjadi tahap di `src/lib/learning-map.ts`. Di **English Learning → Dasar tata bahasa**,
+  buka **Grammar Dasar** untuk Parts of Speech, **Struktur Kalimat** untuk materi gabungan Phrase, Clause & Sentence
+  Structure, kemudian **Adjectives & Numbers** untuk Superlative Adjectives & Ordinal Numbers.
+- Navigasi hijau gelap, kartu materi, daftar isi, ukuran teks, mode fokus, dan tema gelap memakai gaya yang konsisten.
+  Tata letak diperiksa pada lebar 320, 390, 768, 1024, dan 1440 piksel.
+- Di dalam kurikulum, cari judul/ringkasan modul atau nama track, lalu filter **Selesai** atau **Belum selesai**.
+  Hasil tetap memakai nomor modul dan track asli; arsip hanya disertakan pada status **Semua modul**.
+- Di halaman baca, **Daftar pelajaran** menampilkan materi per track, dengan pencarian, pilihan track, penanda materi aktif dan status selesai.
+  Di ponsel, navigasi bawah menyediakan akses langsung ke Beranda, Kurikulum, Latihan, dan Tersimpan; tersembunyi saat mode fokus.
+- Sidebar bisa disembunyikan di layar lebar, dan menjadi laci di ponsel.
+- Nama kode yang panjang di tabel patah di tempat wajar (`org.springframework` lalu `.boot`), tidak lagi di tengah kata.
+- Font Plus Jakarta Sans dan ikon Lucide ikut dibundel, jadi aplikasi tidak lagi memanggil Google Fonts dan
+  `playbook.html` tampil sama tanpa internet.
 
 ### Halaman latihan: flashcard & kuis berskor (30 November 2026)
 
@@ -866,11 +900,14 @@ src/
     sql-normalisasi.ts, sql-lanjutan.ts    Enam modul teori SQL baru
     sql-practice-soal.json, sql-konsep.json   Diekspor dari labs/sql-practice (jangan diedit manual)
     spring-ai.ts, vertex-ai.ts   Track Spring AI (Java) dan Vertex AI (LLM); blok kodenya sama dengan labs/spring-ai dan labs/vertex-ai
-  assets/                 Dua slide asli Belajar_Hacktiv8 (WebP)
+  assets/                 Logo, ilustrasi beranda (SVG), dan dua slide asli Belajar_Hacktiv8 (WebP)
+  styles.css, reading.css, dashboard.css, lms.css   Dasar, halaman materi, katalog, dan tema Learning Workspace (urutan muat)
 public/media/             Gambar halaman & ilustrasi (greedy/, rag/, stanford/, coding-interview/, reactjs/, sql-notes/,
                           api-testing-ci/, api-testing-bdd/, microservices-patterns/), dirujuk sebagai media/...
-  components/             Blocks (renderer), Views, Practice (flashcard & kuis), Rail (sidebar), SearchDialog
-  lib/                    Router hash, store progres & skor kuis, kumpulan soal latihan, highlighter, indeks pencarian
+  components/             Blocks (renderer), Library (beranda, kurikulum, latihan, tersimpan), Views (kurikulum & modul),
+                          Practice (flashcard & kuis), CourseTools (ikon & penanda), Rail (sidebar), SearchDialog
+  lib/                    Router hash, store progres & skor kuis, tujuan belajar berikutnya (study.ts), kumpulan soal latihan,
+                          highlighter, indeks pencarian
 tools/docx-import/
   docx2blocks.py          .docx → bab & blok (heading, paragraf, list, tabel, kode, callout)
   pdf2blocks.py           .pdf → bab & blok (pdfplumber; tabel tanpa garis dibangun ulang dari posisi kata)

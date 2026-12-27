@@ -21,6 +21,7 @@ export function normalizeLink(input: string): string | undefined {
   if (value.startsWith('#')) {
     const route = parseRoute(value);
     if (route.name === 'home') return href.home();
+    if (route.name === 'library') return href.library(route.view);
     if (route.name === 'curriculum') {
       const c = findCurriculum(route.cid);
       return c ? href.curriculum(c.id) : undefined;

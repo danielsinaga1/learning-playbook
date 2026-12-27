@@ -7,6 +7,7 @@ export type ReadingSize = 'compact' | 'comfortable' | 'large';
 export interface QuizAnswer { ok: boolean; at: number }
 /** Ringkasan sesi kuis terakhir dan skor terbaik per cakupan latihan. */
 export interface QuizRun { score: number; total: number; at: number; bestPct: number }
+export interface ReadingPlace { mid: string; section?: string }
 
 export interface PlaybookState {
   /** Kunci "curriculumId.moduleId" untuk modul yang ditandai selesai. */
@@ -14,6 +15,10 @@ export interface PlaybookState {
   /** Status latihan per pertanyaan, kunci "curriculumId.qaId". */
   qa: Record<string, QAStatus>;
   last?: { cid: string; mid: string };
+  /** Modul dan bagian terakhir per kurikulum, di luar arsip. */
+  recent: Record<string, ReadingPlace>;
+  /** ID kurikulum atau curriculumId.moduleId yang disimpan untuk dibaca lagi. */
+  bookmarks: Record<string, true>;
   /** Butir checklist yang dicentang, kunci "curriculumId.checklistId.index". */
   checks: Record<string, true>;
   /** Jawaban kuis terakhir per soal, kunci "curriculumId.qaId". */
@@ -26,7 +31,7 @@ export interface PlaybookState {
 }
 
 const KEY = 'playbook:v1';
-const initial: PlaybookState = { done: {}, qa: {}, checks: {}, quiz: {}, quizRuns: {}, theme: 'system', readingSize: 'comfortable', focusMode: false };
+const initial: PlaybookState = { done: {}, recent: {}, bookmarks: {}, qa: {}, checks: {}, quiz: {}, quizRuns: {}, theme: 'system', readingSize: 'comfortable', focusMode: false };
 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
@@ -49,6 +54,16 @@ function cleanRuns(v: unknown): Record<string, QuizRun> {
 
 const onlyTrue = (v: unknown) => Object.fromEntries(Object.entries(isRecord(v) ? v : {}).filter(([, x]) => x === true)) as Record<string, true>;
 
+function cleanPlaces(value: unknown): Record<string, ReadingPlace> {
+  const places: Record<string, ReadingPlace> = {};
+  for (const [cid, place] of Object.entries(isRecord(value) ? value : {})) {
+    if (!/^[a-z0-9-]+$/.test(cid) || !isRecord(place) || typeof place.mid !== 'string') continue;
+    const section = typeof place.section === 'string' && /^section-\d+$/.test(place.section) ? place.section : undefined;
+    places[cid] = { mid: place.mid, section };
+  }
+  return places;
+}
+
 function load(): PlaybookState {
   try {
     const raw = localStorage.getItem(KEY);
@@ -56,6 +71,8 @@ function load(): PlaybookState {
     const parsed = JSON.parse(raw) as Partial<PlaybookState>;
     return migrate({ ...initial, ...parsed, done: parsed.done ?? {}, qa: parsed.qa ?? {}, checks: parsed.checks ?? {},
       quiz: cleanQuiz(parsed.quiz), quizRuns: cleanRuns(parsed.quizRuns),
+      bookmarks: onlyTrue(parsed.bookmarks),
+      recent: cleanPlaces(parsed.recent),
       readingSize: ['compact', 'comfortable', 'large'].includes(parsed.readingSize ?? '') ? parsed.readingSize! : initial.readingSize,
       focusMode: parsed.focusMode === true,
     });
@@ -78,7 +95,8 @@ function migrate(s: PlaybookState): PlaybookState {
       }),
     ) as Record<string, T>;
   const last = s.last ? { cid: RENAMED[s.last.cid] ?? s.last.cid, mid: aiMid(s.last.cid, s.last.mid) } : undefined;
-  return { ...s, done: fix(s.done, true), qa: fix(s.qa), checks: fix(s.checks), quiz: fix(s.quiz), last };
+  if (last && !s.recent[last.cid]) s.recent[last.cid] = { mid: last.mid };
+  return { ...s, done: fix(s.done, true), bookmarks: fix(s.bookmarks, true), qa: fix(s.qa), checks: fix(s.checks), quiz: fix(s.quiz), last };
 }
 
 let state: PlaybookState = load();
@@ -109,6 +127,15 @@ export function usePlaybook<T>(select: (s: PlaybookState) => T): T {
 }
 
 export const moduleKey = (cid: string, mid: string) => `${cid}.${mid}`;
+
+export function toggleBookmark(key: string) {
+  setState((s) => {
+    const bookmarks = { ...s.bookmarks };
+    if (bookmarks[key]) delete bookmarks[key];
+    else bookmarks[key] = true;
+    return { ...s, bookmarks };
+  });
+}
 
 export function toggleDone(cid: string, mid: string) {
   const k = moduleKey(cid, mid);
@@ -163,9 +190,22 @@ export function toggleCheck(key: string) {
   });
 }
 
-export function visit(cid: string, mid: string) {
-  if (state.last?.cid === cid && state.last?.mid === mid) return;
-  setState((s) => ({ ...s, last: { cid, mid } }));
+export function visit(cid: string, mid: string, archive = false) {
+  if (archive || (state.last?.cid === cid && state.last?.mid === mid)) return;
+  setState((s) => {
+    // Simpan kunjungan terbaru di akhir tanpa kehilangan posisi baca.
+    const recent = { ...s.recent };
+    const place = recent[cid];
+    delete recent[cid];
+    recent[cid] = place?.mid === mid ? place : { mid };
+    return { ...s, last: { cid, mid }, recent };
+  });
+}
+
+export function rememberSection(cid: string, mid: string, section?: string) {
+  const place = state.recent[cid];
+  if (place?.mid !== mid || place.section === section) return;
+  setState((s) => ({ ...s, recent: { ...s.recent, [cid]: { mid, section } } }));
 }
 
 export function setTheme(theme: ThemePref) {
@@ -181,15 +221,15 @@ export function toggleFocusMode() {
 }
 
 export function resetProgress() {
-  setState((s) => ({ ...initial, theme: s.theme, readingSize: s.readingSize, focusMode: s.focusMode }));
+  setState((s) => ({ ...initial, bookmarks: s.bookmarks, theme: s.theme, readingSize: s.readingSize, focusMode: s.focusMode }));
 }
 
 const EXPORT_FORMAT = 'backend-playbook-progress';
 
-/** Cadangan progres (modul selesai, status latihan, skor kuis, checklist) sebagai JSON; preferensi tampilan tidak ikut. */
+/** Cadangan progres (modul selesai, status latihan, skor kuis, checklist, penanda, posisi baca) sebagai JSON; preferensi tampilan tidak ikut. */
 export function exportProgress(): string {
-  const { done, qa, checks, quiz, quizRuns, last } = state;
-  return JSON.stringify({ format: EXPORT_FORMAT, version: 1, exportedAt: new Date().toISOString(), done, qa, checks, quiz, quizRuns, last }, null, 2);
+  const { done, bookmarks, recent, qa, checks, quiz, quizRuns, last } = state;
+  return JSON.stringify({ format: EXPORT_FORMAT, version: 1, exportedAt: new Date().toISOString(), done, bookmarks, recent, qa, checks, quiz, quizRuns, last }, null, 2);
 }
 
 
@@ -213,10 +253,12 @@ export function importProgress(text: string): { done: number; qa: number; checks
   const last = isRecord(data.last) && typeof data.last.cid === 'string' && typeof data.last.mid === 'string'
     ? { cid: data.last.cid, mid: data.last.mid }
     : undefined;
-  const incoming = migrate({ ...initial, done, qa, checks, quiz: cleanQuiz(data.quiz), quizRuns: cleanRuns(data.quizRuns), last });
+  const incoming = migrate({ ...initial, done, recent: cleanPlaces(data.recent), bookmarks: onlyTrue(data.bookmarks), qa, checks, quiz: cleanQuiz(data.quiz), quizRuns: cleanRuns(data.quizRuns), last });
   setState((s) => ({
     ...s,
     done: { ...s.done, ...incoming.done },
+    bookmarks: { ...s.bookmarks, ...incoming.bookmarks },
+    recent: { ...incoming.recent, ...s.recent },
     qa: { ...s.qa, ...incoming.qa },
     checks: { ...s.checks, ...incoming.checks },
     quiz: { ...s.quiz, ...incoming.quiz },

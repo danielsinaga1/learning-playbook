@@ -1,15 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
+import { BookOpen, Bookmark, ChartNoAxesColumn, ClipboardList, GraduationCap, LayoutGrid, X } from 'lucide-react';
+import { CourseIcon } from './CourseTools';
 import { curricula, findModule, groupByTrack, learning, resolveCid } from '../data';
 import { href, type Route } from '../lib/router';
 import { exportProgress, importProgress, resetProgress, usePlaybook } from '../lib/store';
 import { curriculumDone } from '../lib/stats';
+import { subjects } from '../lib/learning-map';
 
 const TOTAL = curricula.reduce((n, c) => n + learning(c).length, 0);
-const COUNT = Object.fromEntries(curricula.map((c) => [c.id, learning(c).length]));
 const GROUPS = Object.fromEntries(curricula.map((c) => [c.id, groupByTrack(c)]));
+const menu = [
+  { id: 'home', label: 'Beranda', icon: LayoutGrid },
+  { id: 'kurikulum', label: 'Kurikulum', icon: BookOpen },
+  { id: 'latihan', label: 'Latihan soal', icon: ClipboardList },
+  { id: 'tersimpan', label: 'Tersimpan', icon: Bookmark },
+] as const;
 
 export function Rail({ route, onNavigate, inactive }: { route: Route; onNavigate: () => void; inactive?: boolean }) {
   const done = usePlaybook((s) => s.done);
+  const saved = usePlaybook((s) => Object.keys(s.bookmarks).length);
+  const hasProgress = usePlaybook((s) => !!s.last || !!Object.keys(s.qa).length || !!Object.keys(s.checks).length || !!Object.keys(s.quizRuns).length);
   const [confirming, setConfirming] = useState(false);
   const [notice, setNotice] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
@@ -18,7 +28,8 @@ export function Rail({ route, onNavigate, inactive }: { route: Route; onNavigate
   const scroller = useRef<HTMLDivElement>(null);
   const doneTotal = curricula.reduce((n, c) => n + curriculumDone(c, done), 0);
 
-  const activeC = route.name === 'home' ? '' : (resolveCid(route.cid) ?? '');
+  const activeC = 'cid' in route ? resolveCid(route.cid) ?? '' : '';
+  const current = route.name === 'library' ? route.view : route.name === 'practice' ? 'latihan' : route.name;
   const activeM = route.name === 'module'
     ? (findModule(route.cid, route.mid)?.module.id ?? route.mid)
     : route.name === 'practice' && route.scope ? (findModule(route.cid, route.scope)?.module.id ?? '') : '';
@@ -28,7 +39,8 @@ export function Rail({ route, onNavigate, inactive }: { route: Route; onNavigate
   // Saat pindah halaman, buka kurikulum/track aktif dan pastikan item aktif terlihat.
   // Pindah kurikulum: tutup yang lain (akordeon) supaya sidebar tetap ringkas.
   useEffect(() => {
-    if (activeC) setOpenC({ [activeC]: true });
+    setOpenC(activeC ? { [activeC]: true } : {});
+    if (!activeC) scroller.current?.scrollTo(0, 0);
   }, [activeC]);
 
   useEffect(() => {
@@ -61,39 +73,27 @@ export function Rail({ route, onNavigate, inactive }: { route: Route; onNavigate
 
   return (
     <nav className="rail" id="playbook-navigation" aria-label="Navigasi playbook" inert={inactive}>
-      <button type="button" className="rail-close icon-btn" aria-label="Tutup menu navigasi" onClick={onNavigate}>×</button>
+      <button type="button" className="rail-close icon-btn" aria-label="Tutup menu navigasi" onClick={onNavigate}><X size={18} /></button>
       <a className="brand" href={href.home()} onClick={onNavigate}>
-        <span className="brand-mark" aria-hidden="true">
-          PB
-        </span>
-        <span>
-          <span className="brand-name">Backend Playbook</span>
-          <span className="brand-sub">
-            {curricula.length} kurikulum · {TOTAL} modul
-          </span>
-        </span>
+        <span className="brand-symbol"><GraduationCap size={23} aria-hidden="true" /></span>
+        <span className="brand-name">Playbook<span>LEARNING WORKSPACE</span></span>
       </a>
 
-      <a className={`rail-home ${route.name === 'home' ? 'is-active' : ''}`} href={href.home()} onClick={onNavigate} aria-current={route.name === 'home' ? 'page' : undefined}>
-        <span aria-hidden="true">⌂</span> Ruang belajar
-      </a>
-      <div className="rail-label">PERPUSTAKAAN MATERI</div>
-
-      <div className="rail-progress">
-        <div className="rail-progress-row">
-          <span>Progres total</span>
-          <span className="tnum">
-            {doneTotal}/{TOTAL} modul
-          </span>
-        </div>
-        <div className="bar" aria-hidden="true">
-          <span style={{ width: `${(doneTotal / TOTAL) * 100}%` }} />
-        </div>
+      <div className="rail-workspace-label">WORKSPACE</div>
+      <div className="rail-menu">
+        {menu.map(({ id, label, icon: Icon }) => (
+          <a key={id} href={id === 'home' ? href.home() : href.library(id)} onClick={onNavigate}
+            aria-current={current === id ? 'page' : undefined}>
+            <Icon size={19} aria-hidden="true" /> {label}
+            {id === 'tersimpan' && saved > 0 && <span>{saved}</span>}
+          </a>
+        ))}
       </div>
-
+      <div className="rail-label">Daftar kurikulum</div>
       <div className="rail-scroll" ref={scroller}>
-        {curricula.map((c) => {
-          const d = curriculumDone(c, done);
+        {subjects.map((subject) => <div className="rail-subject" key={subject.id}>
+          <div className="rail-subject-title">{subject.label}</div>
+          {subject.courses.map((c) => {
           const expanded = openC[c.id] ?? false;
           const groups = GROUPS[c.id];
           const multi = groups.length > 1;
@@ -109,11 +109,8 @@ export function Rail({ route, onNavigate, inactive }: { route: Route; onNavigate
                   }}
                   aria-current={isHere ? 'page' : undefined}
                 >
-                  <span className="mono-chip">{c.monogram}</span>
+                  <CourseIcon course={c} />
                   <span className="rail-c-title">{c.short}</span>
-                  <span className="rail-c-count tnum">
-                    {d}/{COUNT[c.id]}
-                  </span>
                 </a>
                 <button
                   type="button"
@@ -175,11 +172,20 @@ export function Rail({ route, onNavigate, inactive }: { route: Route; onNavigate
                 })}
             </section>
           );
-        })}
+          })}
+        </div>)}
       </div>
 
       <div className="rail-foot">
-        <span className="rail-foot-note"><span aria-hidden="true" /> Progres tersimpan di browser ini</span>
+        <div className="rail-progress-row">
+          <ChartNoAxesColumn size={18} aria-hidden="true" />
+          Progres belajar
+          <strong>{(100 * doneTotal / TOTAL).toLocaleString('id-ID', { maximumFractionDigits: 1 })}%</strong>
+        </div>
+        <div className="bar" role="progressbar" aria-label="Progres seluruh materi" aria-valuenow={doneTotal} aria-valuemin={0} aria-valuemax={TOTAL}>
+          <span style={{ width: `${(doneTotal / TOTAL) * 100}%` }} />
+        </div>
+        <p className="rail-foot-note">{doneTotal} dari {TOTAL.toLocaleString('id-ID')} modul selesai</p>
         {confirming ? (
           <div className="confirm">
             <span>Hapus semua progres?</span>
@@ -205,7 +211,7 @@ export function Rail({ route, onNavigate, inactive }: { route: Route; onNavigate
             <button type="button" className="btn-link" onClick={() => fileInput.current?.click()}>
               Impor
             </button>
-            <button type="button" className="btn-link" onClick={() => setConfirming(true)} disabled={!doneTotal}>
+            <button type="button" className="btn-link" onClick={() => setConfirming(true)} disabled={!doneTotal && !hasProgress}>
               Reset progres
             </button>
           </div>
