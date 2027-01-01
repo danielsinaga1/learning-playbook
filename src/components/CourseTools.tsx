@@ -1,4 +1,5 @@
 import {
+  Landmark,
   Blocks, Bookmark, Bot, Boxes, Braces, Cloud, CodeXml, Coffee, Cog, Database,
   Feather, FileCode2, GitBranch, Globe, Languages, Layers, MessagesSquare, Network,
   Route, ShieldCheck, Smartphone, Terminal, Wind, type LucideIcon,
@@ -7,6 +8,7 @@ import { moduleKey, toggleBookmark, usePlaybook } from '../lib/store';
 import type { Curriculum, Module } from '../types';
 
 const icons: Record<string, LucideIcon> = {
+  finance: Landmark,
   jalur: Route, tools: GitBranch, web: ShieldCheck, java: Coffee, go: Wind,
   js: Braces, python: Terminal, rust: Cog, cpp: CodeXml, kotlin: Blocks,
   csharp: Boxes, php: FileCode2, flutter: Smartphone, swift: Feather,
@@ -22,7 +24,9 @@ export function CourseIcon({ course }: { course: Curriculum }) {
 export function BookmarkButton({ course, lesson }: { course: Curriculum; lesson?: Module }) {
   const key = lesson ? moduleKey(course.id, lesson.id) : course.id;
   const saved = usePlaybook((s) => !!s.bookmarks[key]);
-  const label = `${saved ? 'Hapus dari tersimpan' : 'Simpan'} ${lesson ? 'modul' : 'kurikulum'} ${lesson?.title ?? course.short}`;
+  const label = course.language === 'en'
+    ? `${saved ? 'Remove bookmark for' : 'Bookmark'} ${lesson?.title ?? course.short}`
+    : `${saved ? 'Hapus dari tersimpan' : 'Simpan'} ${lesson ? 'modul' : 'kurikulum'} ${lesson?.title ?? course.short}`;
   return (
     <button type="button" className="bookmark-btn" title={label} aria-label={label}
       aria-pressed={saved} onClick={() => toggleBookmark(key)}>

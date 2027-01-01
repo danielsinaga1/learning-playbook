@@ -147,6 +147,8 @@ function BlockView({ block: b, anchorId }: { block: Block; anchorId?: string }) 
 }
 
 function ImageBlock({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
+  const cid = useContext(CurriculumCtx);
+  const en = usePlaybook((s) => cid === 'finance' && s.financeLanguage === 'en');
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -157,13 +159,13 @@ function ImageBlock({ src, alt, caption }: { src: string; alt: string; caption?:
     return () => { document.body.style.overflow = previous; };
   }, [open]);
   return <figure className="figure">
-    <button type="button" className="figure-open" aria-label={`Perbesar gambar: ${alt}`} onClick={() => setOpen(true)}>
+    <button type="button" className="figure-open" aria-label={en ? `Enlarge image · ${alt}` : `Perbesar gambar: ${alt}`} onClick={() => setOpen(true)}>
       <img src={src} alt={alt} loading="lazy" />
-      <span className="figure-zoom" aria-hidden="true">⤢ Perbesar</span>
+      <span className="figure-zoom" aria-hidden="true">⤢ {en ? 'Enlarge' : 'Perbesar'}</span>
     </button>
     {caption && <figcaption><Inline text={caption} /></figcaption>}
     <dialog ref={dialog} className="image-dialog" aria-label={alt} onClose={() => setOpen(false)} onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
-      {open && <><div className="image-dialog-head"><span>{alt}</span><button type="button" className="icon-btn" aria-label="Tutup gambar" onClick={() => dialog.current?.close()}><X size={19} aria-hidden="true" /></button></div><div className="image-dialog-body"><img src={src} alt={alt} /></div><a className="image-download" href={src} download>Unduh gambar ↓</a></>}
+      {open && <><div className="image-dialog-head"><span>{alt}</span><button type="button" className="icon-btn" aria-label={en ? 'Close image' : 'Tutup gambar'} onClick={() => dialog.current?.close()}><X size={19} aria-hidden="true" /></button></div><div className="image-dialog-body"><img src={src} alt={alt} /></div><a className="image-download" href={src} download>{en ? 'Download image' : 'Unduh gambar'} ↓</a></>}
     </dialog>
   </figure>;
 }
@@ -368,6 +370,7 @@ function Tabs({ tabs }: { tabs: { label: string; blocks: Block[] }[] }) {
  */
 function PracticeCard({ items }: { items: QAItem[] }) {
   const cid = useContext(CurriculumCtx);
+  const en = usePlaybook((s) => cid === 'finance' && s.financeLanguage === 'en');
   const mid = useContext(ModuleCtx);
   const qa = usePlaybook((s) => s.qa);
   const quiz = usePlaybook((s) => s.quiz);
@@ -380,15 +383,17 @@ function PracticeCard({ items }: { items: QAItem[] }) {
   const right = answered.filter((q) => quiz[key(q.id)]!.ok).length;
   const pct = (n: number) => `${(n / items.length) * 100}%`;
   return (
-    <section className="practice-card" aria-label={`Latihan ${items.length} soal`}>
+    <section className="practice-card" aria-label={en ? `${items.length} practice questions` : `Latihan ${items.length} soal`}>
       <div className="pc-top">
         <span className="pc-icon" aria-hidden="true">?</span>
         <div className="pc-text">
-          <strong>{items.length} soal latihan{mcq.length ? ` · ${mcq.length} pilihan ganda` : ''}</strong>
-          <span>
+          <strong>{en ? `${items.length} practice questions · ${mcq.length} multiple choice` : <>{items.length} soal latihan{mcq.length ? ` · ${mcq.length} pilihan ganda` : ''}</>}</strong>
+          {en ? <span>
+            {known} known · {review} to review · {items.length - known - review} unrated · {answered.length ? `${right}/${answered.length} correct` : 'quiz not started'}
+          </span> : <span>
             {known} paham · {review} ulangi · {items.length - known - review} belum dinilai
             {mcq.length ? ` · kuis: ${answered.length ? `${right}/${answered.length} benar` : 'belum dikerjakan'}` : ''}
-          </span>
+          </span>}
         </div>
       </div>
       <div className="qa-meter" aria-hidden="true">
@@ -396,8 +401,8 @@ function PracticeCard({ items }: { items: QAItem[] }) {
         <span className="seg seg-review" style={{ width: pct(review) }} />
       </div>
       <div className="pc-actions">
-        {mcq.length > 0 && <a className="btn-primary" href={href.practice(cid, mid, 'kuis')}>Kerjakan kuis</a>}
-        <a className={mcq.length ? 'btn-ghost' : 'btn-primary'} href={href.practice(cid, mid, `q-${items[0].id}`)}>Buka flashcard</a>
+        {mcq.length > 0 && <a className="btn-primary" href={href.practice(cid, mid, 'kuis')}>{en ? 'Take quiz' : 'Kerjakan kuis'}</a>}
+        <a className={mcq.length ? 'btn-ghost' : 'btn-primary'} href={href.practice(cid, mid, `q-${items[0].id}`)}>{en ? 'Open flashcards' : 'Buka flashcard'}</a>
       </div>
     </section>
   );

@@ -117,10 +117,13 @@ export interface Module {
 export interface Track {
   title: string;
   summary?: string;
+  /** Judul asal untuk mempertahankan tautan dan skor latihan saat bahasa berganti. */
+  practiceTitle?: string;
 }
 
 export interface Curriculum {
   id: string;
+  language?: 'id' | 'en';
   title: string;
   /** Label pendek untuk sidebar & breadcrumb. */
   short: string;

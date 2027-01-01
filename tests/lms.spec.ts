@@ -3,10 +3,12 @@ import { expect, test } from '@playwright/test';
 test('bidang konsisten, pencarian judul membuka modul dan track terakhir dipulihkan', async ({ page }) => {
   await page.goto('/#kurikulum');
   const groups = page.locator('.subject-heading h2');
-  await expect(groups).toHaveCount(5);
+  await expect(groups).toHaveCount(6);
+  await expect(groups.last()).toHaveText('Ekonomi & keuangan');
   expect(await groups.allTextContents()).toEqual(await page.locator('.rail-subject-title').allTextContents());
   const links = await page.locator('.c-card h3 a').evaluateAll((all) => all.map((a) => a.getAttribute('href')));
-  expect(new Set(links).size).toBe(22);
+  expect(new Set(links).size).toBe(23);
+  expect(links).toContain('#finance');
   await page.getByRole('searchbox', { name: 'Cari kurikulum', exact: true }).fill('Phrase, Clause');
   await page.locator('.catalog-matches a').filter({ hasText: 'Phrase, Clause & Sentence Structure' }).click();
   await expect(page).toHaveURL(/#english.english-sentence-structure$/);
@@ -49,7 +51,7 @@ test('filter bidang bekerja bersama pencarian, status, dan reset filter', async 
   await page.getByRole('button', { name: 'Hapus filter', exact: true }).click();
   await expect(categories.getByRole('button', { name: 'Semua bidang', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('searchbox', { name: 'Cari kurikulum', exact: true })).toHaveValue('');
-  await expect(page.locator('.c-card')).toHaveCount(22);
+  await expect(page.locator('.c-card')).toHaveCount(23);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

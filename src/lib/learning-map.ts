@@ -8,6 +8,7 @@ const fields = [
   { id: 'apps', label: 'Web & mobile', ids: ['js', 'kotlin', 'flutter', 'swift'] },
   { id: 'systems', label: 'Sistem & infrastruktur', ids: ['sql', 'distributed', 'lld', 'devops', 'testing', 'llm'] },
   { id: 'career', label: 'Karier & komunikasi', ids: ['interview', 'english'] },
+  { id: 'finance', label: 'Ekonomi & keuangan', ids: ['finance'] },
 ];
 
 // Kurikulum baru tetap bisa ditemukan sebelum bidangnya ditentukan.

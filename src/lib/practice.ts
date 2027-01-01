@@ -27,16 +27,19 @@ export function collectQA(blocks: Block[], out: QAItem[] = []): QAItem[] {
 export const slug = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-export const trackScope = (title: string) => `track-${slug(title)}`;
+export const trackScope = (title: string, c?: Curriculum) =>
+  `track-${slug(c?.tracks?.find((t) => t.title === title)?.practiceTitle ?? title)}`;
+
+const allQuestions = (c: Curriculum) => c.language === 'en' ? `All ${c.short} questions` : `Semua soal ${c.short}`;
 
 const itemsOf = (modules: Module[]): PracticeItem[] =>
   modules.flatMap((module) => collectQA(module.blocks).map((item) => ({ item, module })));
 
 /** Cakupan latihan: '' = semua modul belajar, 'track-…' = satu track, selain itu ID modul. */
 export function practiceScope(c: Curriculum, scope: string): PracticeScope | undefined {
-  if (!scope) return { key: '', label: `Semua soal ${c.short}`, kind: 'all', items: itemsOf(c.modules.filter((m) => !m.archive)) };
+  if (!scope) return { key: '', label: allQuestions(c), kind: 'all', items: itemsOf(c.modules.filter((m) => !m.archive)) };
   if (scope.startsWith('track-')) {
-    const title = (c.tracks ?? []).map((t) => t.title).find((t) => trackScope(t) === scope);
+    const title = (c.tracks ?? []).map((t) => t.title).find((t) => trackScope(t, c) === scope);
     if (!title) return undefined;
     return { key: scope, label: title, kind: 'track', items: itemsOf(c.modules.filter((m) => m.track === title)) };
   }
@@ -49,10 +52,10 @@ export function practiceScope(c: Curriculum, scope: string): PracticeScope | und
 export function scopeOptions(c: Curriculum): { key: string; label: string; count: number }[] {
   const out: { key: string; label: string; count: number }[] = [];
   const all = itemsOf(c.modules.filter((m) => !m.archive)).length;
-  if (all) out.push({ key: '', label: `Semua soal ${c.short}`, count: all });
+  if (all) out.push({ key: '', label: allQuestions(c), count: all });
   for (const t of c.tracks ?? []) {
     const n = itemsOf(c.modules.filter((m) => m.track === t.title)).length;
-    if (n) out.push({ key: trackScope(t.title), label: `Track: ${t.title}`, count: n });
+    if (n) out.push({ key: trackScope(t.title, c), label: `Track: ${t.title}`, count: n });
   }
   for (const m of c.modules) {
     const n = collectQA(m.blocks).length;

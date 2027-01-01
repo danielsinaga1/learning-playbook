@@ -16,6 +16,7 @@ const LIBRARY_TITLE = { kurikulum: 'Kurikulum', latihan: 'Latihan soal', tersimp
 
 export default function App() {
   const route = useRoute();
+  const language = usePlaybook((s) => s.financeLanguage);
   const theme = usePlaybook((s) => s.theme);
   const focusMode = usePlaybook((s) => s.focusMode);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -125,16 +126,16 @@ export default function App() {
   useEffect(() => {
     let t = 'Backend Playbook';
     if (route.name === 'library') t = `${LIBRARY_TITLE[route.view]} · Backend Playbook`;
-    if (route.name === 'curriculum') t = `${findCurriculum(route.cid)?.short ?? 'Kurikulum'} · Backend Playbook`;
-    if (route.name === 'module') t = `${findModule(route.cid, route.mid)?.module.title ?? 'Modul'} · Backend Playbook`;
+    if (route.name === 'curriculum') t = `${findCurriculum(route.cid, language)?.short ?? 'Kurikulum'} · Backend Playbook`;
+    if (route.name === 'module') t = `${findModule(route.cid, route.mid, language)?.module.title ?? 'Modul'} · Backend Playbook`;
     if (route.name === 'practice') {
-      const c = findCurriculum(route.cid);
-      t = `Latihan · ${(c && practiceScope(c, route.scope)?.label) ?? 'Soal'} · Backend Playbook`;
+      const c = findCurriculum(route.cid, language);
+      t = `${c?.language === 'en' ? 'Practice' : 'Latihan'} · ${(c && practiceScope(c, route.scope)?.label) ?? 'Soal'} · Backend Playbook`;
     }
     document.title = t;
-  }, [route]);
+  }, [route, language]);
 
-  const crumbs = breadcrumbs(route);
+  const crumbs = breadcrumbs(route, language);
   const ThemeIcon = { system: Monitor, light: Sun, dark: Moon }[theme] ?? Monitor;
   const sidebarHidden = !mobile && collapsed;
 
@@ -206,19 +207,19 @@ export default function App() {
   );
 }
 
-function breadcrumbs(route: ReturnType<typeof useRoute>) {
+function breadcrumbs(route: ReturnType<typeof useRoute>, language: 'id' | 'en') {
   const out: { label: string; href?: string }[] = [{ label: 'Beranda', href: href.home() }];
   if (route.name === 'home') return out;
   if (route.name === 'library') return [...out, { label: LIBRARY_TITLE[route.view] }];
-  const c = findCurriculum(route.cid);
+  const c = findCurriculum(route.cid, language);
   if (c) out.push({ label: c.short, href: href.curriculum(c.id) });
   if (route.name === 'module') {
-    const m = findModule(route.cid, route.mid);
+    const m = findModule(route.cid, route.mid, language);
     if (m) out.push({ label: `${m.module.code} · ${m.module.title}` });
   }
   if (route.name === 'practice' && c) {
     const scope = practiceScope(c, route.scope);
-    out.push({ label: 'Latihan soal', href: href.practice(c.id) });
+    out.push({ label: c.language === 'en' ? 'Practice' : 'Latihan soal', href: href.practice(c.id) });
     if (scope && scope.kind !== 'all') out.push({ label: scope.label });
   }
   return out;

@@ -5,6 +5,7 @@ dan tiap dokumen sumber menjadi **track** (submodul) di dalam kurikulumnya.
 
 | Kurikulum | Track | Sumber |
 |---|---|---|
+| **Dasar Keuangan** | 8 bab dan 16 soal dalam bahasa Indonesia dan Inggris. Buka `#finance` untuk membandingkan 86 halaman, mencari teks dalam kedua bahasa, atau membuka halaman PDF asli. | [Basics of Finance](Basic_of_finance.pdf), Corvinus University of Budapest (2018) |
 | **Jalur Belajar** | Mulai di Sini · Fondasi Pemrograman & Ilmu Komputer · Jalur Utama 12 Bulan · Jalur per Tujuan | Rekomendasi tulisan tangan yang menautkan modul di semua kurikulum |
 | **Git & Shell** | Git · Shell & Terminal | Pro Git, dokumentasi git-scm.com, GNU Bash Manual, GitHub Docs |
 | **Web & Keamanan** | Internet & HTTP · Keamanan Aplikasi | MDN, OWASP Top 10:2025 & Cheat Sheet Series, RFC HTTP, web.dev |

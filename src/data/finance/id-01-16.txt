@@ -1,0 +1,270 @@
+@@ 1
+Universitas Corvinus Budapest
+# Dasar-Dasar Keuangan
+Budapest, 2018.
+Istilah pada ilustrasi sampul (kata yang berulang ditampilkan satu kali)
+Perpajakan · Uang · Neraca pembayaran · Valuta asing · Efek · Perbankan · Akuntansi · Keuangan publik
+Pinjaman · Konvertibilitas · Utang publik · Hipotek · Risiko · Gagal bayar · Likuiditas · Defisit · Apresiasi · Tabungan · Kliring · Dolar · Simpanan · Pembayaran · Emas · Bursa efek · Suku bunga · Kredit · Pesanan berbatas harga · Saham · Defisit publik · Klaim · Cadangan · Transaksi berjalan · Wesel dagang · Barang publik · Obligasi · Surplus · Bank sentral · Akun modal · Depresiasi · Kewajiban · Utang · Pesanan pasar · Investasi · Belanja publik · Derivatif · Neraca finansial · Penerimaan publik
+
+@@ 2
+# Universitas Corvinus Budapest
+Departemen Keuangan
+# Dasar-Dasar Keuangan
+## Penulis
+Gábor Kürthy (Bab 1 dan Bab 2)
+József Varga (Bab 3)
+Tamás Pesuth (Bab 4)
+Ágnes Vidovics-Dancs (Bagian 5.1–5.3)
+Ildikó Gelányi (Bagian 5.4)
+Géza Sebestyén (Bagian 5.5)
+Eszter Boros (Bab 6)
+Gábor Sztanó (Bab 7)
+Erzsébet Varga (Bab 8)
+## Penyunting
+Gábor Kürthy
+## Penelaah
+Ágnes Vidovics-Dancs (Bab 1)
+György Surányi (Bab 2)
+Gábor Kürthy (Bab 3, 4, 5, 6, 7, 8)
+Budapest, 2018.
+ISBN 978-963-503-743-8
+
+@@ 3
+# Daftar isi
+Bab 1 · Pengantar teknis — 4
+Bab 2 · Uang dan perbankan dari sudut pandang sejarah dan teori — 7
+2.1 Uang dalam sejarah dan teori — 7
+2.2 Produksi uang dan penciptaan uang — 9
+2.3 Uang fiat — 18
+2.4 Sistem moneter modern — 24
+Daftar pustaka — 32
+Bab 3 · Kegiatan perbankan — 33
+3.1 Kegiatan pasif bank — 33
+3.2 Kegiatan aktif bank — 36
+Bab 4 · Risiko dan regulasi perbankan — 39
+4.1 Intermediasi keuangan — 39
+4.2 Peran bank dan berbagai jenis perbankan — 39
+4.3 Risiko yang dihadapi bank — 40
+4.4 Regulasi perbankan — 43
+Daftar pustaka — 47
+Bab 5 · Pasar efek — 48
+5.1 Istilah dasar — 48
+5.2 Pasar obligasi — 49
+5.3 Peringkat kredit — 50
+5.4 Bursa efek — 52
+5.5 Derivatif — 57
+Daftar pustaka — 61
+Bab 6 · Neraca pembayaran — 62
+6.1 Tujuan neraca pembayaran — 62
+6.2 Definisi dan prinsip dasar — 63
+6.3 Menyusun neraca pembayaran langkah demi langkah — 65
+6.4 Catatan penutup — 70
+Daftar pustaka — 71
+Bab 7 · Pasar valuta asing — 72
+7.1 Pengantar pasar valuta asing — 72
+7.2 Pasar valuta asing, permintaan dan penawaran — 73
+7.3 Teori nilai tukar — 74
+7.4 Sistem nilai tukar — 75
+Bab 8 · Keuangan publik dan perpajakan — 79
+8.1 Fungsi ekonomi pemerintah — 79
+8.2 Penerimaan pemerintah — 82
+
+@@ 4
+# Bab 1 · Pengantar teknis
+Untuk memahami keuangan dengan baik, kita perlu menguasai definisi dan teknik dasar akuntansi. Agar dapat mengikuti bab-bab selanjutnya, kami menyarankan pembaca mempelajari beberapa halaman berikut dengan saksama.
+Neraca adalah laporan keuangan yang menggambarkan kekayaan pelaku ekonomi (rumah tangga, perusahaan, bank, lembaga yang dibiayai anggaran, dan sebagainya) dari dua sisi. Aset dicantumkan di sebelah kiri atau sisi aset. Sumber pembiayaan aset dicantumkan di sebelah kanan atau sisi kewajiban dan ekuitas. Neraca selalu seimbang sehingga berlaku persamaan berikut.
+= ASET = KEWAJIBAN + EKUITAS
+Saat menyusun neraca, kita mencatat aset lebih dahulu, kemudian kewajiban. Ekuitas pemegang saham selalu merupakan nilai sisa, yaitu selisih antara aset dan kewajiban. Ekuitas perusahaan atau bank sering disebut modal, istilah yang bisa menimbulkan salah pengertian. Dalam konteks ini, modal bukanlah setumpuk uang tunai yang siap diinvestasikan. Modal hanyalah pos perhitungan yang menunjukkan berapa yang tersisa seandainya seluruh utang perusahaan dilunasi. Nilai buku modal yang negatif berarti perusahaan tidak solven dalam jangka panjang, yaitu tidak mampu melunasi seluruh kewajibannya.
+## Contoh neraca perusahaan
+Perusahaan “ABC” memiliki aset senilai EUR 57.000 yang sebagian dibiayai oleh kewajiban jangka panjang dan jangka pendek. Kewajiban jangka panjang (tidak lancar), seperti obligasi yang diterbitkan atau pinjaman hipotek, jatuh tempo lebih dari 12 bulan lagi. Kewajiban jangka pendek (lancar), seperti tagihan atau pajak yang harus dibayar, jatuh tempo dalam 12 bulan.
+## Neraca perusahaan ABC per 31 Desember 2017
+|Aset|EUR|Kewajiban dan ekuitas|EUR
+|Tanah|25.000|Kewajiban jangka panjang|15.000
+|Mesin|20.000|Kewajiban jangka pendek|3.000
+|Persediaan|4.000|Ekuitas|39.000
+|Perlengkapan|6.000||
+|Kas|2.000||
+|Total aset|57.000|Total kewajiban dan ekuitas|57.000
+Peristiwa ekonomi dapat mengubah neraca melalui empat cara.
+• Kedua sisi bertambah dalam jumlah yang sama.
+• Kedua sisi berkurang dalam jumlah yang sama.
+• Komposisi sisi aset berubah. Sebagian aset bertambah dan sebagian lainnya berkurang.
+• Komposisi sisi kewajiban dan ekuitas berubah. Sebagian pos kewajiban atau ekuitas bertambah dan sebagian lainnya berkurang.
+
+@@ 5
+Contoh berikut membantu kita memahami penjelasan di atas.
+## Contoh pembukuan
+Pada bulan pertama tahun 2018, perusahaan ABC mengalami peristiwa berikut.
+• Perusahaan membeli persediaan senilai EUR 1.000 dan berjanji membayar pemasok dalam 60 hari.
+Aset — Persediaan +EUR 1.000. Kewajiban — Kewajiban jangka pendek +EUR 1.000. Ekuitas tetap.
+• Perusahaan menjual barang senilai EUR 1.500 seharga EUR 1.900.
+Aset — Perlengkapan −EUR 1.500, kas +EUR 1.900. Kewajiban tetap. Ekuitas +EUR 400.
+• Perusahaan melunasi pinjaman jangka pendek EUR 400 dan bunga EUR 20.
+Aset — Kas −EUR 420. Kewajiban — Kewajiban jangka pendek −EUR 400. Ekuitas −EUR 20.
+• Otoritas Persaingan Usaha Nasional mengenakan denda EUR 500 yang harus dibayar perusahaan dalam enam bulan.
+Aset tetap. Kewajiban — Kewajiban jangka pendek +EUR 500. Ekuitas −EUR 500.
+• Sebuah bank investasi memberi perusahaan pinjaman EUR 5.000 dengan jangka waktu 20 tahun. Perusahaan memakai dana tersebut untuk membeli mesin baru.
+Aset — Mesin +EUR 5.000. Kewajiban — Kewajiban jangka panjang +EUR 5.000. Ekuitas tetap.
+Untuk menjaga keseimbangan, kita mengikuti aturan pembukuan berpasangan. Pada akhir Januari 2018, setelah semua peristiwa dicatat, neracanya menjadi seperti berikut.
+## Neraca perusahaan ABC per 31 Januari 2018
+|Aset|EUR|Kewajiban dan ekuitas|EUR
+|Tanah|25.000|Kewajiban jangka panjang|20.000
+|Mesin|25.000|Kewajiban jangka pendek|4.100
+|Persediaan|5.000|Ekuitas|38.880
+|Perlengkapan|4.500||
+|Kas|3.480||
+|Total aset|62.980|Total kewajiban dan ekuitas|62.980
+Peristiwa ekonomi, yang umumnya berupa pertukaran, selalu melibatkan dua pelaku sekaligus. Pada tingkat sistem, hal ini menghasilkan pembukuan empat entri. Jika “A” bertransaksi dengan “B”, timbul dua perubahan pada masing-masing neraca, sehingga seluruhnya ada empat perubahan. Istilah ini berasal dari kata Latin quattuor yang berarti empat. Perhatikan contoh-contoh berikut.
+
+@@ 6
+## Contoh pembukuan empat entri
+• Perusahaan “X” membeli persediaan dari perusahaan “Y” dan membayar EUR 4.000. Sebelum transaksi, nilai buku persediaan yang diperjualbelikan sebesar EUR 3.500.
+|Perusahaan X|Perusahaan Y
+|Persediaan +4.000|Perlengkapan −3.500
+|Rekening bank −4.000|Rekening bank +4.000
+||Ekuitas +500
+• Perusahaan “Z” membayar upah EUR 2.000 kepada Ibu M.
+|Perusahaan Z|Ibu M.
+|Rekening bank −2.000|Rekening bank +2.000
+|Ekuitas −2.000|Ekuitas +2.000
+• Bapak Q. membayar kembali utang EUR 100 beserta bunga EUR 5 secara tunai kepada Ibu S.
+|Bapak Q.|Ibu S.
+|Kas −105|Tagihan −100
+|Kewajiban −100|Kas +105
+|Ekuitas −5|Ekuitas +5
+Dari sudut pandang akuntansi, ada dua jenis barang. Barang ekonomi riil muncul pada sisi aset satu neraca saja. Barang finansial muncul sekaligus pada dua neraca, yaitu di sisi aset satu neraca dan di sisi kewajiban dan ekuitas neraca lain. Sepotong roti atau sepeda merupakan barang ekonomi riil. Pinjaman hipotek, wesel dagang, atau saham merupakan barang finansial.
+Barang finansial di sisi kewajiban dan ekuitas merupakan kewajiban, sedangkan yang berada di sisi aset merupakan hak tagih. Wesel dagang bernilai nominal EUR 500 merupakan hak tagih bagi pemilik dan kewajiban bagi penerbit. Penerbit terikat secara hukum untuk membayar EUR 500 saat wesel jatuh tempo. Jika terjadi gagal bayar, yaitu jika penerbit tidak mampu atau tidak bersedia membayar, pemilik wesel dapat menggugat penerbit.
+Saham juga dapat dianggap sebagai aset finansial, walaupun dalam hal ini penerbit tidak terikat secara hukum untuk membayar sejumlah uang. Saham lebih merupakan janji ekonomi daripada janji hukum untuk membayar dividen atau memberikan keuntungan modal melalui kenaikan harga. Pemilik yang kecewa karena tidak menerima dividen dan tidak menikmati kenaikan harga dapat menghukum perusahaan penerbit di pasar dengan menjual sahamnya. Apa yang terjadi jika investor mulai menjual saham suatu perusahaan secara besar-besaran? Harga saham merosot tajam, yang menurut uraian buku ini juga menurunkan nilai aset perusahaan pada saat yang sama. Ingat bahwa nilai aset harus selalu sama dengan jumlah kewajiban dan ekuitas. Dalam penjelasan ini, turunnya harga saham menurunkan nilai ekuitas dan aset sekaligus. Karena aset menjadi jaminan bagi kewajiban, penurunan nilai yang besar dapat menimbulkan kesulitan keuangan.
+
+@@ 7
+# Bab 2 · Uang dan perbankan dari sudut pandang sejarah dan teori
+## 2.1 Uang dalam sejarah dan teori
+Kemunculan uang dalam sejarah berkaitan dengan munculnya perekonomian berbasis pasar. Selama ribuan tahun, lembaga redistribusi mengatur masyarakat. Aturan terpusat mengoordinasikan produksi, konsumsi, investasi dan kegiatan lain. Mesir Kuno dan Babilonia merupakan contoh paling khas kekaisaran redistributif. Bahkan di kerajaan feodal Eropa, pasar lama sekali hanya berperan kecil (Polányi, 1944, Bab 4).
+Pasar ini sering digambarkan sebagai tempat petani desa dan perajin kota saling menukar hasil produksi secara langsung. Namun, mudah dipahami bahwa barter merupakan cara pertukaran yang sangat tidak efisien. Kecil kemungkinannya dua pihak kebetulan saling menginginkan barang yang ditawarkan pihak lain. Ketika jumlah pelaku pasar bertambah, peluang itu makin kecil. Tidak ada bukti sejarah bahwa barter langsung pernah berperan penting dalam koordinasi pasar (Wray, 1993). Sejak pasar lokal pertama kali terbentuk, pembeli dan penjual telah menggunakan barang tertentu yang diterima bersama sebagai alat tukar.
+Bentuk awal uang sebelumnya sudah dipakai untuk menyimpan nilai dan sebagai standar pembayaran tertunda. Karena belum ada pasar, uang itu belum berfungsi sebagai alat tukar atau pengukur nilai (Polányi, 1957). Fungsi terpenting koin kuno barangkali terletak pada kesediaan negara (raja atau ratu) menerimanya untuk pembayaran pajak. Hal ini membuat uang awal diterima secara luas di pasar. Semua orang harus membayar pajak, sehingga penjual bersedia menerima koin karena tahu mereka bisa, bahkan sering kali wajib, menggunakannya untuk membayar pajak. Mereka juga tahu penjual lain tempat mereka membeli barang berpikir demikian. Walaupun terdengar berputar-putar, uang diterima karena orang yakin pihak lain akan menerimanya.
+Pengantar singkat ini memperjelas bahwa uang didefinisikan berdasarkan fungsinya. Kita menyebut sesuatu uang apabila benda itu berperan sebagai
+• alat tukar,
+• standar pembayaran tertunda,
+• penyimpan nilai,
+• pengukur nilai.
+Sebagai alat tukar, uang membantu koordinasi pasar dalam beberapa hal. Penerimaan umum mempermudah perdagangan dengan membagi rantai pertukaran yang panjang dan sulit ditemukan menjadi bagian-bagian kecil. Secara teoretis, tanpa uang, seluruh perekonomian harus menemukan kombinasi pertukaran yang menyeimbangkan semua pasar secara bersamaan agar tidak terjadi ketidakseimbangan. Hal ini mustahil dilakukan tanpa pengetahuan seorang perencana pusat yang tentu saja tidak ada.
+Uang juga mengurangi kebutuhan informasi. Dalam perekonomian barter dengan N jenis barang, jumlah harga relatif yang perlu diingat pelaku pasar adalah N × (N − 1) / 2. Sementara itu, dalam perekonomian dengan N jenis
+
+@@ 8
+barang dan uang, jumlah harga absolutnya adalah N. Jika N = 100, ukuran kumpulan informasi dalam kedua kasus itu masing-masing adalah 4.950 dan 100.
+Dalam perekonomian yang menggunakan uang, utang mudah diukur dan dikelola. Uang memungkinkan dua sisi transaksi, yaitu pemberian jasa dan pembayarannya, berlangsung pada waktu berbeda. Menyatakan utang dalam satuan uang membuat prosedur ekonomi, sosial, dan hukum lebih efisien. Misalnya, pelaku ekonomi tidak perlu lagi membayar pajak dengan menyumbangkan tenaga dan bekerja untuk negara. Negara dapat memungut pajak dalam bentuk uang, kemudian membayar tenaga yang terampil untuk melakukan pekerjaan khusus.
+Tanpa uang, seseorang bernama John harus bekerja di lahan pertanian negara atau menjadi tentara. Padahal John adalah pembuat barang wol yang sangat terampil dan sama sekali tidak memahami pertanian atau peperangan. Jika John membayar pajak dengan uang, negara dapat mempekerjakan petani dan tentara terlatih. Contoh lain berasal dari bidang peradilan. Dalam masyarakat tanpa uang, pelaku kejahatan selalu harus dipenjara, dihukum mati, atau dijatuhi hukuman kerja paksa. Dengan uang, dalam banyak kasus, pelaku secara harfiah dapat membayar kesalahannya.
+Sebagai penyimpan nilai, uang membantu menjamin masa depan dalam jangka pendek dan panjang. Di antara dua pertukaran, daya beli dapat disimpan dalam bentuk uang sehingga orang bisa memilih penggunaan sumber daya terbaik dari waktu ke waktu. Fungsi penyimpan nilai dan standar pembayaran tertunda berkaitan erat. Pelaku surplus, yang pengeluarannya selama suatu periode lebih kecil daripada pendapatannya, dapat membiayai pelaku defisit. Hak tagih pelaku surplus menyimpan nilai konsumsi yang mereka tunda. Utang pelaku defisit merupakan harga ketidaksabaran mereka yang kelak harus dibayar.
+Uang mengukur nilai barang, jasa, kekayaan, utang, dan sebagainya sehingga semuanya dapat dibandingkan. Dengan uang, harga dapat ditetapkan untuk produk yang bisa dipertukarkan maupun hal yang sulit dipasarkan seperti karya seni, lingkungan yang bersih, atau kehidupan. Fungsi pengukur nilai dan alat tukar jelas berjalan beriringan. Pertukaran bertumpu pada pengetahuan tentang harga dalam satuan uang.
+Peralihan dari masyarakat redistributif ke ekonomi pasar berlangsung lama. Selama proses itu tenaga kerja dan modal turut menjadi objek pertukaran selain barang. Perubahan ini diiringi berbagai perubahan sistem moneter. Sebagian inovasi keuangan didorong kebutuhan pasar yang tumbuh karena jumlah uang beredar harus mengimbangi perkembangan ekonomi. Di sisi lain, kepentingan negara, yang belum tentu sama dengan kepentingan masyarakat, juga mendorong perubahan besar pada uang dan lembaga moneter.
+Pada bagian berikutnya kita akan mengkaji perubahan terpenting melalui sudut pandang akuntan dengan menggunakan secara intensif teknik yang diperkenalkan pada bab pertama. Tujuan pokoknya adalah memahami secara teori dan praktik bagaimana sistem moneter modern berkembang dan bekerja saat ini. Pembukuan menjadi alat untuk memahami proses itu.
+
+@@ 9
+## 2.2 Produksi uang dan penciptaan uang
+Perjalanan ini dimulai di dunia rekaan tempat koin emas menjalankan fungsi uang. Percetakan Uang Kerajaan mencetak koin dari emas mentah yang digali dari tambang atau didulang dari sungai. Hukum mewajibkan penambang menyerahkan emasnya kepada percetakan, yang menerbitkan uang emas bercap setelah mencetaknya. Koin menjadi alat pembayaran yang sah dalam perekonomian tersebut. Artinya, produsen, pedagang, pemilik toko, dan pihak lain harus menerimanya sebagai pembayaran atas barang mereka.
+Di sisi lain, undang-undang alat pembayaran yang sah juga mewajibkan pembeli memakai koin sebagai alat tukar. Namun, atas persetujuan bersama, pihak-pihak yang bertransaksi boleh memilih cara penyelesaian lain untuk transaksi tertentu. Singkatnya, jika pembeli ingin membayar dengan koin emas, penjual harus menerimanya. Jika penjual ingin dibayar dengan koin emas, pembeli harus mengikutinya. Jika keduanya sepakat, mereka dapat memakai cara lain.
+Sebelum pencetakan uang dan undang-undang alat pembayaran yang sah diberlakukan, telah berkembang sistem harga relatif, misalnya 10 kilogram roti = 1 pasang sepatu bot. Salah satu vektor penting dalam sistem ini mengukur nilai barang terhadap emas (Gambar 1).
+## Gambar 1 · Harga sebelum pencetakan uang
+= 1 ounce emas = 1.000 kg gandum = 500 liter bir = … = … = 5 acre tanah
+Percetakan Uang Kerajaan mencetak satu ounce emas menjadi 10 koin yang masing-masing dicap dengan nilai nominal 1 shilling, atau nilai setaranya, misalnya dua koin 5 shilling. Sebagai satuan massa, satu shilling sama dengan seperlima ounce. Dengan demikian, percetakan mengeluarkan koin yang hanya mengandung setengah jumlah emas yang ditunjukkan oleh nilai nominalnya. Namun, undang-undang alat pembayaran yang sah mewajibkan pelaku ekonomi menerima koin tersebut pada nilai nominalnya. Sistem harga pun berubah (Gambar 2).
+## Gambar 2 · Harga setelah pencetakan uang
+= 5 shilling = 1.000 kg gandum = 500 liter bir = … = … = 5 acre tanah
+Apa yang terjadi di percetakan? Penambang menjual satu ounce emas seharga 5 shilling dan percetakan menyimpan sisanya. Anggap biaya mencetak satu ounce emas sebesar 1 shilling. Setelah
+
+@@ 10
+biaya ini dikurangi, laba percetakan sebesar 4 shilling. Laba itu menjadi penerimaan negara.
+Emas yang ditemukan di tambang muncul di sisi aset dan memperbesar neraca penambang. Penambang tahu ia wajib menyerahkan emas tersebut dan pada akhirnya akan menyimpan separuh hasil tambang. Karena itu, kewajiban dan ekuitasnya masing-masing bertambah sebesar setengah nilai emas (Gambar 3). Perhatikan bahwa menambang tidak melibatkan pertukaran barang atau jasa sehingga pencatatannya tidak memerlukan neraca pihak lain.
+Untuk menyederhanakan perhitungan, biaya penambangan dikesampingkan. Dengan kata lain, Gambar 3 menunjukkan hasil bersih penambangan setelah dikurangi biaya.
+## Gambar 3 · Pencatatan penambangan satu ounce emas
+|Penambang · aset|Kewajiban dan ekuitas
+|Emas +10 shilling|Kewajiban +5 shilling
+||Ekuitas +5 shilling
+Menyerahkan emas dan menerima hasil pencetakan mengubah susunan neraca penambang. Ia melepaskan emasnya, yang separuhnya merupakan kewajibannya, dan menerima koin emas senilai 5 shilling. Neraca percetakan, yang dapat disamakan dengan negara, bertambah 4 shilling. Di sisi aset terdapat koin senilai 4 shilling dan di sisi lain terjadi pertambahan ekuitas 4 shilling.
+Sisa 1 shilling sebagian menjadi upah pekerja percetakan (tambahan upah berupa koin di sisi aset dan tambahan ekuitas yang sama di sisi lain). Sebagian lagi dipakai untuk membeli bahan pencetakan, misalnya tembaga (tambahan sebesar harga bahan di sisi aset dan pengurangan bahan yang terjual di sisi yang sama). Gambar 4 mencatat perubahan ini.
+## Gambar 4 · Pencatatan pencetakan uang dari satu ounce emas
+|Pihak|Aset (shilling)|Kewajiban dan ekuitas (shilling)
+|Percetakan (negara)|Koin emas +4|Ekuitas +4
+|Penambang|Emas −10, koin emas +5|Kewajiban −5
+|Pihak lain|Koin emas +1, perlengkapan −0,5|Ekuitas +0,5
+Keuntungan pencetakan dapat ditingkatkan lagi dengan menurunkan kadar logam mulia dalam uang. Percetakan Uang Kerajaan dapat mengurangi kandungan emas koin melalui salah satu dari dua cara berikut.
+1. Berdasarkan kewenangan hukum, percetakan mengumumkan bahwa mulai sekarang satu ounce emas dicetak menjadi 12 shilling, tetapi koin lama dan baru memiliki nilai pasar yang sama.
+2. Setiap koin lama dicetak ulang. Seperlima kandungan emasnya diambil dan hasilnya disimpan oleh negara.
+Tugas — Catat perubahan yang ditimbulkan oleh penurunan kadar emas tersebut dalam masing-masing neraca!
+
+@@ 11
+Dengan diterimanya koin kerajaan secara luas, pencetakan koin dan undang-undang alat pembayaran yang sah membuat koordinasi pasar lebih efisien. Namun, penggunaan koin menimbulkan masalah praktis dan ekonomi. Demi keamanan, terutama dalam perdagangan grosir, biaya pengangkutan dan pengiriman uang emas dapat sangat besar. Selain itu, koin menjadi aus karena sering berpindah tangan sehingga rasio antara nilai muka (nilai nominal) dan nilai riilnya meningkat. Karena penjual harus menerima koin pada nilai muka, pembeli membayar dengan koin yang aus. Berlakulah hukum Gresham. Uang bermutu rendah menyingkirkan uang bermutu tinggi dari peredaran karena uang bermutu rendah dipakai sebagai alat tukar, sedangkan uang bermutu tinggi disimpan sebagai penyimpan nilai.
+Masalah ekonomi terpenting adalah kelangkaan uang secara relatif. Hal ini terjadi saat laju pertumbuhan ekonomi riil melebihi laju pertumbuhan penambangan emas dan kecepatan peredaran uang tidak mampu mengimbangi selisihnya. Persamaan Fisher (1) membantu kita memahami gejala ini.
+= M × V = P × Q     (1)
+Di ruas kanan persamaan, P × Q mengukur nilai nominal transaksi ekonomi selama suatu periode. Ini adalah hasil kali skalar dari dua vektor terurut P dan Q. Pasangan (pᵢ, qᵢ) menunjukkan harga dan jumlah pada transaksi ke-i sehingga hasil kali pᵢ × qᵢ adalah nilai nominal transaksi ke-i. Penjumlahan atas seluruh transaksi (P × Q = ∑ pᵢ × qᵢ) menghasilkan nilai nominal seluruh kegiatan ekonomi dalam periode yang diamati.
+Ruas kiri persamaan Fisher mengukur sisi moneter perekonomian. Satu koin dapat memfasilitasi beberapa transaksi selama suatu periode. “A” membayar “B” dengan koin itu, lalu “B” membayar “C” dengan koin yang sama, dan seterusnya. Kecepatan peredaran uang (V) adalah rata-rata jumlah transaksi yang melibatkan satu koin. Terakhir, M adalah jumlah uang dalam perekonomian.
+Dalam setiap transaksi tunggal, uang dan barang dengan nilai yang sama mengalir dalam arah berlawanan. Karena itu, persamaan Fisher tampak seperti identitas belaka. Namun, agar identitas ini tetap berlaku pada akhir setiap periode, dinamika kedua ruas harus saling menyesuaikan. Nilai nominal transaksi (P × Q) hanya dapat meningkat jika nilai nominal peredaran uang (M × V) mengimbanginya. Dari kedua faktor di sisi moneter, kecepatan peredaran uang dibatasi oleh faktor kelembagaan (Bordo dan Jonung, 1987).
+Pertama, struktur perekonomian menentukan seberapa sering uang harus berpindah tangan. Perekonomian dengan produksi yang terintegrasi secara vertikal membutuhkan lebih sedikit arus uang daripada perekonomian yang terintegrasi secara horizontal. Dalam sistem pertama, perusahaan besar mengelola seluruh rangkaian produksi, mulai dari menabur benih, memanen gandum, memanggang roti hingga menjualnya, tanpa perlu uang di antara tahap-tahap produksi yang berurutan. Dalam sistem kedua, perusahaan yang lebih kecil
+
+@@ 12
+mengkhususkan diri dalam berbagai kegiatan dan produksi disertai arus uang. Meskipun struktur perekonomian terus berubah, proses ini lambat sehingga kecepatan peredaran uang juga menyesuaikan diri secara bertahap.
+Kedua, tingkat perkembangan sistem pembayaran dan penyelesaian transaksi menentukan seberapa mudah uang berpindah tangan. Dalam perekonomian yang sepenuhnya menggunakan uang tunai, para pihak harus bertemu secara fisik untuk menyerahkan pembayaran. Sistem pembayaran elektronik sangat mempercepat proses tersebut, walaupun tetap ada batasnya.
+Dalam keadaan khusus, kecepatan peredaran bisa melampaui batas itu. Saat hiperinflasi, uang kehilangan fungsinya sebagai penyimpan nilai. Pelaku ekonomi yang memperkirakan harga akan naik pesat berusaha menukar uang dengan barang meskipun tidak membutuhkannya untuk dikonsumsi. Tindakan ini tentu memperkuat proses hiperinflasi. Namun, dalam sistem uang komoditas, sulit membayangkan hiperinflasi atau bahkan inflasi yang dipicu oleh pertumbuhan jumlah uang beredar yang berlebihan. Justru keadaan sebaliknya yang berlaku. Kekurangan uang dapat menyebabkan penurunan harga, lalu pelaku ekonomi menunda konsumsi dengan harapan harga akan turun lebih jauh sehingga ekonomi melambat.
+Karena kecepatan peredaran uang terbatas, dalam jangka panjang laju pertumbuhan jumlah uang perlu menyesuaikan diri dengan laju pertumbuhan nilai nominal transaksi. Dalam sistem yang uang komoditasnya merupakan hasil produksi (penambangan dan pencetakan) dan bahannya langka, cepat atau lambat laju pertumbuhan ekonomi akan dibatasi oleh laju pertumbuhan jumlah uang. Keadaan ini disebut kelangkaan uang relatif.
+Masalah praktis dan ekonomi dalam penggunaan koin tersebut mendorong inovasi keuangan yang akhirnya mengubah seluruh sistem moneter. Mula-mula, dalam perekonomian rekaan kita, pihak swasta mendirikan lembaga penyimpanan. Siapa pun boleh menitipkan koin emas di salah satu lembaga ini dan sebagai gantinya lembaga menerbitkan surat sanggup bayar, atau promes. Promes adalah janji tertulis penerbit untuk membayar sejumlah koin emas yang sesuai segera ketika ditagih. Setiap kali seseorang menyerahkan promes 10 shilling, penerbit harus langsung menukarkannya dengan koin senilai 10 shilling. Promes bukan alat pembayaran yang sah menurut undang-undang. Namun, selama pelaku pasar percaya promes dapat ditukar dengan koin, promes boleh dipakai sebagai alat tukar atas kesepakatan bersama.
+Apa yang terjadi jika pedagang menempatkan koin emas di lembaga penyimpanan? Ia menukar uang dengan promes sehingga komposisi sisi aset neracanya berubah. Kedua sisi neraca lembaga penyimpanan bertambah. Uang muncul di sisi aset, sedangkan janji membayarkan uang itu kapan pun diminta menjadi kewajiban baru (Gambar 5). Promes adalah instrumen keuangan yang sekaligus merupakan aset pedagang dan kewajiban penerbit. Secara fisik, promes dipegang pedagang. Istilah “promes” dalam neraca lembaga penyimpanan adalah nama kewajiban khusus ini. Promes juga merupakan efek yang dapat diperdagangkan di pasar untuk memperoleh uang atau barang. Janji dalam promes tidak ditujukan kepada orang tertentu. Siapa pun yang kelak memiliki promes itu dapat meminta pencairannya, termasuk pihak selain pedagang semula.
+Perlu ditekankan bahwa siapa pun dapat menukar promes dengan koin emas kapan saja pada nilai nominalnya. Artinya, promes 1 shilling setara dengan koin 1 shilling selama
+
+@@ 13
+konvertibilitasnya terjamin dan pelaku ekonomi memercayai janji lembaga penerbit. Seperti akan kita lihat, janji ini terbukti menjadi faktor terpenting yang menegakkan disiplin dalam sistem moneter.
+## Gambar 5 · Menempatkan uang di lembaga penyimpanan*
+|Pihak|Aset|Kewajiban
+|Lembaga penyimpanan|Koin emas +10|Promes +10
+|Pedagang|Koin emas −10, promes +10|
+* Karena semuanya diukur dalam shilling, satuan itu tidak lagi dicantumkan pada gambar.
+Karena masalah praktis penggunaan koin, promes menjadi sangat populer. Lembaga penyimpanan terbukti dapat dipercaya sehingga pemegang promes tidak mengkhawatirkan jaminan penukarannya. Dalam praktiknya, usaha swasta mulai mengganti koin dengan promes. Namun, karena penerbitan promes tidak mengubah jumlah keseluruhan alat tukar yang beredar, masalah kelangkaan uang relatif masih harus diatasi.
+Perhatikan bahwa mendanai dan mengelola lembaga penyimpanan seperti itu tidak menghasilkan keuntungan. Petugas kantor menukar koin dengan promes dan sebaliknya. Tanpa potongan atas setoran, misalnya hanya menerbitkan promes 99 shilling untuk setoran koin 100 shilling, biaya gaji dan pengamanan akan menimbulkan kerugian besar dalam laporan laba rugi.
+Tugas — Catat perubahan neraca jika lembaga penyimpanan mengenakan potongan 2 persen atas koin yang disetorkan!
+Untuk memperoleh keuntungan, lembaga penyimpanan mulai meminjamkan uang. Tidak lama setelah kegiatan baru ini dimulai, para manajer melihat gejala yang sangat menarik. Segera setelah menandatangani kontrak, sebagian besar peminjam menyetorkan kembali koin pinjaman bahkan sebelum meninggalkan gedung. Mereka menukar koin emas dengan promes.
+Tindakan yang tampaknya aneh ini mudah dipahami. Debitur memerlukan daya beli untuk membeli sesuatu di pasar. Karena alasan praktis, pada saat itu promes sudah lebih populer daripada koin. Promes menggantikan sepenuhnya fungsi koin emas sebagai alat pembayaran dan alat tukar. Sifat fisiknya, seperti berat dan kemudahan dibawa, juga membuat promes lebih mudah digunakan daripada koin. Berdasarkan pengamatan ini, manajer meningkatkan efisiensi kegiatan kredit dengan langsung memberikan promes kepada peminjam saat kontrak kredit ditandatangani. Tentu saja siapa pun dapat menukar promes dengan koin, tetapi hanya sedikit nasabah yang melakukannya.
+Bagaimana pengaruhnya terhadap neraca setiap pihak? Pertama, perhatikan kasus ketika nasabah meminjam koin emas secara langsung (langkah 1), kemudian menukarkannya dengan promes (langkah 2). Meminjamkan koin emas mengubah susunan sisi aset kreditur. Koin ditukar dengan janji pelunasan. Janji itu merupakan kewajiban baru bagi
+
+@@ 14
+nasabah, sedangkan koin yang diterima menambah sisi asetnya. Penukaran koin menjadi promes mengubah susunan aset peminjam dan memperbesar neraca pemberi pinjaman (Gambar 6B).
+## Gambar 6A · Neraca lembaga penyimpanan sebelum pemberian pinjaman
+|Bank atau lembaga penyimpanan · aset|Kewajiban
+|Emas X|Promes X
+## Gambar 6B · Pencatatan pinjaman 5 shilling dalam dua langkah
+|Langkah|Bank · aset|Bank · kewajiban|Nasabah · aset|Nasabah · kewajiban
+|1|Koin emas −5, pinjaman +5||Koin emas +5|Pinjaman +5
+|2|Koin emas +5|Promes +5|Koin emas −5, promes +5|
+Penggabungan kedua langkah itu (Gambar 6C) menghasilkan kasus kedua, yaitu pemberian pinjaman langsung dalam bentuk promes sebagai pengganti koin. Kini peminjam memiliki promes sebagai aset dan wajib melunasi pinjaman. Pemberi pinjaman memiliki janji peminjam sebagai aset dan wajib menukar promes baru dengan koin kapan pun diminta. Peminjam dan pemberi pinjaman saling menukar pengakuan utang. Peminjam berjanji mengembalikan uang sesuai ketentuan kontrak kredit. Pemberi pinjaman berjanji segera membayarkan koin atas permintaan siapa saja yang kelak memiliki promes itu.
+## Gambar 6C · Pencatatan pinjaman 5 shilling dalam satu langkah
+|Pihak|Aset|Kewajiban
+|Bank atau lembaga penyimpanan|Pinjaman +5|Promes +5
+|Nasabah|Promes +5|Pinjaman +5
+## Gambar 6D · Neraca lembaga penyimpanan setelah pemberian pinjaman 5 shilling
+|Bank atau lembaga penyimpanan · aset|Kewajiban
+|Emas X, pinjaman 5|Promes X + 5
+Tindakan ini menciptakan daya beli dari ketiadaan, sangat mirip dengan penciptaan uang dalam perbankan modern yang akan dibahas kemudian. Pada awalnya lembaga penyimpanan memiliki koin emas. Setelah memberikan pinjaman, jumlah koin emasnya tetap sama (bandingkan Gambar 6A dan 6D). Jadi secara teknis emas tidak diperlukan untuk memberikan pinjaman. Namun, karena promes yang diciptakan bisa ditukar dengan emas, kecukupan cadangan sangat penting dari sisi usaha.
+
+@@ 15
+Pemberian pinjaman membawa banyak perubahan. Pertama, pemberi pinjaman kini menjalankan fungsi lebih luas daripada sekadar menyimpan uang. Mulai sekarang kita dapat menyebutnya bank. Kedua, pemberian pinjaman meningkatkan jumlah uang yang beredar dalam perekonomian sehingga dapat mengatasi kelangkaan uang relatif. Pada tingkat mikroekonomi atau kelembagaan, dibutuhkan keterampilan pengelolaan yang lebih rumit.
+Sebelum pemberian pinjaman dimulai, penukaran seluruh promes secara teknis terjamin karena jumlah koin emas di sisi aset lembaga penyimpanan sama dengan jumlah promes di sisi kewajibannya. Kredit menciptakan kewajiban baru (promes baru) yang didukung janji pelunasan. Promes yang berasal dari setoran koin tidak berbeda dari promes hasil pemberian kredit. Karena itu, keseluruhan promes kini sebagian didukung cadangan koin emas bank dan sebagian lagi oleh kredit yang diberikan. Secara umum, cadangan merupakan bentuk uang tertinggi atau likuiditas akhir yang dapat diperoleh pelaku ekonomi dengan menukarkan hak tagihnya terhadap anggota sistem perbankan.
+Jika diasumsikan semua utang akan dilunasi, hanya tersisa masalah likuiditas. Dalam jangka pendek, kemampuan menukar promes dibatasi tingkat cadangan. Namun, selalu ada debitur yang gagal membayar utangnya sehingga dalam jangka panjang dapat timbul masalah solvabilitas. Untuk memperkecil kemungkinan gagal memenuhi janji penukaran promes, bank harus memeriksa kondisi keuangan debiturnya dengan baik dan menetapkan harga pinjaman yang sesuai.
+## Contoh penetapan harga pinjaman
+Misalkan p menyatakan probabilitas gagal bayar pinjaman. Jika p sebesar 3%, diperkirakan 3 dari setiap 100 shilling yang dipinjamkan tidak akan kembali. Bank tentu berupaya memperkecil probabilitas ini, tetapi teknik seleksi secanggih apa pun tidak dapat menekannya sampai nol.
+Misalkan iₗ menyatakan suku bunga pinjaman. Jika iₗ sebesar 6%, debitur harus membayar bunga 6 shilling setiap tahun atas utang 100 shilling. Jika jangka waktu pinjaman kurang dari setahun, bunga yang dibayar lebih kecil, misalnya 3 shilling untuk setengah tahun. Jika jatuh temponya lebih dari setahun, bunga 6 persen ini harus dibayar sesuai jangka waktunya.
+Misalkan cₗ menyatakan biaya per unit pengelolaan pinjaman. Jika cₗ sebesar 1%, biaya meminjamkan 100 shilling adalah 1 shilling. Biaya itu meliputi seleksi dan pemantauan debitur, penyusunan kontrak, dan sebagainya.
+Terakhir, r_d menyatakan biaya kewajiban yang tercipta karena pemberian kredit. Walaupun bank tidak meminjam dana terlebih dahulu untuk disalurkan, kewajiban berupa promes dan kemudian simpanan tetap menimbulkan biaya karena harus dikelola dan kadang dibayari bunga.
+Dengan data di atas, laba yang diharapkan bank dari pinjaman 100 shilling adalah
+= 100 × (1 − p) × rₗ − 100 × p − 100 × cₗ − 100 × r_d
+Suku pertama adalah pendapatan bank. Sebanyak 100 × (1 − p) shilling akan dilunasi beserta bunga. Suku kedua (−100 × p) adalah kerugian kredit akibat gagal bayar. Suku berikutnya adalah biaya meminjamkan 100 shilling dan suku terakhir merupakan biaya kewajiban yang tercipta. Dengan asumsi persaingan sempurna, laba ini nol jika
+= rₗ = (p + cₗ + r_d) / (1 − p)
+Jika probabilitas gagal bayar 3 persen, biaya per unit pemberian kredit dan biaya kewajiban masing-masing 1 persen, suku bunga pinjaman minimum seharusnya 5,15 persen.
+
+@@ 16
+Selain pinjaman bank, kredit swasta mulai berkembang dalam perekonomian dalam bentuk wesel dagang. Wesel dagang merupakan efek yang mewakili utang jangka pendek pedagang yang tidak mampu membayar saat barang diserahkan. Sebagai gantinya, pedagang berjanji membayar kemudian dengan menandatangani wesel. Jika pemasok ingin usahanya tetap berjalan, ia menerima wesel itu dan kelak dapat memperdagangkannya. Ia dapat memakai surat pengakuan utang penerbit semula (pedagang) untuk membayar suatu kiriman barang. Lihat perincian pencatatan pada Gambar 7.
+Wesel dagang bukan alat pembayaran yang sah menurut undang-undang sehingga, seperti disebutkan sebelumnya, penggunaannya untuk penyelesaian transaksi membutuhkan kesepakatan mitra dagang. Likuiditas wesel bergantung pada seberapa dapat dipercaya penerbitnya. Jika “A” ingin membayar “B” dengan wesel yang diterbitkan “C”, “B” hanya akan menerima pembayaran ini jika yakin “C” mampu membayar saat wesel jatuh tempo atau pihak lain, “D”, bersedia menerima wesel itu dalam transaksi berikutnya. Semakin baik reputasi pelaku swasta, semakin likuid surat pengakuan utangnya. Namun, hanya mitra bisnis dekat yang bisa menilai reputasi pelaku tersebut. Hal ini cukup membatasi likuiditas wesel dagang.
+## Gambar 7 · Penerbitan wesel dagang
+|Pihak|Aset|Kewajiban
+|Produsen|Perlengkapan −60, wesel dagang +60|
+|Pedagang|Barang +60|Wesel dagang +60
+Tugas — Catat perubahan neraca jika perlengkapan yang dijual bernilai 50 shilling sehingga produsen mendapat laba 10 shilling dari penjualan!
+Bank dapat membantu mengatasi masalah ini dengan mengaksep wesel dagang atau membelinya melalui penerbitan wesel bank sendiri. Secara teknis ada sedikit perbedaan. Dalam kasus pertama, bank cukup menandatangani atau mencap wesel dagang (disebut akseptasi bank) untuk menjamin pembayaran jika penerbit gagal bayar. Dalam kasus kedua, bank menulis surat pengakuan utangnya sendiri dan menukarkannya dengan wesel dagang. Namun, pada dasarnya kedua cara itu sama. Bank mengambil alih risiko kredit penerbit ke dalam neracanya dan menggantinya dengan risiko kredit bank sendiri yang tentu saja jauh lebih rendah daripada risiko penerbit semula.
+Lebih baik lagi jika bank membeli wesel dagang dengan membayarkan koin emas atau menerbitkan promes. Cara pertama dapat dikesampingkan berdasarkan alasan sebelumnya. Demi kepraktisan, penjual wesel akan segera menukarkan koin dengan promes. Selisih antara nilai nominal wesel dagang dan jumlah setelah diskonto yang dibayarkan untuk membelinya menghasilkan laba bagi bank.
+Secara historis, proses menuju pendiskontoan wesel dagang oleh bank melalui penerbitan promes berlangsung lama. Pada tahap pertama, bank membeli wesel dagang dengan menerbitkan weselnya sendiri, yang disebut wesel bank. Sebagai efek jangka pendek yang mewakili utang bank berbunga, wesel ini tidak langsung menimbulkan risiko likuiditas. Bank mengelola kegiatan diskonto dengan mencocokkan arus kas keluar (koin emas) akibat jatuh temponya wesel bank dengan arus kas masuk dari wesel dagang yang jatuh tempo. Perubahan kecil dalam praktik ini terjadi ketika bank mulai menerbitkan wesel bank

@@ -395,7 +395,7 @@ test('progres dapat diekspor, direset, lalu diimpor kembali', async ({ page }, t
 
 test('beranda, filter kurikulum, navigasi, dan progres tersimpan', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.c-card')).toHaveCount(22);
+  await expect(page.locator('.c-card')).toHaveCount(23);
   await page.getByRole('searchbox', { name: 'Cari kurikulum', exact: true }).fill('Rust');
   const rust = page.locator('.c-card').filter({ has: page.getByRole('heading', { name: 'Rust', exact: true }) });
   await expect(rust).toBeVisible();

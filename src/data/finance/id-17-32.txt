@@ -1,0 +1,221 @@
+@@ 17
+dalam pecahan baku. Misalnya, sebagai pengganti satu wesel bernilai nominal 47 shilling, bank menerbitkan dua wesel 20 shilling, satu wesel 5 shilling, dan dua wesel 1 shilling. Perubahan besar terjadi kemudian ketika bank menerbitkan wesel tanpa jatuh tempo dan tanpa bunga.
+Hal itu mengubah sifat pengelolaan tadi. Wesel bank tanpa jatuh tempo pada dasarnya merupakan promes yang dapat ditukar dengan emas sewaktu-waktu. Karena itu, bank kini harus mencocokkan arus kas keluar akibat pencairan dengan arus kas masuk dari wesel dagang yang jatuh tempo. Bank dapat mengelola usaha ini dengan mengubah tingkat diskonto, yaitu tingkat yang digunakan untuk menilai wesel dagang yang masuk. Jika arus kas bersih menjadi negatif, bank menaikkan tingkat diskonto agar sebagian pemilik wesel mengurungkan niat mendiskontokan weselnya.
+## Contoh wesel dagang
+Misalkan produsen “X” memiliki wesel dagang bernilai nominal 60 shilling yang diterbitkan pedagang “Y”. “X” harus membayar kiriman barang minggu depan, tetapi tidak punya uang dan wesel baru jatuh tempo 90 hari lagi. Karena tidak yakin bisa membayar kiriman itu dengan mengalihkan wesel, ia memutuskan menjualnya kepada bank. Bank membeli wesel seharga 59 shilling dan membayar dengan promes.
+Selisih 1 shilling merupakan harga dua jasa. Pertama, promes lebih likuid daripada wesel dagang sehingga bank memberikan jasa likuiditas. Kedua, bank membebaskan nasabah dari risiko kredit. Tingkat diskonto 90 hari yang diterapkan bank adalah
+= 1 / 60 = 1,67%
+Bank membeli wesel dagang dengan memperbesar neracanya. Sisi aset bertambah sebesar nilai wesel setelah diskonto (59 shilling dalam contoh di atas). Sisi kewajiban bertambah sebesar promes yang baru diciptakan. Saat jatuh tempo, debitur membayar nilai nominal wesel dengan promes sehingga wesel dagang dihapus dari sisi aset dan pada saat yang sama promes sejumlah pembayaran itu dihapus dari sisi lainnya. Selisih nilai nominal dan nilai diskonto menambah modal bank. Jika penerbit gagal memenuhi kewajibannya, wesel akan mengurangi aset sebesar nilai diskontonya dan menjadi pos negatif dalam modal.
+## Gambar 8 · Pendiskontoan wesel dagang*
+|Pihak|Aset|Kewajiban dan ekuitas
+|Produsen|Wesel dagang −60, promes +59|Ekuitas −1
+|Bank|Wesel dagang +50|Promes +59
+* Bank membukukan wesel pada nilai setelah diskonto (59), bukan nilai nominalnya (60). Keuntungan modal 1 shilling akan masuk ke neraca saat pelunasan.
+! Catatan pembaca — Angka +50 tercetak demikian di gambar asli. Uraian dan catatan kaki menggunakan +59 untuk nilai wesel sesudah diskonto.
+Perhatikan bahwa dua rangkaian peristiwa berbeda dapat menghasilkan susunan neraca yang sama. Jika “A” meminjam uang dari bank dan membayar “B” dengan uang itu untuk kiriman barang, “A” memperoleh barang di sisi aset dan utang di sisi kewajiban. “B” menukar barang dengan promes. Bank memberikan pinjaman (aset) dengan menciptakan promes (kewajiban). Jika “A” membeli barang dari “B” dan membayarnya dengan menerbitkan wesel dagang, kemudian “B” menjual wesel itu kepada bank yang membelinya melalui penerbitan promes, hasil pada neraca ketiga pihak sama.
+
+@@ 18
+Namun, ada perbedaan penting. Dalam kasus kedua, utang swasta yang menjadi aset bank berbentuk efek yang dapat diperdagangkan. Dalam kasus pertama, utang itu berbentuk kontrak yang tidak mudah dijual.
+## 2.3 Uang fiat
+Meskipun memiliki sarana yang kuat untuk menghimpun penerimaan, seperti memajaki pihak swasta, menetapkan hak monopoli atas hasil tambang, atau menurunkan kadar logam dalam uang, negara sejak lama menjadi debitur terbesar dalam perekonomian. Kadang-kadang diperlukan cara keras atau inovatif untuk menangani defisit anggaran atau utang yang tinggi. Sebelum era modern ekonomi pasar, raja dan ratu sering berperang melawan kreditur atau menghukum mati mereka sebagai cara paling efisien untuk mengurangi utang. Namun, cara kuno ini perlahan menghilang. Untuk kisah menarik lain tentang gagal bayar negara, lihat Vidovics-Dancs (2014). Jika utang tidak dapat dilunasi atau dipenuhi dengan cara lain, diperlukan bank yang bersedia memberikan pinjaman baru saat pinjaman lama jatuh tempo.
+Urusan keuangan di dunia rekaan kita memberi para ahli kerajaan gagasan baru yang akhirnya mengubah sistem moneter secara mendasar. Negara meyakinkan sejumlah pengusaha kaya untuk mendirikan bank baru (selanjutnya disebut bank sentral) dan meminjamkan modal yang terkumpul kepada negara. Sebagai imbalan, negara memberi bank baru itu hak menerbitkan alat pembayaran yang sah dalam bentuk uang kertas. Uang kertas merupakan kewajiban bank sentral.
+Arti penting perubahan ini perlu ditekankan. Sebelum bank sentral berdiri, koin emas dan promes yang diterbitkan berbagai bank beredar dalam perekonomian, tetapi hanya koin yang menjadi alat pembayaran yang sah. Penerimaan promes bank mana pun bergantung pada kepercayaan bahwa bank itu siap dan mampu menukarkannya dengan koin. Sebaliknya, hukum mewajibkan penerimaan uang kertas bank sentral sehingga uang kertas dan koin menjadi setara. Uang kertas disebut uang fiat karena tidak memiliki nilai intrinsik tetapi wajib diterima menurut aturan negara. Uang fiat dapat dibedakan dari uang fidusia yang juga tidak memiliki nilai intrinsik, tetapi penerimaannya bergantung pada kepercayaan, bukan pada kekuasaan (Mises, 1912).
+Di samping kekuatan hukum, insentif ekonomi diperkenalkan untuk menciptakan permintaan atas mata uang baru. Pertama, kerajaan dan bank sentral berjanji menukar uang kertas dengan koin emas sewaktu-waktu. Kedua, negara memperbolehkan pembayaran pajak dengan uang kertas. Dua aliran pemikiran berkaitan dengan insentif tersebut. Kaum metalis berpendapat bahwa uang bernilai selama mengandung emas (atau perak, tembaga, dan sebagainya) atau dapat ditukar dengan emas pada rasio tetap. Kaum kartalis menilai kekuasaan negara memberi nilai kepada uang. Jika pembayaran pajak dengan uang kertas diwajibkan dan bukan sekadar diperbolehkan, muncul permintaan terhadap mata uang baru itu (selengkapnya lihat Bell, 2001).
+Pembaca yang teliti dapat melihat kalimat “Saya berjanji membayar kepada pembawa atas permintaan sejumlah sepuluh shilling” pada uang kertas Inggris pecahan 10 shilling (Gambar 9). Dahulu kalimat itu berarti
+
+@@ 19
+jaminan bersama Ratu atau Raja dan Gubernur Bank of England untuk segera menukarkan uang kertas itu dengan emas senilai 10 shilling. Sifat janji tersebut berubah dari waktu ke waktu. Kini artinya negara dan bank sentral menjamin akan menjaga daya beli uang.
+## Gambar 9 · Uang kertas Inggris pecahan 10 shilling*
+Bank of England · 10 shilling · “Saya berjanji membayar kepada pembawa atas permintaan sejumlah sepuluh shilling.” London, untuk Gubernur dan Perusahaan Bank of England. J. S. Fforde, Kepala Kasir. Nomor seri C28N 491050.
+* Sumber gambar — worldbanknotescoins.com
+Pengenalan mata uang kertas yang baru memulai perubahan besar dalam sistem perbankan. Bank biasa secara bertahap mengganti cadangan koin emas mereka dengan uang kertas terbitan bank sentral. Hal ini masuk akal karena uang kertas dapat ditukar dengan koin emas. Karena pelaku ekonomi, termasuk bank, bisa menukar uang kertas dengan emas di bank sentral, bank cukup menyimpan uang kertas bank sentral sebagai cadangan. Nasabah yang ingin menukarkan promes terbitan suatu bank dengan emas dapat melakukannya dalam dua langkah. Pertama mereka meminta pencairan kepada penerbit promes, lalu menukarkan uang kertas yang diterima dengan emas di bank sentral.
+Atas anjuran bank sentral, anggota sistem perbankan mengarahkan nasabahnya untuk memakai rekening giro sebagai pengganti promes sehingga promes perlahan menghilang dari peredaran. Rekening giro merupakan kewajiban bank yang dapat digunakan untuk menarik uang tunai (dalam contoh ini uang kertas bank sentral) atau membeli barang dengan bantuan buku cek. Dalam kasus kedua, pemilik rekening menyerahkan cek pracetak yang sudah ditandatangani kepada penjual. Kemudian penjual dapat menyerahkan cek itu kepada banknya sendiri yang akan menambahkan jumlah tertulis pada cek ke rekening penjual.
+## Contoh rekening giro 1
+“A” memiliki rekening giro di bank “X” dan “B” memiliki rekening giro di bank “Y”. “B” membeli barang dari “A” seharga 13 shilling dan membayarnya dengan cek. “A” menyerahkan cek kepada bank “X” yang menambahkan 13 shilling ke rekening “A”, lalu menghubungi bank “Y”. Bank “Y” mendebit rekening “B” sebesar 13 shilling dan membayar bank “X” dengan uang kertas. Lihat pencatatannya pada Gambar 10.
+
+@@ 20
+## Gambar 10 · Penyelesaian transaksi dengan rekening giro
+|Pihak|Aset|Kewajiban
+|A|Barang −13, rekening giro +13|
+|B|Barang +13, rekening giro −13|
+|Bank X|Uang kertas −13|Rekening A −13
+|Bank Y|Uang kertas +13|Rekening B +13
+! Catatan pembaca — Tanda pada baris bank X dan Y di gambar asli berlawanan dengan contoh pada halaman 19. Menurut alur cek tersebut, X menerima 13 untuk A dan Y mengeluarkan 13 dari rekening B.
+## Contoh rekening giro 2
+Misalkan dalam perekonomian terdapat lima bank, X1, X2, X3, X4, dan X5. Pada akhir suatu hari kerja, bank-bank tersebut telah mengumpulkan cek dari nasabahnya sesuai tabel di bawah (Tabel 1).
+## Tabel 1 · Posisi bruto bilateral bank sebelum penyelesaian
+|Bank|X1|X2|X3|X4|X5
+|X1|3.912|6.021|4.700|1.976|5.728
+|X2|5.110|6.230|2.918|7.504|1.635
+|X3|1.132|907|8.702|6.482|7.203
+|X4|3.374|8.320|439|3.800|854
+|X5|8.827|2.835|3.325|5.585|1.677
+Baris tabel menunjukkan cek yang ditulis oleh nasabah suatu bank, sedangkan kolom menunjukkan cek yang diberikan kepada mereka. Nilai diagonal menunjukkan cek yang ditulis dan diterima oleh nasabah bank yang sama. Sel lain berisi cek yang ditulis dan diterima oleh nasabah dua bank berbeda. Dengan demikian, angka 1.976 pada sel keempat baris pertama berarti pada akhir hari bank X1 harus membayar 1.976 shilling dalam uang kertas kepada X4, atau X4 berhak menerima 1.976 shilling dari X1.
+Jumlah semua angka dalam tabel adalah total nilai nominal transaksi ekonomi riil yang diselesaikan dengan cek, yaitu 109.196 shilling. Alih-alih membayar jumlah bruto, bank terlebih dahulu memperhitungkan kewajiban timbal balik lalu membayar sesuai posisi netonya (lihat Tabel 2).
+Jumlah yang harus diterima bank X1 (22.355 shilling) adalah jumlah kolom pertama Tabel 1. Jumlah yang harus dibayar X1 (22.337 shilling) adalah jumlah baris pertama. Posisi neto X1 sebesar 18 shilling merupakan tagihan kepada bank lain. Posisi neto X3 sebesar −4.342 shilling merupakan utang kepada bank lain. Jumlah posisi neto sama dengan nol karena penerimaan seseorang selalu merupakan pengeluaran orang lain.
+Jumlah arus kas neto adalah 9.494 shilling, sekitar sebelas kali lebih kecil daripada arus kas bruto yang semestinya terjadi (109.196). Angka 9.494 adalah nilai absolut utang [4.342 + 5.152] atau tagihan [18 + 916 + 8.560].
+
+@@ 21
+## Tabel 2 · Posisi bruto dan neto bank
+|Bank|Harus diterima|Harus dibayar|Posisi neto
+|X1|22.355|22.337|18
+|X2|24.313|23.397|916
+|X3|20.084|24.426|−4.342
+|X4|25.347|16.787|8.560
+|X5|17.097|22.249|−5.152
+Penyelesaian akhir antarbank dapat dilakukan dengan dua cara. Para debitur (X3 dan X5) dapat memasukkan jumlah yang sesuai ke sebuah kotak tempat para kreditur (X1, X2, dan X4) mengambil haknya. Atau mereka dapat meminta bank sentral mendebit dan mengkredit rekening mereka. Kepemilikan rekening di bank sentral merupakan inovasi keuangan lain yang membantu pembayaran antaranggota sistem perbankan.
+## Gambar 11 · Penyelesaian akhir dengan rekening bank sentral
+|Bank|Aset|Kewajiban|Bank sentral
+|Bank X1|Rekening di bank sentral +18|Rekening nasabah +18|Rekening X1 +18
+|Bank X2|Rekening di bank sentral +916|Rekening nasabah +916|Rekening X2 +916
+|Bank X3|Rekening di bank sentral −4.342|Rekening nasabah −4.342|Rekening X3 −4.342
+|Bank X4|Rekening di bank sentral +8.560|Rekening nasabah +8.560|Rekening X4 +8.560
+|Bank X5|Rekening di bank sentral −5.152|Rekening nasabah −5.152|Rekening X5 −5.152
+Gambar 11 menunjukkan hasil neto pembayaran dan penyelesaian. Di tingkat bank, rekening tiap nasabah dikredit dan didebit sesuai cek yang diserahkan.
+Dengan berdirinya bank sentral, berkembanglah sistem moneter berjenjang (Mehrling, 2013). Pada puncak hierarki ini, bank sentral berfungsi sebagai bank kerajaan (negara) dan bank bagi bank lain. Uang emas masih merupakan bentuk uang tertinggi, tetapi mulai kehilangan fungsi sebagai alat tukar karena pelaku ekonomi menggunakan uang kertas atau rekening giro untuk membayar. Kewajiban bank sentral (uang kertas dan rekening giro bank lain) merupakan bentuk uang tertinggi kedua. Rekening giro pada bank berada di urutan ketiga, sedangkan wesel dagang berada di urutan keempat dalam
+
+@@ 22
+urutan ini. Tingkat kedua hierarki kelembagaan terdiri atas bank yang menyimpan uang kertas dan saldo rekening di bank sentral sebagai cadangan. Kewajiban bank tersebut (rekening giro) menjalankan fungsi alat tukar dalam perekonomian. Meski terbatas, kewajiban tertentu dari pelaku ekonomi riil (wesel dagang) dapat menggantikan bentuk uang yang lebih tinggi sebagai alat tukar. Lihat perincian pencatatan pada Gambar 12.
+## Gambar 12 · Sistem moneter berjenjang
+|Lembaga atau sektor|Aset|Kewajiban
+|Bank sentral|Koin emas, obligasi pemerintah, pinjaman kepada bank|Uang kertas, rekening bank
+|Negara||Obligasi pemerintah
+|Bank|Uang kertas, rekening di bank sentral, wesel dagang, pinjaman yang diberikan|Pinjaman dari bank sentral, rekening nasabah
+|Sektor swasta|Uang kertas, rekening bank, wesel dagang|Wesel dagang, pinjaman yang diterima
+Tahap terakhir perkembangan sistem ini adalah penghentian penukaran uang kertas dengan emas, yang dipicu oleh serangkaian defisit anggaran yang dibiayai melalui penciptaan uang. Seperti disebutkan pada awal bagian ini, kerajaan mendirikan bank sentral agar tersedia lembaga yang bersedia membiayai defisit berjalan dan utang yang jatuh tempo. Pembiayaan dilakukan dengan membeli obligasi pemerintah yang diterbitkan negara. Bank sentral membeli obligasi itu dengan mencetak uang kertas sehingga negara memperoleh daya beli untuk berbelanja.
+Selama tambahan uang beredar tidak melebihi permintaan uang akibat pertumbuhan ekonomi, cara ini dapat dipandang tepat dan sah (Bánfi–Hagelmayer, 1989). Perhatikan bahwa secara teknis hal serupa terjadi setiap kali pelaku swasta meminjam dari bank yang memberikan kredit dengan menerbitkan promes atau mengkredit rekening giro. Suatu defisit dibiayai dengan uang yang baru diciptakan. Namun, jika kita mempertimbangkan hubungan khusus antara negara
+
+@@ 23
+dan bank sentral, kedua kasus itu tidak identik. Pihak swasta menghadapi aturan ketat. Mereka diseleksi, dipantau, dimintai agunan, dan dikenai harga pinjaman yang sesuai. Pembiayaan negara oleh bank sentral tidak melalui pemeriksaan seteliti itu. Ketika utang swasta jatuh tempo, umumnya utang harus dilunasi, sedangkan utang publik yang jatuh tempo dapat dengan mudah diperpanjang melalui pembiayaan baru.
+Perbedaan ini mungkin dijelaskan oleh hak monopoli untuk menerbitkan alat pembayaran yang sah, sebuah hak istimewa yang diberikan kerajaan kepada bank sentral. Memiliki kewajiban pada tingkat tertinggi hierarki moneter membuka peluang usaha yang menguntungkan bagi bank sentral, yakni meminjamkan uang kepada bank lain yang kekurangan likuiditas. Masalah likuiditas timbul pada tingkat kedua sistem perbankan ketika terlalu banyak nasabah ingin menarik uang dengan mendiskontokan wesel dagang atau menukar promes atau saldo giro dengan uang kertas bank sentral. Masalah juga timbul ketika bank tidak mampu menyelesaikan pembayaran pada akhir proses kliring.
+Dalam semua kasus ini, pinjaman likuiditas jangka pendek dari bank sentral dapat mengatasi masalah bank tersebut. Sebagai pemasok tunggal uang kertas yang sah, bank sentral dapat mengenakan suku bunga tinggi atas pinjaman ini. Ingat bahwa bank sentral didirikan oleh pengusaha swasta sehingga pada awalnya dan selama waktu yang panjang sesudahnya, bank sentral berorientasi pada laba.
+Defisit publik yang dibiayai bank sentral mengancam usaha ini karena memperbanyak uang kertas yang beredar dan dapat menyebabkan kenaikan harga dalam perekonomian. Inflasi sebagian disebabkan oleh belanja langsung negara dan sebagian oleh gelembung kredit akibat pelonggaran kondisi moneter. Seperti terlihat dalam contoh rekening giro dan sistem kliring, satu unit uang bank sentral dapat menghasilkan transaksi bernilai berkali-kali lipat. Akibatnya, satu unit tambahan uang kertas yang diciptakan bank sentral, dibelanjakan negara, lalu disetor oleh pelaku ekonomi ke bank dapat menghasilkan beberapa unit uang di rekening giro.
+Dengan tambahan cadangan, bank dapat memberikan lebih banyak pinjaman tanpa perlu mengkhawatirkan likuiditasnya sendiri. Permintaan makroekonomi bertambah melalui dua jalur. Negara maupun pelaku swasta dapat membiayai kelebihan belanja dengan utang. Negara langsung membelanjakan uang bank sentral. Pelaku swasta membelanjakan uang yang diciptakan anggota sistem perbankan berdasarkan tambahan likuiditas dari belanja negara.
+Jika penawaran makroekonomi tidak dapat menyesuaikan diri dengan permintaan makroekonomi, harga mulai naik. Pihak swasta melihat daya beli saldo giro atau uang kertas mereka menurun. Karena giro dapat dicairkan menjadi uang kertas, uang kertas masih dapat ditukar dengan koin emas, dan kandungan emas nominal uang kertas serta harga emas tetap, semakin banyak pihak menukar saldo bank dengan uang kertas lalu menukarkan uang kertas itu dengan koin emas di bank sentral.
+Karena uang kertas dapat diciptakan, dengan bantuan bank sentral kemampuan menukar simpanan (rekening giro) menjadi uang kertas tidak terbatas. Namun, cadangan emas bank sentral terbatas. Cepat atau lambat penukaran pada jenjang tertinggi hierarki harus dihentikan.
+
+@@ 24
+Secara historis, defisit dan utang publik yang berlebihan menyebabkan penghentian konvertibilitas. Namun, karena permintaan uang dari ekonomi yang tumbuh hanya dapat dipenuhi melalui penciptaan uang, cepat atau lambat selisih antara cadangan emas sistem perbankan dan jumlah uang giral yang beredar akan begitu besar sehingga konvertibilitas tidak mungkin dipertahankan.
+## 2.4 Sistem moneter modern
+Sistem moneter yang terbentuk di akhir kisah rekaan ini mirip dengan sistem moneter dalam perekonomian modern. Tentu ada beberapa perbedaan. Bank sentral tidak lagi dapat membiayai negara secara langsung, meskipun dapat memperdagangkan obligasi pemerintah di pasar sekunder, yaitu membeli dan menjual surat utang pemerintah yang telah diterbitkan. Cadangan moneter terpenting yang disimpan bank sentral kini berupa mata uang utama seperti dolar AS, euro, atau pound sterling, menggantikan emas. Konvertibilitas mata uang nasional berarti mata uang itu dapat ditukar dengan mata uang lain, terutama mata uang yang disebutkan tadi.
+Kemampuan menukar mata uang domestik dengan valuta asing dengan sendirinya membatasi kemudahan membiayai atau membiayai kembali defisit dan utang publik. Secara teknis bank sentral masih dapat membantu pembayaran utang dengan menciptakan uang. Namun, karena uang ini dapat ditukar dengan valuta asing, utang berlebihan mudah memicu krisis mata uang.
+Perkembangan industri dan teknologi mengubah sistem pembayaran dan penyelesaian transaksi. Pelaku ekonomi yang memiliki rekening simpanan di bank menggunakan kartu plastik sebagai pengganti buku cek. Namun, inti pembayaran antarmitra dagang tetap berupa penyelesaian paralel. Jika “A” membayar “B”, kecuali jika keduanya nasabah bank yang sama, dua pembayaran terjadi bersamaan. Bank “A” mendebit rekeningnya dan bank “B” mengkredit rekeningnya. Sejalan dengan pembayaran itu, uang bank sentral berpindah antara rekening kedua bank (Gambar 13).
+Transaksi antara “A” dan “B” berhasil jika dua syarat terpenuhi. Pertama, batasan anggaran terpenuhi, yaitu “A” harus memiliki saldo cukup untuk membayar barang atau jasa yang diberikan “B”. Kedua, batasan likuiditas terpenuhi, yaitu bank “A” harus memiliki cukup uang bank sentral di rekeningnya untuk membayar bank “B”.
+Pada tingkat internasional, satu pembayaran biasanya membutuhkan lebih dari satu syarat likuiditas. Jika pemasok Meksiko menjual tequila ke toko minuman beralkohol di Hungaria, terdapat tiga pembayaran paralel. (1) Toko membayar pemasok. (2) Bank komersial Hungaria membayar bank komersial Meksiko. (3) Bank sentral Hungaria membayar bank sentral Meksiko. Ada cara lain untuk menyelesaikan transaksi ini, tetapi pembahasannya berada di luar cakupan bab ini.
+Tugas — Buat pencatatan untuk pembayaran internasional yang diuraikan di atas.
+
+@@ 25
+## Gambar 13 · Penyelesaian paralel
+|Pihak|Aset|Kewajiban
+|Bank sentral||− Rekening bank X, + rekening bank Y
+|Bank X|− Rekening di bank sentral|− Rekening A
+|Bank Y|+ Rekening di bank sentral|+ Rekening B
+|A|+ Barang, − rekening bank|
+|B|− Barang, + rekening bank|
+Anggota sistem perbankan menciptakan uang dengan tiga cara.
+• Memberikan pinjaman, baik dalam bentuk yang tidak disekuritisasi maupun yang disekuritisasi.
+• Membeli valuta asing.
+• Membeli efek di pasar sekunder, yaitu efek yang sudah diterbitkan.
+Dalam semua kasus ini, bank mengkredit rekening giro nasabah sebesar jumlah yang sesuai, yakni sebesar pinjaman, harga valuta asing, atau harga efek yang dibeli (lihat Gambar 14). Nasabah bisa berupa rumah tangga atau perusahaan. Dalam kasus tersebut, bank komersial pada tingkat kedua sistem perbankan menciptakan uang. Namun, nasabah juga dapat berupa bank komersial. Dalam hal itu bank sentrallah yang menciptakan uang.
+Dari ketiga metode penciptaan uang, pembelian valuta asing dan pembelian efek bersifat sekunder. Valuta asing pada awalnya diciptakan bank asing melalui pemberian pinjaman. Efek mewakili utang pelaku ekonomi tertentu. Pada akhirnya, setiap unit uang tercipta ketika seseorang berutang.
+## Gambar 14 · Tiga cara penciptaan uang
+|Aset nasabah|Kewajiban nasabah|Aset bank|Kewajiban bank
+|+ Uang|+ Pinjaman|+ Pinjaman|+ Uang
+|+ Uang, − valuta asing||+ Valuta asing|+ Uang
+|+ Uang, − efek||+ Efek|+ Uang
+
+@@ 26
+Ketika tindakan itu dibalik, yaitu nasabah melunasi pinjaman bank, membeli valuta asing atau membeli efek dari bank, uang dimusnahkan.
+Tugas — Buat pencatatan untuk kasus sebaliknya!
+Bank komersial hanya dapat menciptakan uang giral, sedangkan bank sentral juga dapat menciptakan uang tunai (uang kertas dan koin). Namun, bank jarang meminta pinjaman tunai kepada bank sentral. Sebagai gantinya, bank sentral mengkredit rekening bank tersebut dan saldonya kelak dapat ditukar dengan uang tunai. Uang tunai dan saldo rekening bank di bank sentral hanya berbeda dalam bentuk fisik karena keduanya merupakan kewajiban bank sentral.
+Secara teknis penciptaan uang tidak terbatas, tetapi menimbulkan risiko likuiditas karena tambahan simpanan dapat ditarik kapan saja. Bank komersial mengelola risiko ini melalui berbagai langkah perlindungan. Pertama, bank menyimpan cadangan kas dan simpanan di bank sentral. Keduanya merupakan bentuk likuiditas tertinggi karena nasabah bisa langsung mencairkan simpanannya menjadi uang tunai atau secara tidak langsung mengalihkannya menjadi saldo rekening di bank sentral melalui sistem pembayaran. Bank komersial dapat, dan pada umumnya memang, memegang surat perbendaharaan negara jangka pendek. Surat ini (T-bills) merupakan efek likuid yang mudah dijual di pasar antarbank atau dipakai sebagai agunan pinjaman antarbank maupun pinjaman bank sentral.
+Tugas — Buat pencatatan untuk pinjaman likuiditas di pasar antarbank!
+Ada perbedaan penting antara meminjam uang dari bank lain dan meminta likuiditas dari bank sentral. Bank hanya dapat menyediakan likuiditas sebatas kelebihan cadangannya. Kemampuan bank sentral menciptakan cadangan secara teori tidak terbatas. Karena itu, bank sentral merupakan penopang likuiditas terakhir dalam sistem perbankan, sering disebut pemberi pinjaman terakhir (lender of last resort).
+Untuk menghindari bahaya moral, misalnya bank mengabaikan likuiditas karena bank sentral selalu dapat membantu, peran ini harus diatur. Menurut kaidah Bagehot (Bagehot, 1873), yang mengambil nama Walter Bagehot, pengusaha Inggris abad ke-19, bank sentral semestinya
+• menyediakan likuiditas dengan leluasa, tanpa ragu, kepada bank yang solven,
+• meminta agunan berkualitas baik,
+• mengenakan suku bunga tinggi.
+Penyediaan likuiditas penting karena kegagalan sistem pembayaran dapat menimbulkan reaksi berantai dan krisis sistemik penuh. Neraca bank dan pelaku ekonomi saling terkait. Jika “A” tidak bisa membayar “B” karena bank “A” kekurangan likuiditas, “B” tidak bisa membayar “C”, “C” tidak bisa membayar “D”, dan seterusnya.
+Namun perlu diperiksa apakah bank sekadar salah mengelola arus kas jangka pendek sehingga untuk sementara tidak dapat mencocokkan arus keluar kas (cadangan) dengan arus masuk, atau menghadapi masalah jangka panjang berupa insolvensi. Dalam kasus terakhir, bank akan berulang kali meminta likuiditas karena nilai asetnya lebih rendah daripada kewajibannya. “Agunan berkualitas baik” dalam banyak kasus berupa efek pemerintah, tetapi dalam pengertian luas istilah ini dapat merujuk pada aset bermutu baik apa pun. Suku bunga tinggi atas
+
+@@ 27
+pinjaman likuiditas diperlukan agar bank merasakan konsekuensi salah kelolanya.
+Setiap pelaku ekonomi dapat memberikan pinjaman yang mendistribusikan kembali uang, yakni meminjamkan uang yang telah terkumpul sebagai aset (Gambar 15). Umumnya pinjaman seperti ini terjadi antaranggota pada tingkat yang sama dalam sistem moneter. Uang yang dipinjamkan sebelumnya diciptakan oleh lembaga pada tingkat lebih tinggi. Rumah tangga, misalnya, dapat meminjamkan uang tunai ciptaan bank sentral atau uang dari rekeningnya (ciptaan bank) kepada rumah tangga lain atau perusahaan. Bank dapat meminjamkan uang dari rekeningnya di bank sentral kepada bank lain.
+Pinjaman yang menciptakan uang terjadi antartingkat dalam sistem moneter. Bank bisa memberikan pinjaman dengan menciptakan simpanan bank bagi rumah tangga atau perusahaan. Bank sentral bisa memberikan pinjaman dengan menciptakan simpanan di bank sentral atau uang tunai bagi bank. Secara teknis, pinjaman yang mendistribusikan kembali uang mengubah susunan sisi aset kreditur, sedangkan pinjaman yang menciptakan uang menambah aset dan kewajiban kreditur sekaligus (Riesz, 1980). Perbedaan lainnya, pinjaman redistribusi terbatas pada jumlah uang yang dimiliki kreditur, sedangkan pinjaman penciptaan uang secara teknis dapat diberikan tanpa batas.
+## Gambar 15 · Pemberian pinjaman yang mendistribusikan kembali uang
+|Pihak|Aset|Kewajiban
+|Debitur|+ Uang|+ Pinjaman
+|Kreditur|− Uang, + pinjaman|
+Pelaku defisit dan surplus membentuk pasar penyedia likuiditas pada berbagai tingkat sistem moneter. Pembayaran untuk kiriman barang dalam perdagangan grosir bisa begitu besar sehingga pemasok memilih menempatkannya dalam deposito jangka pendek atau efek jangka pendek daripada membiarkannya menganggur di rekening.
+Bank harus siap menawarkan penyelesaian jangka pendek bagi masalah pelaku surplus, yaitu kelebihan likuiditas. Di sisi lain, pelaku defisit, misalnya perusahaan yang harus membiayai produksi sebelum memperoleh pendapatan penjualan, mengajukan pinjaman likuiditas. Ketika pinjaman diberikan, uang tercipta dan menjadi sumber likuiditas debitur. Dengan demikian, bank tidak meminjamkan cadangannya sendiri. Namun, ketika debitur membelanjakan uang tersebut, cadangan mengalir keluar dari bank.
+Seperti disebutkan sebelumnya, likuiditas ini dapat dipinjam kembali di pasar antarbank, tetapi akan lebih baik jika likuiditas kembali secara tidak langsung atau bahkan tidak pernah keluar dari bank. Jika nasabah Bank A menempatkan kelebihan saldonya di Bank B, timbul arus cadangan antara kedua bank. Dengan demikian, bank dapat bersaing memperoleh likuiditas dengan menciptakan instrumen tabungan yang menarik. Perlu ditekankan bahwa yang diperebutkan bukanlah simpanan itu sendiri. Simpanan merupakan kewajiban bank, dan siapa yang ingin menanggung kewajiban? Bank memperebutkan tambahan likuiditas yang timbul dari kelebihan simpanan agar dapat memberi lebih banyak pinjaman.
+Tugas — Buat pencatatan untuk pinjaman bank dalam dua kasus berikut.
+• Pertama, mitra bisnis debitur adalah nasabah bank lain.
+• Kedua, mitra bisnis debitur adalah nasabah bank yang sama.
+
+@@ 28
+Dengan mempertimbangkan kedua kasus tadi, bagaimana bank dapat mengurangi arus keluar likuiditas akibat pemberian pinjaman?
+Dengan teknik keuangan dan keterampilan pengelolaan yang tersedia, bank dapat memperkirakan rasio aman antara cadangan likuiditas dan simpanannya. Rasio ini tidak tetap. Siklus bisnis maupun peristiwa dalam kalender tahunan dapat memengaruhinya. Saat resesi, misalnya, pelaku ekonomi menyimpan lebih banyak uang tunai sehingga bank perlu menambah cadangan. Menjelang Natal, uang tunai lebih sering digunakan sehingga bank juga harus menjaga lebih banyak likuiditas.
+Di luar pertimbangan tersebut, rasio cadangan likuiditas yang dianggap aman menentukan jumlah uang yang dapat diciptakan bank melalui kredit. Rasio ini jauh di bawah 1 sehingga terjadi penggandaan uang. Jika bank sentral menciptakan satu unit uang bank sentral yang menjadi cadangan bank, bank dapat menciptakan beberapa unit simpanan sesuai rasio cadangan aman. Contoh berikut memperjelas penggandaan uang.
+Misalkan Bank X menghitung bahwa rasio aman cadangan terhadap simpanannya adalah 10%. Jika saat ini bank memiliki 100 unit cadangan dan 800 unit simpanan, bank dapat menciptakan 200 unit simpanan tambahan melalui kredit tanpa perlu mengkhawatirkan masalah likuiditas.
+Misalkan rata-rata rasio cadangan aman yang dihitung masing-masing bank dalam sistem perbankan adalah 10%. Jika saat ini sistem perbankan memiliki 10.000 unit cadangan dan 70.000 unit simpanan, pada tingkat sistem dapat diciptakan 30.000 unit simpanan tambahan melalui kredit.
+Misalkan rata-rata rasio cadangan aman yang dihitung tiap bank dalam sistem perbankan adalah 10%. Saat ini sistem memiliki 10.000 unit cadangan dan 100.000 unit simpanan. Dengan tingkat cadangan itu, tidak ada lagi ruang penciptaan simpanan pada tingkat sistem. Namun, jika bank sentral menciptakan 500 unit cadangan tambahan dengan meminjamkan uang bank sentral kepada anggota sistem perbankan, terbuka ruang untuk menciptakan 5.000 unit simpanan tambahan.
+Pendorong perkembangan sistem moneter selalu berupa masalah yang diatasi melalui inovasi bentuk, prosedur, atau kelembagaan oleh individu yang mencari keuntungan (Tabel 3) atau oleh negara. Bahkan negara pun mengejar kepentingannya sendiri ketika membuat perubahan tanpa bermaksud memperbaiki kekurangan sistem. Meski demikian, interaksi semua penyelesaian di tingkat mikro itu menghasilkan sistem yang menjalankan dua fungsi makroekonomi, yaitu memungkinkan pembayaran dan penyelesaian transaksi serta menghubungkan tabungan dengan investasi.
+
+@@ 29
+## Tabel 3 · Perkembangan sistem moneter
+|Sistem moneter|Masalah|Solusi bentuk|Solusi kelembagaan|Solusi prosedur
+|Barter*|Tidak efisien karena kecil kemungkinan dua pihak saling menginginkan barang masing-masing|Alat tukar yang diterima luas||
+|Uang komoditas (koin emas)|Praktis, mudah aus, tidak aman, berat|Promes sebagai pengganti koin emas|Lembaga penyimpanan|Penukaran promes dan koin emas
+|Uang komoditas (koin emas)|Ekonomi, kelangkaan uang relatif|Promes sebagai imbalan janji pelunasan|Bank|Penciptaan promes melalui kredit
+|Koin emas dan promes (uang fidusia) ciptaan bank|Defisit dan utang publik|Uang kertas|Bank sentral|Pembiayaan negara melalui penerbitan uang kertas
+|Koin emas dan promes ciptaan bank|Praktis, promes dan uang kertas tampak identik|Rekening giro menggantikan promes dan bank memiliki rekening di bank sentral|Sistem kliring|Kliring
+|Koin emas dan promes ciptaan bank|Kemungkinan bank kekurangan likuiditas|||Pinjaman bank sentral sesuai kaidah Bagehot
+|Koin emas, rekening giro ciptaan bank, uang kertas ciptaan bank sentral|Inflasi akibat penerbitan uang kertas berlebihan|Penghentian penukaran uang kertas dengan koin emas|Bank sentral independen tanpa pembiayaan defisit|
+|Perbankan dua tingkat, uang bank sentral, simpanan bank|Gelembung harga aset akibat kredit longgar, perilaku perbankan prosiklis, persoalan bank terlalu besar dan terlalu penting untuk dibiarkan gagal**||Penyatuan bank sentral dengan otoritas prudensial, Uni Perbankan (UE), badan pengawasan internasional|Penerapan aturan Basel III
+* Tidak pernah ada.
+** Pembahasan persoalan ini berada di luar cakupan buku.
+
+@@ 30
+Posisi keuangan pelaku ekonomi dapat didefinisikan sebagai selisih pendapatan dan pengeluaran selama periode tertentu. Karena pendapatan seseorang sekaligus merupakan pengeluaran orang lain, posisi keuangan gabungan seluruh unit ekonomi setelah transaksi terjadi (ex post) selalu nol. Hal ini memungkinkan intermediasi keuangan sempurna, yaitu defisit dapat seluruhnya dibiayai surplus.
+Namun, preferensi pelaku surplus dan defisit berbeda dalam beberapa dimensi. Pelaku defisit yang khas adalah usaha swasta yang ingin membiayai investasi modal fisik. Pelaku surplus yang khas adalah rumah tangga yang menabung sebagian pendapatan bulanan. Investasi modal diharapkan memberikan hasil dalam jangka panjang, terkadang dengan risiko gagal bayar yang cukup besar. Rumah tangga menabung untuk jangka pendek dan biasanya menghindari risiko. Mereka takut kehilangan bagian sekecil apa pun dari tabungannya. Semua perbedaan ini membuat penabung dan investor hampir mustahil dipertemukan langsung.
+Teori dana pinjaman menyatakan bahwa perantara keuangan mengumpulkan tabungan dan membiayai investasi sehingga menghubungkan pelaku surplus dan defisit. Mudah melihat kesalahan logika dalam pernyataan ini jika hendak diterapkan pada tingkat makroekonomi. Menurut teori itu, untuk membiayai pelaku defisit, perantara harus lebih dahulu mengumpulkan surplus. Padahal surplus merupakan hasil kelebihan belanja pelaku defisit yang tidak dapat berbelanja sebelum meminjam surplus tersebut. Perantara tidak dapat meminjamkan sekarang sesuatu yang baru bisa dikumpulkan kemudian.
+Sistem perbankan yang menciptakan uang menawarkan penyelesaian bagi masalah mempertemukan penabung dengan investor maupun kesalahan logika ini. Cukup perhatikan neraca bank untuk melihat cara mengatasi masalah pembiayaan. Sebagian besar pinjaman yang diberikan bank berupa kredit investasi jangka panjang, sedangkan sebagian besar simpanan berupa simpanan yang dapat ditarik sewaktu-waktu dan deposito yang jatuh tempo paling lama satu atau dua tahun.
+Bank memisahkan risiko kredit debitur dari risiko likuiditas deposan dengan menyimpan cadangan modal dan cadangan likuiditas di kedua sisi neraca. Dalam keadaan normal, perkiraan kehilangan likuiditas dan kerugian modal rendah sehingga bank dapat mempertahankan rasio cadangan likuiditas terhadap simpanan dan rasio cadangan modal terhadap pinjaman di kisaran 10–20% (lihat Gambar 15).
+## Gambar 15 · Neraca bank pada umumnya dalam keadaan normal
+|Bank · aset|Nilai|Kewajiban dan modal|Nilai
+|Cadangan likuiditas|10|Simpanan|85
+|Pinjaman|90|Cadangan modal|15
+Perubahan neraca ini berlangsung sebagai berikut.
+• Penciptaan uang melalui kredit membuat pinjaman dan simpanan bertambah.
+• Pemusnahan uang saat pinjaman dilunasi membuat pinjaman dan simpanan berkurang.
+• Jika risiko kredit terjadi, pinjaman dan modal berkurang.
+• Jika risiko likuiditas terjadi, simpanan dan likuiditas berkurang.
+
+@@ 31
+Gambar 16A dan 16B membantu kita memahami bagaimana sistem perbankan menghubungkan pelaku defisit dengan pelaku surplus melalui penciptaan uang. Pertama, sistem perbankan memberi pinjaman kepada pelaku surplus dengan menciptakan simpanan (uang). Selanjutnya, pelaku defisit membelanjakan uang itu untuk membeli barang dari pelaku surplus. Pengeluaran ini menjadi pendapatan pelaku surplus yang, selama belum dibelanjakan, menurut definisi merupakan tabungan mereka. Pada akhirnya, investasi (pinjaman) pelaku defisit dibiayai oleh tabungan (simpanan) pelaku surplus. Sistem perbankan menjadi perantara di antara keduanya, tetapi simpanan tersebut diciptakan alih-alih dikumpulkan.
+! Catatan pembaca — Kalimat kedua teks asli menyebut “surplus agents”. Gambar 16A dan langkah berikutnya menunjukkan pihak yang menerima pinjaman adalah pelaku defisit.
+## Gambar 16A · Intermediasi keuangan dalam sistem perbankan
+|Tahap|Pelaku defisit|Sistem perbankan|Pelaku surplus
+|Pemberian kredit|Aset + simpanan, kewajiban + pinjaman|Aset + pinjaman, kewajiban + simpanan|
+|Pembayaran|− Uang|− Simpanan|− Barang
+|Penerimaan|+ Barang|+ Simpanan|+ Simpanan
+## Gambar 16B · Hasil intermediasi keuangan
+|Pihak|Aset|Kewajiban
+|Pelaku defisit|+ Barang|+ Pinjaman
+|Sistem perbankan|+ Pinjaman|+ Simpanan
+|Pelaku surplus|+ Simpanan, − barang|
+
+@@ 32
+# Daftar pustaka
+Bagehot, Walter (1873). “Lombard Street, Gambaran Pasar Uang.” Henry S. King & Co., London.
+Bánfi, Tamás dan Hagelmayer, István (1989). “Pénzelmélet és pénzügypolitika” (Teori Uang dan Kebijakan Moneter). Közgazdasági és Jogi Könyvikadó, Budapest.
+Bell, Stephanie (2001). “Peran negara dan hierarki uang.” The Cambridge Journal of Economics, 25, hlm. 149–163.
+Bordo, Michael D. dan Jonung, Lars (1987). “Perilaku jangka panjang kecepatan peredaran uang, bukti internasional.” Cambridge University Press, Cambridge.
+Mehrling, Perry (2013). “Hierarki yang melekat pada uang.” Dalam Keadilan sosial dan ekonomi, esai ekonomi dalam semangat Duncan Foley. London, Routledge, hlm. 394–404.
+Mises, Ludwig von (1912). “Teori Uang dan Kredit.” Tersedia di https://mises-media.s3.amazonaws.com/Theory%20of%20Money%20and%20Credit.pdf?file=1&type=document
+Polányi, Károly (1944). “Transformasi Besar. Asal Usul Politik dan Ekonomi Zaman Kita.” Beacon Press, Boston.
+Polányi, Károly (1957). “Semantik penggunaan uang.” Dalam Dalton, G. (penyunting), “Perekonomian primitif, kuno, dan modern, esai Karl Polanyi.” Garden City, Doubleday, hlm. 175–190.
+Riesz, Miklós (1980). “Pénzforgalom és hitel” (Peredaran Uang dan Kredit). Tankönyvkiadó, Budapest.
+Vidovics-Dancs, Ágnes (2014). “Az államcsőd költségei régen és ma” (Biaya gagal bayar negara kini dan dahulu). Közgazdasági Szemle, LXI, Maret, hlm. 262–278.
+Wray, Randall L. (1993). “Asal Usul Uang dan Perkembangan Sistem Keuangan Modern.” Levy Institute, Makalah Kerja No. 86.

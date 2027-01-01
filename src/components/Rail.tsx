@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { BookOpen, Bookmark, ChartNoAxesColumn, ClipboardList, GraduationCap, LayoutGrid, X } from 'lucide-react';
 import { CourseIcon } from './CourseTools';
-import { curricula, findModule, groupByTrack, learning, resolveCid } from '../data';
+import { curricula, findCurriculum, findModule, groupByTrack, learning, resolveCid } from '../data';
 import { href, type Route } from '../lib/router';
 import { exportProgress, importProgress, resetProgress, usePlaybook } from '../lib/store';
 import { curriculumDone } from '../lib/stats';
@@ -18,6 +18,7 @@ const menu = [
 
 export function Rail({ route, onNavigate, inactive }: { route: Route; onNavigate: () => void; inactive?: boolean }) {
   const done = usePlaybook((s) => s.done);
+  const language = usePlaybook((s) => s.financeLanguage);
   const saved = usePlaybook((s) => Object.keys(s.bookmarks).length);
   const hasProgress = usePlaybook((s) => !!s.last || !!Object.keys(s.qa).length || !!Object.keys(s.checks).length || !!Object.keys(s.quizRuns).length);
   const [confirming, setConfirming] = useState(false);
@@ -34,7 +35,7 @@ export function Rail({ route, onNavigate, inactive }: { route: Route; onNavigate
     ? (findModule(route.cid, route.mid)?.module.id ?? route.mid)
     : route.name === 'practice' && route.scope ? (findModule(route.cid, route.scope)?.module.id ?? '') : '';
   const activeTrack =
-    activeM && curricula.find((c) => c.id === activeC)?.modules.find((m) => m.id === activeM)?.track;
+    activeM && findModule(activeC, activeM, language)?.module.track;
 
   // Saat pindah halaman, buka kurikulum/track aktif dan pastikan item aktif terlihat.
   // Pindah kurikulum: tutup yang lain (akordeon) supaya sidebar tetap ringkas.
@@ -93,9 +94,10 @@ export function Rail({ route, onNavigate, inactive }: { route: Route; onNavigate
       <div className="rail-scroll" ref={scroller}>
         {subjects.map((subject) => <div className="rail-subject" key={subject.id}>
           <div className="rail-subject-title">{subject.label}</div>
-          {subject.courses.map((c) => {
+          {subject.courses.map((course) => {
+          const c = course.id === 'finance' ? findCurriculum(course.id, language)! : course;
           const expanded = openC[c.id] ?? false;
-          const groups = GROUPS[c.id];
+          const groups = c === course ? GROUPS[c.id] : groupByTrack(c);
           const multi = groups.length > 1;
           const isHere = activeC === c.id && !activeM;
           return (

@@ -1,0 +1,269 @@
+@@ 48
+# Bab 5 · Pasar efek
+## 5.1 Istilah dasar
+Aset keuangan atau efek, berbeda dengan mobil dan rumah, merupakan aset tak berwujud dalam arti nilainya tidak bergantung pada ciri fisiknya. Bahkan dalam banyak kasus, aset ini tidak memiliki atribut fisik karena telah berbentuk elektronik tanpa warkat. Sebagian aset keuangan, yang disebut efek bersertifikat, diterbitkan dalam bentuk cetak. Namun, nilai instrumen tersebut tetap tidak berkaitan dengan mutu kertas atau tintanya.
+Aset keuangan dan efek tidak persis sama. Istilah pertama biasanya merujuk pada kelompok yang lebih luas. Definisi hukum dapat berbeda di tiap negara dan pembahasan perbedaan tersebut berada di luar cakupan buku ini.
+Ciri bersama terpenting aset keuangan adalah bahwa aset itu sekaligus merupakan hak tagih dan kewajiban atas arus kas masa depan. Kita merujuk kembali ke Bab 2, ketika kita mengenali bahwa barang finansial selalu muncul pada dua neraca secara bersamaan. Arus kas masa depan hanya dapat menjadi hak tagih seseorang jika menjadi kewajiban pihak lain. Karena itu, untuk menentukan nilai aset keuangan, kita harus menghitung nilai kini arus kas masa depannya. Inilah sebabnya perhitungan nilai kini begitu penting dalam keuangan.
+Penilaian ini bisa sangat rumit karena dua alasan. Pertama, jumlah nominal arus kas masa depan belum tentu ditetapkan sebelumnya, misalnya dividen saham. Kedua, tingkat diskonto yang tepat mungkin sulit ditemukan.
+Perlu diingat bahwa sasaran investasi tidak terbatas pada aset keuangan. Kita bisa menanamkan uang dalam minyak, lukisan, properti, dan sebagainya. Kontrak derivatif atas minyak (lihat Bagian 5.5) merupakan aset keuangan, sedangkan satu barel minyak Brent merupakan barang fisik.
+Berdasarkan ciri dasar hak tagih yang diwakili, kita mengenal instrumen utang dan ekuitas. Obligasi dan pinjaman merupakan contoh umum instrumen utang. Pemegangnya menuntut pembayaran tetap sebagai imbalan meminjamkan dana, artinya pembayaran tidak bergantung pada kinerja ekonomi peminjam. Instrumen ekuitas, misalnya saham biasa, menjanjikan pembayaran yang bergantung pada laba penerbit dan baru dibayarkan setelah seluruh pemegang instrumen utang dibayar. Karena alasan ini, instrumen ekuitas juga disebut hak tagih residual.
+Pasar keuangan merupakan pasar tempat aset keuangan diterbitkan dan diperdagangkan. Pasar ini dapat dikelompokkan dari berbagai sudut. Menurut produk yang diperdagangkan, ada pasar utang, ekuitas, derivatif, dan sebagainya. Menurut jangka waktu investasi, kita membedakan pasar uang dan pasar modal. Pasar uang memperdagangkan aset keuangan jangka pendek, yaitu kurang dari satu tahun, sedangkan pasar modal untuk aset jangka panjang.
+Pasar perdana merujuk pada penerbitan baru, sementara pasar sekunder merupakan tempat aset yang sudah diterbitkan diperdagangkan kembali. Terakhir, “tempat” perdagangan dapat berupa bursa atau pasar di luar bursa (over-the-counter atau OTC). Sejumlah efek diperdagangkan di keduanya. Bahkan, sebagian saham tercatat di beberapa bursa sekaligus.
+
+@@ 49
+## 5.2 Pasar obligasi
+Obligasi adalah instrumen utang yang mirip pinjaman. Penerbit adalah debitur, sedangkan investor atau pembeli obligasi adalah pemberi pinjaman. Penerbit berjanji membayar bunga dan nilai nominal atau nilai muka efek di masa depan. Namun, setidaknya terdapat dua perbedaan penting antara pinjaman dan obligasi. Pertama, obligasi merupakan efek yang diperdagangkan sehingga “pemberi pinjaman” tidak harus memegang aset sampai jatuh tempo. Ia dapat menjualnya di pasar sekunder. Kedua, suku bunga yang dibayar obligasi, yang juga disebut tingkat kupon, belum tentu sama dengan imbal hasil yang diharapkan investor. Karena itu, jumlah pinjaman yang diterima penerbit pada awalnya bisa berbeda dengan jumlah yang dibayar kembali saat jatuh tempo.
+Arus kas masa depan obligasi dapat ditentukan berdasarkan lima parameter, yaitu nilai muka, tingkat kupon, periode pembayaran bunga, jadwal pembayaran pokok, serta waktu hingga jatuh tempo. Nilai muka atau nilai nominal adalah jumlah yang harus dibayar kembali oleh penerbit kepada pemberi pinjaman dalam bentuk pembayaran pokok. Tingkat kupon obligasi selalu dinyatakan sebagai persentase tahunan dari nilai muka yang masih terutang. Jika periode pembayaran bunga kurang dari setahun, kita menghitung bunga secara linear sesuai proporsi waktu.
+Bunga dapat dibayarkan setiap tahun, semester, triwulan, dan seterusnya. Untuk obligasi pemerintah, pembayaran bunga tahunan dan semesteran paling umum. Jadwal pembayaran pokok paling sederhana dan paling lazim adalah pembayaran seluruh nilai muka sekaligus saat jatuh tempo. Dalam hal ini instrumennya disebut obligasi pelunasan sekaligus (bullet bond). Jika ada beberapa pembayaran pokok secara bertahap, instrumennya disebut obligasi amortisasi (amortising bond).
+## Contoh arus kas obligasi empat tahun dengan pola berbeda
+Perhatikan empat obligasi A, B, C, dan D. Semuanya memiliki nilai muka EUR 1.000, tingkat kupon 4%, dan waktu hingga jatuh tempo empat tahun. A, B, dan C membayar bunga setiap tahun, sedangkan D setiap semester. A dan D adalah obligasi pelunasan sekaligus. B dan C adalah obligasi amortisasi. Obligasi B melunasi nilai muka dalam dua bagian pada dua tanggal arus kas terakhir dengan perbandingan 20% dan 80%. Obligasi C membayar pokok dalam jumlah yang sama selama empat tahun.
+## Tabel 1 · Pola arus kas obligasi empat tahun
+|Tahun*|A|B|C|Tahun*|D
+|1|40|40|290|0,5|20
+|2|40|40|280|1|20
+|3|40|240|270|1,5|20
+|4|1.040|832|260|2|20
+|||||2,5|20
+|||||3|20
+|||||3,5|20
+|||||4|1.020
+* Tahun adalah waktu yang harus berlalu sebelum arus kas (CF) dibayarkan, dalam satuan tahun.
+Tingkat kupon obligasi bisa tetap atau mengambang. Dalam kasus pertama, kupon tetap sepanjang waktu dan ditentukan saat penerbitan, seperti pada contoh sebelumnya. Obligasi berbunga mengambang membayar bunga yang berubah mengikuti suku bunga acuan. Acuan ini biasanya suku bunga antarbank seperti Libor atau Euribor. Dalam obligasi mengambang, hanya arus kas berikutnya yang kita ketahui lebih dahulu.
+
+@@ 50
+## Contoh arus kas obligasi mengambang lima tahun
+Suatu obligasi mengambang membayar bunga setiap tahun. Kuponnya sebesar Libor USD 12 bulan ditambah 30 basis poin. Saat diterbitkan, Libor sebesar 3,0% sehingga pembayaran bunga pertama ditetapkan sebesar 3,0% + 0,3% = 3,3%. Pembayaran kedua ditetapkan pada akhir tahun pertama, dan seterusnya (lihat Tabel 2). Saat jatuh tempo, kupon terakhir dan nilai muka sama-sama dibayarkan.
+Perhatikan bahwa pembayaran mengikuti pergerakan pasar. Artinya, risiko suku bunga obligasi mengambang lebih rendah daripada obligasi tetap. Di sisi lain, obligasi mengambang mengandung risiko arus kas yang tidak ada pada efek berbunga tetap. Jadi ada pertukaran antara kedua jenis risiko ini.
+## Tabel 2 · Arus kas obligasi mengambang lima tahun
+|Tahun|CF*|Libor
+|0||3,0%
+|1|3,3|2,5%
+|2|2,8|2,9%
+|3|3,2|2,5%
+|4|2,8|2,0%
+|5|102,3|
+* CF adalah arus kas yang dibayarkan obligasi pada akhir tahun bersangkutan, dinyatakan sebagai persentase nilai muka.
+Terakhir, kita perlu membahas beberapa obligasi khusus dengan opsi melekat. Obligasi konversi memberi pemegangnya hak untuk menukar obligasi dengan saham perusahaan penerbit. Instrumen ini berada di antara utang dan ekuitas. Obligasi callable memberi penerbit hak menarik kembali obligasi, yaitu melunasi nilai mukanya sebelum jatuh tempo. Pada obligasi putable, pemegang berhak mengembalikan instrumen kepada penerbit, artinya menuntut pelunasan sebelum jatuh tempo. Dalam semua kasus tersebut, syarat pelaksanaan opsi harus ditetapkan di muka.
+## 5.3 Peringkat kredit
+Penerbit obligasi terbesar adalah pemerintah pusat. Penerbit lain mencakup pemerintah daerah, lembaga keuangan, dan perusahaan. Obligasi korporasi lebih umum di Amerika Serikat daripada di Eropa.
+Pemerintah pusat menerbitkan obligasi untuk membiayai defisit anggarannya. Di Amerika Serikat penerbitan diatur oleh Departemen Keuangan. Jenis efek terpenting di pasar ini adalah T-bills, T-notes, dan T-bonds. Huruf T berarti Treasury. T-bills merupakan instrumen pasar uang dengan jatuh tempo paling lama 12 bulan. Efek ini tidak membayar bunga sehingga hanya mempunyai satu arus kas, yaitu nilai muka saat jatuh tempo. Jika tingkat diskonto positif, harganya di bawah nilai muka, dan sebaliknya.
+T-notes dan T-bonds adalah instrumen berkupon dengan periode pembayaran bunga enam bulanan. T-notes merupakan aset jangka menengah. T-bonds diterbitkan dengan jatuh tempo sekurang-kurangnya 10 tahun. Kita dapat mengamati bahwa di antara efek pemerintah AS, hanya instrumen terpanjang yang disebut bonds. Namun, secara ekonomi dan keuangan, bills dan notes memiliki makna serupa dan termasuk dalam kelas aset keuangan yang sama secara luas. Efek pasar uang pemerintah pusat umumnya merupakan instrumen tanpa kupon dan mempunyai nama khusus.
+Obligasi pemerintah sering disebut instrumen bebas risiko karena pemerintah (negara) dianggap tidak dapat bangkrut. Pernyataan ini terlalu menyederhanakan persoalan karena dua alasan. Pertama, kita perlu
+
+@@ 51
+memperjelas bahwa risiko dalam pernyataan tersebut hanya merujuk pada risiko kredit, yaitu risiko penerbit tidak mampu atau tidak bersedia membayar kewajibannya. Pemegang obligasi dapat menanggung beberapa risiko lain, yang terpenting adalah risiko suku bunga. Kedua, gagal bayar negara terjadi lebih sering dan di lebih banyak negara daripada yang mungkin kita bayangkan. Kejadiannya tidak terbatas di Amerika Selatan, sesudah kudeta militer, dalam mata uang asing, atau ketika rasio utang terhadap PDB sangat tinggi. Namun, kami mengakui bahwa dari segi risiko kredit, obligasi pemerintah dalam mata uang lokal biasanya merupakan investasi paling aman di dalam suatu negara.
+## Tabel 3 · Kategori peringkat kredit Fitch
+|Kelompok|Kategori|Deskripsi singkat
+|Layak investasi|AAA|Kualitas kredit tertinggi
+|Layak investasi|AA|Kualitas kredit sangat tinggi
+|Layak investasi|A|Kualitas kredit tinggi
+|Layak investasi|BBB|Kualitas kredit baik
+|Spekulatif|BB|Spekulatif
+|Spekulatif|B|Sangat spekulatif
+|Spekulatif|CCC|Risiko kredit besar
+|Spekulatif|CC|Tingkat risiko kredit sangat tinggi
+|Spekulatif|C|Mendekati gagal bayar
+|Spekulatif|RD|Gagal bayar terbatas
+|Spekulatif|D|Gagal bayar
+Sumber — Fitch (2018).
+Risiko kredit sulit diukur. Diperlukan pengetahuan khusus dan tenaga ahli, sementara data untuk perhitungan mungkin tidak tersedia bagi setiap investor. Karena itulah lembaga pemeringkat kredit mengkhususkan diri dalam pekerjaan ini. Lembaga yang paling dikenal adalah Moody’s Investors Service, Standard and Poor’s (S&P), dan Fitch Ratings. Mereka menggunakan kategori huruf untuk menilai risiko kredit penerbit tertentu. Kategori di tiap lembaga serupa, tetapi tidak persis sama. Lihat misalnya peringkat Fitch pada Tabel 3.
+Empat kategori terbaik disebut layak investasi. Kategori yang lebih berisiko disebut spekulatif dan obligasinya juga dijuluki junk bonds. Penting diingat bahwa lembaga pemeringkat tidak dapat meramal masa depan. Peringkat mereka bertumpu pada model yang canggih, tetapi model tetap dapat keliru.
+
+@@ 52
+## 5.4 Bursa efek
+Uraian bursa efek berikut didasarkan pada cara kerja sistem perdagangan Xetra. Xetra merupakan sistem perdagangan sepenuhnya elektronik yang awalnya dikembangkan di Bursa Efek Frankfurt, lalu digunakan di berbagai bursa Eropa, termasuk Hungaria. Sistem ini menggabungkan periode “perdagangan berkelanjutan” dengan periode “lelang”. Dalam contoh Bursa Efek Budapest, lelang berlangsung pukul 08.30–09.00 dan 17.00–17.05 untuk mengumpulkan pesanan. Dalam dua menit sesudahnya, algoritma yang akan dijelaskan kemudian menentukan harga pembukaan dan penutupan saham. Lelang juga dapat dilakukan pada tengah hari sehingga likuiditas dapat dipusatkan saat itu.
+Untuk bertransaksi di bursa, investor harus membuka rekening efek di bank atau perusahaan pialang. Efek dan uang tunai dapat ditempatkan di rekening ini. Saldo rekening efek adalah nilai portofolio investor. Investor bertransaksi melalui perantara, yaitu dealer atau pialang (broker), tanpa bertransaksi langsung satu sama lain.
+Dealer memiliki rekening efek sendiri. Dari rekening itu mereka menjual efek pada harga jual (ask) dan membeli efek pada harga beli (bid). Laba mereka berasal dari selisih kedua harga, yang disebut bid-ask spread. Selisih ini mencerminkan likuiditas efek. Semakin likuid suatu efek, semakin sempit selisih harga beli dan jualnya.
+Dalam uraian ini, pialang tidak memiliki rekening efek sendiri sehingga tidak berdagang untuk rekeningnya sendiri di pasar saham. Mereka mempertemukan pesanan transaksi para investor. Bentuk pesanan paling umum adalah pesanan berbatas harga (limit order). Investor menetapkan batas harga untuk membeli atau menjual efek tertentu.
+Pesanan beli (bid) dengan harga 80 dan jumlah 120 berarti investor ingin membeli 120 saham seharga 80 atau lebih murah. Pesanan jual (ask) dengan harga 85 dan jumlah 50 berarti investor ingin menjual 50 saham dengan harga sekurang-kurangnya 85 per saham.
+Pesanan berbatas harga yang belum terlaksana dikumpulkan dalam buku pesanan (order book). Perdagangan dapat berlangsung terus-menerus. Dalam hal ini pesanan yang cocok langsung dilaksanakan sehingga buku pesanan berisi pesanan yang belum dapat dipertemukan. Harga jual terbaik sedikit lebih tinggi daripada harga beli terbaik. “Terbaik” dilihat dari sudut pandang pihak lawan transaksi.
+Buku pesanan berikut (Tabel 1A) memuat harga pesanan dalam urutan menurun. Harga jual terbaik (45) dan harga beli terbaik (44) berbeda satu dolar. Keduanya merupakan harga terbaik karena pada saat itu harga termurah untuk membeli satu saham adalah 45 dan harga tertinggi untuk menjual satu saham adalah 44.
+## Tabel 1A · Buku pesanan
+|Beli atau jual|Harga|Jumlah
+|Jual|47|110
+|Jual|46|45
+|Jual|45|34
+|Beli|44|78
+|Beli|43|23
+|Beli|42|81
+
+@@ 53
+Buku pesanan dapat disusun ulang untuk memperjelas sisi permintaan dan penawaran pasar (Tabel 1B).
+## Tabel 1B · Buku pesanan yang disusun ulang
+|Pesanan beli (bid) · jumlah|Harga beli|Harga jual|Pesanan jual (ask) · jumlah
+|78|44|45|34
+|23|43|46|45
+|81|42|47|110
+Untuk mencegah manipulasi harga, hanya sejumlah terbatas baris yang dibuka untuk publik, yakni ditampilkan oleh sistem perdagangan. Setiap pesanan baru, kecuali pesanan stop, yang masuk ke buku pesanan berbatas harga terpusat segera diperiksa untuk melihat apakah bisa dipertemukan dengan pesanan di sisi seberang. Bergantung pada batas harga pesanan masuk dan pesanan di buku, transaksi dapat terjadi pada harga yang berbeda.
+Pelaksanaan mengikuti prioritas waktu dan harga. Pesanan dengan batas beli lebih tinggi dan batas jual lebih rendah dilaksanakan lebih dahulu. Setelah pesanan terlaksana, semua transaksi segera diumumkan. Harga dan volume setiap transaksi ditampilkan.
+Sistem perdagangan memadukan periode perdagangan berkelanjutan yang dijelaskan di atas dengan periode lelang.
+Lelang dimulai dengan tahap pengumpulan penawaran (outcry), kemudian penentuan harga. Sementara itu, pesanan beli dan jual dikumpulkan dalam buku pesanan menurut prioritas harga dan waktu tanpa langsung dilaksanakan. Harga ditentukan dan pesanan dilaksanakan pada saat tertentu. Tahap pengumpulan penawaran berakhir secara acak untuk mencegah manipulasi harga.
+Pada akhir lelang, semua pesanan yang bisa dilaksanakan diproses untuk mencegah buku pesanan “bersilangan”. Artinya tidak ada lagi pesanan beli dan jual yang harganya tumpang tindih, sehingga perdagangan berkelanjutan bisa diteruskan. Semua pesanan yang belum terlaksana tetap ada dalam buku. Harga lelang ditentukan berdasarkan prinsip volume transaksi tertinggi. Artinya, harga lelang adalah harga yang memungkinkan pelaksanaan volume pesanan terbesar.
+## Contoh 1 · Perdagangan berkelanjutan
+Tabel 2 memperlihatkan sebagian buku pesanan pada suatu saat selama periode perdagangan berkelanjutan. Pasangan [86, 1398] pada sisi beli berarti ada pesanan membeli 86 saham dengan harga 1398 atau lebih rendah. Pasangan [1405, 110] pada sisi jual berarti ada pesanan menjual 110 saham dengan harga minimum 1405.
+## Tabel 2A · Contoh 1, buku pesanan
+|Jumlah beli|Harga beli|Harga jual|Jumlah jual
+|120|1400|1405|110
+|86|1398|1407|140
+|210|1395|1410|320
+|134|1392|1411|80
+|340|1389|1414|75
+
+@@ 54
+Apa dampak pesanan berikut terhadap buku pesanan? Transaksi apa yang dapat dilaksanakan, jika ada?
+• Pesanan jual berbatas harga 1403, jumlah 80.
+Bagi pembeli, pesanan ini lebih baik daripada penawaran jual terbaik sebelumnya, tetapi masih belum cukup baik. Pesanan masuk ke baris teratas sisi jual buku pesanan dan penawaran jual sebelumnya bergeser ke bawah.
+## Tabel 2B · Lanjutan contoh 1
+|Jumlah beli|Harga beli|Harga jual|Jumlah jual
+|120|1400|1403|80
+|86|1398|1405|110
+|210|1395|1407|140
+|134|1392|1410|320
+|340|1389|1411|80
+|||1414|75
+• Pesanan beli berbatas harga 1403, jumlah 100.
+Kali ini transaksi dapat terjadi. Karena harga teratas di sisi jual 1403, penawaran beli baru bisa dipertemukan dengannya. Sebanyak 80 saham akan langsung terjual dan sisa pesanan ditempatkan di bagian teratas sisi beli.
+## Tabel 2C · Lanjutan contoh 1
+|Jumlah beli|Harga beli|Harga jual|Jumlah jual
+|20|1403|1405|110
+|120|1400|1407|140
+|86|1398|1410|320
+|210|1395|1411|80
+|134|1392|1414|75
+|340|1389||
+• Pesanan beli berbatas harga 1406, jumlah 90.
+Sebanyak 90 saham akan terjual. Harganya mengikuti harga terdahulu (1405) yang sudah ada dalam buku sesuai prioritas harga dan waktu.
+
+@@ 55
+## Tabel 2D · Lanjutan contoh 1
+|Jumlah beli|Harga beli|Harga jual|Jumlah jual
+|20|1403|1405|20
+|120|1400|1407|140
+|86|1398|1410|320
+|210|1395|1411|80
+|134|1392|1414|75
+|340|1389||
+Dalam pesanan pasar (market order), pedagang menyebutkan jumlah yang ingin dibeli atau dijual tanpa menentukan harga. Artinya, pesanan harus dilaksanakan pada satu atau beberapa harga terbaik yang tersedia. Pesanan pasar untuk menjual diproses dengan menelusuri sisi beli dari atas ke bawah. Pesanan pasar untuk membeli menelusuri sisi jual.
+## Lanjutan contoh 1
+• Pesanan pasar untuk menjual 70 saham.
+Pesanan ini segera dilaksanakan pada harga terbaik di bagian teratas sisi beli. Sebanyak 20 saham diperjualbelikan pada harga 1403 dan 50 saham pada harga 1400.
+## Tabel 2E · Lanjutan contoh 1
+|Jumlah beli|Harga beli|Harga jual|Jumlah jual
+|70|1400|1405|20
+|86|1398|1407|140
+|210|1395|1410|320
+|134|1392|1411|80
+|340|1389|1414|75
+Pesanan stop limit merupakan pesanan bersyarat yang dapat dilaksanakan setelah harga pasar mencapai nilai yang telah ditetapkan. Dalam pesanan stop limit untuk membeli, pedagang menetapkan harga aktivasi (harga stop) lebih tinggi daripada harga pasar saat itu karena ia meyakini bahwa tercapainya harga aktivasi akan memberi momentum kenaikan pada saham. Pertimbangan investor didasarkan pada analisis pasar yang kelak terbukti benar atau salah. Pesanan stop limit beli memberi kesempatan kepada investor untuk bertransaksi sesuai keyakinannya tentang pergerakan harga mendatang apabila syarat tertentu terpenuhi.
+Pesanan stop limit untuk menjual berlaku sebaliknya. Investor menetapkan harga aktivasi di bawah harga pasar saat itu karena tidak ingin menjual selama harga pasar masih di atas nilai tersebut. Melalui pesanan ini investor bermaksud menetapkan batas maksimum potensi kerugian investasi atau menghindari momentum penurunan yang dipicu ketika harga stop tercapai. Tentu saja belum pasti apakah penurunan harga mendadak itu benar-benar akan terjadi.
+! Catatan pembaca — Harga stop mengaktifkan pesanan berbatas harga. Pesanan belum tentu terlaksana jika tidak ada lawan transaksi pada harga yang memenuhi batas tersebut.
+
+@@ 56
+## Lanjutan contoh 1
+• Pesanan stop limit beli dengan harga stop 1450, harga batas 1480, jumlah 100.
+• Pesanan stop limit jual dengan harga stop 1398, harga batas 1389, jumlah 80.
+Kedua pesanan di atas belum masuk ke buku pesanan sampai harga pasar menyentuh masing-masing harga stop.
+## Contoh 2 · Penentuan harga dalam lelang
+Setelah pesanan beli dan jual terkumpul, bagian buku pesanan yang bertumpang tindih terlihat seperti di bawah ini (Tabel 3A).
+## Tabel 3 · Buku pesanan setelah periode lelang
+|Beli|Harga|Jual
+|40|1380|120
+|70|1385|40
+|30|1390|90
+|100|1400|80
+|30|1405|70
+Pertama, jumlah dijumlahkan secara kumulatif pada setiap sisi. Pesanan beli berbatas harga dapat dilaksanakan pada harga lebih rendah dan pesanan jual pada harga lebih tinggi. Karena itu, penjumlahan sisi jual dilakukan dari atas ke bawah dan sisi beli dari bawah ke atas. Kini, pada tiap harga, jumlah yang mungkin diperdagangkan dapat ditentukan dengan mengambil nilai terkecil antara penawaran beli dan jual kumulatif yang sesuai. Harga akhir lelang adalah harga yang memaksimalkan jumlah yang diperdagangkan.
+Dalam contoh ini dua harga, 1385 dan 1390, memenuhi prinsip maksimum tersebut. Karena sistem perdagangan harus menghasilkan satu harga saja, dilakukan optimasi kedua di antara harga yang memaksimalkan jumlah transaksi. “Pemenangnya” adalah harga dengan jumlah penawaran yang tidak dapat diperdagangkan paling kecil.
+Volume transaksi terbesar (160 saham) dapat dicapai pada harga 1385 dan 1390. Harga 1385 lebih baik karena pada harga ini hanya ada 70 saham yang sebenarnya dapat diperdagangkan (ada pesanan beli pada harga tersebut) tetapi tidak ada pesanan jual yang cocok. Pada harga 1390, pesanan atas 90 saham tidak dapat dilaksanakan.
+## Tabel 3B · Algoritma penentuan harga lelang
+Dapat diperdagangkan = nilai minimum dari beli kumulatif dan jual kumulatif.
+Tidak terlaksana = nilai maksimum dari beli kumulatif dan jual kumulatif dikurangi jumlah yang dapat diperdagangkan.
+|Beli kumulatif|Beli|Harga|Jual|Jual kumulatif|Dapat diperdagangkan|Tidak terlaksana
+|270|40|1380|120|120|120|
+|230|70|1385|40|160|160|70
+|160|30|1390|90|250|160|90
+|130|100|1400|80|330|130|
+|30|30|1405|70|400|30|
+Optimasi kedua juga bisa dilakukan dengan cara lain. Misalnya, kita dapat mengejar harga lebih tinggi atau pergerakan harga lebih kecil. Namun, sistem perdagangan Xetra mengikuti cara di atas sehingga harga lelangnya 1385. Semua penawaran jual kumulatif pada atau di bawah harga ini dan pesanan beli kumulatif di atas harga ini dapat dipertemukan. Dari 230 saham yang terakumulasi pada harga terpilih, tersisa 70 menurut prioritas waktu. Buku pesanan setelah semua pesanan yang bisa dipertemukan dilaksanakan ditampilkan dalam Tabel 3C dan 3D.
+
+@@ 57
+## Tabel 3C · Buku pesanan setelah lelang
+|Beli|Harga|Jual
+|40|1380|
+|70|1385|
+||1390|90
+||1400|80
+||1405|70
+## Tabel 3D · Buku pesanan setelah lelang yang disusun ulang
+|Jumlah beli|Harga beli|Harga jual|Jumlah jual
+|70|1385|1390|90
+|40|1380|1400|80
+|||1405|70
+## 5.5 Derivatif
+Derivatif merupakan efek yang nilainya bergantung pada nilai aset acuan. Acuannya dapat berupa saham, obligasi, komoditas tertentu, valuta asing, suku bunga, indeks saham, dan sebagainya. Derivatif dapat digunakan untuk lindung nilai maupun spekulasi.
+Ada tiga kelompok derivatif.
+• Kontrak forward,
+• opsi,
+• swap.
+Kontrak forward adalah komitmen timbal balik dua pihak untuk membeli atau menjual aset acuan pada harga tertentu (Fₜ) pada tanggal mendatang (T). Kontrak berjangka (futures) merupakan jenis khusus kontrak forward yang diperdagangkan di bursa terorganisasi, yang dikenal sebagai pasar berjangka. Nilai forward saat jatuh tempo bergantung pada nilai aset acuan (Sₜ).
+Pembeli forward memegang posisi long, artinya ia memperoleh keuntungan jika Sₜ > Fₜ. Ia membayar harga forward untuk aset acuan. Karena aset dapat segera dijual pada harga pasar yang berlaku, selisih kedua harga merupakan laba atau ruginya. Penjual memegang posisi short. Ia menerima harga forward dan membayar harga pasar. Lihat Gambar 1 untuk grafiknya. Jadi laba gabungan kedua pihak selalu nol.
+Hal ini memungkinkan penyelesaian sepenuhnya secara tunai di pasar berjangka. Para pihak tidak perlu menyerahkan aset acuan secara fisik. Pihak yang “kalah” cukup membayar jumlah yang sesuai, yakni nilai absolut selisih harga futures dan harga pasar saat jatuh tempo, kepada pihak yang “menang”.
+Jika memegang posisi LF(K=500) dan SF(K=800) dengan waktu jatuh tempo yang sama (T), investor memperoleh pendapatan 300 saat kontrak jatuh tempo. Jika biaya transaksi kedua kontrak lebih rendah daripada nilai kini 300, investor dapat memperoleh keuntungan tanpa risiko. Ini berarti ada ketidaksesuaian di pasar yang membuka peluang arbitrase.
+Kontrak dan pasar futures memiliki ciri khusus lain. Mengingat salah satu tujuan pasar keuangan adalah memusatkan permintaan dan penawaran, kontrak futures
+
+@@ 58
+dibakukan sehingga volume perdagangan lebih tinggi dan biaya transaksi lebih rendah. Di pasar futures, kedua pihak tidak membuat kesepakatan langsung satu sama lain. Lembaga kliring menjadi perantara antara pembeli dan penjual untuk memastikan transaksi berjalan sesuai rencana. Lembaga kliring membeli aset acuan dan membayar penjual sekalipun pembeli menolak membayar, demikian pula sebaliknya.
+Biaya layanan ini rendah karena rekening margin membantu mengurangi risiko. Setiap investor yang menyepakati kontrak memiliki rekening margin untuk menerima laba dan membayar kerugian setiap hari. Laba atau rugi berasal dari kenaikan atau penurunan harga futures dalam satu hari. Karena itu, lembaga kliring hanya menanggung risiko pergerakan harga satu hari. Selain itu, investor wajib menempatkan dana jaminan di rekening yang kemungkinan cukup menutup kerugian sehari. Jika dananya tidak mencukupi, lembaga kliring meminta investor menyetor dana tambahan (margin call). Pada akhirnya, hanya pasar yang bergejolak sangat tajam yang dapat menimbulkan kerugian bagi lembaga kliring. Lihat Tabel 4 untuk perbandingan terperinci pasar futures dan forward.
+## Tabel 4 · Perbandingan pasar futures dan forward
+|Futures|Forward
+|Diperdagangkan di bursa terorganisasi|Diperdagangkan di luar bursa (OTC)
+|Baku|Tidak baku
+|Risiko pihak lawan rendah|Risiko pihak lawan tinggi
+|Pasar teregulasi|Pasar dengan regulasi lebih terbatas
+|Penyelesaian keuangan harian|Penyelesaian saat jatuh tempo
+|Posisi mudah ditutup|Posisi sulit ditutup
+|Murah|Mahal
+|Sangat likuid|Cenderung tidak likuid
+|Margin diwajibkan|Margin tidak diwajibkan
+Opsi memberi pembeli hak tanpa kewajiban untuk membeli atau menjual aset acuan pada harga tertentu di masa depan. Penjual opsi berkewajiban menerima keputusan pembeli.
+Investor yang memegang hak berada dalam posisi long, sedangkan pihak yang menanggung kewajiban berada dalam posisi short. Di pasar opsi, proses mengambil posisi short biasa disebut menulis atau menerbitkan opsi (writing an option). Opsi beli (call) memberi pemiliknya hak membeli aset acuan. Dalam opsi jual (put), investor dalam posisi long, yaitu pembeli opsi, berhak menjual aset acuan. Dengan demikian, ada empat kemungkinan posisi bergantung pada jenis opsi, call atau put, dan posisi investor, long atau short.
+
+@@ 59
+## Opsi beli (CALL)
+• Long call (LC) adalah posisi pembeli opsi yang berhak membeli aset acuan.
+• Short call (SC) adalah posisi penjual atau penerbit opsi yang wajib menjual aset acuan jika pihak lain dalam kontrak ingin membelinya.
+## Opsi jual (PUT)
+• Long put (LP) adalah posisi pembeli opsi yang berhak menjual aset acuan.
+• Short put (SP) adalah posisi penjual atau penerbit opsi yang wajib membeli aset acuan jika pihak lain dalam kontrak ingin menjualnya.
+Pada saat atau dalam periode berakhirnya opsi, nilai aset acuan menentukan apakah hak membeli atau menjual akan digunakan. Gambar 5A dan 5B menunjukkan nilai keempat posisi.
+## Gambar 5A · Opsi beli
+Long call · Short call
+Sumbu tegak menunjukkan nilai posisi (−500, −400, −300, −200, −100, 0, 100, 200, 300, 400, 500).
+Sumbu mendatar menunjukkan nilai (harga) aset acuan saat jatuh tempo (0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1.000).
+Long call (garis utuh) dan short call (garis putus-putus) bernilai nol sampai harga 500. Setelah itu, saat harga naik ke 1.000, nilai long call naik ke 500 dan short call turun ke −500.
+## Gambar 5B · Opsi jual
+Long put · Short put
+Sumbu tegak menunjukkan nilai posisi (−500, −400, −300, −200, −100, 0, 100, 200, 300, 400, 500).
+Sumbu mendatar menunjukkan nilai (harga) aset acuan saat jatuh tempo (0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1.000).
+Saat harga naik dari 0 ke 500, long put (garis utuh) turun dari 500 ke nol, sedangkan short put (garis putus-putus) naik dari −500 ke nol. Keduanya tetap nol di atas harga 500.
+
+@@ 60
+Berdasarkan uraian di atas, investor dalam posisi long tampaknya hanya dapat untung dengan opsi. Jika tidak menguntungkan, ia tidak akan menggunakan haknya. Sementara itu, investor dalam posisi short bisa rugi atau paling tinggi memperoleh laba nol. Kedua investor tentu menyadari hal ini. Karena itu, pihak dalam posisi short hanya bersedia memasuki kontrak jika pihak lain membayarnya (premi opsi).
+Ada banyak jenis opsi. Berikut beberapa jenis yang paling umum. Opsi Amerika dapat dilaksanakan kapan saja hingga tanggal kedaluwarsa. Opsi Eropa hanya dapat dilaksanakan pada tanggal kedaluwarsa. Opsi Bermuda dapat dilaksanakan pada tanggal kedaluwarsa dan pada hari-hari tertentu sebelumnya.
+Nilai opsi Asia didasarkan pada harga rata-rata aset acuan, alih-alih harga spot saat kedaluwarsa. Opsi penghalang (barrier) hanya dapat dilaksanakan jika harga aset acuan mencapai atau justru tidak mencapai nilai yang ditetapkan sebelumnya, sesuai syarat opsi. Pembeli menyukai opsi ini karena peluang pembayarannya lebih rendah sehingga harganya lebih murah daripada opsi biasa.
+Opsi biner pada dasarnya merupakan taruhan. Opsi hanya membayarkan jumlah tertentu bila syarat kontrak terpenuhi. Misalnya, jika terjadi badai hurikan dibayar 1.000 dolar, jika tidak ada badai tidak dibayar apa pun. Opsi eksotis merupakan produk terstruktur kompleks yang nilainya ditentukan oleh banyak faktor rumit (Sebestyén, 2016).
+Jenis derivatif ketiga adalah swap. Kontrak ini mempertukarkan arus kas masa depan. Setidaknya satu arus kas bergantung pada faktor yang belum pasti seperti suku bunga, kurs, harga saham, atau harga barang. Kontrak disesuaikan dengan kebutuhan pihak-pihak terkait dan dibuat di luar bursa (OTC).
+Dua bentuk paling umum adalah swap suku bunga dan swap mata uang. Dalam swap suku bunga, satu pihak membayar bunga tetap dan pihak lain membayar bunga mengambang atas nilai nominal yang sama. Untuk menghindari biaya dan risiko transaksi berlebihan, pembayaran saling diperhitungkan sehingga hanya selisihnya yang dibayar.
+Misalnya, perusahaan A membayar bunga tetap 4% kepada bank B. Bank membayar perusahaan A bunga EURIBOR + 3,8% berdasarkan kontrak swap bernilai nominal 15 juta euro. Pembayaran dilakukan setiap tahun. Jika EURIBOR untuk pembayaran saat ini −0,18%, bank harus membayar perusahaan 543.000 euro. Teks asli menyebut jumlah ini lebih tinggi daripada bunga tetap (600.000 euro). Setelah pembayaran saling diperhitungkan, perusahaan membayar bank 57.000 euro.
+! Catatan pembaca — EUR 543.000 lebih rendah daripada EUR 600.000. Arah pembayaran dan selisih EUR 57.000 dalam contoh sudah sesuai angka.
+Alasan umum melakukan swap suku bunga ialah pembeli swap bisa memperoleh pinjaman berbunga tetap atau mengambang dengan harga lebih murah, sedangkan dari segi usaha ia lebih diuntungkan oleh jenis bunga sebaliknya. Swap suku bunga memungkinkan kedua tujuan itu tercapai.
+Misalnya, jika pergerakan suku bunga tidak memengaruhi biaya dan pendapatan operasional perusahaan, perusahaan lebih menyukai pinjaman berbunga tetap. Jika tidak, kenaikan suku bunga akan menambah beban dan mengurangi laba sementara pendapatan serta biaya operasional tetap. Dengan pinjaman berbunga tetap, perubahan suku bunga tidak memengaruhi laba. Dalam kasus ini, perusahaan mengambil pinjaman berbunga mengambang sebesar 50 juta euro jika lebih murah, lalu mencari bank yang bersedia membuat swap suku bunga bernilai nominal 50 juta euro. Perusahaan membayar bunga tetap kepada bank, sedangkan bank membayar perusahaan bunga mengambang yang sama dengan bunga pinjamannya.
+Dalam swap mata uang, tingkat bunga, jangka waktu, dan nilai muka ditetapkan. Hanya mata uangnya yang berbeda. Kedua pihak saling membayar bunga dalam mata uang berbeda sesuai jadwal tertentu. Pembayaran tidak dapat begitu saja diselisihkan karena mata uangnya berbeda. Alasan umum melakukan swap mata uang adalah pembeli
+
+@@ 61
+swap dapat memperoleh pinjaman yang lebih murah dalam satu mata uang, padahal untuk kegiatan usahanya mata uang lain lebih menguntungkan. Swap mata uang memungkinkan kedua tujuan tersebut tercapai.
+Sebagai contoh, sebuah perusahaan Hungaria memperkirakan obligasinya akan diminati investor Jerman sehingga mereka cenderung memberikan pinjaman dengan suku bunga terendah. Namun, biaya dan pendapatan perusahaan dalam forint. Dalam contoh ini, perusahaan menerbitkan obligasi euro dan membuat swap mata uang untuk mengubah arus kas euro menjadi forint sehingga dapat memperoleh bunga utang terendah sekaligus menghindari risiko mata uang.
+Bank sebagai pihak lawan swap membayar perusahaan dalam euro sebesar jumlah yang harus dibayarkan perusahaan kepada pemegang obligasi. Perusahaan membayar bank kewajiban swap dalam forint, seperti bunga utangnya. Pada akhirnya biaya, pendapatan, dan bunga utang yang harus dibayar perusahaan semuanya dalam forint.
+# Daftar pustaka
+Fitch (2018). Definisi Peringkat, Fitch Ratings. Tersedia di https://www.fitchratings.com/site/definitions
+Xetra (2018). Perdagangan. Tersedia di http://www.xetra.com/xetra-en/trading

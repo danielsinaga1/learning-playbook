@@ -28,12 +28,12 @@ export function countCode(blocks: Block[]): number {
   return n;
 }
 
-export function moduleMeta(m: Module) {
+export function moduleMeta(m: Module, language: Curriculum['language'] = 'id') {
   const q = countQuestions(m.blocks);
   const v = countVocab(m.blocks);
   const parts: string[] = [];
   if (m.duration) parts.push(m.duration);
-  if (q) parts.push(`${q} soal`);
+  if (q) parts.push(`${q} ${language === 'en' ? 'questions' : 'soal'}`);
   if (v) parts.push(`${v} kosakata`);
   return parts;
 }

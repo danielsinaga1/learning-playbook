@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CourseIcon } from './CourseTools';
+import { FinanceLanguage } from './FinanceReader';
 import { findCurriculum } from '../data';
 import { Inline, plain } from '../lib/inline';
 import { practiceScope, scopeOptions, shuffled, type PracticeItem } from '../lib/practice';
@@ -33,12 +34,14 @@ const mmss = (ms: number) => {
 /* ───────────── Halaman latihan ───────────── */
 
 export function PracticeView({ cid, scope, mode, focusId }: { cid: string; scope: string; mode?: PracticeMode; focusId?: string }) {
-  const c = findCurriculum(cid);
+  const language = usePlaybook((s) => s.financeLanguage);
+  const c = findCurriculum(cid, language);
   const data = useMemo(() => (c ? practiceScope(c, scope) : undefined), [c, scope]);
   const options = useMemo(() => (c ? scopeOptions(c) : []), [c]);
   useEffect(() => { if (!focusId) window.scrollTo(0, 0); }, [cid, scope, mode, focusId]);
   if (!c || !data) return <NotFound />;
 
+  const en = c.language === 'en';
   const items = data.items;
   const mcqItems = items.filter((p) => p.item.mcq);
   const active: PracticeMode = mode === 'kuis' && mcqItems.length ? 'kuis' : mode === 'kartu' || !mcqItems.length ? 'kartu' : mcqItems.length === items.length ? 'kuis' : 'kartu';
@@ -46,39 +49,41 @@ export function PracticeView({ cid, scope, mode, focusId }: { cid: string; scope
 
   return (
     <CurriculumCtx.Provider value={c.id}>
-      <div className={`page practice-page hue-${c.hue}`}>
+      <div lang={c.language} className={`page practice-page hue-${c.hue}`}>
         <header className="page-head practice-head">
           <p className="eyebrow">
-            <a href={href.curriculum(c.id)} aria-label={c.short}><CourseIcon course={c} /></a> {c.short} · Latihan
+            <a href={href.curriculum(c.id)} aria-label={c.short}><CourseIcon course={c} /></a> {c.short} · {en ? 'Practice' : 'Latihan'}
           </p>
-          <h1>{data.label}</h1>
+          <h1 lang={c.language}>{data.label}</h1>
+          {c.id === 'finance' && <FinanceLanguage />}
           <p className="lede">
-            {mcqItems.length ? 'Kerjakan kuis untuk melihat skor atau gunakan flashcard untuk mengulang materi.' : 'Balik kartu, lalu pilih Paham atau Ulangi.'}
+            {c.language === 'en' ? 'Take the quiz for a score or use flashcards to review each answer.' :
+              mcqItems.length ? 'Kerjakan kuis untuk melihat skor atau gunakan flashcard untuk mengulang materi.' : 'Balik kartu, lalu pilih Paham atau Ulangi.'}
           </p>
           <div className="practice-bar">
-            <div className="seg-control" role="group" aria-label="Mode latihan">
+            <div className="seg-control" role="group" aria-label={en ? 'Practice mode' : 'Mode latihan'}>
               <button type="button" aria-pressed={active === 'kartu'} onClick={() => go(scope, 'kartu')}>
-                Flashcard <span className="num">{items.length}</span>
+                {en ? 'Flashcards' : 'Flashcard'} <span className="num">{items.length}</span>
               </button>
               <button type="button" aria-pressed={active === 'kuis'} disabled={!mcqItems.length} onClick={() => go(scope, 'kuis')}
                 title={mcqItems.length ? undefined : 'Cakupan ini belum punya soal pilihan ganda'}>
-                Kuis pilihan ganda <span className="num">{mcqItems.length}</span>
+                {en ? 'Multiple choice' : 'Kuis pilihan ganda'} <span className="num">{mcqItems.length}</span>
               </button>
             </div>
             <label className="practice-scope">
-              <span>Cakupan</span>
-              <select aria-label="Cakupan latihan" value={scope} onChange={(e) => go(e.target.value, active)}>
+              <span>{en ? 'Scope' : 'Cakupan'}</span>
+              <select aria-label={en ? 'Practice scope' : 'Cakupan latihan'} value={scope} onChange={(e) => go(e.target.value, active)}>
                 {options.map((o) => <option key={o.key} value={o.key}>{o.label} ({o.count})</option>)}
               </select>
             </label>
-            {data.kind === 'module' && <a className="btn-ghost" href={href.module(c.id, scope)}>Baca materi modul</a>}
+            {data.kind === 'module' && <a className="btn-ghost" href={href.module(c.id, scope)}>{en ? 'Read lesson' : 'Baca materi modul'}</a>}
           </div>
         </header>
         {items.length === 0
           ? <p className="qa-empty">Belum ada soal di cakupan ini.</p>
           : active === 'kuis'
-            ? <Quiz key={`${scope}:kuis`} cid={c.id} scope={scope} items={mcqItems} />
-            : <Flashcards key={`${scope}:kartu`} cid={c.id} items={items} focusId={focusId} />}
+            ? <Quiz en={en} key={`${scope}:kuis`} cid={c.id} scope={scope} items={mcqItems} />
+            : <Flashcards en={en} key={`${scope}:kartu`} cid={c.id} items={items} focusId={focusId} />}
       </div>
     </CurriculumCtx.Provider>
   );
@@ -94,7 +99,7 @@ const CARD_FILTERS: { id: CardFilter; label: string }[] = [
   { id: 'known', label: 'Paham' },
 ];
 
-function Flashcards({ cid, items, focusId }: { cid: string; items: PracticeItem[]; focusId?: string }) {
+function Flashcards({ cid, items, focusId, en }: { en: boolean; cid: string; items: PracticeItem[]; focusId?: string }) {
   const qa = usePlaybook((s) => s.qa);
   const statusOf = (id: string): QAStatus | undefined => qa[`${cid}.${id}`];
   const byId = useMemo(() => new Map(items.map((p) => [p.item.id, p])), [items]);
@@ -121,8 +126,12 @@ function Flashcards({ cid, items, focusId }: { cid: string; items: PracticeItem[
   };
 
   // Dari pencarian atau tautan "Flashcard" di modul: langsung ke kartu yang dituju.
+  const previousFocus = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (!focusId || !byId.has(focusId)) return;
+    if (!focusId || !byId.has(focusId)) {
+      previousFocus.current = undefined;
+      return;
+    }
     const jump = (id: string) => {
       const ids = items.map((p) => p.item.id);
       setFilter('all');
@@ -131,7 +140,8 @@ function Flashcards({ cid, items, focusId }: { cid: string; items: PracticeItem[
       setFlipped(false);
       requestAnimationFrame(() => document.getElementById(`q-${id}`)?.scrollIntoView({ block: 'start' }));
     };
-    jump(focusId);
+    if (previousFocus.current !== focusId) jump(focusId);
+    previousFocus.current = focusId;
     const onFocus = (e: Event) => { const id = (e as CustomEvent<string>).detail; if (byId.has(id)) jump(id); };
     window.addEventListener('playbook:focus', onFocus);
     return () => window.removeEventListener('playbook:focus', onFocus);
@@ -179,35 +189,35 @@ function Flashcards({ cid, items, focusId }: { cid: string; items: PracticeItem[
           <span className="seg seg-review" style={{ width: pct(counts.review) }} />
         </div>
         <p className="qa-counts">
-          <span className="dot dot-known" /> {counts.known} paham
-          <span className="dot dot-review" /> {counts.review} ulangi
-          <span className="dot dot-none" /> {counts.unrated} belum dinilai
+          <span className="dot dot-known" /> {counts.known} {en ? 'known' : 'paham'}
+          <span className="dot dot-review" /> {counts.review} {en ? 'to review' : 'ulangi'}
+          <span className="dot dot-none" /> {counts.unrated} {en ? 'unrated' : 'belum dinilai'}
         </p>
       </div>
       <div className="qa-toolbar">
-        <div className="seg-control" role="group" aria-label="Kartu yang ditampilkan">
+        <div className="seg-control" role="group" aria-label={en ? 'Cards to display' : 'Kartu yang ditampilkan'}>
           {CARD_FILTERS.map((f) => (
             <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => restart(f.id, mix)}>
-              {f.label} <span className="num">{counts[f.id]}</span>
+              {en ? { all: 'All', unrated: 'Unrated', review: 'Review', known: 'Known' }[f.id] : f.label} <span className="num">{counts[f.id]}</span>
             </button>
           ))}
         </div>
         <button type="button" className="btn-ghost" aria-pressed={mix} onClick={() => restart(filter, !mix)}>
-          {mix ? 'Urutan asli' : 'Acak kartu'}
+          {en ? (mix ? 'Original order' : 'Shuffle') : (mix ? 'Urutan asli' : 'Acak kartu')}
         </button>
       </div>
 
       {deck.ids.length === 0 ? (
         <p className="qa-empty">
-          {filter === 'review' ? 'Belum ada kartu bertanda Ulangi.' : filter === 'known' ? 'Belum ada kartu bertanda Paham.' : 'Semua kartu sudah dinilai.'}
+          {en ? (filter === 'review' ? 'No cards marked for review.' : filter === 'known' ? 'No cards marked as known.' : 'All cards have been rated.') : filter === 'review' ? 'Belum ada kartu bertanda Ulangi.' : filter === 'known' ? 'Belum ada kartu bertanda Paham.' : 'Semua kartu sudah dinilai.'}
         </p>
       ) : !current ? (
         <div className="fc-end">
-          <h2>Dek selesai</h2>
-          <p>{deck.ids.length} kartu ditinjau. Sekarang {counts.known} paham dan {counts.review} perlu diulang.</p>
+          <h2>{en ? 'Deck complete' : 'Dek selesai'}</h2>
+          <p>{en ? `${deck.ids.length} cards studied. ${counts.known} known, ${counts.review} to review.` : `${deck.ids.length} kartu ditinjau. Sekarang ${counts.known} paham dan ${counts.review} perlu diulang.`}</p>
           <div className="pc-actions">
-            {counts.review > 0 && <button type="button" className="btn-primary" onClick={() => restart('review', mix)}>Ulangi {counts.review} kartu bertanda Ulangi</button>}
-            <button type="button" className="btn-ghost" onClick={() => restart(filter, mix)}>Mulai dari awal</button>
+            {counts.review > 0 && <button type="button" className="btn-primary" onClick={() => restart('review', mix)}>{en ? `Review flagged cards (${counts.review})` : `Ulangi ${counts.review} kartu bertanda Ulangi`}</button>}
+            <button type="button" className="btn-ghost" onClick={() => restart(filter, mix)}>{en ? 'Start over' : 'Mulai dari awal'}</button>
           </div>
         </div>
       ) : (
@@ -216,7 +226,7 @@ function Flashcards({ cid, items, focusId }: { cid: string; items: PracticeItem[
             <header className="fc-meta">
               <span className="qa-id">{current.item.id}</span>
               <a className="fc-module" href={href.module(cid, current.module.id)}>{current.module.code} · {current.module.title}</a>
-              {status && <span className={`qa-state st-${status}`}>{status === 'known' ? 'Paham' : 'Ulangi'}</span>}
+              {status && <span className={`qa-state st-${status}`}>{en ? (status === 'known' ? 'Known' : 'Review') : (status === 'known' ? 'Paham' : 'Ulangi')}</span>}
             </header>
             <h2 className="fc-q"><Inline text={current.item.q} /></h2>
             {current.item.prompt && current.item.prompt.length > 0 && <div className="qa-prompt"><Blocks blocks={current.item.prompt} /></div>}
@@ -232,24 +242,24 @@ function Flashcards({ cid, items, focusId }: { cid: string; items: PracticeItem[
             )}
             {flipped ? (
               <div className="fc-back">
-                <span className="qa-label">Jawaban</span>
+                <span className="qa-label">{en ? 'Answer' : 'Jawaban'}</span>
                 <Blocks blocks={current.item.a} />
-                <div className="assess" role="group" aria-label="Nilai pemahamanmu">
-                  <span className="assess-k">Seberapa paham?</span>
-                  <button type="button" className="assess-btn review" aria-pressed={status === 'review'} onClick={() => rate('review')}>Ulangi <kbd>1</kbd></button>
-                  <button type="button" className="assess-btn known" aria-pressed={status === 'known'} onClick={() => rate('known')}>Paham <kbd>2</kbd></button>
+                <div className="assess" role="group" aria-label={en ? 'Rate your understanding' : 'Nilai pemahamanmu'}>
+                  <span className="assess-k">{en ? 'How well do you know this?' : 'Seberapa paham?'}</span>
+                  <button type="button" className="assess-btn review" aria-pressed={status === 'review'} onClick={() => rate('review')}>{en ? 'Review' : 'Ulangi'} <kbd>1</kbd></button>
+                  <button type="button" className="assess-btn known" aria-pressed={status === 'known'} onClick={() => rate('known')}>{en ? 'Known' : 'Paham'} <kbd>2</kbd></button>
                 </div>
               </div>
             ) : (
-              <button type="button" className="reveal-btn" onClick={() => setFlipped(true)}>Balik kartu <kbd>Spasi</kbd></button>
+              <button type="button" className="reveal-btn" onClick={() => setFlipped(true)}>{en ? 'Flip card' : 'Balik kartu'} <kbd>{en ? 'Space' : 'Spasi'}</kbd></button>
             )}
           </article>
-          <nav className="fc-nav" aria-label="Navigasi kartu">
-            <button type="button" className="btn-ghost" onClick={() => move(-1)} disabled={deck.pos === 0}>← Sebelumnya</button>
-            <span className="fc-pos tnum">Kartu {deck.pos + 1} dari {deck.ids.length}</span>
-            <button type="button" className="btn-ghost" onClick={() => move(1)}>Berikutnya →</button>
+          <nav className="fc-nav" aria-label={en ? 'Card navigation' : 'Navigasi kartu'}>
+            <button type="button" className="btn-ghost" onClick={() => move(-1)} disabled={deck.pos === 0}>{en ? '← Previous' : '← Sebelumnya'}</button>
+            <span className="fc-pos tnum">{en ? 'Card' : 'Kartu'} {deck.pos + 1} {en ? 'of' : 'dari'} {deck.ids.length}</span>
+            <button type="button" className="btn-ghost" onClick={() => move(1)}>{en ? 'Next →' : 'Berikutnya →'}</button>
           </nav>
-          <p className="fc-hint">Pintasan: <kbd>Spasi</kbd> balik kartu · <kbd>←</kbd> <kbd>→</kbd> pindah · <kbd>1</kbd> Ulangi · <kbd>2</kbd> Paham</p>
+          <p className="fc-hint">{en ? 'Space to flip · ← → to move · 1 to review · 2 if known' : <>Pintasan: <kbd>Spasi</kbd> balik kartu · <kbd>←</kbd> <kbd>→</kbd> pindah · <kbd>1</kbd> Ulangi · <kbd>2</kbd> Paham</>}</p>
         </>
       )}
     </section>
@@ -261,7 +271,7 @@ function Flashcards({ cid, items, focusId }: { cid: string; items: PracticeItem[
 type Source = 'all' | 'new' | 'wrong';
 interface Session { ids: string[]; pos: number; picks: Record<string, number>; start: number; end?: number }
 
-function Quiz({ cid, scope, items }: { cid: string; scope: string; items: PracticeItem[] }) {
+function Quiz({ cid, scope, items, en }: { en: boolean; cid: string; scope: string; items: PracticeItem[] }) {
   const quiz = usePlaybook((s) => s.quiz);
   const runKey = `${cid}:${scope || 'semua'}`;
   const run = usePlaybook((s) => s.quizRuns[runKey]);
@@ -345,39 +355,39 @@ function Quiz({ cid, scope, items }: { cid: string; scope: string; items: Practi
     return (
       <section className="practice quiz-setup">
         <div className="quiz-stats">
-          <div><span className="eyebrow">Skor terakhir</span><strong className="tnum">{run ? `${run.score}/${run.total}` : '–'}</strong>{run && <span>{Math.round((run.score / run.total) * 100)}% · terbaik {run.bestPct}%</span>}</div>
-          <div><span className="eyebrow">Pernah dijawab</span><strong className="tnum">{answered.length}/{items.length}</strong><span>{answered.length ? `${correct} benar pada jawaban terakhir` : 'belum ada'}</span></div>
-          <div><span className="eyebrow">Salah terakhir</span><strong className="tnum">{pools.wrong.length}</strong><span>soal untuk diulang</span></div>
+          <div><span className="eyebrow">{en ? 'Last score' : 'Skor terakhir'}</span><strong className="tnum">{run ? `${run.score}/${run.total}` : '–'}</strong>{run && <span>{Math.round((run.score / run.total) * 100)}% · {en ? 'best' : 'terbaik'} {run.bestPct}%</span>}</div>
+          <div><span className="eyebrow">{en ? 'Answered' : 'Pernah dijawab'}</span><strong className="tnum">{answered.length}/{items.length}</strong><span>{en ? `${correct} correct on last attempt` : answered.length ? `${correct} benar pada jawaban terakhir` : 'belum ada'}</span></div>
+          <div><span className="eyebrow">{en ? 'Incorrect last time' : 'Salah terakhir'}</span><strong className="tnum">{pools.wrong.length}</strong><span>{en ? 'questions to review' : 'soal untuk diulang'}</span></div>
         </div>
         <div className="quiz-options">
           <fieldset>
-            <legend>Soal</legend>
-            <div className="seg-control" role="group" aria-label="Sumber soal">
-              <button type="button" aria-pressed={source === 'all'} onClick={() => setSource('all')}>Semua <span className="num">{pools.all.length}</span></button>
-              <button type="button" aria-pressed={source === 'new'} onClick={() => setSource('new')}>Belum dijawab <span className="num">{pools.new.length}</span></button>
-              <button type="button" aria-pressed={source === 'wrong'} onClick={() => setSource('wrong')}>Salah terakhir <span className="num">{pools.wrong.length}</span></button>
+            <legend>{en ? 'Questions' : 'Soal'}</legend>
+            <div className="seg-control" role="group" aria-label={en ? 'Question pool' : 'Sumber soal'}>
+              <button type="button" aria-pressed={source === 'all'} onClick={() => setSource('all')}>{en ? 'All' : 'Semua'} <span className="num">{pools.all.length}</span></button>
+              <button type="button" aria-pressed={source === 'new'} onClick={() => setSource('new')}>{en ? 'Unanswered' : 'Belum dijawab'} <span className="num">{pools.new.length}</span></button>
+              <button type="button" aria-pressed={source === 'wrong'} onClick={() => setSource('wrong')}>{en ? 'Last incorrect' : 'Salah terakhir'} <span className="num">{pools.wrong.length}</span></button>
             </div>
           </fieldset>
           <fieldset>
-            <legend>Jumlah</legend>
-            <div className="seg-control" role="group" aria-label="Jumlah soal">
+            <legend>{en ? 'Number' : 'Jumlah'}</legend>
+            <div className="seg-control" role="group" aria-label={en ? 'Number of questions' : 'Jumlah soal'}>
               {[10, 20, 0].map((x) => (
-                <button key={x} type="button" aria-pressed={count === x} onClick={() => setCount(x)}>{x ? `${x} soal` : 'Semua'}</button>
+                <button key={x} type="button" aria-pressed={count === x} onClick={() => setCount(x)}>{en ? (x ? `${x} questions` : 'All') : (x ? `${x} soal` : 'Semua')}</button>
               ))}
             </div>
           </fieldset>
           <fieldset>
-            <legend>Urutan</legend>
-            <div className="seg-control" role="group" aria-label="Urutan soal">
-              <button type="button" aria-pressed={!mix} onClick={() => setMix(false)}>Sesuai modul</button>
-              <button type="button" aria-pressed={mix} onClick={() => setMix(true)}>Acak</button>
+            <legend>{en ? 'Order' : 'Urutan'}</legend>
+            <div className="seg-control" role="group" aria-label={en ? 'Question order' : 'Urutan soal'}>
+              <button type="button" aria-pressed={!mix} onClick={() => setMix(false)}>{en ? 'Lesson order' : 'Sesuai modul'}</button>
+              <button type="button" aria-pressed={mix} onClick={() => setMix(true)}>{en ? 'Shuffle' : 'Acak'}</button>
             </div>
           </fieldset>
         </div>
         <button type="button" className="btn-primary quiz-start" disabled={!n} onClick={begin}>
-          {n ? `Mulai kuis (${n} soal)` : 'Tidak ada soal untuk pilihan ini'}
+          {en ? (n ? `Start quiz (${n})` : 'No matching questions') : n ? `Mulai kuis (${n} soal)` : 'Tidak ada soal untuk pilihan ini'}
         </button>
-        <p className="fc-hint">Target tes: ±2 menit per soal. Jawaban benar ditandai <em>Paham</em>, jawaban salah ditandai <em>Ulangi</em>.</p>
+        <p className="fc-hint">{en ? 'Allow about two minutes per question. Correct answers count as known. Incorrect answers go into review.' : <>Target tes: ±2 menit per soal. Jawaban benar ditandai <em>Paham</em>, jawaban salah ditandai <em>Ulangi</em>.</>}</p>
       </section>
     );
   }
@@ -389,23 +399,23 @@ function Quiz({ cid, scope, items }: { cid: string; scope: string; items: Practi
     const score = done.length - wrong.length;
     const pct = done.length ? Math.round((score / done.length) * 100) : 0;
     const ms = session.end - session.start;
-    const verdict = pct >= 80 ? 'Siap. Pertahankan dengan mengulang soal yang salah.' : pct >= 60 ? 'Hampir. Ulangi soal yang salah lalu coba lagi.' : 'Baca ulang materinya, lalu kerjakan soal yang salah.';
+    const verdict = en ? (pct === 100 ? 'Every answer was correct.' : pct >= 60 ? 'Review the questions you missed and try again.' : 'Revisit the lesson, then retry the questions you missed.') : pct >= 80 ? 'Siap. Pertahankan dengan mengulang soal yang salah.' : pct >= 60 ? 'Hampir. Ulangi soal yang salah lalu coba lagi.' : 'Baca ulang materinya, lalu kerjakan soal yang salah.';
     return (
       <section className="practice quiz-result" aria-live="polite">
         <div className={`quiz-score ${pct >= 80 ? 'is-good' : pct >= 60 ? 'is-mid' : 'is-low'}`}>
-          <span className="eyebrow">Skor</span>
+          <span className="eyebrow">{en ? 'Score' : 'Skor'}</span>
           <strong className="tnum">{score}/{done.length}</strong>
           <span className="tnum">{pct}%</span>
         </div>
         <p className="quiz-verdict">{verdict}</p>
         <dl className="quiz-meta">
-          <div><dt>Waktu</dt><dd className="tnum">{mmss(ms)}</dd></div>
-          <div><dt>Rata-rata per soal</dt><dd className="tnum">{done.length ? mmss(ms / done.length) : '–'}</dd></div>
-          <div><dt>Skor terbaik</dt><dd className="tnum">{run ? `${run.bestPct}%` : `${pct}%`}</dd></div>
+          <div><dt>{en ? 'Time' : 'Waktu'}</dt><dd className="tnum">{mmss(ms)}</dd></div>
+          <div><dt>{en ? 'Average per question' : 'Rata-rata per soal'}</dt><dd className="tnum">{done.length ? mmss(ms / done.length) : '–'}</dd></div>
+          <div><dt>{en ? 'Best score' : 'Skor terbaik'}</dt><dd className="tnum">{run ? `${run.bestPct}%` : `${pct}%`}</dd></div>
         </dl>
         {wrong.length > 0 && (
           <>
-            <h2 className="quiz-sub">Perlu diulang ({wrong.length})</h2>
+            <h2 className="quiz-sub">{en ? 'Review' : 'Perlu diulang'} ({wrong.length})</h2>
             <ol className="quiz-wrong">
               {wrong.map((id) => {
                 const p = byId.get(id)!;
@@ -413,7 +423,7 @@ function Quiz({ cid, scope, items }: { cid: string; scope: string; items: Practi
                 return (
                   <li key={id}>
                     <a href={href.practice(cid, scope, `q-${id}`)}><span className="qa-id">{id}</span> {plain(p.item.q)}</a>
-                    <span className="quiz-pair">Jawabanmu <b>{LETTERS[session.picks[id]]}</b> · benar <b>{LETTERS[m.answer]}</b></span>
+                    <span className="quiz-pair">{en ? 'Your answer' : 'Jawabanmu'} <b>{LETTERS[session.picks[id]]}</b> · {en ? 'correct' : 'benar'} <b>{LETTERS[m.answer]}</b></span>
                   </li>
                 );
               })}
@@ -421,8 +431,8 @@ function Quiz({ cid, scope, items }: { cid: string; scope: string; items: Practi
           </>
         )}
         <div className="pc-actions">
-          {wrong.length > 0 && <button type="button" className="btn-primary" onClick={() => start(wrong)}>Ulangi {wrong.length} soal yang salah</button>}
-          <button type="button" className="btn-ghost" onClick={() => setSession(null)}>Kuis baru</button>
+          {wrong.length > 0 && <button type="button" className="btn-primary" onClick={() => start(wrong)}>{en ? `Retry incorrect answers (${wrong.length})` : `Ulangi ${wrong.length} soal yang salah`}</button>}
+          <button type="button" className="btn-ghost" onClick={() => setSession(null)}>{en ? 'New quiz' : 'Kuis baru'}</button>
         </div>
       </section>
     );
@@ -436,9 +446,9 @@ function Quiz({ cid, scope, items }: { cid: string; scope: string; items: Practi
   return (
     <section className="practice quiz-play">
       <div className="quiz-bar">
-        <span className="tnum">Soal {session.pos + 1} dari {session.ids.length}</span>
-        <span className="tnum quiz-tally"><span className="ok">Benar {right}</span> · <span className="no">Salah {answeredNow.length - right}</span></span>
-        <span className="tnum quiz-time" aria-label="Waktu berjalan">{mmss(now - session.start)}</span>
+        <span className="tnum">{en ? 'Question' : 'Soal'} {session.pos + 1} {en ? 'of' : 'dari'} {session.ids.length}</span>
+        <span className="tnum quiz-tally"><span className="ok">{en ? 'Correct' : 'Benar'} {right}</span> · <span className="no">{en ? 'Incorrect' : 'Salah'} {answeredNow.length - right}</span></span>
+        <span className="tnum quiz-time" aria-label={en ? 'Elapsed time' : 'Waktu berjalan'}>{mmss(now - session.start)}</span>
       </div>
       <div className="qa-meter" aria-hidden="true"><span className="seg seg-known" style={{ width: `${(answeredNow.length / session.ids.length) * 100}%` }} /></div>
       <article id={`q-${current.item.id}`} className="fc-card quiz-card">
@@ -448,7 +458,7 @@ function Quiz({ cid, scope, items }: { cid: string; scope: string; items: Practi
         </header>
         <h2 className="fc-q"><Inline text={current.item.q} /></h2>
         {current.item.prompt && current.item.prompt.length > 0 && <div className="qa-prompt"><Blocks blocks={current.item.prompt} /></div>}
-        <div className="quiz-opts" role="group" aria-label="Pilihan jawaban">
+        <div className="quiz-opts" role="group" aria-label={en ? 'Answer choices' : 'Pilihan jawaban'}>
           {m.options.map((o, i) => {
             const state = picked === undefined ? '' : i === m.answer ? 'is-correct' : i === picked ? 'is-wrong' : 'is-dim';
             return (
@@ -461,18 +471,18 @@ function Quiz({ cid, scope, items }: { cid: string; scope: string; items: Practi
         </div>
         {picked !== undefined && (
           <div className={`quiz-feedback ${picked === m.answer ? 'is-good' : 'is-bad'}`}>
-            <p className="quiz-verdict-line">{picked === m.answer ? 'Benar.' : `Kurang tepat. Jawaban yang benar: ${LETTERS[m.answer]}.`}</p>
+            <p className="quiz-verdict-line">{en ? (picked === m.answer ? 'Correct.' : `The correct answer is ${LETTERS[m.answer]}.`) : picked === m.answer ? 'Benar.' : `Kurang tepat. Jawaban yang benar: ${LETTERS[m.answer]}.`}</p>
             <Blocks blocks={current.item.a} />
           </div>
         )}
       </article>
       <div className="fc-nav">
-        <button type="button" className="btn-ghost" onClick={() => finish(session)}>Akhiri kuis</button>
+        <button type="button" className="btn-ghost" onClick={() => finish(session)}>{en ? 'End quiz' : 'Akhiri kuis'}</button>
         <button type="button" className="btn-primary" onClick={next} disabled={picked === undefined}>
-          {session.pos + 1 >= session.ids.length ? 'Lihat hasil' : 'Soal berikutnya →'}
+          {session.pos + 1 >= session.ids.length ? (en ? 'See results' : 'Lihat hasil') : (en ? 'Next question →' : 'Soal berikutnya →')}
         </button>
       </div>
-      <p className="fc-hint">Pintasan: <kbd>A</kbd>–<kbd>D</kbd> atau <kbd>1</kbd>–<kbd>4</kbd> memilih · <kbd>Enter</kbd> lanjut</p>
+      <p className="fc-hint">{en ? 'Choose A–D or 1–4 · Press Enter to continue' : <>Pintasan: <kbd>A</kbd>–<kbd>D</kbd> atau <kbd>1</kbd>–<kbd>4</kbd> memilih · <kbd>Enter</kbd> lanjut</>}</p>
     </section>
   );
 }

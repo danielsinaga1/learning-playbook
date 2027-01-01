@@ -1,0 +1,304 @@
+@@ 33
+# Bab 3 · Kegiatan perbankan
+## 3.1 Kegiatan pasif bank
+Istilah transaksi perbankan pasif berasal dari masa awal sejarah bank ketika kegiatan utamanya berupa jasa penitipan dengan imbalan biaya. Saat itu bank benar-benar terbatas pada peran pasif sehingga sebutan tersebut menyebar luas. Sampai sekarang, kegiatan yang mengubah jumlah dan komposisi sisi kewajiban, terlepas dari utang dan kewajiban yang diwakilinya, disebut kegiatan “pasif”.
+## Simpanan
+Simpanan membentuk kewajiban bank yang sesuai untuk mendasari penyaluran kredit dan kegiatan lain yang menghasilkan pendapatan. Dana milik lembaga kredit sendiri hanya menjalankan fungsi pengamanan.
+Berdasarkan hak untuk menguasai dan menggunakan dana, simpanan dibedakan menjadi
+• simpanan atas unjuk,
+• simpanan atas nama.
+Simpanan atas unjuk tidak mencantumkan nama. Pemegang dokumen yang sesuai dapat menggunakan jumlah yang disetorkan. Pada simpanan atas nama hanya penyimpan dan wakilnya yang boleh menguasai dan menggunakan dana tersebut.
+Berdasarkan mata uang simpanan
+• dalam mata uang domestik,
+• dalam devisa atau mata uang asing.
+Berdasarkan jangka waktu pengembalian
+• jangka pendek (kurang dari satu tahun),
+• jangka menengah (antara satu dan lima tahun),
+• jangka panjang (lebih dari lima tahun).
+Berdasarkan bunga
+• bunga tetap,
+• bunga variabel,
+• bunga yang dapat diubah,
+• simpanan yang secara formal tidak berbunga.
+Suku bunga disebut tetap jika besar bunga selama jangka waktu pengembalian ditetapkan di muka. Pada simpanan berbunga variabel, suku bunga awal dikaitkan dengan suku bunga acuan tertentu, misalnya suku bunga kebijakan. Selama jangka waktu simpanan, bunga awal berubah hanya jika bunga acuan berubah. Pada simpanan yang suku bunganya dapat berubah, bank dapat mengubah suku bunga awal secara sepihak dalam kondisi tertentu. Simpanan yang secara formal tidak berbunga merupakan kewajiban yang diterbitkan dengan diskonto.
+Berdasarkan jatuh tempo simpanan
+• simpanan yang dapat ditarik sewaktu-waktu,
+• simpanan yang dapat dicairkan dengan pemberitahuan,
+• deposito berjangka.
+Pada simpanan yang dapat ditarik sewaktu-waktu, penyimpan bebas menggunakan rekening kapan saja tanpa kehilangan bunga. Lembaga kredit tidak tahu pasti kapan dana tersebut akan dipindahkan sehingga bunganya sangat rendah. Simpanan dengan pemberitahuan merupakan bentuk peralihan antara simpanan yang dapat ditarik sewaktu-waktu dan deposito berjangka. Nasabah boleh menghentikan simpanan kapan saja, tetapi lembaga kredit baru wajib melaksanakan perintah itu setelah jangka waktu tertentu, biasanya tiga hari, sesuai kontrak. Deposito berjangka tidak dapat ditarik sebelum jatuh tempo atau hanya dapat ditarik dengan konsekuensi kehilangan bunga.
+
+@@ 34
+Rekening pembayaran, atau singkatnya rekening bank, digunakan untuk melakukan transaksi pembayaran. Seperti simpanan, rekening pembayaran berada di sisi kewajiban dalam neraca bank. Namun, pada simpanan, jumlah yang disetor hanya disediakan untuk penggunaan dana sehingga perputaran dana rendah. Rekening pembayaran digunakan untuk transaksi pemilik rekening.
+Jika bank mengizinkan pembayaran melebihi saldo, dengan kata lain memberikan kredit kepada nasabah, rekening itu disebut rekening koran (current account). Kredit yang dapat ditarik secara otomatis tanpa permohonan terpisah biasanya dibatasi pada persentase tertentu dari saldo (batas relatif) atau nominal tertentu (batas absolut).
+Pengelolaan rekening bank meliputi pencatatan penerimaan dan pengeluaran serta berbagai jasa terkait. Contohnya pengelolaan akun buku besar, penyediaan kredit rekening koran atau cerukan (overdraft) bagi pemilik rekening, transaksi cek dan wesel, pengelolaan rekening terpisah, serta pengelolaan laporan statistik bagi otoritas moneter.
+Jadi, meskipun pengelolaan rekening sendiri mungkin kurang menjanjikan bagi bank, peluang transaksi terkait membuat kegiatan ini menarik. Keuntungan bunga juga muncul jika bank tidak membayar bunga atas saldo rekening. Hal ini terutama terjadi di negara dengan inflasi rendah.
+## Penerbitan efek
+Selain menerima simpanan, bank semakin banyak menghimpun dana dengan menerbitkan efek sendiri. Penerbitan efek jangka pendek umumnya didorong kebutuhan likuiditas sehingga sebagian besar berjangka 90, 180, dan 270 hari. Ada banyak jenis efek jangka pendek, seperti sertifikat tabungan, wesel, dan sebagainya. Umumnya suku bunganya tetap, meskipun kadang ada yang mengambang. Bunga biasanya dibayar saat jatuh tempo, tetapi ada pula penerbitan dengan harga diskonto.
+Sertifikat deposito menjembatani efek jangka pendek dan jangka panjang. Penerbitan efek jangka menengah bertujuan memperoleh sumber dana untuk membiayai aset lancar permanen.
+Penerbitan efek jangka panjang bertujuan membiayai investasi jangka panjang. Bentuk yang paling umum adalah obligasi, sertifikat tabungan, dan surat hipotek.
+Sertifikat tabungan dapat berbentuk atas unjuk atau atas nama, berbunga tetap atau mengambang, atau memiliki pecahan tertentu. Dalam banyak kasus, bunga dibayarkan saat jatuh tempo sebagai bunga majemuk. Sertifikat tabungan juga tersedia dalam bentuk diskonto. Pokok sertifikat tidak dapat ditarik sebelum jatuh tempo.
+Surat hipotek merupakan efek berbunga tetap yang dijamin dengan hak tanggungan atas properti. Instrumen ini memungkinkan pemenuhan permintaan kredit jangka panjang industri pertanian dan konstruksi. Surat hipotek ditopang oleh agunan tanah dan bangunan sehingga hak tagih pemilik dijamin oleh janji pelunasan lembaga kredit sekaligus oleh agunan tersebut.
+Keuntungan utama penerbitan efek adalah jika investor membutuhkan modal lebih awal dari perkiraan, ia tidak harus mencairkannya pada lembaga penerbit, melainkan dapat menjualnya di pasar sekunder. Hal ini menyediakan dana jangka panjang bagi lembaga kredit tanpa kekhawatiran akan pelunasan lebih awal.
+## Pinjaman bank sentral
+Jika lembaga kredit kekurangan sumber dana jangka pendek atau panjang, lembaga itu dapat meminta pinjaman pembiayaan kembali kepada bank sentral. Bank hanya dapat memperoleh pinjaman beragunan dengan menitipkan efek yang memenuhi syarat kepada bank sentral. Efek tetap menjadi milik bank komersial sehingga kredit yang diterima memperbesar total neraca. Uang bank sentral masuk ke sisi aset dan kredit dari bank sentral masuk ke sisi kewajiban.
+
+@@ 35
+Transaksi repo juga dapat dipandang sebagai pinjaman beragunan. Pada dasarnya bank komersial menjual efek yang memenuhi syarat kepada bank sentral dan berjanji membelinya kembali dengan harga dan pada tanggal mendatang yang telah ditetapkan. Dengan demikian, repo merupakan gabungan penjualan spot dan pembelian forward atas efek yang sama. Selisih harga spot dan harga mendatang mencerminkan suku bunga repo. Dalam reverse repo, bank membeli secara spot dan menjual secara forward efek yang sama.
+Dalam pendiskontoan ulang, bank sentral membeli wesel yang sebelumnya telah didiskontokan bank.
+Dalam pinjaman dengan agunan valuta asing, bank komersial mengambil pinjaman dalam mata uang domestik yang setara dengan nilai simpanan valuta asingnya, yang menjadi agunan di bank sentral. Di sini juga ada transaksi swap valuta asing. Bank komersial menjual suatu valuta asing kepada bank sentral untuk memperoleh valuta asing tertentu lainnya dan sekaligus menyepakati pembelian kembali untuk jangka waktu tertentu dengan kurs yang ditetapkan lebih dahulu. Dalam praktik, ini berarti pembelian spot dan penjualan forward atau sebaliknya, penjualan spot dan pembelian forward.
+! Catatan pembaca — Dalam naskah asli terdapat huruf “T” yang berdiri sendiri di akhir paragraf di atas.
+## Pinjaman antarbank
+Dibandingkan sektor korporasi, sektor perbankan harus memenuhi persyaratan likuiditas jangka pendek yang jauh lebih ketat. Perusahaan dan individu dapat terlambat beberapa hari dalam memenuhi kewajiban tanpa risiko yang relatif besar. Ketidaklikuidan bank dapat memicu kepanikan di kalangan deposan.
+Karena itu, bank sering harus saling meminjam dalam satu hari (intrahari) untuk menjamin likuiditas. Kredit antarbank memiliki beberapa ciri dasar yang membedakannya dari pasar kredit korporasi.
+Pada umumnya sebagian besar pinjaman antarbank berjangka pendek.
+• Overnight — Kontrak disepakati dan pinjaman ditarik pada hari yang sama. Pinjaman dilunasi satu hari kerja kemudian.
+• Tomnext (tomorrow-next) — Pinjaman ditarik satu hari setelah kesepakatan dan dilunasi sehari sesudahnya.
+• Spotnext — Kredit diberikan dua hari setelah kontrak dibuat.
+Tentu saja peserta pasar antarbank dapat menyepakati struktur apa pun. Jadi, pinjaman antarbank sebenarnya tidak memiliki batas waktu mutlak. Namun, karena suku bunganya tinggi, pinjaman ini terutama dipakai untuk masalah likuiditas selama beberapa hari.
+Ciri kedua terletak pada teknik pembuatan kontrak. Kredit korporasi hampir selalu mengandalkan perjanjian tertulis. Di sini kesepakatan lisan mendominasi dan secara teknis dilanjutkan dengan kontrak tertulis secara daring, melalui faks, atau saluran lain.
+Ciri ketiga adalah tidak adanya perlindungan jaminan di balik transaksi antarbank yang dibahas. Hal itu dijelaskan oleh singkatnya transaksi dan kepercayaan antarlembaga kredit. Bank melindungi diri dari risiko dengan membuat batas kredit internal. Bank pemberi kredit menetapkan batas menurut jenis jatuh tempo berdasarkan ukuran mitra pemohon kredit, rekam jejak keandalan, kelayakan kredit, regulasi perbankan, dan sebagainya. Batas dapat berbeda di tiap tingkat manajemen bank.
+Terakhir, pergerakan suku bunga pasar antarbank jauh lebih tidak menentu daripada pasar korporasi. Saat likuiditas pasar ketat, peminjam harus tetap menjaga likuiditas sehingga tingkat bunga dapat sangat tinggi. Tentu beban bunga harian masih dapat ditanggung karena waktunya singkat. Saat likuiditas berlimpah, suku bunga antarbank dapat turun sangat rendah.
+Suku bunga antarbank internasional yang paling dikenal dalam buku ini adalah LIBOR (London Interbank Offered Rate), yaitu tingkat bunga yang ditawarkan kepada bank kelas satu di pasar antarbank London. Padanannya untuk simpanan adalah LIBID. Pinjaman internasional diberikan dengan struktur LIBOR ditambah premi risiko,
+
+@@ 36
+dengan premi risiko yang menutup selisih risiko antara peminjam bersangkutan dan bank kelas satu di London.
+## 3.2 Kegiatan aktif bank
+Kegiatan aktif bank mencakup pemberian pinjaman kepada nasabah secara langsung maupun tidak langsung. Dalam pinjaman langsung, bank membuat kontrak dengan debitur dan menempatkan dana yang disepakati langsung ke rekening debitur. Dalam pinjaman tidak langsung, bank membuat kontrak dengan pihak ketiga, yaitu perantara yang membuat kontrak dengan pengguna akhir dana.
+Berdasarkan substansi ekonominya, kredit dibagi menjadi tiga kelompok.
+• Kredit uang terjadi ketika nasabah memperoleh sejumlah kredit berdasarkan permohonan sesuai aturan pemberian pinjaman konvensional.
+Dengan imbalan komisi, bank menyediakan batas kredit bagi pihak lain. Debitur dapat menarik seluruh atau sebagian pinjaman secara otomatis kapan saja atas keputusannya sendiri selama jangka waktu tertentu. Kita menyebutnya pinjaman ketika nasabah menarik sejumlah uang tertentu dari bank berdasarkan kontrak dan menanggung kewajiban untuk mengembalikannya beserta bunga.
+• Pembiayaan serupa kredit terjadi saat bank memberikan kredit berdasarkan hubungan hukum lain di luar permohonan kredit, misalnya terlibat dalam pendiskontoan wesel, anjak piutang, dan sebagainya.
+Jenis yang khas adalah kredit barang. Debitur memilih produk yang sesuai, menandatangani perjanjian pinjaman (kini dalam banyak kasus dapat dilakukan di tempat pembelian), lalu dapat membawa pulang barang. Jangka waktunya dapat pendek, menengah, atau panjang.
+• Dalam kredit komitmen, lembaga kredit tidak langsung memberikan dana. Lembaga hanya berjanji bahwa pada masa depan, dalam kondisi tertentu, ia akan memenuhi kewajiban pembiayaannya. Contohnya garansi, surat kredit berdokumen (letter of credit), atau penyediaan fasilitas kredit.
+Jenis kredit berdasarkan sifat jaminan
+• pinjaman beragunan,
+• pinjaman tanpa agunan (kredit blanko).
+Pinjaman disebut beragunan jika kepemilikan aset tertentu milik penerima (tanah, bangunan, peralatan, bahkan dana di rekening bank debitur) dialihkan kepada bank apabila penerima tidak dapat melunasi sesuai kesepakatan. Risiko pinjaman ini relatif rendah karena bank melindungi diri dari kegagalan pembayaran. Bank harus menilai agunan secara tepat. Kredit dijamin 100% jika nilai aset yang ditawarkan sebagai agunan sama dengan jumlah utang.
+Saat gagal bayar, masalah tetap dapat timbul jika bank tidak dapat mengubah aset menjadi kas atau hanya dapat menjualnya di bawah harga pasar. Karena itu, bank biasanya menerapkan potongan atas nilai agunan dan menyesuaikan pinjaman yang diberikan. Ukuran Loan to Value (LTV) menunjukkan rasio jumlah pinjaman yang diberikan terhadap nilai agunan.
+Kredit juga mungkin hanya dijamin sebagian, yaitu nilai benda yang diagunkan lebih rendah daripada jumlah yang harus dibayar kembali. Posisi bank paling buruk ketika kredit tidak dijamin. Tidak ada aset yang berpindah menjadi milik bank jika debitur tidak membayar. Bank berusaha menghindari pemberian pinjaman demikian.
+Bank menghadapi berbagai risiko kredit, seperti perubahan suku bunga atau keadaan ekonomi, tidak terbayarnya pinjaman, penipuan, kemungkinan debitur bangkrut, dan sebagainya. Bank berusaha mengurangi risiko ini dengan berbagai cara. Seperti sudah kita lihat, salah satu cara menghadapi perubahan suku bunga dan kondisi ekonomi adalah menggunakan bunga variabel sebagai pengganti bunga tetap.
+
+@@ 37
+Masalah yang benar-benar serius timbul jika debitur karena alasan tertentu tidak dapat membayar. Seperti sudah kita lihat, salah satu penyelesaiannya ialah hanya memberikan pinjaman beragunan. Jika pembayaran gagal, aset yang dijaminkan beralih menjadi milik bank.
+Jenis jaminan meliputi
+• setoran jaminan,
+• hak jaminan atas benda,
+• penanggungan,
+• garansi.
+Setoran jaminan adalah bentuk agunan keuangan. Jika setoran disediakan untuk menjamin suatu kewajiban, pemegang dapat langsung memenuhi tagihannya dari setoran itu bila kontrak tidak dipenuhi atau pelaksanaannya menyimpang dari perjanjian. Pemegang tidak boleh menggunakan objek setoran untuk keperluan sendiri. Objek itu harus dipisahkan dari asetnya dan hanya boleh dipakai untuk pelunasan tagihan. Jika kontrak yang dijamin telah dipenuhi sepenuhnya, setoran dikembalikan kepada pihak yang berkewajiban. Agunan dapat berupa instrumen yang mudah atau kurang mudah dipasarkan.
+Sangat mudah dipasarkan — Kas, efek pemerintah dan perbankan, valuta asing berjangka atau deposito. Kurang mudah dipasarkan — Efek tercatat dan wesel dari debitur kelas satu.
+Hak jaminan atas benda merupakan agunan fisik. Tujuan utamanya agar debitur menyediakan jaminan untuk melunasi tagihan yang baru jatuh tempo kemudian, dengan mengikat harta terlebih dahulu. Jika debitur tidak mampu melunasi utang, pemegang hak dapat memenuhi tagihannya melalui pencairan benda jaminan. Pelunasan dari benda jaminan biasanya berdasarkan putusan pengadilan melalui eksekusi paksa. Setelah debitur memenuhi kewajiban kontraknya, hak jaminan atas benda itu otomatis berakhir.
+Jenis hak jaminan yang paling lazim adalah hipotek. Pembentukan hipotek memerlukan perjanjian jaminan tertulis dan pencatatan hipotek dalam daftar umum hipotek. Objek hipotek dapat berupa properti, kendaraan, dan aset berwujud. Untuk properti, pencatatan dilakukan oleh kantor pertanahan. Barang yang dijaminkan tetap dikuasai pemiliknya. Ia dapat terus memakainya, tetapi harus menjaganya. Ada pula gadai yang selain memerlukan kontrak jaminan juga mengharuskan penyerahan benda jaminan. Penyerahan dapat dilakukan kepada pihak ketiga, yaitu pemegang jaminan benda bergerak.
+Dalam penanggungan, penanggung adalah orang yang mengikatkan diri untuk membayar jika debitur awal tidak mampu. Jika kewajiban pokok tidak dapat dipaksakan melalui pengadilan, penanggungan juga tidak dapat dipaksakan.
+Dalam garansi, bank membayar biaya kepada penjamin yang menjamin pelunasan jika debitur awal gagal bayar. Perbedaan penanggung dan penjamin adalah bahwa penanggung dilibatkan oleh debitur. Garansi merupakan kewajiban mandiri, artinya janji pembayaran itu berdiri sendiri dari kewajiban pokok. Karena itu, alasan pihak yang berkewajiban tidak memenuhi kewajibannya tidak menentukan. Penjamin wajib melaksanakan janjinya sekalipun pihak dalam transaksi dasar tidak bersalah atas pelanggaran kontrak tersebut.
+## Harga pinjaman
+• Bunga pinjaman dibebankan sesuai suku bunga tahunan yang ditentukan. Jenis suku bunga telah dibahas pada kegiatan pasif bank.
+• Jika berlaku, biaya penyediaan fasilitas dikenakan atas bagian batas kredit yang belum digunakan. Besarnya ditetapkan bank, biasanya 0–2% per tahun.
+• Biaya penanganan dibebankan satu kali untuk penilaian kredit dan pengikatan kontrak. Besarnya 0–2% dari seluruh jumlah kredit.
+
+@@ 38
+• Lembaga kredit dapat membebankan biaya penilaian kredit, baik keputusan permohonan itu negatif maupun positif. Biasanya nilainya berupa nominal tertentu.
+• Biaya pencairan pinjaman dapat dikenakan setelah perjanjian ditandatangani, saat pinjaman dicairkan. Biasanya sebesar 0–2% dari jumlah pinjaman.
+• Bank membebankan biaya perubahan setiap kali berkas nasabah perlu diproses untuk itu.
+• Dalam pelunasan dipercepat, bank mengenakan komisi atas arus kas nasabah yang tidak terduga karena adanya risiko likuiditas dan bunga.
+• Untuk garansi dan surat kredit berdokumen, lembaga kredit mengenakan biaya tahunan sebagai pengganti bunga. Besarnya 0–3%.
+• Komisi pengambilan risiko dibayarkan pada pembelian piutang (anjak piutang). Komisi ini mengurangi jumlah uang yang dibayarkan kepada nasabah.
+• Bank dapat mewajibkan nasabah membayar bunga keterlambatan jika kewajiban berjalan tidak dipenuhi tepat waktu.
+Indikator yang mencakup seluruh biaya yang harus dibayarkan atas modal adalah Annual Percentage Rate (APR), yaitu tingkat persentase tahunan. APR merupakan tingkat pengembalian internal yang menunjukkan biaya riil pinjaman berdasarkan perhitungan nilai kini. Pada tingkat tersebut, nilai kini pokok yang harus dikembalikan dan biaya pinjaman sama dengan jumlah kredit setelah dikurangi biaya yang dibayar nasabah kepada lembaga kredit saat pencairan.
+Dengan demikian, total biaya adalah jumlah yang harus dibayar peminjam berdasarkan perjanjian kredit di luar pokok. Penentuan suku bunga dan komponen biaya kredit disebut penetapan harga kredit. Pertama ditentukan suku bunga dasar yang terdiri atas biaya kewajiban dan margin bunga. Jadi bunga kredit minimum yang harus dibayar nasabah adalah rata-rata suku bunga atas kewajiban bank (simpanan, pembiayaan kembali, dan sebagainya) ditambah margin bunga. Bank menaikkan suku bunga dasar itu dengan premi risiko suku bunga sesuai posisi nasabah dan transaksinya.
+
+@@ 39
+# Bab 4 · Risiko dan regulasi perbankan
+## 4.1 Intermediasi keuangan
+Untuk memahami cara kerja bank, kita perlu memahami perantara keuangan dan perannya dalam perekonomian. Prosesnya akan dijelaskan secara sederhana. Dengan asumsi uang sudah ada dalam perekonomian, kita dapat membedakan unit ekonomi berikut.
+• Negara,
+• perusahaan, dan
+• rumah tangga.
+Di antara unit-unit ekonomi tersebut dapat terjadi berbagai transaksi di pasar barang dan pasar uang. Entitas tertentu mungkin membelanjakan lebih banyak daripada penerimaannya (defisit) atau memiliki penerimaan lebih besar daripada pengeluaran yang direncanakan (surplus).
+Tanpa perantara keuangan, sekilas kita mungkin mengira unit yang mengalami defisit (peminjam) akan langsung berpasangan dengan unit yang mengalami surplus (pemberi pinjaman). Namun, ada beberapa hambatan. Kebutuhan peminjam dan pemberi pinjaman mungkin tidak sesuai. Bahkan jika kebutuhannya cocok, mempertemukan keduanya masih bisa sulit dan mahal. Perantara keuangan dapat menjembatani kesulitan antara peminjam dan pemberi pinjaman tersebut.
+## Gambar 1 · Intermediasi keuangan modern
+Pembiayaan langsung — Deposan ↔ pasar keuangan ↔ peminjam.
+Pembiayaan tidak langsung — Deposan ↔ perantara keuangan ↔ peminjam.
+Pasar keuangan ↔ perantara keuangan. Keduanya terhubung pula dengan sekuritisasi aset.
+Sumber — Casu dkk. (2015).
+Intermediasi keuangan jelas memerlukan biaya. Namun, biayanya lebih rendah dibandingkan biaya yang harus ditanggung masing-masing entitas ekonomi jika saling berhubungan langsung. Perantara keuangan menutup biaya dan memperoleh laba dari selisih suku bunga pinjaman dan simpanan.
+## 4.2 Peran bank dan berbagai jenis perbankan
+Fungsi utama bank adalah menghimpun uang (simpanan) dari unit yang surplus dan meminjamkan uang (kredit) kepada unit yang defisit. Bank menjalankan fungsi transformasi dalam hal
+• ukuran (umumnya jumlah yang dibutuhkan peminjam melebihi jumlah yang bersedia dipinjamkan pemberi pinjaman),
+• jatuh tempo (umumnya dana yang dipinjamkan untuk waktu pendek disalurkan menjadi pinjaman jangka menengah atau panjang),
+
+@@ 40
+• dan risiko (ada risiko peminjam tidak mampu mengembalikan jumlah uang yang dipinjamkan kepadanya).
+Pada awalnya bank menangani kegiatan inti perbankan, yaitu menerima simpanan, memberikan pinjaman, dan menyediakan mekanisme pembayaran. Kini cakupan kegiatannya jauh lebih luas. Gambar 2 menyajikan salah satu pengelompokan untuk memahami berbagai jenis perbankan.
+## Gambar 2 · Berbagai jenis perbankan
+Perbankan universal mencakup perbankan investasi dan perbankan komersial. Berdasarkan cakupan nasabah, gambar juga membedakan perbankan grosir dan perbankan ritel.
+• Perbankan investasi, kegiatan pasar — Perdagangan obligasi, saham, komoditas dan derivatif, jasa pialang, pembentukan pasar, pengelolaan aset, konsultasi bagi investor, pengelolaan kekayaan dan layanan perbankan pribadi, layanan pialang utama untuk dana lindung nilai, serta investasi ekuitas privat.
+• Perbankan investasi, urusan perusahaan dan pemerintah — Konsultasi keuangan, pinjaman sindikasi, penerbitan saham dan obligasi perusahaan, pencatatan di bursa, penjaminan emisi, konsultasi merger dan akuisisi, bantuan manajemen risiko, dan privatisasi perusahaan milik pemerintah.
+• Perbankan korporasi — Tiga fungsi inti perbankan ritel ditambah pengelolaan kas, garansi, pengelolaan risiko valuta asing, perdagangan luar negeri, pinjaman sindikasi, dan pengelolaan risiko suku bunga.
+• Perbankan inti — Menyimpan dana nasabah, memberikan pinjaman, dan menyediakan mekanisme pembayaran.
+Sumber — Arnold (2014).
+Ciri utama bank ritel dan bank grosir dirangkum pada Tabel 1. Perbedaan mendasar terlihat pada nasabah, ukuran dan jumlah transaksi, serta jaringan cabang. Bank universal menyediakan beragam layanan perbankan komersial dan investasi.
+## Tabel 1 · Ciri utama perbankan ritel dan perbankan grosir
+|Ciri|Ritel|Grosir
+|Nasabah|Rumah tangga, perusahaan kecil|Perusahaan besar
+|Jumlah dan ukuran transaksi|Banyak, bernilai kecil|Lebih sedikit, bernilai besar
+|Jaringan cabang|Luas|Satu atau beberapa
+## 4.3 Risiko yang dihadapi bank
+Risiko mengukur tingkat ketidakpastian hasil yang diharapkan. Terdapat berbagai jenis risiko yang berasal dari berbagai keadaan. Karena pada dasarnya bank mengelola uang pihak lain, terutama simpanan, alih-alih uangnya sendiri (ekuitas atau modal bank), kegiatan perbankan perlu mendapat perhatian khusus. Sebagai gambaran umum, Tabel 2 menunjukkan kewajiban yang lazim dimiliki bank.
+
+@@ 41
+## Tabel 2 · Kewajiban bank pada umumnya
+|Pos|Proporsi terhadap aset (%)
+|Simpanan yang dapat ditarik sewaktu-waktu (rekening giro)|10–40
+|Simpanan berjangka (rekening tabungan)|10–50
+|Pinjaman pasar uang (repo, antarbank)|10–40
+|Modal bank (ekuitas)|5–15
+Sumber — Arnold (2014).
+Ketika bank gagal, pemilik bank maupun deposan mengalami kerugian. Karena itu deposan harus dilindungi. Karena perbankan dan sistem perbankan bertumpu pada kepercayaan, kegagalan sebuah bank dapat memicu reaksi berantai yang dalam situasi ekstrem bisa membahayakan stabilitas sistem perbankan. Ada beberapa risiko terkait kegiatan bank. Tabel 3 menyajikan tinjauannya.
+## Tabel 3 · Tinjauan jenis risiko utama
+|Jenis risiko|Definisi atau ciri utama
+|Risiko kredit|Risiko peminjam tidak memenuhi kewajibannya sesuai ketentuan yang disepakati.
+|Risiko operasional|Risiko kerugian akibat proses internal, manusia, dan sistem yang kurang memadai atau gagal, atau akibat peristiwa eksternal lain.
+|Risiko pasar|Risiko turunnya nilai investasi karena perubahan pasar keuangan atau faktor pasar.
+|Risiko likuiditas|Risiko bank tidak mampu menyelesaikan kewajiban saat jatuh tempo dalam rentang waktu tertentu.
+|Risiko sistemik|Risiko suatu peristiwa mengakibatkan hilangnya nilai ekonomi atau kepercayaan pada sebagian besar sistem keuangan.
+Risiko suku bunga atau risiko bunga didefinisikan sebagai dampak negatif perubahan suku bunga pada arus kas bank. Risiko ini timbul karena sensitivitas aset dan kewajiban bank terhadap suku bunga berbeda. Aset, misalnya pinjaman, atau kewajiban, misalnya deposito berjangka, sensitif terhadap suku bunga jika harganya dapat berubah dalam periode tertentu. Ketika suatu aset atau kewajiban jatuh tempo, lingkungan mungkin berubah sehingga persyaratan aset atau kewajiban baru turut berubah.
+Misalnya, bank membiayai aset berbunga tetap tertentu (kredit hipotek berbunga tetap berjangka lima tahun) dengan kewajiban berbunga mengambang (deposito berjangka satu tahun). Setelah kewajiban itu jatuh tempo, kenaikan suku bunga berdampak buruk pada pendapatan bank. Risiko suku bunga dapat dikelola dengan menyelaraskan waktu jatuh tempo aset dan kewajiban tertentu. Artinya, aset yang sensitif terhadap suku bunga dibiayai dengan kewajiban yang juga sensitif terhadap suku bunga.
+Risiko suku bunga dapat diukur dengan beberapa cara. Salah satu metode penilaian risiko paling sederhana adalah analisis kesenjangan suku bunga. Rumusnya sebagai berikut.
+= GAPₜ = RSAₜ − RSLₜ     (1)
+GAP adalah kesenjangan suku bunga dalam periode bersangkutan.
+RSA adalah aset yang sensitif terhadap suku bunga.
+RSL adalah kewajiban yang sensitif terhadap suku bunga.
+
+@@ 42
+## Contoh menghitung risiko suku bunga
+Neraca Bank GAP terdiri atas kredit dalam EUR dengan suku bunga tetap dan mengambang. Di sisi kewajiban terdapat deposito berjangka dalam EUR dengan suku bunga tetap dan mengambang. Pendapatan bunga dihitung sebagai selisih antara penerimaan bunga kredit dan beban bunga yang dibayar kepada deposan.
+## Tabel 4 · Neraca Bank GAP
+|Aset|Juta EUR|Kewajiban|Juta EUR
+|Kredit (bunga tetap)|200|Deposito (bunga tetap)|100
+|Kredit (bunga mengambang)|300|Deposito (bunga mengambang)|400
+Dengan asumsi suku bunga awal pinjaman 10% dan suku bunga simpanan 5%, pendapatan bank dihitung dengan cara berikut.
+|Pendapatan bunga|Jumlah|Suku bunga|Bunga
+|Pinjaman (tetap)|200|10%|20
+|Pinjaman (mengambang)|300|10%|30
+|Total|||50
+|Beban bunga|||
+|Deposito (tetap)|100|5%|5
+|Deposito (mengambang)|400|5%|20
+|Total|||25
+|Pendapatan bersih|||25
+Hasil perhitungan menunjukkan pendapatan bunga bank sebesar EUR 25 juta.
+Dengan rumus GAP, buku menuliskan
+= RSAₜ = 400, RSLₜ = 300 → GAPₜ = 300 − 400 = −100
+! Catatan pembaca — Label RSA dan RSL di awal baris asli tertukar. Menurut tabel, aset mengambang (RSA) sebesar 300 dan kewajiban mengambang (RSL) sebesar 400. Hasil GAP −100 sesuai tabel.
+
+@@ 43
+Jika suku bunga naik 100 basis poin, penerimaan dan beban bunga bank dari pinjaman dan deposito berbunga tetap tidak berubah. Namun, penerimaan dan beban dari deposito dan pinjaman berbunga mengambang berubah seperti dalam tabel berikut.
+|Pendapatan bunga|Jumlah|Suku bunga|Bunga
+|Pinjaman (tetap)|200|10%|20
+|Pinjaman (mengambang)|300|11%|33
+|Total|||53
+|Beban bunga|||
+|Deposito (tetap)|100|5%|5
+|Deposito (mengambang)|400|6%|24
+|Total|||29
+|Pendapatan bersih|||24
+Dalam kasus ini, pendapatan bunga bank turun EUR 1 juta. Akibat kenaikan suku bunga, laba bank lebih rendah daripada ketika suku bunga dasar semula 5%. Teks asli menyatakan bahwa kepemilikan aset sensitif bunga yang lebih besar daripada kewajiban menyebabkan pendapatan bunga turun setelah kenaikan suku bunga dasar.
+! Catatan pembaca — Dalam contoh angka ini justru kewajiban sensitif bunga lebih besar daripada aset sensitif bunga. Beban naik 4 juta, penerimaan naik 3 juta, sehingga pendapatan bersih turun 1 juta.
+Perubahan pendapatan akibat perubahan suku bunga dapat dihitung sebagai berikut.
+= Δy = Δi × GAP     (2)
+Δy adalah perubahan pendapatan dan Δi adalah perubahan suku bunga.
+Pada contoh di atas
+= Δi = +1%, GAP = −100 → Δy = 1% × (−100) = −1
+Tabel 5 merangkum hubungan antara GAP dan risiko suku bunga.
+## Tabel 5 · Pengaruh GAP terhadap pendapatan bunga
+|Suku bunga|GAP positif|GAP negatif
+|Naik|+|−
+|Turun|−|+
+## 4.4 Regulasi perbankan
+Dibandingkan perusahaan lain dalam ekonomi riil, bank beroperasi dengan tingkat penggunaan utang (leverage) jauh lebih tinggi. Selain itu, asimetri informasi lazim terjadi antara bank dan nasabah. Asimetri informasi berarti kedua pihak tidak memiliki informasi sempurna tentang satu sama lain. Risiko dan kegiatan berisiko membuat kemungkinan kegagalan bank tinggi. Mencegah kegagalan bank merupakan salah satu tujuan utama otoritas pengatur. Karena itu, bank harus mematuhi aturan yang pada dasarnya berkaitan dengan modal, likuiditas, dan pengambilan risiko.
+
+@@ 44
+Regulasi perbankan rumit karena ditentukan faktor hukum, kelembagaan, dan budaya. Walaupun karakteristik negara dan kawasan berbeda-beda, terdapat kerja sama internasional dalam regulasi perbankan.
+Komite Basel untuk Pengawasan Perbankan (Basel Committee on Banking Supervision, BCBS) merupakan penyusun standar global utama bagi regulasi kehati-hatian bank dan menyediakan forum kerja sama rutin tentang pengawasan perbankan. Mandatnya adalah memperkuat regulasi, pengawasan, dan praktik bank di seluruh dunia untuk meningkatkan stabilitas keuangan. Dari segi status hukum, BCBS tidak memiliki wewenang formal supranasional dan keputusannya tidak berkekuatan hukum. BCBS mengandalkan komitmen para anggotanya.
+Meskipun demikian, praktik regulasi perbankan di negara-negara dengan perekonomian besar umumnya sejalan dengan paket regulasi BCBS. Paket tersebut dikenal sebagai Basel I, Basel II, dan Basel III. Tabel 6 memperlihatkan perkembangan pengukuran risiko dalam berbagai paket regulasi BCBS.
+## Tabel 6 · Perkembangan manajemen risiko
+|Jenis risiko|Basel I (1988)|Basel II (2004)|Basel III (2010)
+|Kredit|Ya|Ya|Ya
+|Operasional|Tidak|Ya|Ya
+|Pasar|Tidak|Ya|Ya
+|Likuiditas|Tidak|Tidak|Ya
+|Sistemik|Tidak|Tidak|Ya
+Kesepakatan Modal Basel tahun 1988 atau Basel I menetapkan standar internasional rasio modal sebesar 8 persen untuk risiko kredit. Dalam sistem pembobotan risiko yang terkait dengan eksposur kredit terdapat empat kelas risiko. Tabel 7 merangkum kerangka aset tertimbang menurut risiko untuk kecukupan modal.
+## Tabel 7 · Pendekatan rasio aset berisiko dalam Basel I
+|Kelas risiko|Bobot|Contoh
+|Tanpa risiko|0%|Kas, obligasi terbitan pemerintah negara OECD
+|Rendah|20%|Tagihan jangka pendek
+|Sedang|50%|Hipotek
+|Standar|100%|Pinjaman komersial
+Menurut pendekatan ini, bank harus memiliki modal minimum lebih dari 8% dari total aset tertimbang menurut risiko (ATMR atau RWA).
+Metode ini mengabaikan jenis risiko lain yang dihadapi bank.
+## Contoh RWA dalam Basel I
+Ambil contoh bank dengan aset berikut pada neracanya.
+• Kas EUR 100 juta.
+• Obligasi pemerintah EUR 100 juta.
+• Pinjaman antarbank (pinjaman kepada bank lain) EUR 500 juta.
+• Hipotek EUR 600 juta.
+• Pinjaman komersial EUR 1.200 juta.
+
+@@ 45
+Dalam kasus ini, rasio modal minimum dihitung sebagai berikut.
+|Aset|Kelas risiko|Bobot|Jumlah|Nilai tertimbang menurut risiko
+|Kas|Tanpa risiko|0%|100|0
+|Obligasi pemerintah|Tanpa risiko|0%|100|0
+|Pinjaman antarbank|Rendah|20%|500|100
+|Hipotek|Sedang|50%|600|300
+|Pinjaman komersial|Standar|100%|1.200|1.200
+Karena nilai aset tertimbang menurut risiko adalah EUR 1.600 juta, modal minimum yang harus dimiliki bank adalah 8% × EUR 1.600 juta = EUR 128 juta.
+Basel II menggunakan gagasan tiga pilar.
+## Persyaratan modal minimum
+Pilar ini mengatur pemeliharaan modal sesuai regulasi yang dihitung untuk risiko kredit, operasional, dan pasar.
+## Tinjauan pengawasan
+Pengawas diharapkan memeriksa kerangka risiko bank.
+## Disiplin pasar
+Pilar ini mendorong pengungkapan informasi yang efektif mengenai eksposur risiko, kecukupan modal, dan proses penilaian risiko.
+Basel II menggunakan pendekatan yang lebih peka terhadap risiko. Perubahan terbesar menyangkut perhitungan persyaratan modal minimum untuk risiko kredit. Karena Basel II juga memperhitungkan risiko pasar dan risiko operasional, persyaratan modal minimum dihitung sebagai berikut (BCBS, 2014).
+= Total modal / (risiko kredit + risiko pasar + risiko operasional) = rasio modal bank (8%)
+Tahap ketiga Kesepakatan Basel atau Basel III dikembangkan sebagai tanggapan terhadap masalah regulasi keuangan yang terungkap dalam krisis keuangan 2008. Basel III bertujuan memperkuat persyaratan permodalan bank dengan meningkatkan likuiditas dan mengurangi leverage bank.
+Basel III bertumpu pada pendekatan tiga pilar Basel II. Semua pilar diperkuat, terutama pilar pertama karena persyaratan modal minimum dan likuiditas ditingkatkan. Basel III memperkenalkan dua rasio likuiditas.
+• Rasio kecukupan likuiditas (Liquidity Coverage Ratio, LCR).
+• Rasio pendanaan stabil bersih (Net Stable Funding Ratio, NSFR).
+! Catatan pembaca — Setelah dua rasio tersebut terdapat satu butir kosong (•) dalam naskah asli.
+## Gambar 4 · Rasio likuiditas dan leverage dalam Basel III
+= LCR = Persediaan aset likuid berkualitas tinggi / Total arus keluar neto selama 30 hari kalender mendatang ≥ 100%
+
+@@ 46
+= NFSR = Jumlah pendanaan stabil yang tersedia / Jumlah pendanaan stabil yang diperlukan ≥ 100%
+= Rasio leverage = Ukuran modal / Ukuran eksposur
+Sumber — BCBS, 2014.
+! Catatan pembaca — Rumus pada gambar mencetak “NFSR”. Teks halaman sebelumnya menggunakan singkatan NSFR.
+Regulasi perbankan berubah secara signifikan setelah krisis keuangan 2008. Uni Eropa membentuk sistem regulasi baru setelah krisis. Sistem Pengawasan Keuangan Eropa (European System of Financial Supervision, ESFS) diperkenalkan tahun 2010. Sistem ini terdiri atas Dewan Risiko Sistemik Eropa (ESRB) dan tiga otoritas pengawasan Eropa (ESA), yaitu
+• Otoritas Perbankan Eropa (EBA),
+• Otoritas Efek dan Pasar Eropa (ESMA),
+• Otoritas Asuransi dan Pensiun Kerja Eropa (EIOPA).
+Otoritas pengawasan nasional tetap bertugas mengawasi tiap lembaga keuangan. Tujuan otoritas pengawasan Eropa adalah memperbaiki fungsi pasar internal dengan memastikan regulasi dan pengawasan Eropa yang sesuai, efisien, dan selaras. Gambar 5 memberikan gambaran umum sistem regulasi baru itu.
+## Gambar 5 · Kerangka baru Eropa untuk stabilitas keuangan
+Pengawasan makroprudensial — Dewan Risiko Sistemik Eropa (ESRC, diketuai Presiden ECB). Anggotanya mencakup anggota Dewan Umum ECB/ESCB beserta pengganti bila perlu, ketua EBA, EIA, dan ESA, serta Komisi Eropa.
+Informasi perkembangan mikroprudensial mengalir ke atas. Peringatan dini risiko mengalir ke bawah.
+Pengawasan mikroprudensial — Sistem Pengawasan Keuangan Eropa (ESFS).
+|Otoritas Eropa|Pengawas nasional yang terhubung
+|Otoritas Perbankan Eropa (EBA)|Pengawas perbankan nasional
+|Otoritas Asuransi Eropa (EIA)|Pengawas asuransi nasional
+|Otoritas Efek Eropa (ESA)|Pengawas efek nasional
+Ketiga otoritas di tingkat Eropa saling terhubung. Hal yang sama berlaku bagi para pengawas nasional.
+Sumber — Komite Ekonomi dan Sosial Eropa (2009).
+Krisis keuangan 2008 memperjelas perlunya penyelarasan praktik pengawasan dan koordinasi yang lebih baik di antara badan pengatur. Perubahan kerangka baru Eropa ditujukan untuk memenuhi kebutuhan ini.
+
+@@ 47
+Dalam regulasi perbankan, Otoritas Perbankan Eropa memegang peran penting. Tugas utama EBA adalah berkontribusi dalam penyusunan Buku Aturan Tunggal Eropa di bidang perbankan. Tujuannya menyediakan satu perangkat aturan kehati-hatian yang selaras bagi lembaga keuangan di seluruh Uni Eropa. EBA juga berperan penting dalam mendorong keselarasan praktik pengawasan dan mendapat mandat untuk menilai risiko serta kerentanan di sektor perbankan Uni Eropa.
+Bank Sentral Eropa juga memiliki peran utama dalam sistem pengawasan baru. Setelah krisis, pendekatan regulasi terhadap bank sentral berubah. Di samping mempertimbangkan stabilitas harga, bank sentral memberi perhatian lebih besar pada stabilitas keuangan dan pertumbuhan. Pada masa sebelum krisis, pengaturan masing-masing pelaku pasar dipisahkan dari pasar secara keseluruhan. Pengawasan makroprudensial bertujuan mengurangi risiko pada tingkat pasar untuk pasar secara keseluruhan.
+# Daftar pustaka
+Komite Basel untuk Pengawasan Perbankan (2014). “Kerangka rasio leverage Basel III dan persyaratan pengungkapan.” Tersedia di https://www.bis.org/publ/bcbs270.pdf
+Casu, B., Molyneux, P., dan Girardone, C. (2015). “Pengantar Perbankan.” Pearson, Inggris.
+Komite Ekonomi dan Sosial Eropa (2009). “ECO/259 Laporan de Larosière.” Tersedia di http://webapi.eesc.europa.eu/documentsanonymous/ces1476-2009_ac_en.doc
+Glen, A. (2014). “Panduan Perbankan FT.” Pearson, Inggris.

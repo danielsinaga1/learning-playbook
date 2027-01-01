@@ -1,0 +1,183 @@
+@@ 62
+# Bab 6 · Neraca pembayaran
+Dalam bab ini, kita bersiap memahami ekonomi internasional dengan mempelajari neraca pembayaran (Balance of Payments, selanjutnya “BoP”). Neraca pembayaran sekaligus merupakan kerangka berpikir dan alat statistik praktis untuk menganalisis hubungan ekonomi internasional.
+Neraca pembayaran dikembangkan secara internasional agar pengambil kebijakan memperoleh informasi yang konsisten dan dapat dibandingkan mengenai hubungan eksternal suatu perekonomian. Dana Moneter Internasional (IMF) pertama kali menyusun pedoman pelaporan statistik neraca pembayaran pada 1948. Sejak itu IMF secara berkala memperbarui Pedoman Neraca Pembayaran untuk menanggapi perkembangan ekonomi dan keuangan serta akumulasi pengalaman para penyusun statistik (IMF, 200). Saat ini konsep BoP dan data yang dilaporkan mengikutinya digunakan secara luas dalam pengambilan keputusan ekonomi, sekaligus dibahas dan bahkan diperdebatkan dalam literatur.
+Bab ini disusun sebagai berikut. Bagian 1 menjelaskan tujuan neraca pembayaran sambil memberi gambaran awal struktur keseluruhannya. Bagian 2 memperkenalkan definisi dan prinsip dasar yang diperlukan untuk menyusun neraca pembayaran suatu perekonomian. Pembaca akan benar-benar menyusunnya melalui contoh (Bagian 4) setelah mempelajari isi baris dan kolom langkah demi langkah (Bagian 3). Bab ditutup dengan beberapa catatan mengenai penafsiran dan penggunaan neraca pembayaran dalam analisis ekonomi.
+## 6.1 Tujuan neraca pembayaran
+BoP merangkum seluruh transaksi ekonomi antara residen (perekonomian domestik) dan nonresiden (perekonomian asing) selama suatu periode. Pencatatan dilakukan secara terstruktur dengan aturan baku untuk isi dan pemasukan data. Gambar 1 menunjukkan struktur utama BoP. Bagian 3 akan menguraikan setiap komponen secara terperinci. Untuk saat ini, cukup perhatikan bahwa secara mendatar tabel terbagi dalam dua bagian utama, yakni blok ekonomi riil (I–II) dan blok finansial (III–IV).
+Pembagian ini penting karena mengungkap tujuan BoP yang lebih mendalam. Dengan menghimpun semua transaksi luar negeri, BoP bertujuan menentukan posisi eksternal neto perekonomian domestik yang timbul dari hubungan ekonomi riil. Ketika berbagai perekonomian memperdagangkan barang dan jasa serta saling menyediakan faktor produksi (tenaga kerja dan modal) dengan pengiriman dan penerimaan pendapatan, kemungkinan timbul defisit dan surplus.
+Secara neto, hal itu berarti meminjam dari luar negeri (menerima pembiayaan dari perekonomian lain jika defisit) atau memberi pinjaman ke luar negeri (jika surplus) pada suatu periode. Berkat blok finansial, BoP juga menunjukkan transaksi keuangan yang mendasari pinjaman neto dari atau ke luar negeri. Posisi eksternal neto dibahas lebih lanjut di Bagian 3. Pada tahap ini pembaca perlu mencatat bahwa BoP menyediakan informasi penting mengenai pola pembiayaan internasional suatu perekonomian.
+
+@@ 63
+## Gambar 1 · Neraca pembayaran
+|Komponen|Kredit|Debit|Neto
+|I. Transaksi berjalan (CA)|||
+|I.1 Barang|||
+|I.2 Jasa|||
+|I.3 Pendapatan|||
+|I.4 Transfer berjalan|||
+|II. Akun modal (KA)|||
+|II.1 Aset nonfinansial yang tidak diproduksi|||
+|II.2 Transfer modal|||
+|III. Akun finansial (FA)|||
+|III.1 Investasi langsung|||
+|III.2 Investasi portofolio|||
+|III.3 Investasi lainnya|||
+|IV. Perubahan cadangan (dRES)|||
+|V. Selisih perhitungan neto (NEO)|—|—|
+|Saldo|||0
+## 6.2 Definisi dan prinsip dasar
+Neraca pembayaran disusun dari sudut pandang suatu perekonomian yang dianggap domestik. Artinya kita dapat menelaah BoP Amerika Serikat, Tiongkok, Rusia, dan sebagainya. Transaksi dicatat terhadap seluruh dunia di luar perekonomian itu. Karena itu, konsep yang bersifat bilateral seperti ekspor, impor, tagihan, dan kewajiban merujuk pada milik perekonomian domestik.
+Residen adalah para pelaku dalam perekonomian domestik, yaitu rumah tangga, perusahaan, organisasi nonpemerintah (LSM), dan pemerintah. Definisi ini hanya sekilas tampak lengkap. Mobilitas internasional orang dan entitas menimbulkan pertanyaan tentang makna sebenarnya dari istilah “domestik”. Sebagai contoh, apakah warga negara Prancis yang tinggal di Amerika Serikat merupakan residen Amerika? Apakah perusahaan milik asing menjadi residen di perekonomian tempatnya beroperasi atau tempat tinggal pemiliknya?
+Untuk mengatasi persoalan ini ada aturan yang jelas untuk mengelompokkan pelaku sebagai pihak domestik atau residen. Pelaku adalah residen apabila kepentingan ekonominya terutama terikat pada wilayah perekonomian domestik. Secara lebih praktis, ini berarti
+
+@@ 64
+• orang dianggap residen suatu perekonomian jika tinggal di sana sekurang-kurangnya satu tahun,
+• perusahaan dan LSM dianggap residen perekonomian tempat mereka beroperasi, yaitu tempat pelaksanaan kegiatan inti usaha mereka.
+## Gambar 2 · Penjelasan neraca pembayaran
+|Komponen|Kredit|Debit|Neto
+|I. Transaksi berjalan (CA)|||= CA
+|I.1 Barang|||
+|I.2 Jasa|||
+|I.3 Pendapatan|||
+|I.4 Transfer berjalan|||
+|II. Akun modal (KA)|||= KA
+|II.1 Aset nonfinansial yang tidak diproduksi|||
+|II.2 Transfer modal|||
+|III. Akun finansial (FA)|||= FA
+|III.1 Investasi langsung|||
+|III.2 Investasi portofolio|||
+|III.3 Investasi lainnya|||
+|IV. Perubahan cadangan (dRES)|||= dRES
+|V. Selisih perhitungan neto (NEO)|—|—|= NEO
+|Saldo|||≡ 0
+Komponen ekonomi riil transaksi (I–II). Kredit mencatat penerimaan, pendapatan, atau transfer yang diterima perekonomian domestik. Debit mencatat pengeluaran, pendapatan, atau transfer yang dikirim perekonomian domestik.
+= CA + KA = posisi eksternal neto
+Komponen finansial transaksi (III–IV).
+Perlu diperhatikan bahwa “perekonomian” agak berbeda dari wilayah geografis negara bersangkutan. Suatu perekonomian juga mencakup unit yang secara geografis berada di negara lain tetapi dikendalikan langsung oleh pihak domestik, misalnya kedutaan, konsulat, pangkalan militer, dan pangkalan ilmiah. Dengan alasan yang sama, unit sejenis milik negara lain yang secara geografis berada di dalam negeri dikecualikan. Pelaku pada unit tersebut adalah residen perekonomian yang mengendalikannya.
+Beberapa contoh mungkin membantu pembaca. Mari tentukan apakah pelaku berikut merupakan residen Amerika Serikat.
+a) Pemilik toko berkewarganegaraan Amerika yang tinggal di Meksiko sejak 1991.
+b) Anak perusahaan John Deere di Rusia.
+c) Anak perusahaan Deutsche Bank di Amerika Serikat.
+Pada kasus a), jawabannya tidak karena orang itu sudah tinggal di luar AS selama lebih dari satu tahun. Pada kasus b), jawabannya juga tidak karena perusahaan ini beroperasi di
+
+@@ 65
+Rusia. Kasus c) justru sebaliknya. Perusahaan ini beroperasi di Amerika Serikat sehingga menjadi residen di sana.
+Transaksi antara residen dan nonresiden dicatat dalam neraca pembayaran berdasarkan prinsip berikut.
+• Transaksi pada nilai pasar. Transaksi dibukukan berdasarkan harga pasar sekalipun para mitra menyepakati nilai berbeda.
+• Prinsip akrual. Transaksi dimasukkan apabila dan pada saat disepakati para mitra, tanpa menunggu pembayaran.
+• Pencatatan berpasangan atas nilai transaksi. Setiap transaksi mencakup satu entri kredit dan satu entri debit (lihat kolom BoP pada Gambar 1). Dalam banyak kasus ini tampak logis karena transaksi biasanya berupa pertukaran yang memiliki dua sisi. Bisa ada sisi riil dan sisi finansial, misalnya menjual produk dengan imbalan uang. Ada pula pertukaran yang sepenuhnya finansial, seperti mengambil pinjaman bank atau membeli saham.
+Namun, dalam kasus transfer, pembukuan berpasangan tampak kurang beralasan karena transfer menurut definisinya merupakan transaksi sepihak. Misalnya, memberikan bantuan pangan tidak menimbulkan kewajiban apa pun bagi penerima. Masalah ini diatasi dengan menyediakan baris tambahan untuk transfer. Dengan demikian prinsip berpasangan diterapkan tanpa pengecualian di seluruh BoP. Implikasinya adalah saldo akhir nol, yang dijelaskan lebih lanjut pada bagian berikut.
+## 6.3 Menyusun neraca pembayaran langkah demi langkah
+Bagian ini menjelaskan struktur BoP sekaligus cara tepat memasukkan data transaksi. Setelah membahas prinsip pembukuan berpasangan, tentu timbul pertanyaan tentang makna “kredit” dan “debit”. Secara umum keduanya hanya dapat didefinisikan secara luas karena istilah ini ditafsirkan agak berbeda pada tiap bagian BoP.
+Secara umum dapat dikatakan bahwa nilai pada kredit menambah saldo bagian BoP, sedangkan nilai pada debit menguranginya. Alasannya, nilai neto tiap baris dihitung sebagai kredit dikurangi debit. Dengan menjumlahkan seluruh nilai neto suatu bagian, kita memperoleh saldo gabungan yang sesuai (CA, FA, KA, dRes). Hasil yang sama diperoleh dengan menjumlahkan semua kredit dan debit suatu bagian secara terpisah, kemudian mengurangkan jumlah debit dari jumlah kredit.
+Masih secara umum, kredit dapat disebut “penerimaan atau arus masuk” dan debit “pengeluaran atau arus keluar”. Gambar 2 memperlihatkan makna tepatnya yang akan jelas setelah kita mempelajari isi bagian mendatar.
+Seperti disebutkan sebelumnya, BoP terdiri atas dua blok mendatar utama yang dipisahkan garis putus-putus pada Gambar 2. Komponen ekonomi riil transaksi dimasukkan ke blok pertama (I–II). Di seluruh blok ini, nilai dicatat pada kolom kredit jika perekonomian domestik memperoleh penerimaan atau pendapatan dari transaksi bersangkutan. Debit mencakup kebalikannya, yaitu pengeluaran atau arus pendapatan keluar. Blok mendatar ini kemudian dibagi menjadi transaksi berjalan dan akun modal.
+Transaksi berjalan (CA) menunjukkan arus barang dan jasa (perdagangan) serta arus pendapatan dan transfer berjalan. Secara terperinci, baris dan isinya adalah sebagai berikut.
+## Barang
+Baris ini mencakup perdagangan produk secara internasional. Ekspor barang menghasilkan penerimaan bagi perekonomian domestik sehingga dicatat sebagai kredit. Sebaliknya, impor dicatat sebagai debit.
+
+@@ 66
+## Jasa
+Baris ini mencakup perdagangan jasa internasional. Kredit dan debit pada baris ini ditafsirkan sama seperti pada baris “Barang”.
+## Pendapatan
+Baris ini mencatat arus pendapatan internasional dari faktor produksi, yaitu tenaga kerja dan modal. Penerimanya adalah pekerja atau pemegang aset keuangan maupun aset lain yang tidak diproduksi, yang menyediakan atau menyewakan aset tersebut kepada pihak asing. Dalam praktik, baris ini memuat gaji dan upah, sewa, pendapatan bunga, dan dividen yang dikirim serta diterima. Jika diterima oleh perekonomian domestik, semuanya dicatat di kolom kredit. Debit mencakup pendapatan yang dikirim ke luar negeri.
+Imbalan pekerja hanya muncul di baris ini jika pemberi kerja dan pekerja menjadi residen negara berbeda. Hal itu berlaku bagi pekerja yang bekerja di luar negeri kurang dari setahun. Mereka masih menjadi residen perekonomian asal sambil menerima imbalan dari nonresiden (pemberi kerja asing). Namun, jika tinggal di luar negeri sekurang-kurangnya satu tahun, para pekerja itu sendiri berubah menjadi nonresiden. Akibatnya, imbalan mereka muncul dalam BoP hanya jika mereka memutuskan mengirimkannya ke negara asal. Jika demikian, jumlah itu tidak lagi dianggap pendapatan, melainkan transfer berjalan karena diberikan secara sepihak kepada perekonomian asal.
+## Transfer berjalan
+Baris ini dimaksudkan untuk mencatat jenis transaksi sepihak tertentu. Transfer dianggap “berjalan” jika langsung memengaruhi besarnya pendapatan yang dapat dibelanjakan dan dengan demikian kemungkinan konsumsi. Sebagai pembanding, transfer modal pada akun modal memengaruhi tingkat kekayaan. Contoh umum transfer berjalan adalah bantuan, pajak atas pendapatan dan kekayaan, iuran sosial, dan tunjangan sosial seperti pensiun. Selain itu, iuran keanggotaan yang dibayarkan kepada organisasi internasional juga dicatat sebagai transfer berjalan. Transfer yang diterima residen merupakan kredit. Sebaliknya, transfer yang diberikan residen kepada nonresiden merupakan debit.
+Saldo gabungan baris-baris ini dikenal sebagai saldo transaksi berjalan, juga dilambangkan CA.
+Akun modal (KA) mencakup hal-hal berikut.
+## Aset nonfinansial yang tidak diproduksi
+Istilah ini merujuk pada sumber daya alam dan hak pemanfaatannya (misalnya tanah, tambang atau hak pertambangan, spektrum radio), izin melakukan kegiatan tertentu, serta paten, hak cipta, merek dagang, nama merek, dan waralaba. BoP memuat transaksi aset-aset ini. Pencatatannya mengikuti logika dua baris pertama transaksi berjalan. Jika residen menjual aset nonfinansial yang tidak diproduksi kepada nonresiden, nilai transaksi dicatat sebagai kredit karena menjadi penerimaan domestik. Jika sebaliknya residen membeli aset tersebut (pengeluaran), muncul debit dalam BoP.
+## Transfer modal
+Uraian “Transfer berjalan” berlaku di sini, dengan perbedaan bahwa transfer modal memengaruhi kekayaan.
+Saldo gabungan kedua baris ini dikenal sebagai saldo akun modal, juga dilambangkan KA.
+Jumlah saldo transaksi berjalan dan akun modal (CA + KA) menentukan posisi eksternal neto perekonomian domestik, yaitu apakah negara membutuhkan pembiayaan asing atau dapat membiayai perekonomian lain sebagai hasil penyediaan dan penggunaan sumber daya ekonomi riil dalam suatu periode. Dengan kata lain, perekonomian domestik dapat mengalami defisit eksternal (peminjaman neto) atau surplus eksternal (pemberian pinjaman neto).
+Seperti semua nilai dalam BoP, posisi eksternal neto merupakan indikator arus yang menangkap perubahan suatu stok. Defisit eksternal dengan sendirinya menambah kewajiban perekonomian domestik terhadap
+
+@@ 67
+dunia luar atau mengurangi tagihannya. Sebaliknya, surplus eksternal dengan sendirinya menambah tagihan atau mengurangi kewajiban.
+Stok yang dimaksud secara lebih tepat adalah posisi investasi internasional neto (NIIP), yang didefinisikan sebagai selisih antara kewajiban dan tagihan luar negeri perekonomian domestik. Pada awal periode, perekonomian domestik dapat memiliki kewajiban neto atau tagihan neto. Posisi ini berubah sesuai posisi eksternal neto yang dicatat dalam BoP periode itu. Namun, perubahan NIIP tidak semata-mata digerakkan oleh posisi eksternal neto. Penilaian kembali, yaitu perubahan harga aset dan kurs, juga memengaruhi nilainya.
+Karena itu, perekonomian yang mengalami defisit eksternal bisa saja berakhir dengan tagihan neto yang lebih tinggi jika sementara itu nilai asetnya meningkat. Meskipun dampak penilaian kembali bisa sangat penting dalam jangka pendek, Obstfeld (2012) menyimpulkan bahwa dalam pola jangka panjang NIIP terutama digerakkan oleh posisi eksternal neto. (Lihat
+! Catatan pembaca — Rujukan ini terputus setelah kata “See” pada halaman asli.
+Secara konseptual, posisi eksternal neto setara dengan saldo akun finansial dan perubahan cadangan (FA + dRES). Dengan kata lain, blok kedua BoP (III–IV) menunjukkan bagaimana peminjaman neto dari nonresiden atau pemberian pinjaman neto kepada nonresiden dibiayai, dengan mengungkap berbagai transaksi finansial luar negeri dalam suatu periode. Akun finansial (FA) mencatat hal berikut.
+## Investasi langsung
+Jenis investasi lintas batas ini, yang juga disebut investasi asing langsung (FDI), terjadi ketika investor memperoleh pengaruh signifikan terhadap pengelolaan perusahaan yang menjadi residen perekonomian lain. Menurut standar BoP IMF, pengaruh signifikan ada jika investor memperoleh ekuitas yang memberinya sekurang-kurangnya 10 persen hak suara dalam perusahaan.
+Jika nonresiden berinvestasi di perusahaan residen, transaksi dicatat sebagai kredit dalam BoP karena kewajiban perekonomian domestik bertambah. Jika residen berinvestasi di luar negeri, terjadi kebalikannya, yaitu peningkatan tagihan sehingga dicatat sebagai debit.
+Kepemilikan ekuitas perusahaan menimbulkan hak tagih terhadap perusahaan itu. Tanda paling dikenal adalah dividen yang berpangkal pada kenyataan bahwa pemilik telah menanamkan sebagian kekayaannya di perusahaan tersebut. Kepemilikan saham ini muncul sebagai aset dalam neraca pemilik.
+## Investasi portofolio
+Investasi portofolio mencakup perdagangan aset keuangan tanpa memperoleh pengaruh signifikan atas perusahaan, jika pengaruh semacam itu memang mungkin diperoleh. Perdagangan saham, obligasi, dan efek lain dicatat pada baris ini. Kredit dan debit ditafsirkan sama seperti pada “Investasi langsung”. Pelaku investasi portofolio umumnya dapat dipandang sebagai investor keuangan yang mengupayakan keuntungan dari perubahan kurs. Sebaliknya, investor langsung lebih mungkin merupakan investor strategis yang memiliki kepentingan jangka panjang dalam usaha atau industri tertentu.
+## Investasi lainnya
+Investasi lainnya mencakup antara lain pinjaman bank dan kredit dagang. Kredit dan debit ditafsirkan serupa dengan dua pos sebelumnya. Residen yang menerima pinjaman dicatat sebagai kredit (kewajiban bertambah), sedangkan pemberian pinjaman dicatat sebagai debit (tagihan bertambah).
+Secara sederhana, cadangan mencakup stok valuta milik perekonomian domestik. Lebih tepatnya, cadangan adalah emas moneter dan aset valuta asing (FX) yang disimpan otoritas moneter (bank sentral) untuk memenuhi kebutuhan pembiayaan neraca pembayaran, di antara tujuan lain. Untuk memudahkan, kita mengasumsikan semua pembayaran internasional dalam valuta asing melibatkan bank sentral. Dalam asumsi yang lebih longgar, valuta disimpan dalam sistem perbankan domestik dua tingkat yang menyalurkannya ke bank sentral. Karena itu, kita dapat
+
+@@ 68
+menafsirkan cadangan sebagai “stok valuta milik perekonomian domestik” yang digunakan untuk membayar impor dan mencakup penerimaan ekspor.
+Neraca pembayaran mencatat perubahan stok ini (dRES). Jika perekonomian domestik memperoleh valuta, misalnya penerimaan ekspor, nilainya dicatat di kolom debit. Arus valuta keluar, misalnya pembayaran impor, dicatat sebagai kredit. Hal ini konsisten dengan penafsiran kredit dan debit pada Gambar 2 karena valuta merupakan hak tagih perekonomian domestik. Mudah dipahami bahwa residen yang memiliki valuta “di saku” dapat kapan saja memutuskan membeli barang, jasa, dan sebagainya dari luar negeri. Secara lebih mendalam, valuta merupakan tagihan domestik karena pada asalnya merupakan kewajiban bank asing. Ingat kembali Bab 2 tentang penciptaan uang.
+Setelah membahas isi BoP baris demi baris, bagian ini ditutup dengan menyoroti saldo akhir nol. Seperti disebutkan sebelumnya, ∑ kredit − ∑ debit = 0 karena kedua kolom memuat nilai yang persis sama. Menghitung saldo setiap bagian (CA, KA, FA, dRES) lebih dahulu kemudian menjumlahkannya hanya mengubah urutan penjumlahan dan pengurangan. Karena itu berlaku identitas berikut.
+= ∑ kredit − ∑ debit = CA + KA + FA + dRES = 0
+Dalam praktik, otoritas statistik menyusun BoP berdasarkan sangat banyak transaksi yang dilaporkan oleh berbagai pelaku ekonomi. Karena kesalahan statistik dan data yang terlewat, saldo akhir nol biasanya tidak langsung diperoleh. Untuk mencapai nol secara konseptual, nilai penyimpangan aktual dimasukkan dengan tanda yang sesuai ke baris teknis “Selisih perhitungan neto” (Net errors and omissions, NEO).
+Dalam contoh ini, anggap Hungaria sebagai perekonomian domestik. Transaksi dicatat dalam forint Hungaria (HUF), walaupun dalam kenyataan sebagian besar berdenominasi valuta asing. Setelah mencatat semua nilai transaksi, pembaca diharapkan dapat menentukan posisi eksternal neto Hungaria dalam contoh hipotetis ini.
+Transaksi yang terjadi selama satu periode adalah sebagai berikut.
+(1) Perusahaan Hungaria membeli barang senilai HUF 10 juta dari perusahaan asing dan membayar dengan euro.
+(2) Perusahaan Hungaria menjual jasa senilai HUF 6 juta kepada mitra asing yang berjanji membayar kemudian.
+(3) Perusahaan domestik milik pihak Amerika mengirim dividen dalam USD senilai HUF 20 juta ke AS.
+(4) Yayasan domestik memberi bantuan pangan senilai HUF 4 juta kepada negara Afrika yang dilanda kekeringan.
+(5) Melalui anggaran negara, pemerintah melunasi pokok utang berdenominasi EUR senilai HUF 100 juta kepada bank asing.
+(6) Pembeli asing melunasi separuh utangnya dari transaksi (2).
+(7) Perusahaan domestik memutuskan mendirikan anak perusahaan di Italia. Untuk mengembangkan produksi di sana, perusahaan berinvestasi senilai HUF 50 juta dalam bentuk barang dengan menyerahkan lini produksi dan bahan baku kepada anak perusahaan.
+(8) Perusahaan media asing berhasil mengajukan izin penyiaran pada frekuensi radio domestik. Otoritas media mengenakan biaya penggunaan HUF 200 juta yang dijanjikan akan dibayar oleh perusahaan.
+(9) Perusahaan domestik membeli robot industri dari induk perusahaan asingnya. Robot bernilai HUF 50 juta, tetapi perusahaan hanya membayar setara HUF 30 juta.
+
+@@ 69
+(10) Investor asing membeli saham senilai HUF 20 juta di Bursa Efek Budapest dan memperoleh 1% saham perseroan terbuka domestik. Pembayaran dilakukan dalam EUR.
+## Pembahasan
+(1) Ini merupakan impor barang, yaitu pengeluaran Hungaria yang langsung dibayar.
+Kredit — Cadangan 10 juta (arus keluar).
+Debit — Barang 10 juta (impor).
+(2) Ini merupakan ekspor, hampir kebalikan dari (1). Perbedaannya, yang diperdagangkan adalah jasa dan pembayaran diharapkan terjadi kemudian.
+Kredit — Jasa 6 juta (ekspor).
+Debit — Investasi lainnya 6 juta (kredit dagang yang diberikan Hungaria).
+(3) Perusahaan ini merupakan residen Hungaria sehingga transaksinya dengan pemilik nonresiden di Amerika Serikat memang harus dicatat dalam BoP. Dalam hal ini dividen adalah pendapatan pemilik di AS yang diperoleh karena menyediakan modal bagi Hungaria.
+Kredit — Cadangan 20 juta (arus valuta keluar).
+Debit — Pendapatan 20 juta (pendapatan yang dikirim ke luar negeri).
+(4) Ini contoh klasik transfer berjalan. Pangan meningkatkan kemungkinan konsumsi penerima. Penggunaan baris “Transfer berjalan” jelas dari penjelasan tadi, sementara transaksinya terwujud sebagai arus barang keluar. Ekspor dicatat, tetapi tidak menimbulkan hak tagih bagi pemberi bantuan. Perhatikan bahwa kredit dan debit saling menghapus sehingga tidak ada saldo yang timbul di CA.
+Kredit — Barang 4 juta (ekspor).
+Debit — Transfer berjalan 4 juta (transfer yang dikirim).
+(5) Kewajiban Hungaria berkurang melalui pembayaran dalam EUR.
+Kredit — Cadangan 100 juta (arus valuta keluar).
+Debit — Investasi lainnya 100 juta (pelunasan utang).
+(6) Masih tersisa EUR 3 juta sebagai kredit dagang yang belum dilunasi. Separuh lainnya diterima secara tunai. Pos ini hanya mengubah bentuk tagihan domestik.
+Kredit — Investasi lainnya 3 juta (tagihan berkurang).
+Debit — Cadangan 3 juta (arus valuta masuk).
+(7) Perusahaan domestik melakukan investasi langsung dengan mendirikan perusahaan di luar negeri yang seluruhnya dimiliki sendiri. Modal diberikan dalam bentuk barang (arus barang).
+Kredit — Barang 50 juta (ekspor).
+Debit — Investasi langsung 50 juta (investasi di luar negeri).
+(8) Hak menggunakan frekuensi radio merupakan aset nonfinansial yang tidak diproduksi. Dalam kasus ini, nonresiden membeli hak tersebut sehingga Hungaria memperoleh penerimaan. Janji membayar kemudian diperlakukan sebagai kredit dagang seperti pada (2).
+Kredit — Aset nonfinansial yang tidak diproduksi 200 juta (penerimaan).
+Debit — Investasi lainnya 200 juta (tagihan terhadap perusahaan asing).
+(9) Robot industri diimpor dari luar negeri. Ini merupakan impor karena para pihak menjual dan membeli aset. Jadi, meskipun kepemilikannya penuh, transaksi ini bukan investasi yang menambah modal ditempatkan anak perusahaan. Namun, ada unsur yang mencerminkan hubungan kedua perusahaan. Perhatikan bahwa nilai robot industri pada harga pasar disebut EUR 50 juta. Akan tetapi, anak perusahaan
+
+@@ 70
+menerima tawaran harga yang lebih menguntungkan dan transaksi ini sendiri tidak menimbulkan kewajiban lain. Artinya, terjadi transfer yang memengaruhi stok aset di Hungaria.
+Kredit — Transfer modal 20 juta (transfer diterima).
+Kredit — Cadangan 30 juta (arus valuta keluar).
+Debit — Barang 50 juta (impor).
+(10) Karena saham yang diambil alih kurang dari 10%, transaksi ini termasuk investasi portofolio.
+Kredit — Investasi portofolio 20 juta (investasi di entitas Hungaria).
+Debit — Cadangan 20 juta (arus valuta masuk).
+Sebagai hasil seluruh transaksi, Hungaria memperoleh surplus eksternal HUF 196 juta dalam periode ini. Dengan asumsi faktor lain tetap (ceteris paribus), artinya NIIP “membaik”, dengan kewajiban neto yang berkurang atau tagihan neto yang bertambah pada akhir periode.
+! Catatan pembaca — Di halaman 69, pembahasan (6) dan (9) menyebut EUR. Soal di halaman 68 dan hasil akhir menggunakan satuan pencatatan juta HUF.
+## 6.4 Catatan penutup
+Dalam bab ini telah disajikan neraca pembayaran internasional. Tujuan BoP adalah merangkum seluruh transaksi ekonomi antara residen dan nonresiden selama suatu periode. Salah satu konsep kuncinya adalah posisi eksternal neto, yaitu saldo transaksi ekonomi riil yang dicatat.
+Walaupun posisi eksternal neto merupakan penanda penting perubahan utang luar negeri, pendekatan neto saja tidak cukup untuk mengungkap seluruh pola pembiayaan yang relevan. Dari BoP yang disusun dalam contoh di Bagian 4 tampak bahwa arus bruto jauh lebih besar daripada posisi eksternal neto. Hal ini sangat relevan bagi blok finansial BoP. Dalam dunia dengan arus modal global yang sangat besar dan hubungan keuangan rumit, persoalan stabilitas dapat muncul dari transaksi finansial yang sebagian besar hanya terlihat pada blok finansial.
+Perhatikan bahwa transaksi yang sepenuhnya finansial hanya muncul di akun finansial dan baris “perubahan cadangan”, tetapi tidak pada saldo akhir netonya karena saling menghapus dalam perhitungan. Contohnya adalah transaksi (5), (6), dan (10) di Bagian 4.
+Perhatian pada nilai bruto juga dibenarkan oleh fakta bahwa tagihan yang timbul dari surplus sebagian pelaku domestik tidak langsung tersedia untuk melunasi kewajiban pelaku lain. Meskipun perekonomian domestik mengalami surplus eksternal besar dan karenanya mengumpulkan tagihan luar negeri neto yang sangat besar, mungkin ada pelaku yang memiliki utang luar negeri. Jika karena alasan apa pun utang tersebut tidak berkelanjutan, dampak rambatannya dapat memicu krisis utang.
+Namun, pentingnya pendekatan bruto tidak menghapus arti posisi eksternal neto dalam analisis ekonomi. Pola neto yang menetap dapat menandakan gangguan mendasar atau “ketidakseimbangan” dalam satu atau beberapa perekonomian. Defisit eksternal berulang dan surplus yang mengimbanginya dapat memberi peringatan dini terhadap krisis, misalnya krisis utang internasional. Bukti empiris menunjukkan bahwa menjelang krisis 2008, posisi eksternal AS dan Tiongkok makin terpolarisasi. Hal serupa terjadi di kawasan euro.
+Pada negara berkembang, upaya mengejar ketertinggalan biasanya disertai defisit eksternal selama beberapa periode berturut-turut karena teknologi maju mungkin hanya dapat diperoleh dari luar negeri. Dengan kata lain, kapasitas investasi internal belum cukup. Jika pembiayaan eksternal benar-benar digunakan untuk meningkatkan daya saing, dengan meningkatkan penerimaan ekspor untuk melunasi utang, keberlanjutan tidak terancam. Namun, hal ini sulit dipastikan sebelumnya.
+
+@@ 71
+Walaupun sulit menilai sejak awal (ex ante) apakah posisi eksternal yang bertahan lama benar-benar bermasalah dalam kasus tertentu, bab ini ditutup dengan kesimpulan bahwa posisi tersebut jelas layak mendapat perhatian dan analisis lebih lanjut.
+# Daftar pustaka
+IMF (2009). Pedoman Neraca Pembayaran dan Posisi Investasi Internasional. Dana Moneter Internasional, edisi keenam (BPM6). Dapat diakses di https://www.imf.org/external/pubs/ft/bop/2007/pdf/bpm6.pdf.
+Obstfeld, M. (2012). “Apakah Transaksi Berjalan Masih Penting?” American Economic Review, Vol. 102(3), hlm. 1–23.

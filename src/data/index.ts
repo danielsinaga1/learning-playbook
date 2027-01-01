@@ -1,5 +1,7 @@
 import type { Block, Curriculum, Module, Track } from '../types';
 import { aws } from './aws';
+import { finance } from './finance';
+import { financeEn } from './finance-en';
 import { interview } from './interview';
 import { algorithms } from './algorithms';
 import { ai } from './ai';
@@ -488,19 +490,23 @@ export const curricula: Curriculum[] = withMcq([
   llm,
   mergeInterview(),
   english,
+  numbered(finance),
 ]);
 
 /** ID lama (sebelum penggabungan) tetap bisa dibuka. */
 const ALIAS: Record<string, string> = { algo: 'java', aws: 'devops', ai: 'llm' };
 export const resolveCid = (id: string | undefined) => (id && ALIAS[id]) || id;
 
-export function findCurriculum(id: string | undefined) {
+const financeEnglish = numbered(financeEn);
+
+export function findCurriculum(id: string | undefined, language: Curriculum['language'] = 'id') {
   const cid = resolveCid(id);
+  if (cid === finance.id && language === 'en') return financeEnglish;
   return curricula.find((c) => c.id === cid);
 }
 
-export function findModule(cid: string | undefined, mid: string | undefined) {
-  const c = findCurriculum(cid);
+export function findModule(cid: string | undefined, mid: string | undefined, language: Curriculum['language'] = 'id') {
+  const c = findCurriculum(cid, language);
   if (!c) return undefined;
   const realMid = cid === 'ai' && mid !== 'program' && !mid?.startsWith('hacktiv8-') ? `hacktiv8-${mid}` : mid;
   const index = c.modules.findIndex((m) => m.id === realMid);

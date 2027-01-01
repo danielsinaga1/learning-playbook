@@ -27,11 +27,14 @@ export interface PlaybookState {
   quizRuns: Record<string, QuizRun>;
   theme: ThemePref;
   readingSize: ReadingSize;
+  financeLanguage: 'id' | 'en';
+  financeCompare?: boolean;
+  financePages?: Record<string, number>;
   focusMode: boolean;
 }
 
 const KEY = 'playbook:v1';
-const initial: PlaybookState = { done: {}, recent: {}, bookmarks: {}, qa: {}, checks: {}, quiz: {}, quizRuns: {}, theme: 'system', readingSize: 'comfortable', focusMode: false };
+const initial: PlaybookState = { done: {}, recent: {}, bookmarks: {}, qa: {}, checks: {}, quiz: {}, quizRuns: {}, theme: 'system', readingSize: 'comfortable', financeLanguage: 'id', focusMode: false };
 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
@@ -73,6 +76,9 @@ function load(): PlaybookState {
       quiz: cleanQuiz(parsed.quiz), quizRuns: cleanRuns(parsed.quizRuns),
       bookmarks: onlyTrue(parsed.bookmarks),
       recent: cleanPlaces(parsed.recent),
+      financeLanguage: parsed.financeLanguage === 'en' ? 'en' : 'id',
+      financeCompare: parsed.financeCompare === true,
+      financePages: isRecord(parsed.financePages) ? parsed.financePages : undefined,
       readingSize: ['compact', 'comfortable', 'large'].includes(parsed.readingSize ?? '') ? parsed.readingSize! : initial.readingSize,
       focusMode: parsed.focusMode === true,
     });
@@ -221,7 +227,7 @@ export function toggleFocusMode() {
 }
 
 export function resetProgress() {
-  setState((s) => ({ ...initial, bookmarks: s.bookmarks, theme: s.theme, readingSize: s.readingSize, focusMode: s.focusMode }));
+  setState((s) => ({ ...initial, bookmarks: s.bookmarks, theme: s.theme, readingSize: s.readingSize, financeLanguage: s.financeLanguage, financeCompare: s.financeCompare, focusMode: s.focusMode }));
 }
 
 const EXPORT_FORMAT = 'backend-playbook-progress';
